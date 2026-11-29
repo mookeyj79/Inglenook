@@ -34,7 +34,7 @@ The port is Nowhere's `shared/starship.toml` (the layout, modules, symbols and f
 - Hyaline's Starship port (archive): same palette method, and its measurement that Starship's default `white` styles break in light schemes. Nothing glass-related taken.
 - [Starship source, `src/config.rs`](https://github.com/starship/starship/blob/master/src/config.rs): palette names are checked before built-in color names and style words are lowercased, so palette keys are lowercase. Overriding `red` and the rest in the palette is supported.
 - `STARSHIP_CONFIG`: the [config docs](https://starship.rs/config/) show it set in Bash, Zsh and PowerShell. The `.sh` and `.ps1` are written by hand, not from a `.env`, because the path needs `$HOME` expanded and `.env` values are single-quoted.
-- Nowhere sets `STARSHIP_CONFIG` to its own file, then loads `theme.zsh` and `theme.ps1` last, so the Inglenook source line wins there.
+- Nowhere's `theme` command never reads this port: Starship always takes Nowhere's fallback, a palette of the theme's terminal colors added to its own `shared/starship.toml` (Nowhere ADR 0005), so no palette-only file is built here. A source line at the end of the user's profile runs after Nowhere's theme file, so this port's prompt still wins when set by hand.
 
 ## Screenshot recipe
 

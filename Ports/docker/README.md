@@ -45,7 +45,7 @@ Docker reads these colors from one environment variable, `BUILDKIT_COLORS`. The 
 
 ### With Nowhere
 
-Nowhere loads `~/.config/nowhere/theme.zsh` and `~/.config/nowhere/theme.ps1` last. Put the same `source` line (Zsh) or `.` line (PowerShell) in that file instead of in your profile.
+Nowhere's `theme` command does not cover Docker. Add the line to the end of your profile as above, after Nowhere's own lines. Keep it out of Nowhere's theme file (`~/.config/nowhere/theme.zsh` or `theme.ps1`): the `theme` command writes that file, and will not replace one you wrote.
 
 ### Setting the variable another way
 

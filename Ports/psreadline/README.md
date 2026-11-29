@@ -33,7 +33,9 @@ Windows PowerShell 5.1 and PowerShell 7 each have their own `$PROFILE`. To theme
 
 ### With Nowhere
 
-Nowhere loads `~/.config/nowhere/theme.ps1` last. Put the same `.` line in that file instead of in your profile.
+Nowhere's `theme` command colors PSReadLine for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. It picks from Inglenook's terminal colors its own way, so both of Nowhere's shells color each kind of token alike, and a few tokens look different from this port.
+
+For this port's colors, follow the steps above instead. A line at the end of your profile runs after Nowhere's theme, so it wins.
 
 Files to use:
 

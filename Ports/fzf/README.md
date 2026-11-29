@@ -43,7 +43,7 @@ The same file also colors the interactive picker of [zoxide](https://github.com/
 
 ### With Nowhere
 
-Nowhere loads `~/.config/nowhere/theme.zsh` and `~/.config/nowhere/theme.ps1` last. Put the same `source` line (Zsh) or `.` line (PowerShell) in that file instead of in your profile.
+Nowhere's `theme` command installs this port for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. `theme default` removes it again.
 
 ### Setting the variable another way
 

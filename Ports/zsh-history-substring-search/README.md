@@ -30,7 +30,7 @@
 
 ### With Nowhere
 
-Nowhere loads `~/.config/nowhere/theme.zsh` last. Put the same `source` line in that file instead of in `~/.zshrc`.
+Nowhere's `theme` command does not cover zsh-history-substring-search. Add the line to the end of `~/.zshrc` as above, after Nowhere's own lines. Keep it out of Nowhere's theme file (`~/.config/nowhere/theme.zsh`): the `theme` command writes that file, and will not replace one you wrote.
 
 Files to use:
 

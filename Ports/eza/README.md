@@ -38,7 +38,7 @@ To also color `ls`, fd, carapace and Zsh's completion list:
 
 ### With Nowhere
 
-Put the same source line in `~/.config/nowhere/theme.zsh` or `~/.config/nowhere/theme.ps1` instead of your profile. Nowhere loads them last.
+Nowhere's `theme` command installs this port for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. `theme default` removes it again.
 
 ### Setting the variable another way
 

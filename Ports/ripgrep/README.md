@@ -29,8 +29,6 @@ ripgrep reads its settings from the file named by the `RIPGREP_CONFIG_PATH` envi
    ```powershell
    $env:RIPGREP_CONFIG_PATH = "$HOME/.config/inglenook/ripgreprc"
    ```
-
-   If you use Nowhere, put the same line in `~/.config/nowhere/theme.zsh` or `theme.ps1` instead.
 3. Open a new terminal.
 
 If `RIPGREP_CONFIG_PATH` already points at your own config file, skip steps 1 and 2: copy the `--colors` lines from the theme file to the end of yours.
@@ -39,6 +37,10 @@ Files to use:
 
 - Inglenook Day: `dist/day/ripgreprc`
 - Inglenook Night: `dist/night/ripgreprc`
+
+### With Nowhere
+
+Nowhere's `theme` command installs this port for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. `theme default` removes it again.
 
 ## Set the font
 
