@@ -35,6 +35,10 @@ Files to use:
 - Inglenook Day: `dist/day/Inglenook Day.tmTheme`
 - Inglenook Night: `dist/night/Inglenook Night.tmTheme`
 
+### With Nowhere
+
+Nowhere's `theme` command installs this port for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. `theme default` removes it again.
+
 ## Set the font
 
 Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). Where the app shows icons, use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads) instead, the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.

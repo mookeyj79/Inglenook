@@ -47,7 +47,9 @@
 
 ### With Nowhere
 
-Nowhere loads `~/.config/nowhere/theme.zsh` and `~/.config/nowhere/theme.ps1` last. Put the same `source` line (Zsh) or `.` line (PowerShell) in that file instead of in your profile.
+<If Nowhere's `theme` command reads this port (its `shared/themes.json`):> Nowhere's `theme` command installs this port for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. `theme default` removes it again.
+
+<Otherwise:> Nowhere's `theme` command does not cover <App>. Add the line to the end of your profile as above, after Nowhere's own lines. Keep it out of Nowhere's theme file (`~/.config/nowhere/theme.zsh` or `theme.ps1`): the `theme` command writes that file, and will not replace one you wrote.
 
 ### Setting the variable another way
 

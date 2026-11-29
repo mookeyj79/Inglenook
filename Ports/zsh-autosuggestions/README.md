@@ -29,7 +29,7 @@ zsh-autosuggestions reads its color from a shell variable. The theme is a file t
 
 ### With Nowhere
 
-Put the same line in `~/.config/nowhere/theme.zsh` instead of `~/.zshrc`. Nowhere loads that file last.
+Nowhere's `theme` command colors the suggestion for you, in the same color as this port. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. `theme default` removes it again.
 
 ### Setting the variable another way
 

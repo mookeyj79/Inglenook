@@ -41,7 +41,7 @@
 
 ### With Nowhere
 
-Nowhere already sets `LESS` and loads `~/.config/nowhere/theme.zsh` and `theme.ps1` last. Put the same source line in those files instead of `~/.zshrc` and `$PROFILE`.
+Nowhere's `theme` command installs this port for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. `theme default` removes it again.
 
 ### Setting the variable another way
 

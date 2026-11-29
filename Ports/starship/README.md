@@ -52,7 +52,9 @@ Each variant has three files:
 
 ### With Nowhere
 
-Put the same line in `~/.config/nowhere/theme.zsh` or `~/.config/nowhere/theme.ps1` instead of your profile. Nowhere loads those last, so the Inglenook prompt replaces Nowhere's.
+Nowhere's `theme` command colors Nowhere's prompt for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. It keeps Nowhere's own prompt and takes Inglenook's terminal colors, so it looks different from the screenshots above.
+
+For this port's prompt, follow the steps above instead. A line at the end of your profile runs after Nowhere's theme, so it wins.
 
 ### Setting the variable another way
 

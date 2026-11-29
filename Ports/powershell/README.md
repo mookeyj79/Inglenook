@@ -31,7 +31,7 @@ Colors the output PowerShell formats itself through `$PSStyle`: errors, warnings
 
 ### With Nowhere
 
-Nowhere loads `~/.config/nowhere/theme.ps1` last. Put the same `.` line in that file instead of in your profile.
+Nowhere's `theme` command does not cover PowerShell itself. Add the line to the end of your profile as above, after Nowhere's own lines. Keep it out of Nowhere's theme file (`~/.config/nowhere/theme.ps1`): the `theme` command writes that file, and will not replace one you wrote.
 
 Files to use:
 

@@ -43,7 +43,7 @@ hexyl reads its colors from environment variables. The theme is a file that sets
 
 ### With Nowhere
 
-Put the same line in `~/.config/nowhere/theme.zsh` or `~/.config/nowhere/theme.ps1` instead of your profile. Nowhere loads those last.
+Nowhere's `theme` command installs this port for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. `theme default` removes it again.
 
 ### Setting the variables another way
 

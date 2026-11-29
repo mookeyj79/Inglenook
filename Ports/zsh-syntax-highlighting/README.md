@@ -29,7 +29,9 @@ The theme is one file that sets the plugin's `ZSH_HIGHLIGHT_STYLES`. Zsh loads i
 
 ### With Nowhere
 
-Put the same line in `~/.config/nowhere/theme.zsh` instead of `~/.zshrc`. Nowhere loads that file last.
+Nowhere's `theme` command colors zsh-syntax-highlighting for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. It picks from Inglenook's terminal colors its own way, so both of Nowhere's shells color each kind of token alike, and a few tokens look different from this port.
+
+For this port's colors, follow the steps above instead. A line at the end of your profile runs after Nowhere's theme, so it wins.
 
 Files to use:
 
