@@ -32,6 +32,9 @@ A named color with no role: oxblood and ivy. Used for badges and small accents, 
 
 **Accent**:
 The role that means "you are here": focus, cursor, selection, links, primary buttons. Always firelight.
+
+**Ornament**:
+A single-color decoration from `assets/ornaments/`: filigree, frame corners, brackets, dividers, diamonds. Drawn in the ornament role, ivy in Day and firelight in Night. Never interactive, never under text.
 _Avoid_: Highlight, primary color
 
 **Wash**:

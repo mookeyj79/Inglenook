@@ -80,6 +80,7 @@ Roles sit on top of the named colors. Each role points at one named color and ke
 | **literal** | clay | Numbers, flags, literals |
 | **type** | dusk | Types |
 | **tag** | rosewood | Tags, annotations, decorators |
+| **ornament** | ivy (Day), firelight (Night) | Filigree, frames, dividers. Decoration only: never interactive, never under text |
 
 Oxblood and ivy are detail colors for badges and small UI accents. They have no role and carry no meaning.
 
@@ -87,7 +88,7 @@ Ports use roles or named colors, never raw values. Prefer a role where one fits,
 
 ### One accent
 
-Firelight is the only accent. It means "you are here" and nothing else: not success, not a brand color, not decoration.
+Firelight is the only accent. It means "you are here" and nothing else: not success, not a brand color, not decoration. The one exception is the ornament role, which draws Night's filigree in firelight. An ornament is never interactive and never has text on it, so it cannot be mistaken for focus. See [ADR 0015](docs/adr/0015-ornaments-use-the-ornament-role.md).
 
 ### Washes
 
@@ -241,4 +242,5 @@ Every palette change rebuilds every port. CI fails if any committed output does 
 - **Search matches.** A steel wash for every match, firelight for the one at the cursor. See [ADR 0009](docs/adr/0009-matches-are-steel-the-current-match-is-firelight.md).
 - **Pending screenshots.** A port with hand-taken shots may ship before they are taken, marked on its card. See [ADR 0011](docs/adr/0011-hand-shot-ports-may-ship-before-their-shots.md).
 - **Ornaments.** Only where they add no install step, and on the preview site. See [ADR 0014](docs/adr/0014-ornaments-where-they-add-no-install-step.md), which supersedes ADR 0010.
+- **Ornament color.** The ornament role: ivy in Day, firelight in Night, on a solid surface, never over a wallpaper. See [ADR 0015](docs/adr/0015-ornaments-use-the-ornament-role.md).
 - **Applying the theme.** Inglenook installs nothing; each port's guide is how to install it by hand. Nowhere's theme script can apply Day or Night to the tools Nowhere installs, from the built ports at a pinned commit. See [ADR 0013](docs/adr/0013-nowheres-theme-script-applies-inglenook.md), which supersedes ADR 0012.

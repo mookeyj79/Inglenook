@@ -66,7 +66,7 @@ function New-PaletteData {
             night = (& $variant 'Test Night' 'dark' @(0.16, 0.18, 0.2, 0.25, 0.28, 0.3, 0.62, 0.75, 0.9) 0.8)
         }
         roles = [ordered]@{
-            accent = 'firelight'; on_accent = [ordered]@{ day = 'raised'; night = 'deeper' }
+            accent = 'firelight'; on_accent = [ordered]@{ day = 'raised'; night = 'deeper' }; ornament = [ordered]@{ day = 'ivy'; night = 'firelight' }
             error = 'ember'; warning = 'brass'; success = 'moss'; info = 'steel'
             keyword = 'heather'; reference = 'pine'; literal = 'clay'; type = 'dusk'; tag = 'rosewood'
         }

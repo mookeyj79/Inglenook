@@ -17,7 +17,7 @@ The design rules are in PHILOSOPHY.md. They are binding, not background reading.
 PHILOSOPHY.md               design rules (source of truth for decisions)
 GLOSSARY.md                 project terms
 assets/splash.jpg           the splash image at the top of the root README
-assets/ornaments/           filigree SVGs, currentColor only; ports where they add no install step, and the preview (ADR 0014)
+assets/ornaments/           filigree SVGs, currentColor only; ports where they add no install step, and the preview (ADR 0014), in the ornament role (ADR 0015)
 docs/adr/                   recorded decisions and why
 docs/research/              research notes behind the palette
 prototypes/                 throwaway prototype pages, gitignored
