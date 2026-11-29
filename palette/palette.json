@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "Inglenook",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "repository": "https://github.com/mookeyj79/Inglenook"
   },
   "variants": {
@@ -248,6 +248,10 @@
     "reference": "pine",
     "literal": "clay",
     "type": "dusk",
-    "tag": "rosewood"
+    "tag": "rosewood",
+    "ornament": {
+      "day": "ivy",
+      "night": "firelight"
+    }
   }
 }

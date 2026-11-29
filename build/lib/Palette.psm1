@@ -16,7 +16,7 @@ $ColorNames = @('firelight', 'ember', 'oxblood', 'clay', 'brass', 'moss', 'ivy',
 
 # Roles point at a named color (or, for on_accent, a neutral per variant).
 # Every one is required.
-$RoleNames = @('accent', 'on_accent', 'error', 'warning', 'success', 'info', 'keyword', 'reference', 'literal', 'type', 'tag')
+$RoleNames = @('accent', 'on_accent', 'error', 'warning', 'success', 'info', 'keyword', 'reference', 'literal', 'type', 'tag', 'ornament')
 
 # Filters for colors. The CONTRIBUTING.md placeholder table is checked
 # against this list.

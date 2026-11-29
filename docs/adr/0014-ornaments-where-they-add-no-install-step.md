@@ -15,6 +15,6 @@ Text glow and gradients on text stay out everywhere.
 
 ## Consequences
 
-- An ornament is a `currentColor` shape from `assets/ornaments/`, filled with a palette color that has no role: oxblood or ivy, or a wash of either. It never uses firelight or a status color, so it never reads as "you are here" or as state. Text is never drawn on it.
+- An ornament is a `currentColor` shape from `assets/ornaments/`, filled with a palette color that has no role: oxblood or ivy, or a wash of either. (The color is superseded by [ADR 0015](0015-ornaments-use-the-ornament-role.md): the ornament role.) It never uses firelight or a status color, so it never reads as "you are here" or as state. Text is never drawn on it.
 - A port that uses ornaments says so in its MAPPING.md, including why it adds no install step.
 - Ports the research in `docs/research/ornament-ports.md` lists as folder or single-file installs (Cinnamon, Typora, Mod Organizer 2, GRUB and others) may now take one. Cinnamon is the first.
