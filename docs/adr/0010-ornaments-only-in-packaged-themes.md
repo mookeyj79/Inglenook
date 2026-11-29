@@ -1,5 +1,7 @@
 # Ornaments only in packaged themes
 
+Superseded by [ADR 0014](0014-ornaments-where-they-add-no-install-step.md).
+
 `assets/ornaments/` holds filigree: corner brackets, frame corners, a divider, diamonds and two backdrops. The owner made them for MikeWasHere (generated with ChatGPT), so the repo can ship them under its own license with no outside credit.
 
 Decoration is allowed only where the build makes the whole theme and it installs as a package, such as a VS Code extension, and on the preview site. A theme the user installs by hand (copying a file, pasting settings, sourcing a script) gets no ornaments. A hand install should take as few steps as possible, and an ornament would add files and steps to it. A package installs in one step however many files it has.

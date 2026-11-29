@@ -192,7 +192,7 @@ See [ADR 0007](docs/adr/0007-wallpapers-are-found-images-chosen-by-taste.md).
 - **No inventing colors in a port.** If a port truly needs a new one, it goes into the palette and becomes available to every port.
 - **No single-variant ports.** Ship Day and Night together. If an app only supports one mode, say so in the README.
 - **No pure black and no pure white.** Nothing here should glare.
-- **No decoration in a hand-installed theme.** No text glow and no gradients on text, anywhere. Ornaments go only where the build packages and installs the theme whole (a VS Code extension, say) and on the preview site. A theme the user copies into place by hand gets none. See [ADR 0010](docs/adr/0010-ornaments-only-in-packaged-themes.md).
+- **No decoration that costs an install step.** No text glow and no gradients on text, anywhere. Ornaments go only where they add no step to the install (a VS Code extension, a theme folder copied whole) and on the preview site. A theme that would need another file copied or another line pasted for one gets none. See [ADR 0014](docs/adr/0014-ornaments-where-they-add-no-install-step.md).
 - **No color as the only signal** where the app gives you a second one (icon, label, shape).
 
 ## Learn from other themes
@@ -240,5 +240,5 @@ Every palette change rebuilds every port. CI fails if any committed output does 
 - **Port icons.** Single-color, colored by the page. See [ADR 0008](docs/adr/0008-port-icons-are-single-color.md).
 - **Search matches.** A steel wash for every match, firelight for the one at the cursor. See [ADR 0009](docs/adr/0009-matches-are-steel-the-current-match-is-firelight.md).
 - **Pending screenshots.** A port with hand-taken shots may ship before they are taken, marked on its card. See [ADR 0011](docs/adr/0011-hand-shot-ports-may-ship-before-their-shots.md).
-- **Ornaments.** Only in packaged themes and on the preview site, never in a hand-installed one. See [ADR 0010](docs/adr/0010-ornaments-only-in-packaged-themes.md).
+- **Ornaments.** Only where they add no install step, and on the preview site. See [ADR 0014](docs/adr/0014-ornaments-where-they-add-no-install-step.md), which supersedes ADR 0010.
 - **Applying the theme.** Inglenook installs nothing; each port's guide is how to install it by hand. Nowhere's theme script can apply Day or Night to the tools Nowhere installs, from the built ports at a pinned commit. See [ADR 0013](docs/adr/0013-nowheres-theme-script-applies-inglenook.md), which supersedes ADR 0012.

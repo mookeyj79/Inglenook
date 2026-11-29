@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" color="{{oxblood}}">
+  <rect x="0.5" y="0.5" width="79" height="79" fill="{{raised}}" stroke="{{line}}"/>
+  <svg x="3" y="3" width="30" height="23" viewBox="0 0 530 405">{{ornament:bracket-tl.svg}}</svg>
+  <svg x="47" y="3" width="30" height="23" viewBox="0 0 530 405">{{ornament:bracket-tr.svg}}</svg>
+  <svg x="3" y="54" width="30" height="23" viewBox="0 0 530 405">{{ornament:bracket-bl.svg}}</svg>
+  <svg x="47" y="54" width="30" height="23" viewBox="0 0 530 405">{{ornament:bracket-br.svg}}</svg>
+</svg>

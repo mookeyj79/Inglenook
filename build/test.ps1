@@ -564,6 +564,24 @@ Test 'Build: a .png.svg template draws an ornament from assets/ornaments with {{
     Assert-Throws { Update-Port -Palette $p -PortDir $port } '*svgorn/template/mark.png.svg*nope.svg*assets/ornaments*'
 }
 
+Test 'Build: an .svg template draws an ornament with {{ornament:<file>}} and stays an SVG' {
+    $root = Join-Path $Tmp 'plainsvgornrepo'
+    $orn = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 2"><rect width="2" height="2" fill="currentColor"/></svg>'
+    New-Item -ItemType Directory -Path (Join-Path $root 'assets' 'ornaments') -Force | Out-Null
+    Set-Content -Path (Join-Path $root 'assets' 'ornaments' 'half.svg') -Value "$orn`n" -NoNewline
+    $port = Join-Path $root 'Ports' 'plainsvgorn'
+    New-Item -ItemType Directory -Path (Join-Path $port 'template') -Force | Out-Null
+    $tplPath = Join-Path $port 'template' 'frame.svg'
+    Set-Content -Path $tplPath -Value '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="2" color="{{accent}}">{{ornament:half.svg}}</svg>' -NoNewline
+    $p = Get-TestPalette (New-PaletteData)
+    $r = Update-Port -Palette $p -PortDir $port
+    Assert-Equal 2 $r.Written 'files written'
+    $hex = Expand-Template -Text '{{accent}}' -Palette $p -Variant $p.Variants['day'] -Source 'test'
+    Assert-Equal "<svg xmlns=`"http://www.w3.org/2000/svg`" width=`"4`" height=`"2`" color=`"$hex`"><rect width=`"2`" height=`"2`" fill=`"currentColor`"/></svg>" (Get-Content -Raw (Join-Path $port 'dist' 'day' 'frame.svg')) 'the shapes inside, the color filled in'
+    Set-Content -Path $tplPath -Value '<svg xmlns="http://www.w3.org/2000/svg">{{ornament:nope.svg}}</svg>' -NoNewline
+    Assert-Throws { Update-Port -Palette $p -PortDir $port } '*plainsvgorn/template/frame.svg*nope.svg*assets/ornaments*'
+}
+
 Test 'Build: a template folder named <name>.zip becomes a ZIP archive <name> of its built files' {
     $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2" viewBox="0 0 2 2" color="{{accent}}"><rect width="2" height="2" fill="currentColor"/></svg>'
     $port = New-TestPort 'zipport' @{ '{{variant.key}}.pack.zip/colors.txt' = 'bg: {{base}};'; '{{variant.key}}.pack.zip/tile.png.svg' = $svg; 'plain.txt' = 'x' }
