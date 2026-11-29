@@ -1001,6 +1001,10 @@ StScrollBar {
 .appmenu-background .popup-menu-content {
   padding: 0; }
 
+.menu.appmenu-background, .menu.calendar-background {
+  border-image: url("assets/misc/menu-frame.svg") 34;
+  padding: 28px 34px; }
+
 .appmenu-main-box {
   spacing: 10px; }
 

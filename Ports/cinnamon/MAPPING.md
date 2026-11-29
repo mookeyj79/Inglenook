@@ -35,6 +35,14 @@ The template is Mint-Y's Cinnamon stylesheet with every color replaced. Mint-Y b
 | Workspace graph applet windows | hover (active), deep (inactive), faint and line borders | |
 | Invisible borders, the label shadow, separator ends | `base|clear` | Mint-Y draws these fully transparent to keep their space; nothing is see-through |
 
+## Ornaments
+
+This port uses ornaments (ADR 0014). The theme is a folder the reader copies whole, so the extra file adds no install step.
+
+- **Corner brackets on the app menu and the calendar popup.** `assets/misc/menu-frame.svg` is drawn as the `border-image` of `.menu.appmenu-background` and `.menu.calendar-background` (the custom classes the two applets give their popups), sliced 34 px from each edge. It holds the whole popup surface: `raised` fill, a `line` border, and `bracket-tl/tr/bl/br.svg` from `assets/ornaments/` in `oxblood`, 30 by 23 px, 3 px in from each corner. St draws a border image over the whole box and paints no background color under it ([st-theme-node-drawing.c](https://github.com/linuxmint/cinnamon/blob/6.6.9/src/st/st-theme-node-drawing.c)), so the fill has to be in the image; the popup's corners are square there.
+- The two popups get `padding: 28px 34px`, so their contents clear the brackets and no text sits on an ornament. Other popups (context menus, other applets) keep the plain 1 px border.
+- The template draws the brackets with `{{ornament:<file>}}` inside nested `<svg>` elements, so the shapes come from `assets/ornaments/` and the color from the palette.
+
 Assets (`assets/`) are redrawn as plain shapes with the same placeholders: check boxes and radio buttons (base and faint off, accent and on_accent on, accent ring when focused), switches (line track off, accent track on), calendar arrows (dim, accent on hover), close buttons (hover circle, error on hover), and the add-workspace bar (deep, accent on hover).
 
 ## Gaps and trade-offs
@@ -43,7 +51,8 @@ Assets (`assets/`) are redrawn as plain shapes with the same placeholders: check
 - Solid surfaces: Mint-Y's panel is 1 % see-through, its menus and OSDs have drop shadows, and several overlays (workspace overview shade, window tiling preview, panel drop zones) are translucent. All are solid here, or the shadow is dropped. The tiling preview and the drag placeholder are a solid accent wash, so they hide what is under them.
 - Gradients: Mint-Y's panel drop zones and urgent-window highlights are vertical gradients; here they are solid fills.
 - Left out: the hot-corner ripple image, the overview corner image, the trash icon in the expo view, and the notification card image in the tray popup (a border and fill instead).
-- **What the screenshots show:** the panel (deeper), the open menu (raised, with its deep sidebar and line border), the selected category (accent wash), the focused search entry (accent border), the shutdown button (error wash), and the focused window in the window list (accent wash and underline).
+- **What the screenshots show:** the panel (deeper), the open menu (raised, with its deep sidebar, line border and oxblood corner brackets), the selected category (accent wash), the focused search entry (accent border), the shutdown button (error wash), and the focused window in the window list (accent wash and underline).
+- **Not checked:** the calendar popup's brackets (the scene opens only the app menu), and the frame on a scaled (HiDPI) display, where St loads the SVG at its own pixel size.
 - **Colors the screenshots cannot show:** the calendar, notifications, OSDs, Alt-Tab, tooltips, dialogs, check boxes, switches, the warning color, running but unfocused windows, and the drop zones.
 
 ## Research

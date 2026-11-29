@@ -187,6 +187,12 @@ $TemplateKinds = [ordered]@{
         $svg = Expand-Kind $c (Expand-OrnamentReference -Text $c.Tpl.Text -Dir $c.OrnamentDir -Source $c.Source)
         [ordered]@{ (Remove-Suffix $c.Target '.svg') = (ConvertTo-SvgPng -Svg $svg -Source $c.Source) }
     }
+    # Any other SVG: color placeholders and {{ornament:<file>}}, written as an SVG,
+    # for an app that draws SVG itself (Cinnamon's assets/).
+    '.svg' = {
+        param($c)
+        [ordered]@{ $c.Target = (Expand-Kind $c (Expand-OrnamentReference -Text $c.Tpl.Text -Dir $c.OrnamentDir -Source $c.Source)) }
+    }
     # A shell-variable tool: one .env becomes a .sh and a .ps1.
     '.env' = {
         param($c)
