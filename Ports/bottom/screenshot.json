@@ -1,0 +1,16 @@
+{
+  "kind": "cli",
+  "platform": "linux",
+  "host": "gnome-terminal",
+  "version": "0.15.0",
+  "install": [
+    "curl -fsSL -o /tmp/bottom.deb \"https://github.com/ClementTsang/bottom/releases/download/$INGLENOOK_VERSION/bottom_$INGLENOOK_VERSION-1_amd64.deb\" && echo '02aabca9cd9dd41d3fbf3642e96b5a7b266027fd0ba9eb78a96e4c5eeabcd8c8  /tmp/bottom.deb' | sha256sum -c - && apt-get install -y --no-install-recommends /tmp/bottom.deb proot && rm /tmp/bottom.deb"
+  ],
+  "apply": [
+    "mkdir -p ~/.config/bottom",
+    "cat \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT/inglenook-$INGLENOOK_VARIANT.toml\" >> ~/.config/bottom/bottom.toml"
+  ],
+  "stage": [
+    "bash \"$INGLENOOK_SCENE/bottom/stage.sh\""
+  ]
+}

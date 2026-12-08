@@ -1,0 +1,60 @@
+# {{variant.name}} for bottom (btm), from {{meta.name}} {{meta.version}}: {{meta.repository}}
+# Paste this whole file at the end of bottom.toml, in place of any [styles] section it has.
+
+[styles.widgets]
+# The background of every widget
+bg_color = "{{base}}"
+# Borders, and the border of the widget that has focus
+border_color = "{{line}}"
+selected_border_color = "{{accent}}"
+# Widget titles and text in general
+widget_title = { color = "{{text}}" }
+text = { color = "{{text}}" }
+# The selected row in a table
+selected_text = { color = "{{text}}", bg_color = "{{accent|wash}}" }
+# Disabled text
+disabled_text = { color = "{{faint}}" }
+# Process threads, shown under their process
+thread_text = { color = "{{dim}}" }
+
+[styles.tables]
+# Column headers
+headers = { color = "{{info}}", bold = true }
+
+[styles.graphs]
+# Axes and scale labels
+graph_color = "{{faint}}"
+# The legend's text
+legend_text = { color = "{{dim}}" }
+
+[styles.cpu]
+# The "All" label, the average line, and one line per core
+all_entry_color = "{{text}}"
+avg_entry_color = "{{info}}"
+cpu_core_colors = ["{{pine}}", "{{heather}}", "{{dusk}}", "{{rosewood}}", "{{clay}}"]
+
+[styles.memory]
+ram_color = "{{rosewood}}"
+cache_color = "{{dusk}}"
+swap_color = "{{heather}}"
+arc_color = "{{pine}}"
+gpu_colors = ["{{pine}}", "{{heather}}", "{{dusk}}", "{{rosewood}}", "{{clay}}"]
+
+[styles.network]
+# Download and upload, in the graph and as totals in basic mode
+rx_color = "{{pine}}"
+tx_color = "{{heather}}"
+rx_total_color = "{{pine}}"
+tx_total_color = "{{heather}}"
+
+[styles.temp_graph]
+temp_graph_colour_styles = ["{{clay}}", "{{rosewood}}", "{{dusk}}", "{{heather}}", "{{pine}}"]
+
+[styles.disk_io_graph]
+read_colours = ["{{pine}}", "{{dusk}}", "{{clay}}"]
+write_colours = ["{{heather}}", "{{rosewood}}", "{{steel}}"]
+
+[styles.battery]
+high_battery_color = "{{success}}"
+medium_battery_color = "{{warning}}"
+low_battery_color = "{{error}}"

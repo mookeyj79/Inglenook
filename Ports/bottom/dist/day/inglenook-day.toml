@@ -1,0 +1,60 @@
+# Inglenook Day for bottom (btm), from Inglenook 1.1.0: https://github.com/mookeyj79/Inglenook
+# Paste this whole file at the end of bottom.toml, in place of any [styles] section it has.
+
+[styles.widgets]
+# The background of every widget
+bg_color = "#f1f3ee"
+# Borders, and the border of the widget that has focus
+border_color = "#cfd2cb"
+selected_border_color = "#9b5a00"
+# Widget titles and text in general
+widget_title = { color = "#2d373f" }
+text = { color = "#2d373f" }
+# The selected row in a table
+selected_text = { color = "#2d373f", bg_color = "#e3dbc8" }
+# Disabled text
+disabled_text = { color = "#657178" }
+# Process threads, shown under their process
+thread_text = { color = "#49545d" }
+
+[styles.tables]
+# Column headers
+headers = { color = "#326893", bold = true }
+
+[styles.graphs]
+# Axes and scale labels
+graph_color = "#657178"
+# The legend's text
+legend_text = { color = "#49545d" }
+
+[styles.cpu]
+# The "All" label, the average line, and one line per core
+all_entry_color = "#2d373f"
+avg_entry_color = "#326893"
+cpu_core_colors = ["#017272", "#844b80", "#5e5a9a", "#905560", "#915023"]
+
+[styles.memory]
+ram_color = "#905560"
+cache_color = "#5e5a9a"
+swap_color = "#844b80"
+arc_color = "#017272"
+gpu_colors = ["#017272", "#844b80", "#5e5a9a", "#905560", "#915023"]
+
+[styles.network]
+# Download and upload, in the graph and as totals in basic mode
+rx_color = "#017272"
+tx_color = "#844b80"
+rx_total_color = "#017272"
+tx_total_color = "#844b80"
+
+[styles.temp_graph]
+temp_graph_colour_styles = ["#915023", "#905560", "#5e5a9a", "#844b80", "#017272"]
+
+[styles.disk_io_graph]
+read_colours = ["#017272", "#5e5a9a", "#915023"]
+write_colours = ["#844b80", "#905560", "#326893"]
+
+[styles.battery]
+high_battery_color = "#407135"
+medium_battery_color = "#706416"
+low_battery_color = "#a04037"
