@@ -27,13 +27,14 @@ $Filters = [ordered]@{
     'sgr'    = 'r;g;b, for terminal escape codes such as 38;2;r;g;b'
     'comma'  = 'r,g,b with no spaces, for tools that take a comma list such as ripgrep'
     'argb'   = 'FFRRGGBB, opaque alpha first, upper case, for Visual Studio themes'
+    'rgb16'  = 'r,g,b as 16-bit channels (0 to 65535, each 8-bit channel times 257), for Wireshark coloring rules'
     'wash'   = 'the color washed over base, #rrggbb'
     'clear'  = '#rrggbb00, fully transparent'
     'name'   = 'the neutral or named color drawn, by name'
 }
 
 # The filters that can follow |wash, to write the wash in another format.
-$ChainFormats = @('nohash', 'rgb', 'sgr', 'comma', 'argb')
+$ChainFormats = @('nohash', 'rgb', 'sgr', 'comma', 'argb', 'rgb16')
 
 # A channel outside 0..1 by more than this is reported as a gamut warning.
 $GamutTolerance = 0.003
@@ -364,6 +365,7 @@ function Format-Hex([string]$Hex, [string]$Format) {
         'sgr'    { return (ConvertFrom-Hex $Hex) -join ';' }
         'comma'  { return (ConvertFrom-Hex $Hex) -join ',' }
         'argb'   { return 'FF' + $Hex.Substring(1).ToUpperInvariant() }
+        'rgb16'  { return (ConvertFrom-Hex $Hex | ForEach-Object { $_ * 257 }) -join ',' }
         'clear'  { return $Hex + '00' }
     }
 }
