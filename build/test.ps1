@@ -733,9 +733,18 @@ Test 'Catalog: reports bad port.json, unlisted, and planned entries' {
         @{ good = $GoodMeta; bad = $bad; nometa = $null }
     $all = (Get-PortCatalog -PortsRoot $root).Errors -join "`n"
     foreach ($want in "unknown field 'extra'", "category 'nope'", "needs 'tier'", "platform 'amiga'", 'nometa/port.json does not exist',
-                      'unlisted folder Ports/ghost', 'Ports/good exists, so remove it') {
+                      'unlisted folder Ports/ghost') {
         Assert-True ($all -like "*$want*") "expected an error like '$want' in:`n$all"
     }
+}
+
+Test 'Catalog: a built port wins over its planned entry, with a warning' {
+    $root = New-TestPorts @{ categories = @{ editor = 'Editors' }; planned = @(@{ folder = 'good'; name = 'Good'; category = 'editor'; tier = 1; platforms = @('linux') }, @{ folder = 'later'; name = 'Later'; category = 'editor'; tier = $null; platforms = @('linux') }) } `
+        @{ good = $GoodMeta }
+    $catalog = Get-PortCatalog -PortsRoot $root
+    Assert-Equal 0 $catalog.Errors.Count "errors: $($catalog.Errors -join '; ')"
+    Assert-True (($catalog.Warnings -join "`n") -like '*Ports/good is built*') "no warning for the built port"
+    Assert-Equal 'later' (@($catalog.Planned | ForEach-Object { $_['folder'] }) -join ',') 'planned keeps only unbuilt ports'
 }
 
 Test 'Catalog: icons and site.json' {

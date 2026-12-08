@@ -404,14 +404,16 @@ function Get-PortCatalog {
         screenshot.json or $null, Shots the validated shots.json list (the
         preview's) or $null. RecipeErrors covers screenshot.json and shots.json.
         StructureErrors covers README.md, template/, and site.json; Errors
-        covers port.json, ports.json, and icons.
+        covers port.json, ports.json, and icons. Warnings lists planned
+        entries whose folder now exists: the built port wins and the entry
+        is dropped from Planned, so a port PR never has to edit ports.json.
     #>
     param([Parameter(Mandatory)][string]$PortsRoot, [string[]]$VariantKeys = @('day', 'night'))
     $errors = [System.Collections.Generic.List[string]]::new()
     $structure = [System.Collections.Generic.List[string]]::new()
     $recipeErrors = [System.Collections.Generic.List[string]]::new()
     $iconErrors = [System.Collections.Generic.List[string]]::new()
-    $catalog = @{ CategoryIcons = [ordered]@{}; CategoryIconErrors = $iconErrors; RecipeErrors = $recipeErrors; Ports = [System.Collections.Generic.List[object]]::new(); Categories = [ordered]@{}; Planned = @(); StructureErrors = $structure; Errors = $errors }
+    $catalog = @{ CategoryIcons = [ordered]@{}; CategoryIconErrors = $iconErrors; RecipeErrors = $recipeErrors; Ports = [System.Collections.Generic.List[object]]::new(); Categories = [ordered]@{}; Planned = @(); StructureErrors = $structure; Errors = $errors; Warnings = [System.Collections.Generic.List[string]]::new() }
     $dirs = if (Test-Path $PortsRoot) { @(Get-ChildItem -Path $PortsRoot -Directory | Where-Object Name -ne $CategoryIconDir | Sort-Object Name) } else { @() }
 
     $index = $null
@@ -461,7 +463,7 @@ function Get-PortCatalog {
     }
 
     if ($index -is [System.Collections.IDictionary] -and $index['planned'] -is [System.Collections.IList]) {
-        $catalog.Planned = @($index['planned'])
+        $planned = [System.Collections.Generic.List[object]]::new()
         $seen = @{}
         $i = 0
         foreach ($p in $index['planned']) {
@@ -476,8 +478,10 @@ function Get-PortCatalog {
             }
             if ($seen.ContainsKey($folder)) { $errors.Add("'$folder' is planned twice.") }
             $seen[$folder] = $true
-            if ($dirs | Where-Object Name -eq $folder) { $errors.Add("Ports/$folder exists, so remove it from 'planned' in Ports/ports.json.") }
+            if ($dirs | Where-Object Name -eq $folder) { $catalog.Warnings.Add("Ports/$folder is built, so its 'planned' entry in Ports/ports.json is ignored; remove it.") }
+            else { $planned.Add($p) }
         }
+        $catalog.Planned = @($planned)
     }
 
     Test-CategoryIcons $PortsRoot $index $catalog
