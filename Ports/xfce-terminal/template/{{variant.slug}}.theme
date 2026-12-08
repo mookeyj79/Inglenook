@@ -1,0 +1,19 @@
+# {{variant.name}} for Xfce Terminal.
+# Generated from {{meta.repository}} (Ports/xfce-terminal). Do not edit by hand.
+[Scheme]
+Name={{variant.name}}
+ColorForeground={{text}}
+ColorBackground={{base}}
+ColorBackgroundVary=FALSE
+ColorCursor={{accent}}
+ColorCursorForeground={{on_accent}}
+ColorCursorUseDefault=FALSE
+ColorSelection={{text}}
+ColorSelectionBackground={{accent|wash}}
+ColorSelectionUseDefault=FALSE
+ColorBold={{text}}
+ColorBoldUseDefault=TRUE
+ColorBoldIsBright=FALSE
+ColorUseTheme=FALSE
+TabActivityColor={{info}}
+ColorPalette={{ansi.black}};{{ansi.red}};{{ansi.green}};{{ansi.yellow}};{{ansi.blue}};{{ansi.magenta}};{{ansi.cyan}};{{ansi.white}};{{ansi.bright_black}};{{ansi.bright_red}};{{ansi.bright_green}};{{ansi.bright_yellow}};{{ansi.bright_blue}};{{ansi.bright_magenta}};{{ansi.bright_cyan}};{{ansi.bright_white}}

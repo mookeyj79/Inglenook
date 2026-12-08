@@ -1,0 +1,19 @@
+# Inglenook Day for Xfce Terminal.
+# Generated from https://github.com/mookeyj79/Inglenook (Ports/xfce-terminal). Do not edit by hand.
+[Scheme]
+Name=Inglenook Day
+ColorForeground=#2d373f
+ColorBackground=#f1f3ee
+ColorBackgroundVary=FALSE
+ColorCursor=#9b5a00
+ColorCursorForeground=#f9fbf8
+ColorCursorUseDefault=FALSE
+ColorSelection=#2d373f
+ColorSelectionBackground=#e3dbc8
+ColorSelectionUseDefault=FALSE
+ColorBold=#2d373f
+ColorBoldUseDefault=TRUE
+ColorBoldIsBright=FALSE
+ColorUseTheme=FALSE
+TabActivityColor=#326893
+ColorPalette=#2d373f;#a04037;#407135;#706416;#326893;#844b80;#017272;#cfd2cb;#657178;#942a23;#2d6420;#615602;#195a88;#783a73;#056262;#f9fbf8

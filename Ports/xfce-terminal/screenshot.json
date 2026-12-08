@@ -1,0 +1,21 @@
+{
+  "kind": "terminal",
+  "platform": "linux",
+  "install": [
+    "apt-get install -y --no-install-recommends xfce4-terminal xfconf"
+  ],
+  "apply": [
+    "mkdir -p ~/.local/share/xfce4/terminal/colorschemes",
+    "cp \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT/inglenook-$INGLENOOK_VARIANT.theme\" ~/.local/share/xfce4/terminal/colorschemes/",
+    "bash \"$INGLENOOK_SCENE/xfce-terminal/preset.sh\" ~/.local/share/xfce4/terminal/colorschemes/inglenook-$INGLENOOK_VARIANT.theme"
+  ],
+  "stage": [
+    "xfconf-query -c xfce4-terminal -p /font-use-system -n -t bool -s false",
+    "xfconf-query -c xfce4-terminal -p /font-name -n -t string -s 'BlexMono Nerd Font Mono 12'",
+    "xfconf-query -c xfce4-terminal -p /misc-cursor-blinks -n -t bool -s false"
+  ],
+  "launch": [
+    "xfce4-terminal --geometry=110x30 -x bash \"$INGLENOOK_SCENE/run.sh\""
+  ],
+  "window": { "class": "xfce4-terminal" }
+}
