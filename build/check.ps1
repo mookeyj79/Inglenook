@@ -13,9 +13,9 @@
     4. Structure     Every port has a README.md and a template/ folder, and a
                      site.json, where there is one, points at real files.
     5. Port list     Every port has a valid port.json (except folders listed as
-                     unlisted), and planned ports in Ports/ports.json do not
-                     exist yet. A port's icon.svg and the "icon" credit in its
-                     port.json come together, and the icon is plain shapes in
+                     unlisted). A planned port whose folder exists is a
+                     warning: the built port wins. A port's icon.svg and the
+                     "icon" credit in its port.json come together, and the icon is plain shapes in
                      currentColor on a 24 x 24 viewBox (ADR 0008). Every
                      category has a glyph in Ports/categories/<id>.svg,
                      credited under "categoryIcons" in Ports/ports.json.
@@ -133,6 +133,7 @@ Invoke-Section 'Structure' { foreach ($e in $catalog.StructureErrors) { Add-Fail
 Invoke-Section 'Port list' {
     foreach ($e in $catalog.Errors) { Add-Failure $(if ($e -like 'Icon: *') { $e } else { "Port list: $e" }) }
     foreach ($e in $catalog.CategoryIconErrors) { Add-Failure $e }
+    foreach ($w in $catalog.Warnings) { $script:Warnings.Add("Port list: $w") }
 }
 
 # --- 6. Recipes ---------------------------------------------------------------
