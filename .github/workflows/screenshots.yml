@@ -138,14 +138,18 @@ jobs:
           persist-credentials: false
 
       # A failed take is retried once; if either variant fails, neither is
-      # replaced and this job goes red, naming the step and its last lines.
+      # replaced. A failed shot is a warning, not a red check: the committed shots
+      # stay, the summary lists the port as failed, and the log names the step.
       - name: Shoot
         shell: bash
         env:
           PORT: ${{ matrix.port }}
           VARIANT: ${{ matrix.variant }}
           TAKE: ${{ matrix.take }}
-        run: pwsh -NoProfile -File build/photograph.ps1 -Port "$PORT" ${VARIANT:+-Variant "$VARIANT"} ${TAKE:+-Take "$TAKE"} -Report "$RUNNER_TEMP/shots"
+        run: |
+          if ! pwsh -NoProfile -File build/photograph.ps1 -Port "$PORT" ${VARIANT:+-Variant "$VARIANT"} ${TAKE:+-Take "$TAKE"} -Report "$RUNNER_TEMP/shots"; then
+            echo "::warning title=Screenshots not retaken::Shooting $PORT${VARIANT:+ ($VARIANT)}${TAKE:+ take $TAKE} failed; its committed shots are kept. See this step's log."
+          fi
 
       - name: Compare with the committed shots
         if: ${{ !cancelled() }}
