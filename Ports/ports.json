@@ -87,15 +87,5 @@
   "unlisted": [
     "preview"
   ],
-  "planned": [
-    {
-      "folder": "startallback",
-      "name": "StartAllBack",
-      "category": "system",
-      "tier": null,
-      "platforms": [
-        "windows"
-      ]
-    }
-  ]
+  "planned": []
 }
