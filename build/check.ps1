@@ -207,7 +207,7 @@ if ($paletteOk) {
         # The CONTRIBUTING.md table documents the filters; keep it complete.
         $docPath = Join-Path $RepoRoot 'CONTRIBUTING.md'
         if (Test-Path $docPath) {
-            $documented = @([regex]::Matches((Get-Content -Raw $docPath), '\{\{color\\?\|([a-z]+)\}\}') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+            $documented = @([regex]::Matches((Get-Content -Raw $docPath), '\{\{color\\?\|([a-z0-9]+)\}\}') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
             $supported = @(Get-ColorFilters | Sort-Object)
             foreach ($f in $supported) { if ($f -notin $documented) { Add-Failure "Placeholders: CONTRIBUTING.md does not list the filter {{color|$f}}." } }
             foreach ($f in $documented) { if ($f -notin $supported) { Add-Failure "Placeholders: CONTRIBUTING.md lists {{color|$f}}, which the build does not support." } }

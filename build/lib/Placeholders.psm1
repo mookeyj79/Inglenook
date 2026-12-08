@@ -22,7 +22,7 @@ function Resolve-Placeholder {
     .DESCRIPTION
         Colors: {{<neutral>}}, {{<named color>}}, {{<role>}}, {{ansi.<slot>}},
         each with an optional color filter, or |wash and then one format
-        filter (nohash, rgb, sgr, comma), as in {{steel|wash|comma}}. Text: {{meta.<key>}},
+        filter (nohash, rgb, sgr, comma, argb, rgb16), as in {{steel|wash|comma}}. Text: {{meta.<key>}},
         {{variant.name|key|mode}}, {{port.<key>}}, with an optional |slug.
         {{meta.slug}} and {{variant.slug}} are the names slugged with no
         filter, for file names: Windows does not allow '|' in a file name.
