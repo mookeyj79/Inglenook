@@ -1,0 +1,19 @@
+# Inglenook Night for gdu.
+# Generated from https://github.com/mookeyj79/Inglenook (Ports/gdu). Do not edit by hand.
+style:
+  header:
+    text-color: "#b1aa9e"
+    background-color: "#12100e"
+  footer:
+    text-color: "#b1aa9e"
+    background-color: "#12100e"
+    number-color: "#d1c9bc"
+  selected-row:
+    text-color: "#d1c9bc"
+    background-color: "#463624"
+  marked:
+    text-color: "#d1c9bc"
+    background-color: "#403434"
+  result-row:
+    number-color: "#da9f7c"
+    directory-color: "#89b3d8"
