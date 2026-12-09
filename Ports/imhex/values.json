@@ -1,0 +1,8 @@
+{
+  "day": {
+    "base": "Light"
+  },
+  "night": {
+    "base": "Dark"
+  }
+}

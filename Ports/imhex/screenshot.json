@@ -1,0 +1,23 @@
+{
+  "kind": "app",
+  "platform": "linux",
+  "version": "1.38.1",
+  "install": [
+    "curl -fsSL --retry 5 --retry-all-errors -o /tmp/imhex.deb \"https://github.com/WerWolv/ImHex/releases/download/v$INGLENOOK_VERSION/imhex-$INGLENOOK_VERSION-Ubuntu-24.04-x86_64.deb\"",
+    "echo '8e6a34efe6ca07c7c466e6bb4d9142db7a46305a600d91cac86a196d2edeb83e  /tmp/imhex.deb' | sha256sum -c -",
+    "apt-get install -y --no-install-recommends /tmp/imhex.deb python3 && rm /tmp/imhex.deb"
+  ],
+  "apply": [
+    "mkdir -p ~/.local/share/imhex/themes && cp \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT/inglenook-$INGLENOOK_VARIANT.json\" ~/.local/share/imhex/themes/",
+    "python3 -c 'import json, os, sys; p = os.path.expanduser(\"~/.config/imhex/config/settings.json\"); os.makedirs(os.path.dirname(p), exist_ok=True); f = {\"font_file\": {\"path\": \"/usr/share/fonts/nerd/BlexMonoNerdFontMono-Regular.ttf\", \"pixel_perfect_font\": False}, \"font_size_pt\": 12.0}; json.dump({\"hex.builtin.setting.interface\": {\"hex.builtin.setting.interface.color\": json.load(open(sys.argv[1]))[\"name\"]}, \"hex.fonts.setting.font\": {\"hex.fonts.font.hex_editor\": f, \"hex.fonts.font.code_editor\": f}}, open(p, \"w\"))' \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT/inglenook-$INGLENOOK_VARIANT.json\""
+  ],
+  "stage": [
+    "bash \"$INGLENOOK_SCENE/imhex/stage.sh\""
+  ],
+  "launch": [
+    "bash \"$INGLENOOK_SCENE/imhex/launch.sh\""
+  ],
+  "window": {
+    "title": "^ImHex - sample\\.bin$"
+  }
+}
