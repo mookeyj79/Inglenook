@@ -6,5 +6,13 @@
     "windows",
     "macos",
     "linux"
-  ]
+  ],
+  "icon": {
+    "kind": "glyph",
+    "set": "Lucide 1.72.0",
+    "name": "hard-drive",
+    "author": "Lucide Icons and Contributors",
+    "source": "https://lucide.dev/icons/hard-drive",
+    "license": "ISC"
+  }
 }
