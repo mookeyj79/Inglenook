@@ -20,4 +20,4 @@
 @TCP@tcp@[{{dusk|wash|rgb16}}][{{text|rgb16}}]
 @UDP@udp@[{{steel|wash|rgb16}}][{{text|rgb16}}]
 @Broadcast@eth[0] & 1@[{{base|rgb16}}][{{dim|rgb16}}]
-@System Event@systemd_journal || sysdig@[{{deep|rgb16}}][{{text|rgb16}}]
+!@System Event@systemd_journal || sysdig@[{{deep|rgb16}}][{{text|rgb16}}]

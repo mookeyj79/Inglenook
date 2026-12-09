@@ -1,13 +1,16 @@
 {
   "kind": "app",
   "platform": "linux",
-  "version": "4.2.2-1.1build3",
+  "version": "5.0.0",
   "install": [
-    "apt-get install -y wireshark=$INGLENOOK_VERSION wireshark-common=$INGLENOOK_VERSION qt6-gtk-platformtheme python3"
+    "apt-get install -y --no-install-recommends build-essential cmake ninja-build flex bison perl python3 xz-utils pkg-config libglib2.0-dev libgcrypt20-dev libc-ares-dev libpcre2-dev libxml2-dev libpcap-dev libspeexdsp-dev zlib1g-dev qt6-base-dev qt6-base-dev-tools qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libqt6svg6-dev libqt6opengl6-dev libgl-dev qt6-gtk-platformtheme",
+    "curl -fsSL --retry 5 --retry-all-errors -o /tmp/ws.tar.xz \"https://www.wireshark.org/download/src/all-versions/wireshark-${INGLENOOK_VERSION}.tar.xz\" && echo '59d896be406d75f1d2e43d461f9804ffcba6218242a8a1fd4bb2cfda3f1e2b8a  /tmp/ws.tar.xz' | sha256sum -c - && mkdir -p /tmp/ws && tar -xJf /tmp/ws.tar.xz -C /tmp/ws --strip-components=1 && cmake -S /tmp/ws -B /tmp/ws/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local -DBUILD_tshark=OFF -DBUILD_rawshark=OFF -DBUILD_sharkd=OFF -DBUILD_androiddump=OFF -DBUILD_sshdump=OFF -DBUILD_ciscodump=OFF -DBUILD_dpauxmon=OFF -DBUILD_randpktdump=OFF -DBUILD_wifidump=OFF -DBUILD_udpdump=OFF -DBUILD_sdjournal=OFF -DBUILD_mmdbresolve=OFF -DBUILD_randpkt=OFF -DBUILD_dftest=OFF -DBUILD_dcerpcidl2wrs=OFF -DENABLE_PLUGINS=OFF && ninja -C /tmp/ws/build && ninja -C /tmp/ws/build install && ldconfig && rm -rf /tmp/ws /tmp/ws.tar.xz"
   ],
   "apply": [
-    "mkdir -p ~/.config/wireshark/profiles",
-    "case \"$INGLENOOK_VARIANT\" in day) name='Inglenook Day' ;; *) name='Inglenook Night' ;; esac; cp -r \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT\" \"$HOME/.config/wireshark/profiles/$name\""
+    "mkdir -p ~/.config/wireshark/profiles ~/.local/lib/wireshark/themes",
+    "case \"$INGLENOOK_VARIANT\" in day) name='Inglenook Day' ;; *) name='Inglenook Night' ;; esac; cp -r \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT\" \"$HOME/.config/wireshark/profiles/$name\"",
+    "cp \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT/inglenook-$INGLENOOK_VARIANT.jsonc\" ~/.local/lib/wireshark/themes/",
+    "case \"$INGLENOOK_VARIANT\" in day) mode=light ;; *) mode=dark ;; esac; printf 'gui.theme_name: inglenook-%s\\ngui.color_scheme: %s\\n' \"$INGLENOOK_VARIANT\" \"$mode\" >> ~/.config/wireshark/recent_common"
   ],
   "stage": [
     "bash \"$INGLENOOK_SCENE/wireshark/stage.sh\""

@@ -1,0 +1,99 @@
+// Inglenook Day theme for Wireshark 5.0 and later, from Inglenook 1.1.0.
+// https://github.com/mookeyj79/Inglenook
+// Light and dark carry the same Inglenook Day colors.
+{
+	"meta": {
+		"name": "Inglenook Day",
+		"version": 1,
+		"author": "Inglenook",
+		"description": "Inglenook Day from Inglenook 1.1.0."
+	},
+	"brand": {
+		"primary": { "light": "#9b5a00", "dark": "#9b5a00" }
+	},
+	"accent": {
+		"success": { "light": "#407135", "dark": "#407135" },
+		"warning": { "light": "#706416", "dark": "#706416" },
+		"error": { "light": "#a04037", "dark": "#a04037" },
+		"info": { "light": "#326893", "dark": "#326893" }
+	},
+	"palette": {
+		"window": { "light": "#e9ebe5", "dark": "#e9ebe5" },
+		"windowText": { "light": "#2d373f", "dark": "#2d373f" },
+		"base": { "light": "#f1f3ee", "dark": "#f1f3ee" },
+		"text": { "light": "#2d373f", "dark": "#2d373f" },
+		"alternateBase": { "light": "#f9fbf8", "dark": "#f9fbf8" },
+		"mid": { "light": "#cfd2cb", "dark": "#cfd2cb" },
+		"midlight": { "light": "#dbded6", "dark": "#dbded6" },
+		"highlight": { "light": "#e3dbc8", "dark": "#e3dbc8" },
+		"highlightedText": { "light": "#2d373f", "dark": "#2d373f" }
+	},
+	"border": {
+		"field": { "light": "#cfd2cb", "dark": "#cfd2cb" },
+		"separator": { "light": "#cfd2cb", "dark": "#cfd2cb" }
+	},
+	"packets": {
+		"selection": { "light": "#9b5a00", "dark": "#9b5a00" },
+		"selectionText": { "light": "#f9fbf8", "dark": "#f9fbf8" },
+		"inactive": { "light": "#9b5a00", "dark": "#9b5a00" },
+		"inactiveText": { "light": "#f9fbf8", "dark": "#f9fbf8" },
+		"marked": { "light": "#2d373f", "dark": "#2d373f" },
+		"markedText": { "light": "#f1f3ee", "dark": "#f1f3ee" },
+		"ignored": { "light": "#f1f3ee", "dark": "#f1f3ee" },
+		"ignoredText": { "light": "#657178", "dark": "#657178" },
+		"hidden": { "light": "#657178", "dark": "#657178" }
+	},
+	"conversation": {
+		"client": { "light": "#e2d9ce", "dark": "#e2d9ce" },
+		"clientText": { "light": "#2d373f", "dark": "#2d373f" },
+		"server": { "light": "#cbdeda", "dark": "#cbdeda" },
+		"serverText": { "light": "#2d373f", "dark": "#2d373f" }
+	},
+	"filter": {
+		"valid": { "light": "#d5ded0", "dark": "#d5ded0" },
+		"invalid": { "light": "#e4d6d1", "dark": "#e4d6d1" },
+		"deprecated": { "light": "#dcdccb", "dark": "#dcdccb" },
+		"busy": { "light": "#f9fbf8", "dark": "#f9fbf8" },
+		"busyText": { "light": "#657178", "dark": "#657178" },
+		"history": { "light": "#49545d", "dark": "#49545d" },
+		"bookmarkDisplay": { "light": "#49545d", "dark": "#49545d" },
+		"bookmarkCapture": { "light": "#49545d", "dark": "#49545d" },
+		"bookmarkMatch": { "light": "#407135", "dark": "#407135" },
+		"clear": { "light": "#a04037", "dark": "#a04037" },
+		"apply": { "light": "#9b5a00", "dark": "#9b5a00" }
+	},
+	"expert": {
+		"none": { "light": "#e9ebe5", "dark": "#e9ebe5" },
+		"comment": { "light": "#cddbd2", "dark": "#cddbd2" },
+		"chat": { "light": "#cbdeda", "dark": "#cbdeda" },
+		"note": { "light": "#d2dddf", "dark": "#d2dddf" },
+		"warn": { "light": "#dcdccb", "dark": "#dcdccb" },
+		"error": { "light": "#e4d6d1", "dark": "#e4d6d1" },
+		"foreground": { "light": "#2d373f", "dark": "#2d373f" }
+	},
+	"code": {
+		"background": { "light": "#f1f3ee", "dark": "#f1f3ee" },
+		"text": { "light": "#2d373f", "dark": "#2d373f" },
+		"selection": { "light": "#e3dbc8", "dark": "#e3dbc8" },
+		"selectionText": { "light": "#2d373f", "dark": "#2d373f" },
+		"gutter": { "light": "#e9ebe5", "dark": "#e9ebe5" },
+		"gutterText": { "light": "#657178", "dark": "#657178" },
+		"pausedLine": { "light": "#dcdccb", "dark": "#dcdccb" },
+		"string": { "light": "#407135", "dark": "#407135" },
+		"keyword": { "light": "#844b80", "dark": "#844b80" },
+		"number": { "light": "#915023", "dark": "#915023" },
+		"builtIn": { "light": "#5e5a9a", "dark": "#5e5a9a" },
+		"functionCall": { "light": "#326893", "dark": "#326893" },
+		"comment": { "light": "#657178", "dark": "#657178" }
+	},
+	"graphs": [
+		{ "light": "#326893", "dark": "#326893" },
+		{ "light": "#915023", "dark": "#915023" },
+		{ "light": "#017272", "dark": "#017272" },
+		{ "light": "#844b80", "dark": "#844b80" },
+		{ "light": "#135b42", "dark": "#135b42" },
+		{ "light": "#905560", "dark": "#905560" },
+		{ "light": "#5e5a9a", "dark": "#5e5a9a" },
+		{ "light": "#7e2e39", "dark": "#7e2e39" }
+	]
+}

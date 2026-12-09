@@ -1,0 +1,99 @@
+// {{variant.name}} theme for Wireshark 5.0 and later, from {{meta.name}} {{meta.version}}.
+// {{meta.repository}}
+// Light and dark carry the same {{variant.name}} colors.
+{
+	"meta": {
+		"name": "{{variant.name}}",
+		"version": 1,
+		"author": "{{meta.name}}",
+		"description": "{{variant.name}} from {{meta.name}} {{meta.version}}."
+	},
+	"brand": {
+		"primary": { "light": "{{accent}}", "dark": "{{accent}}" }
+	},
+	"accent": {
+		"success": { "light": "{{success}}", "dark": "{{success}}" },
+		"warning": { "light": "{{warning}}", "dark": "{{warning}}" },
+		"error": { "light": "{{error}}", "dark": "{{error}}" },
+		"info": { "light": "{{info}}", "dark": "{{info}}" }
+	},
+	"palette": {
+		"window": { "light": "{{deep}}", "dark": "{{deep}}" },
+		"windowText": { "light": "{{text}}", "dark": "{{text}}" },
+		"base": { "light": "{{base}}", "dark": "{{base}}" },
+		"text": { "light": "{{text}}", "dark": "{{text}}" },
+		"alternateBase": { "light": "{{raised}}", "dark": "{{raised}}" },
+		"mid": { "light": "{{line}}", "dark": "{{line}}" },
+		"midlight": { "light": "{{hover}}", "dark": "{{hover}}" },
+		"highlight": { "light": "{{accent|wash}}", "dark": "{{accent|wash}}" },
+		"highlightedText": { "light": "{{text}}", "dark": "{{text}}" }
+	},
+	"border": {
+		"field": { "light": "{{line}}", "dark": "{{line}}" },
+		"separator": { "light": "{{line}}", "dark": "{{line}}" }
+	},
+	"packets": {
+		"selection": { "light": "{{accent}}", "dark": "{{accent}}" },
+		"selectionText": { "light": "{{on_accent}}", "dark": "{{on_accent}}" },
+		"inactive": { "light": "{{accent}}", "dark": "{{accent}}" },
+		"inactiveText": { "light": "{{on_accent}}", "dark": "{{on_accent}}" },
+		"marked": { "light": "{{text}}", "dark": "{{text}}" },
+		"markedText": { "light": "{{base}}", "dark": "{{base}}" },
+		"ignored": { "light": "{{base}}", "dark": "{{base}}" },
+		"ignoredText": { "light": "{{faint}}", "dark": "{{faint}}" },
+		"hidden": { "light": "{{faint}}", "dark": "{{faint}}" }
+	},
+	"conversation": {
+		"client": { "light": "{{clay|wash}}", "dark": "{{clay|wash}}" },
+		"clientText": { "light": "{{text}}", "dark": "{{text}}" },
+		"server": { "light": "{{pine|wash}}", "dark": "{{pine|wash}}" },
+		"serverText": { "light": "{{text}}", "dark": "{{text}}" }
+	},
+	"filter": {
+		"valid": { "light": "{{success|wash}}", "dark": "{{success|wash}}" },
+		"invalid": { "light": "{{error|wash}}", "dark": "{{error|wash}}" },
+		"deprecated": { "light": "{{warning|wash}}", "dark": "{{warning|wash}}" },
+		"busy": { "light": "{{raised}}", "dark": "{{raised}}" },
+		"busyText": { "light": "{{faint}}", "dark": "{{faint}}" },
+		"history": { "light": "{{dim}}", "dark": "{{dim}}" },
+		"bookmarkDisplay": { "light": "{{dim}}", "dark": "{{dim}}" },
+		"bookmarkCapture": { "light": "{{dim}}", "dark": "{{dim}}" },
+		"bookmarkMatch": { "light": "{{success}}", "dark": "{{success}}" },
+		"clear": { "light": "{{error}}", "dark": "{{error}}" },
+		"apply": { "light": "{{accent}}", "dark": "{{accent}}" }
+	},
+	"expert": {
+		"none": { "light": "{{deep}}", "dark": "{{deep}}" },
+		"comment": { "light": "{{ivy|wash}}", "dark": "{{ivy|wash}}" },
+		"chat": { "light": "{{pine|wash}}", "dark": "{{pine|wash}}" },
+		"note": { "light": "{{info|wash}}", "dark": "{{info|wash}}" },
+		"warn": { "light": "{{warning|wash}}", "dark": "{{warning|wash}}" },
+		"error": { "light": "{{error|wash}}", "dark": "{{error|wash}}" },
+		"foreground": { "light": "{{text}}", "dark": "{{text}}" }
+	},
+	"code": {
+		"background": { "light": "{{base}}", "dark": "{{base}}" },
+		"text": { "light": "{{text}}", "dark": "{{text}}" },
+		"selection": { "light": "{{accent|wash}}", "dark": "{{accent|wash}}" },
+		"selectionText": { "light": "{{text}}", "dark": "{{text}}" },
+		"gutter": { "light": "{{deep}}", "dark": "{{deep}}" },
+		"gutterText": { "light": "{{faint}}", "dark": "{{faint}}" },
+		"pausedLine": { "light": "{{warning|wash}}", "dark": "{{warning|wash}}" },
+		"string": { "light": "{{success}}", "dark": "{{success}}" },
+		"keyword": { "light": "{{keyword}}", "dark": "{{keyword}}" },
+		"number": { "light": "{{literal}}", "dark": "{{literal}}" },
+		"builtIn": { "light": "{{type}}", "dark": "{{type}}" },
+		"functionCall": { "light": "{{info}}", "dark": "{{info}}" },
+		"comment": { "light": "{{faint}}", "dark": "{{faint}}" }
+	},
+	"graphs": [
+		{ "light": "{{steel}}", "dark": "{{steel}}" },
+		{ "light": "{{clay}}", "dark": "{{clay}}" },
+		{ "light": "{{pine}}", "dark": "{{pine}}" },
+		{ "light": "{{heather}}", "dark": "{{heather}}" },
+		{ "light": "{{ivy}}", "dark": "{{ivy}}" },
+		{ "light": "{{rosewood}}", "dark": "{{rosewood}}" },
+		{ "light": "{{dusk}}", "dark": "{{dusk}}" },
+		{ "light": "{{oxblood}}", "dark": "{{oxblood}}" }
+	]
+}
