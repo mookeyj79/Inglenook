@@ -1,0 +1,10 @@
+{
+  "name": "Thunderbird",
+  "category": "app",
+  "tier": 2,
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ]
+}

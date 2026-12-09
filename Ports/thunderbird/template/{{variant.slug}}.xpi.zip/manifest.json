@@ -1,0 +1,68 @@
+{
+  "manifest_version": 2,
+  "name": "{{variant.name}}",
+  "version": "{{meta.version}}",
+  "description": "{{variant.name}}, from {{meta.name}}: {{meta.repository}}",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{{variant.slug}}@mookeyj79.github.io",
+      "strict_min_version": "128.0"
+    }
+  },
+  "theme_experiment": {
+    "colors": {
+      "spaces_bg": "--spaces-bg-color",
+      "tree_view_bg": "--tree-view-bg",
+      "tree_pane_bg": "--tree-pane-background",
+      "tree_card_bg": "--tree-card-background"
+    }
+  },
+  "theme": {
+    "colors": {
+      "frame": "{{deeper}}",
+      "frame_inactive": "{{deeper}}",
+      "tab_selected": "{{deep}}",
+      "tab_text": "{{text}}",
+      "tab_background_text": "{{dim}}",
+      "tab_background_separator": "{{line}}",
+      "tab_line": "{{accent}}",
+      "tab_loading": "{{accent}}",
+      "toolbar": "{{deep}}",
+      "toolbar_text": "{{text}}",
+      "icons": "{{dim}}",
+      "icons_attention": "{{oxblood}}",
+      "toolbar_top_separator": "{{line}}",
+      "toolbar_bottom_separator": "{{line}}",
+      "toolbar_vertical_separator": "{{line}}",
+      "button_background_hover": "{{hover}}",
+      "button_background_active": "{{accent|wash}}",
+      "toolbar_field": "{{raised}}",
+      "toolbar_field_text": "{{text}}",
+      "toolbar_field_border": "{{line}}",
+      "toolbar_field_focus": "{{raised}}",
+      "toolbar_field_text_focus": "{{text}}",
+      "toolbar_field_border_focus": "{{accent}}",
+      "toolbar_field_highlight": "{{accent|wash}}",
+      "toolbar_field_highlight_text": "{{text}}",
+      "sidebar": "{{base}}",
+      "sidebar_text": "{{text}}",
+      "sidebar_border": "{{line}}",
+      "sidebar_highlight": "{{accent}}",
+      "sidebar_highlight_text": "{{on_accent}}",
+      "sidebar_highlight_border": "{{accent}}",
+      "popup": "{{raised}}",
+      "popup_text": "{{text}}",
+      "popup_border": "{{line}}",
+      "popup_highlight": "{{accent}}",
+      "popup_highlight_text": "{{on_accent}}",
+      "spaces_bg": "{{deeper}}",
+      "tree_view_bg": "{{base}}",
+      "tree_pane_bg": "{{base}}",
+      "tree_card_bg": "{{raised}}"
+    },
+    "properties": {
+      "color_scheme": "{{variant.mode}}",
+      "content_color_scheme": "{{variant.mode}}"
+    }
+  }
+}
