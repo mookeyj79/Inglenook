@@ -2,7 +2,7 @@
 
 **Tier:** 2 Partial\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Thunderbird 161.0 on Linux Mint 22.3
+**Tested with:** Thunderbird 162.0 on Linux Mint 22.3
 
 | Day | Night |
 |---|---|
