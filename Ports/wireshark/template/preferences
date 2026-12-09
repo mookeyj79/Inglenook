@@ -1,0 +1,31 @@
+# {{variant.name}} for Wireshark, from {{meta.name}} {{meta.version}}: colors only.
+# {{meta.repository}}
+
+# The selected packet, with the packet list focused and not.
+gui.active_frame.fg: {{on_accent|nohash}}
+gui.active_frame.bg: {{accent|nohash}}
+gui.active_frame.style: FLAT
+gui.inactive_frame.fg: {{on_accent|nohash}}
+gui.inactive_frame.bg: {{accent|nohash}}
+gui.inactive_frame.style: FLAT
+
+# Marked and ignored packets.
+gui.marked_frame.fg: {{base|nohash}}
+gui.marked_frame.bg: {{text|nohash}}
+gui.ignored_frame.fg: {{faint|nohash}}
+gui.ignored_frame.bg: {{base|nohash}}
+
+# Follow Stream: what the client and the server sent.
+gui.stream.client.fg: {{text|nohash}}
+gui.stream.client.bg: {{clay|wash|nohash}}
+gui.stream.server.fg: {{text|nohash}}
+gui.stream.server.bg: {{pine|wash|nohash}}
+
+# Filter entries: a valid, an invalid, and a deprecated filter.
+gui.color_filter_bg.valid: {{success|wash|nohash}}
+gui.color_filter_bg.invalid: {{error|wash|nohash}}
+gui.color_filter_bg.deprecated: {{warning|wash|nohash}}
+
+# View > Colorize Conversation, colors 1 to 10.
+gui.colorized_frame.fg: {{text|nohash}},{{text|nohash}},{{text|nohash}},{{text|nohash}},{{text|nohash}},{{text|nohash}},{{text|nohash}},{{text|nohash}},{{text|nohash}},{{text|nohash}}
+gui.colorized_frame.bg: {{oxblood|wash|nohash}},{{clay|wash|nohash}},{{ivy|wash|nohash}},{{pine|wash|nohash}},{{steel|wash|nohash}},{{dusk|wash|nohash}},{{heather|wash|nohash}},{{rosewood|wash|nohash}},{{hover|nohash}},{{deeper|nohash}}

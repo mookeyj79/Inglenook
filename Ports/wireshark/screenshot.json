@@ -1,0 +1,21 @@
+{
+  "kind": "app",
+  "platform": "linux",
+  "version": "4.2.2-1.1build3",
+  "install": [
+    "apt-get install -y wireshark=$INGLENOOK_VERSION wireshark-common=$INGLENOOK_VERSION qt6-gtk-platformtheme python3"
+  ],
+  "apply": [
+    "mkdir -p ~/.config/wireshark/profiles",
+    "case \"$INGLENOOK_VARIANT\" in day) name='Inglenook Day' ;; *) name='Inglenook Night' ;; esac; cp -r \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT\" \"$HOME/.config/wireshark/profiles/$name\""
+  ],
+  "stage": [
+    "bash \"$INGLENOOK_SCENE/wireshark/stage.sh\""
+  ],
+  "launch": [
+    "bash \"$INGLENOOK_SCENE/wireshark/run.sh\""
+  ],
+  "window": {
+    "class": "wireshark"
+  }
+}

@@ -1,0 +1,31 @@
+# Inglenook Day for Wireshark, from Inglenook 1.1.0: colors only.
+# https://github.com/mookeyj79/Inglenook
+
+# The selected packet, with the packet list focused and not.
+gui.active_frame.fg: f9fbf8
+gui.active_frame.bg: 9b5a00
+gui.active_frame.style: FLAT
+gui.inactive_frame.fg: f9fbf8
+gui.inactive_frame.bg: 9b5a00
+gui.inactive_frame.style: FLAT
+
+# Marked and ignored packets.
+gui.marked_frame.fg: f1f3ee
+gui.marked_frame.bg: 2d373f
+gui.ignored_frame.fg: 657178
+gui.ignored_frame.bg: f1f3ee
+
+# Follow Stream: what the client and the server sent.
+gui.stream.client.fg: 2d373f
+gui.stream.client.bg: e2d9ce
+gui.stream.server.fg: 2d373f
+gui.stream.server.bg: cbdeda
+
+# Filter entries: a valid, an invalid, and a deprecated filter.
+gui.color_filter_bg.valid: d5ded0
+gui.color_filter_bg.invalid: e4d6d1
+gui.color_filter_bg.deprecated: dcdccb
+
+# View > Colorize Conversation, colors 1 to 10.
+gui.colorized_frame.fg: 2d373f,2d373f,2d373f,2d373f,2d373f,2d373f,2d373f,2d373f,2d373f,2d373f
+gui.colorized_frame.bg: dfd3d1,e2d9ce,cddbd2,cbdeda,d2dddf,d9dbe1,e0d8dc,e1dad7,dbded6,e0e2dc
