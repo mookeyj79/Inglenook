@@ -36,13 +36,13 @@ There are two ways in. The browser method is quickest and themes the app in one 
 
 ### On your server (self-hosted theme.park)
 
-1. Run theme.park's own image, as in its [Docker setup](https://docs.theme-park.dev/setup/#docker):
+1. Run theme.park's own image, as in its [Docker setup](https://docs.theme-park.dev/setup/#docker). Put a folder on your server where `<theme-park-folder>` is:
 
    ```sh
-   docker run -d --name theme-park -p 8085:80 -v /path/to/theme-park:/config ghcr.io/themepark-dev/theme.park
+   docker run -d --name theme-park -p 8085:80 -v <theme-park-folder>:/config ghcr.io/themepark-dev/theme.park
    ```
 
-2. Copy `Ports/theme-park/dist/day/inglenook-day.css` and `Ports/theme-park/dist/night/inglenook-night.css` into `/path/to/theme-park/www/css/theme-options/`.
+2. Copy `Ports/theme-park/dist/day/inglenook-day.css` and `Ports/theme-park/dist/night/inglenook-night.css` into `<theme-park-folder>/www/css/theme-options/`.
 3. Restart the container: `docker restart theme-park`. It makes an `inglenook-day.css` and `inglenook-night.css` for every app.
 4. Open `http://<your-server>:8085/css/base/sonarr/inglenook-night.css` in a browser. You should see a short stylesheet, not an error page.
 5. Point your app at it, in one of theme.park's usual ways:

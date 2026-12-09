@@ -2,11 +2,11 @@
 
 Filigree for themes and pages: corner brackets, botanical frame corners, a divider, diamonds, and two repeating backdrops.
 
-Every file is a single-color shape filled with `currentColor`, so whatever uses it picks the color from the palette. On a web page, draw one through a CSS mask filled with a palette color:
+Every file is a single-color shape drawn in `currentColor`, so whatever uses it picks the color from the palette. Inglenook draws them in ivy by day and firelight by night. On a web page, draw one through a CSS mask filled with that color:
 
 ```css
 .flourish {
-  background: var(--oxblood);
+  background: var(--ornament);
   mask: url("divider.svg") center / contain no-repeat;
 }
 ```

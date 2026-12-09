@@ -55,7 +55,7 @@ PowerShell cannot follow the system light or dark setting.
 
 ## Uninstall
 
-1. Delete the `.` line from your profile (or from `~/.config/nowhere/theme.ps1`).
+1. Delete the `.` line from your profile.
 2. Delete `~/.config/inglenook/psstyle.ps1`.
 3. Open a new PowerShell window. PowerShell's own colors are back.
 

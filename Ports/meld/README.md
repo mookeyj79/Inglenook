@@ -38,7 +38,7 @@ Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). If it is not instal
 
 ## Check that it worked
 
-Compare two files. The background matches the variant, inserted lines sit on a soft green block, changed lines on a soft brass block, and the line numbers are a quiet gray.
+Compare two files. The background matches the variant, inserted lines sit on a soft green block, changed lines on a soft yellow block, and the line numbers are a quiet gray.
 
 ## Switch between Day and Night
 
@@ -65,5 +65,5 @@ Meld does not switch on its own when the system changes between light and dark.
 
 ## Sources
 
-- [GtkSourceView style scheme format](https://gnome.pages.gitlab.gnome.org/gtksourceview/gtksourceview4/style-reference.html)
+- [GtkSourceView style scheme format](https://gnome.pages.gitlab.gnome.org/gtksourceview/gtksourceview5/style-reference.html)
 - [Meld source: diff styles (`meld/style.py`) and Preferences (`preferences.ui`)](https://gitlab.gnome.org/GNOME/meld)

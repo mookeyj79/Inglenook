@@ -31,6 +31,11 @@ Instead of steps 4 and 5, you can set it in `~/.config/opencode/cli.json`:
 
 To use the theme in one project only, save it in a `.opencode/themes/` folder in that project instead.
 
+Files to use:
+
+- Inglenook Day: `dist/day/inglenook-day.json`
+- Inglenook Night: `dist/night/inglenook-night.json`
+
 ## Set the font
 
 Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). Where the app shows icons, use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads) instead, the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.

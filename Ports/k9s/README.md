@@ -34,6 +34,10 @@ Files to use:
 
 To try a skin without editing `config.yaml`, start K9s with the `K9S_SKIN` environment variable, such as `K9S_SKIN=inglenook-day k9s`.
 
+### With Nowhere
+
+Nowhere's `theme` command installs this port for you, through the `K9S_SKIN` variable, without touching `config.yaml`. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell and start K9s. `theme default` removes it again.
+
 ## Set the font
 
 Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). Where the app shows icons, use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads) instead, the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.

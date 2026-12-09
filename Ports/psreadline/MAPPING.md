@@ -36,6 +36,7 @@ One `Set-PSReadLineOption -Colors` call in `template/psreadline.ps1`, a PowerShe
 - PSReadLine has no punctuation color: brackets, braces, pipes and member dots are `Default`, so text, not dim.
 - PSReadLine draws part of the list view's source summary (`<History(1/3)>`) in its own `DefaultInlinePredictionColor`, which no option changes (`Prediction.Views.cs`, `RenderMetadataLine`).
 - The scene cannot show `Selection`, `InlinePrediction`, `ListPredictionTooltip` or `Error`: past lines are drawn as PSReadLine leaves them after Enter, with no selection or suggestion, and the last line shows the list view. History suggestions have no tooltip.
+- Nowhere's `theme` command colors PSReadLine its own way, from Inglenook's terminal colors, so that both of Nowhere's shells (Zsh and PowerShell) color each kind of token alike. A few tokens therefore differ from this port; the README's With Nowhere section says so and tells the reader a line at the end of the profile wins.
 
 ## Research
 

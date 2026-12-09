@@ -49,6 +49,11 @@ Nowhere's `theme` command installs this port for you. Run `theme inglenook-day` 
 
 Copy the `HEXYL_COLOR_*` lines from [`dist/day/hexyl.sh`](dist/day/hexyl.sh) for Inglenook Day or [`dist/night/hexyl.sh`](dist/night/hexyl.sh) for Inglenook Night.
 
+Files to use:
+
+- Inglenook Day: `dist/day/hexyl.sh`, `dist/day/hexyl.ps1`
+- Inglenook Night: `dist/night/hexyl.sh`, `dist/night/hexyl.ps1`
+
 ## Set the font
 
 hexyl uses your terminal's font. Set it there, for example in Windows Terminal under **Settings**, your profile, **Appearance**, **Font face**, or in GNOME Terminal under **Preferences**, your profile, **Text**, **Custom font**.
@@ -57,7 +62,7 @@ hexyl uses your terminal's font. Set it there, for example in Windows Terminal u
 
 ## Check that it worked
 
-Run `hexyl --print-color-table`. Each kind of byte shows in its own color: null bytes and the offset column quiet, text green, other ASCII bytes a terracotta brown, and bytes above 0x7F a heather purple.
+Run `hexyl --print-color-table`. Each kind of byte shows in its own color: null bytes and the offset column quiet, text green, other ASCII bytes a terracotta brown, and bytes above 0x7F a soft purple.
 
 ## Switch between Day and Night
 

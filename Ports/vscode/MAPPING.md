@@ -284,6 +284,7 @@ This port uses ornaments (ADR 0010): it is installed as a packaged extension.
 
 - Started from the Hyaline port of VS Code in this owner's previous theme (`../Hyaline/Ports/vscode`): the same workbench keys, packaging and recipe, with every glass and alpha value replaced by a solid neutral or a wash, and each Hyaline role mapped to Inglenook's (its single cyan split into `type` and `reference`, its yellow into `warning` and `tag`).
 - Ports studied: [Catppuccin for VS Code](https://github.com/catppuccin/vscode) and [Nord for VS Code](https://github.com/nordtheme/visual-studio-code), both MIT. Method only: which workbench keys to cover, `semanticHighlighting`, and the recommended `terminal.integrated.minimumContrastRatio` and `window.titleBarStyle` settings. No files or colors reused.
+- Folder install (README, Install without Node.js): VS Code's docs describe loading an extension copied into the extensions folder, but newer versions keep a list of installed extensions (`extensions.json`) and may ignore a folder copied by hand. The README keeps it as a fallback behind the VSIX steps.
 - [Diff editor color defaults](https://github.com/microsoft/vscode/blob/main/src/vs/platform/theme/common/colors/editorColors.ts): diff line and text colors default to VS Code tints, so both are set.
 
 ## Screenshot recipe

@@ -31,6 +31,11 @@ Xfce Terminal is the default terminal in Xfce desktops such as Xubuntu and Linux
 
 Every open window changes at once: the background turns soft off-white in Day or warm dark brown in Night.
 
+Files to use:
+
+- Inglenook Day: `dist/day/inglenook-day.theme`
+- Inglenook Night: `dist/night/inglenook-night.theme`
+
 ## Set the font
 
 Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). In a terminal, where prompts and file listings show icons, use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads) instead, the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.

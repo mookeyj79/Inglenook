@@ -54,7 +54,7 @@ Claude Code cannot set a font. It uses your terminal's font, so set **BlexMono N
 ## Check that it worked
 
 1. Run `/theme`. **Inglenook Day** (or Night) is marked as the current theme.
-2. Ask Claude to edit a file. Added lines sit on a soft green wash, removed lines on a soft red wash, and the text stays readable on both.
+2. Ask Claude to edit a file. Added lines sit on a soft green tint, removed lines on a soft red tint, and the text stays readable on both.
 
 ## Switch between Day and Night
 

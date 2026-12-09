@@ -50,7 +50,7 @@ One template, `template/{{variant.slug}}.xml`, builds one GtkSourceView 4 style 
 
 ## Research
 
-- [GtkSourceView 4 style scheme reference](https://gnome.pages.gitlab.gnome.org/gtksourceview/gtksourceview4/style-reference.html): the format, the editor style names and the `def:*` styles.
+- [GtkSourceView style scheme reference](https://gnome.pages.gitlab.gnome.org/gtksourceview/gtksourceview5/style-reference.html) (the GtkSourceView 5 page; the version 4 page is gone, and the format is the same): the format, the editor style names and the `def:*` styles.
 - Meld source at the 3.22 branch: `meld/style.py` for the `meld:*` names and how each is used, `meld/resources/ui/preferences.ui` for the setting labels (**Syntax highlighting color scheme:**, **Prefer dark theme**, **Editor font:**).
 - [Meld's own schemes](https://gitlab.gnome.org/GNOME/meld/-/tree/3.22.2/data/styles) (`meld-base`, `meld-dark`): the full list of `meld:*` styles and which attributes each takes. Any style a scheme leaves out falls back to these.
 - [Catppuccin for gedit](https://github.com/catppuccin/gedit) (MIT): Catppuccin has no Meld port. Its GtkSourceView scheme sets no `meld:*` styles, so Meld keeps its own diff colors under it. Taken: ship one file per variant, installed by copying to the user styles folder.

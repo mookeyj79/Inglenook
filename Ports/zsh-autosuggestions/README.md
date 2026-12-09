@@ -35,6 +35,11 @@ Nowhere's `theme` command colors the suggestion for you, in the same color as th
 
 Copy the `ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE` line from [`dist/day/zsh-autosuggestions.zsh`](dist/day/zsh-autosuggestions.zsh) for Inglenook Day or [`dist/night/zsh-autosuggestions.zsh`](dist/night/zsh-autosuggestions.zsh) for Inglenook Night.
 
+Files to use:
+
+- Inglenook Day: `dist/day/zsh-autosuggestions.zsh`
+- Inglenook Night: `dist/night/zsh-autosuggestions.zsh`
+
 ## Set the font
 
 zsh-autosuggestions uses your terminal's font. Set it there, for example in GNOME Terminal under **Preferences**, your profile, **Text**, **Custom font**, or in Windows Terminal under **Settings**, your profile, **Appearance**, **Font face**.
@@ -54,7 +59,7 @@ zsh-autosuggestions has no light or dark setting of its own, so it cannot follow
 
 ## Uninstall
 
-1. Remove the `source ~/.config/inglenook/zsh-autosuggestions.zsh` line from `~/.zshrc` (or from `~/.config/nowhere/theme.zsh`).
+1. Remove the `source ~/.config/inglenook/zsh-autosuggestions.zsh` line from `~/.zshrc`.
 2. Delete the file from `~/.config/inglenook/`.
 3. Open a new terminal. Suggestions are back to the plugin's own gray.
 
