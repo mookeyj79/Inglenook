@@ -1,0 +1,10 @@
+{
+  "name": "ImHex",
+  "category": "app",
+  "tier": 2,
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ]
+}
