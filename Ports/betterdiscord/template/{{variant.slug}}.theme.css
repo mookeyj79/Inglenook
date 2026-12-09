@@ -1,0 +1,171 @@
+/**
+ * @name {{variant.name}}
+ * @author {{meta.name}}
+ * @description {{variant.name}}, from {{meta.name}}. Use it with Discord's {{variant.mode}} appearance.
+ * @version {{meta.version}}
+ * @source {{meta.repository}}
+ */
+
+/* {{variant.name}} for BetterDiscord. It sets Discord's own color variables, and only in
+   Discord's {{variant.mode}} appearance, so the other appearance stays as Discord draws it. */
+
+.visual-refresh.theme-{{variant.mode}},
+.visual-refresh .theme-{{variant.mode}} {
+  /* Surfaces, from the server list in to the chat. */
+  --app-frame-background: {{deeper}};
+  --__header-bar-background: {{deeper}};
+  --background-base-lowest: {{deeper}};
+  --background-base-lower: {{deep}};
+  --background-base-low: {{base}};
+  --background-secondary-alt: {{deep}};
+  --custom-channel-members-bg: {{deep}};
+  --chat-background: {{base}};
+  --chat-background-default: {{base}};
+  --home-background: {{base}};
+  --background-surface-high: {{raised}};
+  --background-surface-higher: {{raised}};
+  --background-surface-highest: {{raised}};
+  --bg-surface-raised: {{raised}};
+  --card-background-default: {{raised}};
+  --modal-background: {{raised}};
+  --modal-footer-background: {{raised}};
+  --background-accent: {{hover}};
+
+  /* Hovered and selected rows: channels, members, messages. */
+  --background-mod-muted: {{hover}};
+  --background-mod-subtle: {{hover}};
+  --background-mod-normal: {{hover}};
+  --background-mod-strong: {{hover}};
+  --interactive-background-hover: {{hover}};
+  --interactive-background-active: {{hover}};
+  --interactive-background-selected: {{accent|wash}};
+  --message-background-hover: {{deep}};
+
+  /* Borders. */
+  --border-subtle: {{line}};
+  --border-muted: {{line}};
+  --border-normal: {{line}};
+  --border-strong: {{line}};
+  --chat-border: {{line}};
+
+  /* Text. */
+  --text-default: {{text}};
+  --text-strong: {{text}};
+  --text-subtle: {{dim}};
+  --text-muted: {{faint}};
+  --chat-text-muted: {{faint}};
+  --channels-default: {{dim}};
+  --channel-icon: {{dim}};
+  --interactive-text-default: {{dim}};
+  --interactive-text-hover: {{text}};
+  --interactive-text-active: {{text}};
+  --interactive-icon-default: {{dim}};
+  --interactive-icon-hover: {{text}};
+  --interactive-icon-active: {{text}};
+  --interactive-muted: {{faint}};
+  --text-link: {{accent}};
+  --text-brand: {{accent}};
+
+  /* The accent: primary buttons, focus, the brand color. */
+  --brand-360: {{accent}};
+  --brand-500: {{accent}};
+  --brand-530: {{accent}};
+  --brand-560: {{accent}};
+  --brand-600: {{accent}};
+  --control-brand-foreground: {{accent}};
+  --control-brand-foreground-new: {{accent}};
+  --control-primary-background-default: {{accent}};
+  --control-primary-background-hover: {{accent}};
+  --control-primary-background-active: {{accent}};
+  --control-primary-text-default: {{on_accent}};
+  --control-primary-text-hover: {{on_accent}};
+  --control-primary-text-active: {{on_accent}};
+  --focus-primary: {{accent}};
+  --mention-foreground: {{accent}};
+  --mention-background: {{accent|wash}};
+  --reaction-background-reacted-default: {{accent|wash}};
+  --reaction-border-reacted-default: {{accent}};
+  --reaction-text-reacted-default: {{text}};
+  --message-highlight-background-default: {{accent|wash}};
+  --message-mentioned-background-default: {{oxblood|wash}};
+
+  /* Secondary buttons. */
+  --control-secondary-background-default: {{hover}};
+  --control-secondary-background-hover: {{line}};
+  --control-secondary-background-active: {{line}};
+  --control-secondary-border-default: {{line}};
+  --control-secondary-text-default: {{text}};
+  --control-secondary-text-hover: {{text}};
+
+  /* Inputs: the message box and search. */
+  --input-background-default: {{raised}};
+  --input-text-default: {{text}};
+  --input-placeholder-text-default: {{faint}};
+  --input-border-default: {{line}};
+  --channeltextarea-background: {{raised}};
+
+  /* State. */
+  --text-feedback-positive: {{success}};
+  --text-feedback-critical: {{error}};
+  --text-feedback-warning: {{warning}};
+  --text-feedback-info: {{info}};
+  --icon-feedback-positive: {{success}};
+  --icon-feedback-critical: {{error}};
+  --icon-feedback-warning: {{warning}};
+  --icon-feedback-info: {{info}};
+  --background-feedback-positive: {{success|wash}};
+  --background-feedback-critical: {{error|wash}};
+  --background-feedback-warning: {{warning|wash}};
+  --background-feedback-info: {{info|wash}};
+  --status-positive: {{success}};
+  --status-warning: {{warning}};
+  --status-danger: {{error}};
+
+  /* Unread and mention badges. */
+  --background-feedback-notification: {{oxblood}};
+  --icon-feedback-notification: {{oxblood}};
+  --badge-notification-background: {{oxblood}};
+  --badge-notification-text: {{on_accent}};
+
+  /* Presence dots. */
+  --icon-status-online: {{success}};
+  --icon-status-idle: {{warning}};
+  --icon-status-dnd: {{error}};
+  --icon-status-offline: {{faint}};
+
+  /* Scrollbars. */
+  --scrollbar-thin-thumb: {{line}};
+  --scrollbar-auto-thumb: {{line}};
+  --scrollbar-auto-track: {{deep}};
+  --scrollbar-auto-scrollbar-color-thumb: {{line}};
+  --scrollbar-auto-scrollbar-color-track: {{deep}};
+}
+
+/* Code blocks in messages, by the theme's syntax colors. */
+.visual-refresh.theme-{{variant.mode}} .hljs,
+.visual-refresh .theme-{{variant.mode}} .hljs {
+  background: {{deep}};
+  color: {{text}};
+}
+.theme-{{variant.mode}} .hljs-comment,
+.theme-{{variant.mode}} .hljs-quote { color: {{faint}}; }
+.theme-{{variant.mode}} .hljs-keyword,
+.theme-{{variant.mode}} .hljs-literal,
+.theme-{{variant.mode}} .hljs-selector-tag { color: {{keyword}}; }
+.theme-{{variant.mode}} .hljs-string,
+.theme-{{variant.mode}} .hljs-addition { color: {{success}}; }
+.theme-{{variant.mode}} .hljs-number,
+.theme-{{variant.mode}} .hljs-symbol { color: {{literal}}; }
+.theme-{{variant.mode}} .hljs-title,
+.theme-{{variant.mode}} .hljs-attr,
+.theme-{{variant.mode}} .hljs-property,
+.theme-{{variant.mode}} .hljs-built_in { color: {{info}}; }
+.theme-{{variant.mode}} .hljs-type,
+.theme-{{variant.mode}} .hljs-class { color: {{type}}; }
+.theme-{{variant.mode}} .hljs-link,
+.theme-{{variant.mode}} .hljs-variable { color: {{reference}}; }
+.theme-{{variant.mode}} .hljs-meta,
+.theme-{{variant.mode}} .hljs-tag,
+.theme-{{variant.mode}} .hljs-name { color: {{tag}}; }
+.theme-{{variant.mode}} .hljs-deletion { color: {{error}}; }
+.theme-{{variant.mode}} .hljs-punctuation { color: {{dim}}; }

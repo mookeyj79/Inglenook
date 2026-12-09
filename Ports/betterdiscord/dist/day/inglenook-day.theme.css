@@ -1,0 +1,171 @@
+/**
+ * @name Inglenook Day
+ * @author Inglenook
+ * @description Inglenook Day, from Inglenook. Use it with Discord's light appearance.
+ * @version 1.1.0
+ * @source https://github.com/mookeyj79/Inglenook
+ */
+
+/* Inglenook Day for BetterDiscord. It sets Discord's own color variables, and only in
+   Discord's light appearance, so the other appearance stays as Discord draws it. */
+
+.visual-refresh.theme-light,
+.visual-refresh .theme-light {
+  /* Surfaces, from the server list in to the chat. */
+  --app-frame-background: #e0e2dc;
+  --__header-bar-background: #e0e2dc;
+  --background-base-lowest: #e0e2dc;
+  --background-base-lower: #e9ebe5;
+  --background-base-low: #f1f3ee;
+  --background-secondary-alt: #e9ebe5;
+  --custom-channel-members-bg: #e9ebe5;
+  --chat-background: #f1f3ee;
+  --chat-background-default: #f1f3ee;
+  --home-background: #f1f3ee;
+  --background-surface-high: #f9fbf8;
+  --background-surface-higher: #f9fbf8;
+  --background-surface-highest: #f9fbf8;
+  --bg-surface-raised: #f9fbf8;
+  --card-background-default: #f9fbf8;
+  --modal-background: #f9fbf8;
+  --modal-footer-background: #f9fbf8;
+  --background-accent: #dbded6;
+
+  /* Hovered and selected rows: channels, members, messages. */
+  --background-mod-muted: #dbded6;
+  --background-mod-subtle: #dbded6;
+  --background-mod-normal: #dbded6;
+  --background-mod-strong: #dbded6;
+  --interactive-background-hover: #dbded6;
+  --interactive-background-active: #dbded6;
+  --interactive-background-selected: #e3dbc8;
+  --message-background-hover: #e9ebe5;
+
+  /* Borders. */
+  --border-subtle: #cfd2cb;
+  --border-muted: #cfd2cb;
+  --border-normal: #cfd2cb;
+  --border-strong: #cfd2cb;
+  --chat-border: #cfd2cb;
+
+  /* Text. */
+  --text-default: #2d373f;
+  --text-strong: #2d373f;
+  --text-subtle: #49545d;
+  --text-muted: #657178;
+  --chat-text-muted: #657178;
+  --channels-default: #49545d;
+  --channel-icon: #49545d;
+  --interactive-text-default: #49545d;
+  --interactive-text-hover: #2d373f;
+  --interactive-text-active: #2d373f;
+  --interactive-icon-default: #49545d;
+  --interactive-icon-hover: #2d373f;
+  --interactive-icon-active: #2d373f;
+  --interactive-muted: #657178;
+  --text-link: #9b5a00;
+  --text-brand: #9b5a00;
+
+  /* The accent: primary buttons, focus, the brand color. */
+  --brand-360: #9b5a00;
+  --brand-500: #9b5a00;
+  --brand-530: #9b5a00;
+  --brand-560: #9b5a00;
+  --brand-600: #9b5a00;
+  --control-brand-foreground: #9b5a00;
+  --control-brand-foreground-new: #9b5a00;
+  --control-primary-background-default: #9b5a00;
+  --control-primary-background-hover: #9b5a00;
+  --control-primary-background-active: #9b5a00;
+  --control-primary-text-default: #f9fbf8;
+  --control-primary-text-hover: #f9fbf8;
+  --control-primary-text-active: #f9fbf8;
+  --focus-primary: #9b5a00;
+  --mention-foreground: #9b5a00;
+  --mention-background: #e3dbc8;
+  --reaction-background-reacted-default: #e3dbc8;
+  --reaction-border-reacted-default: #9b5a00;
+  --reaction-text-reacted-default: #2d373f;
+  --message-highlight-background-default: #e3dbc8;
+  --message-mentioned-background-default: #dfd3d1;
+
+  /* Secondary buttons. */
+  --control-secondary-background-default: #dbded6;
+  --control-secondary-background-hover: #cfd2cb;
+  --control-secondary-background-active: #cfd2cb;
+  --control-secondary-border-default: #cfd2cb;
+  --control-secondary-text-default: #2d373f;
+  --control-secondary-text-hover: #2d373f;
+
+  /* Inputs: the message box and search. */
+  --input-background-default: #f9fbf8;
+  --input-text-default: #2d373f;
+  --input-placeholder-text-default: #657178;
+  --input-border-default: #cfd2cb;
+  --channeltextarea-background: #f9fbf8;
+
+  /* State. */
+  --text-feedback-positive: #407135;
+  --text-feedback-critical: #a04037;
+  --text-feedback-warning: #706416;
+  --text-feedback-info: #326893;
+  --icon-feedback-positive: #407135;
+  --icon-feedback-critical: #a04037;
+  --icon-feedback-warning: #706416;
+  --icon-feedback-info: #326893;
+  --background-feedback-positive: #d5ded0;
+  --background-feedback-critical: #e4d6d1;
+  --background-feedback-warning: #dcdccb;
+  --background-feedback-info: #d2dddf;
+  --status-positive: #407135;
+  --status-warning: #706416;
+  --status-danger: #a04037;
+
+  /* Unread and mention badges. */
+  --background-feedback-notification: #7e2e39;
+  --icon-feedback-notification: #7e2e39;
+  --badge-notification-background: #7e2e39;
+  --badge-notification-text: #f9fbf8;
+
+  /* Presence dots. */
+  --icon-status-online: #407135;
+  --icon-status-idle: #706416;
+  --icon-status-dnd: #a04037;
+  --icon-status-offline: #657178;
+
+  /* Scrollbars. */
+  --scrollbar-thin-thumb: #cfd2cb;
+  --scrollbar-auto-thumb: #cfd2cb;
+  --scrollbar-auto-track: #e9ebe5;
+  --scrollbar-auto-scrollbar-color-thumb: #cfd2cb;
+  --scrollbar-auto-scrollbar-color-track: #e9ebe5;
+}
+
+/* Code blocks in messages, by the theme's syntax colors. */
+.visual-refresh.theme-light .hljs,
+.visual-refresh .theme-light .hljs {
+  background: #e9ebe5;
+  color: #2d373f;
+}
+.theme-light .hljs-comment,
+.theme-light .hljs-quote { color: #657178; }
+.theme-light .hljs-keyword,
+.theme-light .hljs-literal,
+.theme-light .hljs-selector-tag { color: #844b80; }
+.theme-light .hljs-string,
+.theme-light .hljs-addition { color: #407135; }
+.theme-light .hljs-number,
+.theme-light .hljs-symbol { color: #915023; }
+.theme-light .hljs-title,
+.theme-light .hljs-attr,
+.theme-light .hljs-property,
+.theme-light .hljs-built_in { color: #326893; }
+.theme-light .hljs-type,
+.theme-light .hljs-class { color: #5e5a9a; }
+.theme-light .hljs-link,
+.theme-light .hljs-variable { color: #017272; }
+.theme-light .hljs-meta,
+.theme-light .hljs-tag,
+.theme-light .hljs-name { color: #905560; }
+.theme-light .hljs-deletion { color: #a04037; }
+.theme-light .hljs-punctuation { color: #49545d; }
