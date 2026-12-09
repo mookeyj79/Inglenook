@@ -1,0 +1,139 @@
+# {{variant.name}} for FreeCAD, from {{meta.name}} {{meta.version}}: {{meta.repository}}
+# FreeCAD runs this file right after it applies the theme's .cfg file. FreeCAD keeps
+# these colors as whole numbers (red, green, blue and alpha in one number), so they
+# are set here from their hex values instead of written into the .cfg file.
+import FreeCAD
+
+OPAQUE = "ff"  # the 3D view, the report view and the workbenches
+EDITOR = "00"  # the editor and the Python console keep 00 in the alpha byte, as FreeCAD writes them
+
+
+def put(group, colors, alpha=OPAQUE):
+    params = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/" + group)
+    for name, value in colors.items():
+        params.SetUnsigned(name, int(value + alpha, 16))
+
+
+put("Themes", {
+    "ThemeAccentColor1": "{{accent|nohash}}",
+    "ThemeAccentColor2": "{{accent|nohash}}",
+    "ThemeAccentColor3": "{{accent|nohash}}",
+})
+
+put("View", {
+    "BackgroundColor": "{{base|nohash}}",
+    "BackgroundColor2": "{{base|nohash}}",
+    "BackgroundColor3": "{{base|nohash}}",
+    "BackgroundColor4": "{{base|nohash}}",
+    "SelectionColor": "{{accent|nohash}}",
+    "HighlightColor": "{{accent|nohash}}",
+    "DefaultShapeColor": "{{faint|nohash}}",
+    "DefaultShapeLineColor": "{{text|nohash}}",
+    "DefaultShapeVertexColor": "{{text|nohash}}",
+    "BoundingBoxColor": "{{dim|nohash}}",
+    "AnnotationTextColor": "{{text|nohash}}",
+    "CbLabelColor": "{{text|nohash}}",
+    "AxisLetterColor": "{{text|nohash}}",
+    "AxisXColor": "{{ansi.red|nohash}}",
+    "AxisYColor": "{{ansi.green|nohash}}",
+    "AxisZColor": "{{ansi.blue|nohash}}",
+    "SketchEdgeColor": "{{text|nohash}}",
+    "SketchVertexColor": "{{text|nohash}}",
+    "EditedEdgeColor": "{{text|nohash}}",
+    "EditedVertexColor": "{{text|nohash}}",
+    "ConstructionColor": "{{info|nohash}}",
+    "ExternalColor": "{{reference|nohash}}",
+    "InternalAlignedGeoColor": "{{type|nohash}}",
+    "InvalidSketchColor": "{{error|nohash}}",
+    "FullyConstrainedColor": "{{success|nohash}}",
+    "FullyConstraintElementColor": "{{success|nohash}}",
+    "FullyConstraintConstructionElementColor": "{{success|nohash}}",
+    "FullyConstraintInternalAlignmentColor": "{{success|nohash}}",
+    "FullyConstraintConstructionPointColor": "{{success|nohash}}",
+    "ConstrainedIcoColor": "{{literal|nohash}}",
+    "ConstrainedDimColor": "{{literal|nohash}}",
+    "NonDrivingConstrDimColor": "{{reference|nohash}}",
+    "ExprBasedConstrDimColor": "{{keyword|nohash}}",
+    "DeactivatedConstrDimColor": "{{faint|nohash}}",
+    "CursorTextColor": "{{dim|nohash}}",
+    "CursorCrosshairColor": "{{accent|nohash}}",
+    "CreateLineColor": "{{accent|nohash}}",
+})
+
+put("NaviCube", {
+    "BaseColor": "{{raised|nohash}}",
+    "EmphaseColor": "{{text|nohash}}",
+    "HiliteColor": "{{accent|nohash}}",
+})
+
+put("TreeView", {
+    "TreeActiveColor": "{{accent|wash|nohash}}",
+    "TreeEditColor": "{{warning|wash|nohash}}",
+})
+
+put("OutputWindow", {
+    "colorText": "{{text|nohash}}",
+    "colorLogging": "{{dim|nohash}}",
+    "colorWarning": "{{warning|nohash}}",
+    "colorError": "{{error|nohash}}",
+    "colorCriticalText": "{{error|nohash}}",
+})
+
+put("Editor", {
+    "Text": "{{text|nohash}}",
+    "Bookmark": "{{info|nohash}}",
+    "Breakpoint": "{{error|nohash}}",
+    "Keyword": "{{keyword|nohash}}",
+    "Comment": "{{faint|nohash}}",
+    "Block comment": "{{faint|nohash}}",
+    "Number": "{{literal|nohash}}",
+    "String": "{{success|nohash}}",
+    "Character": "{{success|nohash}}",
+    "Class name": "{{type|nohash}}",
+    "Define name": "{{info|nohash}}",
+    "Operator": "{{dim|nohash}}",
+    "Python output": "{{dim|nohash}}",
+    "Python error": "{{error|nohash}}",
+    "Current line highlight": "{{hover|nohash}}",
+}, EDITOR)
+
+put("Mod/Sketcher/General", {
+    "GridLineColor": "{{line|nohash}}",
+    "GridDivLineColor": "{{line|nohash}}",
+})
+
+put("Mod/Draft", {
+    "gridColor": "{{line|nohash}}",
+    "constructioncolor": "{{info|nohash}}",
+    "snapcolor": "{{accent|nohash}}",
+})
+
+put("Mod/Measure/Appearance", {
+    "DefaultLineColor": "{{text|nohash}}",
+    "DefaultTextColor": "{{text|nohash}}",
+    "DefaultTextBackgroundColor": "{{raised|nohash}}",
+})
+
+put("Mod/PartDesign", {
+    "DefaultDatumLineColor": "{{reference|nohash}}",
+})
+
+put("Mod/TechDraw/Colors", {
+    "Background": "{{deep|nohash}}",
+    "PreSelectColor": "{{accent|nohash}}",
+    "SelectColor": "{{accent|nohash}}",
+    "NormalColor": "{{text|nohash}}",
+    "HiddenColor": "{{dim|nohash}}",
+    "CutSurfaceColor": "{{raised|nohash}}",
+    "FaceColor": "{{raised|nohash}}",
+    "Hatch": "{{dim|nohash}}",
+    "GeomHatch": "{{dim|nohash}}",
+    "LightTextColor": "{{raised|nohash}}",
+})
+
+put("Mod/TechDraw/Decorations", {
+    "CenterColor": "{{dim|nohash}}",
+    "HighlightColor": "{{text|nohash}}",
+    "SectionColor": "{{text|nohash}}",
+    "VertexColor": "{{text|nohash}}",
+})

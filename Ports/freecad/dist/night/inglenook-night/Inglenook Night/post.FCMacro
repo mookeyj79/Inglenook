@@ -1,0 +1,139 @@
+# Inglenook Night for FreeCAD, from Inglenook 1.1.0: https://github.com/mookeyj79/Inglenook
+# FreeCAD runs this file right after it applies the theme's .cfg file. FreeCAD keeps
+# these colors as whole numbers (red, green, blue and alpha in one number), so they
+# are set here from their hex values instead of written into the .cfg file.
+import FreeCAD
+
+OPAQUE = "ff"  # the 3D view, the report view and the workbenches
+EDITOR = "00"  # the editor and the Python console keep 00 in the alpha byte, as FreeCAD writes them
+
+
+def put(group, colors, alpha=OPAQUE):
+    params = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/" + group)
+    for name, value in colors.items():
+        params.SetUnsigned(name, int(value + alpha, 16))
+
+
+put("Themes", {
+    "ThemeAccentColor1": "f3a958",
+    "ThemeAccentColor2": "f3a958",
+    "ThemeAccentColor3": "f3a958",
+})
+
+put("View", {
+    "BackgroundColor": "1b1917",
+    "BackgroundColor2": "1b1917",
+    "BackgroundColor3": "1b1917",
+    "BackgroundColor4": "1b1917",
+    "SelectionColor": "f3a958",
+    "HighlightColor": "f3a958",
+    "DefaultShapeColor": "8f887f",
+    "DefaultShapeLineColor": "d1c9bc",
+    "DefaultShapeVertexColor": "d1c9bc",
+    "BoundingBoxColor": "b1aa9e",
+    "AnnotationTextColor": "d1c9bc",
+    "CbLabelColor": "d1c9bc",
+    "AxisLetterColor": "d1c9bc",
+    "AxisXColor": "d9897e",
+    "AxisYColor": "91bc88",
+    "AxisZColor": "89b3d8",
+    "SketchEdgeColor": "d1c9bc",
+    "SketchVertexColor": "d1c9bc",
+    "EditedEdgeColor": "d1c9bc",
+    "EditedVertexColor": "d1c9bc",
+    "ConstructionColor": "89b3d8",
+    "ExternalColor": "72bdbd",
+    "InternalAlignedGeoColor": "a5a5d9",
+    "InvalidSketchColor": "d9897e",
+    "FullyConstrainedColor": "91bc88",
+    "FullyConstraintElementColor": "91bc88",
+    "FullyConstraintConstructionElementColor": "91bc88",
+    "FullyConstraintInternalAlignmentColor": "91bc88",
+    "FullyConstraintConstructionPointColor": "91bc88",
+    "ConstrainedIcoColor": "da9f7c",
+    "ConstrainedDimColor": "da9f7c",
+    "NonDrivingConstrDimColor": "72bdbd",
+    "ExprBasedConstrDimColor": "cb9cc6",
+    "DeactivatedConstrDimColor": "8f887f",
+    "CursorTextColor": "b1aa9e",
+    "CursorCrosshairColor": "f3a958",
+    "CreateLineColor": "f3a958",
+})
+
+put("NaviCube", {
+    "BaseColor": "262321",
+    "EmphaseColor": "d1c9bc",
+    "HiliteColor": "f3a958",
+})
+
+put("TreeView", {
+    "TreeActiveColor": "463624",
+    "TreeEditColor": "3b382a",
+})
+
+put("OutputWindow", {
+    "colorText": "d1c9bc",
+    "colorLogging": "b1aa9e",
+    "colorWarning": "bdb377",
+    "colorError": "d9897e",
+    "colorCriticalText": "d9897e",
+})
+
+put("Editor", {
+    "Text": "d1c9bc",
+    "Bookmark": "89b3d8",
+    "Breakpoint": "d9897e",
+    "Keyword": "cb9cc6",
+    "Comment": "8f887f",
+    "Block comment": "8f887f",
+    "Number": "da9f7c",
+    "String": "91bc88",
+    "Character": "91bc88",
+    "Class name": "a5a5d9",
+    "Define name": "89b3d8",
+    "Operator": "b1aa9e",
+    "Python output": "b1aa9e",
+    "Python error": "d9897e",
+    "Current line highlight": "312e2c",
+}, EDITOR)
+
+put("Mod/Sketcher/General", {
+    "GridLineColor": "363331",
+    "GridDivLineColor": "363331",
+})
+
+put("Mod/Draft", {
+    "gridColor": "363331",
+    "constructioncolor": "89b3d8",
+    "snapcolor": "f3a958",
+})
+
+put("Mod/Measure/Appearance", {
+    "DefaultLineColor": "d1c9bc",
+    "DefaultTextColor": "d1c9bc",
+    "DefaultTextBackgroundColor": "262321",
+})
+
+put("Mod/PartDesign", {
+    "DefaultDatumLineColor": "72bdbd",
+})
+
+put("Mod/TechDraw/Colors", {
+    "Background": "171412",
+    "PreSelectColor": "f3a958",
+    "SelectColor": "f3a958",
+    "NormalColor": "d1c9bc",
+    "HiddenColor": "b1aa9e",
+    "CutSurfaceColor": "262321",
+    "FaceColor": "262321",
+    "Hatch": "b1aa9e",
+    "GeomHatch": "b1aa9e",
+    "LightTextColor": "262321",
+})
+
+put("Mod/TechDraw/Decorations", {
+    "CenterColor": "b1aa9e",
+    "HighlightColor": "d1c9bc",
+    "SectionColor": "d1c9bc",
+    "VertexColor": "d1c9bc",
+})

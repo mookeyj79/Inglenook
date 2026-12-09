@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
+  <name>Inglenook Day</name>
+  <description>Inglenook Day, a light theme for FreeCAD from Inglenook 1.1.0</description>
+  <version>1.1.0</version>
+  <maintainer email="noreply@github.com">Inglenook</maintainer>
+  <license>MIT</license>
+  <url type="repository" branch="main">https://github.com/mookeyj79/Inglenook</url>
+  <content>
+    <preferencepack>
+      <name>Inglenook Day</name>
+      <type>Theme</type>
+      <description>Inglenook Day: the interface, the 3D view, the sketcher, the editor and the report view</description>
+      <version>1.1.0</version>
+      <tag>theme</tag>
+      <tag>light</tag>
+    </preferencepack>
+  </content>
+</package>
