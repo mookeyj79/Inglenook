@@ -1,0 +1,19 @@
+# {{variant.name}} for gdu.
+# Generated from {{meta.repository}} (Ports/gdu). Do not edit by hand.
+style:
+  header:
+    text-color: "{{dim}}"
+    background-color: "{{deeper}}"
+  footer:
+    text-color: "{{dim}}"
+    background-color: "{{deeper}}"
+    number-color: "{{text}}"
+  selected-row:
+    text-color: "{{text}}"
+    background-color: "{{accent|wash}}"
+  marked:
+    text-color: "{{text}}"
+    background-color: "{{tag|wash}}"
+  result-row:
+    number-color: "{{literal}}"
+    directory-color: "{{ansi.blue}}"

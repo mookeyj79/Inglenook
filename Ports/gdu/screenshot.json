@@ -1,0 +1,16 @@
+{
+  "kind": "cli",
+  "platform": "linux",
+  "host": "gnome-terminal",
+  "version": "6.0.0",
+  "install": [
+    "curl -fsSL -o /tmp/gdu.tgz \"https://github.com/dundee/gdu/releases/download/v$INGLENOOK_VERSION/gdu_linux_amd64.tgz\" && echo 'a65ac69f50eba435e3a095e1e83a6749e1c90674773c471887050bee9ea21e66  /tmp/gdu.tgz' | sha256sum -c - && tar -xzf /tmp/gdu.tgz -C /tmp && install -m 755 /tmp/gdu_linux_amd64 /usr/local/bin/gdu && rm /tmp/gdu.tgz /tmp/gdu_linux_amd64"
+  ],
+  "apply": [
+    "mkdir -p ~/.config/gdu",
+    "cp \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT/gdu.yaml\" ~/.config/gdu/gdu.yaml"
+  ],
+  "stage": [
+    "bash \"$INGLENOOK_SCENE/gdu/stage.sh\""
+  ]
+}
