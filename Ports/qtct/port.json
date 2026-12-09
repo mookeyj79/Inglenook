@@ -1,0 +1,14 @@
+{
+  "name": "Qt (qt5ct and qt6ct)",
+  "category": "system",
+  "tier": 2,
+  "platforms": ["linux"],
+  "icon": {
+    "kind": "glyph",
+    "set": "Lucide 1.72.0",
+    "name": "palette",
+    "author": "Lucide Icons and Contributors",
+    "source": "https://lucide.dev/icons/palette",
+    "license": "ISC"
+  }
+}

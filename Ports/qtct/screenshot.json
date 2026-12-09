@@ -1,0 +1,17 @@
+{
+  "kind": "app",
+  "platform": "linux",
+  "install": [
+    "apt-get install -y --no-install-recommends qt6ct"
+  ],
+  "apply": [
+    "mkdir -p ~/.config/qt6ct/colors",
+    "cp \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT/\"*.conf ~/.config/qt6ct/colors/",
+    "name=$(ls \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT\") && printf '[Appearance]\\ncolor_scheme_path=%s\\ncustom_palette=true\\nstyle=Fusion\\n' \"$HOME/.config/qt6ct/colors/$name\" > ~/.config/qt6ct/qt6ct.conf"
+  ],
+  "stage": [],
+  "launch": [
+    "QT_QPA_PLATFORMTHEME=qt6ct qt6ct"
+  ],
+  "window": { "class": "qt6ct" }
+}
