@@ -1,0 +1,150 @@
+{
+  "base": {
+    "categorical": ["blue", "purple", "cyan", "orange"],
+    "text": {
+      "base": "{{text}}",
+      "muted": "{{dim}}",
+      "faint": "{{faint}}",
+      "selection": "{{text}}",
+      "action": {
+        "primary": {
+          "base": "{{text}}",
+          "$focused": "{{text}}",
+          "$selected": "{{accent}}",
+          "$disabled": "{{faint}}"
+        },
+        "secondary": {
+          "base": "{{dim}}",
+          "$hovered": "{{text}}",
+          "$focused": "{{accent}}"
+        },
+        "destructive": {
+          "base": "{{base}}",
+          "$disabled": "{{faint}}"
+        }
+      },
+      "formfield": {
+        "base": "{{text}}",
+        "$hovered": "{{accent}}",
+        "$focused": "{{accent}}",
+        "$pressed": "{{accent}}",
+        "$selected": "{{accent}}",
+        "$disabled": "{{faint}}"
+      },
+      "feedback": {
+        "error": { "base": "{{error}}" },
+        "warning": { "base": "{{warning}}" },
+        "success": { "base": "{{success}}" },
+        "info": { "base": "{{info}}" }
+      }
+    },
+    "background": {
+      "base": "{{base}}",
+      "selection": "{{accent|wash}}",
+      "raised": {
+        "base": "{{raised}}",
+        "high": "{{hover}}",
+        "max": "{{hover}}"
+      },
+      "action": {
+        "primary": {
+          "base": "{{base}}",
+          "$hovered": "{{hover}}",
+          "$focused": "{{accent|wash}}",
+          "$selected": "{{base}}"
+        },
+        "secondary": { "base": "{{base}}" },
+        "destructive": { "base": "{{error}}" }
+      },
+      "formfield": { "base": "{{base}}" },
+      "feedback": {
+        "error": { "base": "{{base}}" },
+        "warning": { "base": "{{base}}" },
+        "success": { "base": "{{base}}" },
+        "info": { "base": "{{base}}" }
+      }
+    },
+    "border": { "base": "{{line}}" },
+    "scrollbar": { "base": "{{faint}}" },
+    "diff": {
+      "text": {
+        "added": "{{success}}",
+        "removed": "{{error}}",
+        "context": "{{dim}}",
+        "hunkHeader": "{{faint}}"
+      },
+      "background": {
+        "added": "{{success|wash}}",
+        "removed": "{{error|wash}}",
+        "context": "{{base}}"
+      },
+      "highlight": {
+        "added": "{{success}}",
+        "removed": "{{error}}"
+      },
+      "lineNumber": {
+        "text": "{{faint}}",
+        "background": {
+          "added": "{{success|wash}}",
+          "removed": "{{error|wash}}"
+        }
+      }
+    },
+    "find": {
+      "text": { "current": "{{on_accent}}" },
+      "background": { "match": "{{steel|wash}}", "current": "{{accent}}" }
+    },
+    "syntax": {
+      "comment": "{{faint}}",
+      "keyword": "{{keyword}}",
+      "function": "{{info}}",
+      "variable": "{{text}}",
+      "string": "{{success}}",
+      "number": "{{literal}}",
+      "type": "{{type}}",
+      "operator": "{{dim}}",
+      "punctuation": "{{dim}}"
+    },
+    "markdown": {
+      "text": "{{text}}",
+      "heading": "{{info}}",
+      "link": "{{reference}}",
+      "linkText": "{{accent}}",
+      "code": "{{literal}}",
+      "blockQuote": "{{dim}}",
+      "emphasis": "{{text}}",
+      "strong": "{{text}}",
+      "horizontalRule": "{{line}}",
+      "listItem": "{{dim}}",
+      "listEnumeration": "{{dim}}",
+      "image": "{{reference}}",
+      "imageText": "{{accent}}",
+      "codeBlock": "{{text}}"
+    },
+    "@dialog": {
+      "background": {
+        "base": "{{raised}}",
+        "action": {
+          "primary": { "$hovered": "{{hover}}" },
+          "secondary": { "$hovered": "{{hover}}" }
+        }
+      }
+    }
+  },
+  "{{variant.mode}}": {
+    "hue": {
+      "gray": { "100": "{{text}}", "200": "{{dim}}", "300": "{{faint}}", "400": "{{line}}", "500": "{{hover}}", "600": "{{base}}", "700": "{{base}}", "800": "{{base}}", "900": "{{base}}" },
+      "firelight": { "100": "{{firelight}}", "200": "{{firelight}}", "300": "{{firelight}}", "400": "{{firelight}}", "500": "{{firelight}}", "600": "{{firelight|wash}}", "700": "{{firelight|wash}}", "800": "{{firelight|wash}}", "900": "{{firelight|wash}}" },
+      "red": { "100": "{{ember}}", "200": "{{ember}}", "300": "{{ember}}", "400": "{{ember}}", "500": "{{ember}}", "600": "{{ember|wash}}", "700": "{{ember|wash}}", "800": "{{ember|wash}}", "900": "{{ember|wash}}" },
+      "orange": { "100": "{{clay}}", "200": "{{clay}}", "300": "{{clay}}", "400": "{{clay}}", "500": "{{clay}}", "600": "{{clay|wash}}", "700": "{{clay|wash}}", "800": "{{clay|wash}}", "900": "{{clay|wash}}" },
+      "yellow": { "100": "{{brass}}", "200": "{{brass}}", "300": "{{brass}}", "400": "{{brass}}", "500": "{{brass}}", "600": "{{brass|wash}}", "700": "{{brass|wash}}", "800": "{{brass|wash}}", "900": "{{brass|wash}}" },
+      "green": { "100": "{{moss}}", "200": "{{moss}}", "300": "{{moss}}", "400": "{{moss}}", "500": "{{moss}}", "600": "{{moss|wash}}", "700": "{{moss|wash}}", "800": "{{moss|wash}}", "900": "{{moss|wash}}" },
+      "cyan": { "100": "{{pine}}", "200": "{{pine}}", "300": "{{pine}}", "400": "{{pine}}", "500": "{{pine}}", "600": "{{pine|wash}}", "700": "{{pine|wash}}", "800": "{{pine|wash}}", "900": "{{pine|wash}}" },
+      "blue": { "100": "{{steel}}", "200": "{{steel}}", "300": "{{steel}}", "400": "{{steel}}", "500": "{{steel}}", "600": "{{steel|wash}}", "700": "{{steel|wash}}", "800": "{{steel|wash}}", "900": "{{steel|wash}}" },
+      "purple": { "100": "{{heather}}", "200": "{{heather}}", "300": "{{heather}}", "400": "{{heather}}", "500": "{{heather}}", "600": "{{heather|wash}}", "700": "{{heather|wash}}", "800": "{{heather|wash}}", "900": "{{heather|wash}}" },
+      "accent": "$hue.firelight",
+      "interactive": "$hue.firelight",
+      "neutral": "$hue.gray"
+    }
+  }
+}
