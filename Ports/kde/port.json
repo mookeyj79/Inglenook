@@ -1,0 +1,15 @@
+{
+  "name": "KDE apps and Kdenlive",
+  "category": "system",
+  "tier": 2,
+  "platforms": ["windows", "linux"],
+  "icon": {
+    "kind": "brand",
+    "set": "Simple Icons 16.37.0",
+    "name": "kde",
+    "author": "Simple Icons contributors",
+    "source": "https://simpleicons.org/?q=kde",
+    "license": "CC0-1.0",
+    "mark": "https://kde.org/stuff/clipart/"
+  }
+}
