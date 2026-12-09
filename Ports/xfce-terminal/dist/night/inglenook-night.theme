@@ -1,0 +1,19 @@
+# Inglenook Night for Xfce Terminal.
+# Generated from https://github.com/mookeyj79/Inglenook (Ports/xfce-terminal). Do not edit by hand.
+[Scheme]
+Name=Inglenook Night
+ColorForeground=#d1c9bc
+ColorBackground=#1b1917
+ColorBackgroundVary=FALSE
+ColorCursor=#f3a958
+ColorCursorForeground=#12100e
+ColorCursorUseDefault=FALSE
+ColorSelection=#d1c9bc
+ColorSelectionBackground=#463624
+ColorSelectionUseDefault=FALSE
+ColorBold=#d1c9bc
+ColorBoldUseDefault=TRUE
+ColorBoldIsBright=FALSE
+ColorUseTheme=FALSE
+TabActivityColor=#89b3d8
+ColorPalette=#262321;#d9897e;#91bc88;#bdb377;#89b3d8;#cb9cc6;#72bdbd;#b1aa9e;#8f887f;#ef958a;#9ecd93;#cec37f;#94c4ed;#dfa9d9;#7acfce;#d1c9bc

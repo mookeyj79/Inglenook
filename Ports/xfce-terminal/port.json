@@ -1,0 +1,6 @@
+{
+  "name": "Xfce Terminal",
+  "category": "terminal",
+  "tier": 1,
+  "platforms": ["linux"]
+}
