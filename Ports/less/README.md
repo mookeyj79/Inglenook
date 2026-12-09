@@ -47,8 +47,8 @@ Nowhere's `theme` command installs this port for you. Run `theme inglenook-day` 
 
 The file adds these options to the end of `LESS`, and adds `-R` first when `LESS` was empty. Use them as they are if you set `LESS` yourself. Each `-D` option ends with `$`, which tells less where its color ends.
 
-- Inglenook Day: `--use-color -DPkW$ -DSWy$ -DEr$ -DNK$ -DMc$ -DBK$ -DCK$ -DRK$ -DWkW$ -Dd+b$ -Du+c$`
-- Inglenook Night: `--use-color -DPWk$ -DSky$ -DEr$ -DNK$ -DMc$ -DBK$ -DCK$ -DRK$ -DWWk$ -Dd+b$ -Du+c$`
+- Inglenook Day: `--use-color -DPkW$ -DSWb$ -DEr$ -DNK$ -DMc$ -DBK$ -DCK$ -DRK$ -DWkW$ -Dd+b$ -Du+c$`
+- Inglenook Night: `--use-color -DPWk$ -DSkb$ -DEr$ -DNK$ -DMc$ -DBK$ -DCK$ -DRK$ -DWWk$ -Dd+b$ -Du+c$`
 
 Files to use:
 
@@ -57,7 +57,7 @@ Files to use:
 
 ## Set the font
 
-less uses the terminal's font. Set IBM Plex Mono in your terminal, as its Inglenook guide shows.
+less uses the terminal's font. Set [IBM Plex Mono](https://github.com/IBM/plex) in your terminal, as its Inglenook guide shows. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 ## Check that it worked
 
@@ -74,7 +74,7 @@ less cannot follow the system's light or dark setting.
 
 ## Uninstall
 
-1. Delete the source line from `~/.zshrc`, `~/.bashrc`, `$PROFILE` or the Nowhere theme file.
+1. Delete the source line from `~/.zshrc`, `~/.bashrc` or `$PROFILE`. If Nowhere installed it, run `theme default` instead.
 2. Delete `~/.config/inglenook/less.sh` and `less.ps1`.
 3. Open a new terminal.
 

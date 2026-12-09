@@ -55,7 +55,7 @@ The plugin cannot follow the system light or dark setting.
 
 ## Uninstall
 
-1. Delete the `source ~/.config/inglenook/zsh-history-substring-search.zsh` line from `~/.zshrc` (or `~/.config/nowhere/theme.zsh`).
+1. Delete the `source ~/.config/inglenook/zsh-history-substring-search.zsh` line from `~/.zshrc`.
 2. Delete `~/.config/inglenook/zsh-history-substring-search.zsh`.
 3. Open a new terminal. The plugin's own magenta and red highlights are back.
 

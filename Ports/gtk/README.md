@@ -39,7 +39,7 @@ Apps built with libadwaita, such as most new GNOME apps, ignore the theme you pi
 2. Copy `gtk-4.0/gtk.css` from the variant you want into `~/.config/gtk-4.0/`. If a `gtk.css` is already there, rename the old one first.
 3. Close and reopen the app.
 
-This is a known method, but not an official one: libadwaita reads this file and the color names in it, and its developers do not promise to keep them. Some parts of libadwaita apps stay see-through or keep their own shading.
+libadwaita does not officially support this file, so a libadwaita update can stop it working. Some parts of libadwaita apps stay see-through or keep their own shading.
 
 ## Set the font
 
@@ -85,5 +85,5 @@ The theme does not follow a light or dark setting on its own: each variant is it
 - [GTK 4 CSS overview](https://docs.gtk.org/gtk4/css-overview.html) and [GTK 4 CSS properties](https://docs.gtk.org/gtk4/css-properties.html)
 - [Metacity theme format](https://gitlab.gnome.org/GNOME/metacity/-/blob/master/doc/theme-format.txt), which Marco and Muffin also read
 - [GtkSettings: gtk-theme-name and settings.ini](https://docs.gtk.org/gtk3/class.Settings.html)
-- [Libadwaita named colors](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.5/named-colors.html)
+- [Libadwaita colors](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1-latest/css-variables.html)
 - [GTK 4 user stylesheet: `~/.config/gtk-4.0/gtk.css`](https://docs.gtk.org/gtk4/const.STYLE_PROVIDER_PRIORITY_USER.html)

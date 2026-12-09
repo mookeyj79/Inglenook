@@ -27,6 +27,11 @@ bottom keeps its colors in the `[styles]` section of its config file, `bottom.to
 5. Paste the whole theme file at the end of `bottom.toml` and save it.
 6. Start `btm`.
 
+Files to use:
+
+- Inglenook Day: `dist/day/inglenook-day.toml`
+- Inglenook Night: `dist/night/inglenook-night.toml`
+
 ## Set the font
 
 Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). Where the app shows icons, use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads) instead, the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.

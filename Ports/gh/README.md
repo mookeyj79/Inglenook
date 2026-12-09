@@ -47,7 +47,7 @@ The theme is two files: `gh-markdown.json`, the Markdown style, and a small shel
 
 ### With Nowhere
 
-Nowhere's `theme` command does not cover GitHub CLI. Add the line to the end of your profile as above, after Nowhere's own lines. Keep it out of Nowhere's theme file (`~/.config/nowhere/theme.zsh` or `theme.ps1`): the `theme` command writes that file, and will not replace one you wrote.
+Nowhere's `theme` command installs this port for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. `theme default` removes it again.
 
 ### Setting the variable another way
 
@@ -64,7 +64,7 @@ gh draws in your terminal, so it uses the terminal's font. Set [IBM Plex Mono](h
 
 ## Check that it worked
 
-Run `gh repo view cli/cli`. Headings are a soft purple, link text is amber, and inline code is a warm clay on a slightly darker strip.
+Run `gh repo view cli/cli`. Headings are a soft purple, link text is amber, and inline code is a warm terracotta on a slightly darker strip.
 
 ## Switch between Day and Night
 

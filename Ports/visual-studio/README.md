@@ -73,7 +73,7 @@ The title bar, menus, and tool windows turn to the theme's warm neutrals, and in
 ## Known limits
 
 - Parts of Visual Studio that the theme does not name keep the colors of Visual Studio's own Light theme (Day) or Dark theme (Night). Most of these are tools you open rarely, such as the profilers, designers, and some Azure and database windows.
-- Breakpoints and the current line while debugging use a soft wash behind the code, so their markers in the margin are paler than Visual Studio's own.
+- Breakpoints and the current line while debugging use a soft tint behind the code, so their markers in the margin are paler than Visual Studio's own.
 - Rainbow braces from extensions are all one color, the same as other punctuation.
 
 ## Sources

@@ -29,7 +29,7 @@ The theme is one file that sets the plugin's `ZSH_HIGHLIGHT_STYLES`. Zsh loads i
 
 ### With Nowhere
 
-Nowhere's `theme` command colors zsh-syntax-highlighting for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. It picks from Inglenook's terminal colors its own way, so both of Nowhere's shells color each kind of token alike, and a few tokens look different from this port.
+Nowhere's `theme` command colors zsh-syntax-highlighting for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. Its colors come from Inglenook's terminal colors, so a few tokens look different from this port.
 
 For this port's colors, follow the steps above instead. A line at the end of your profile runs after Nowhere's theme, so it wins.
 
@@ -55,7 +55,7 @@ zsh-syntax-highlighting has no light or dark setting of its own, so it cannot fo
 
 ## Uninstall
 
-1. Remove the `source ~/.config/inglenook/zsh-syntax-highlighting.zsh` line from `~/.zshrc` (or from `~/.config/nowhere/theme.zsh`).
+1. Remove the `source ~/.config/inglenook/zsh-syntax-highlighting.zsh` line from `~/.zshrc`.
 2. Delete `~/.config/inglenook/zsh-syntax-highlighting.zsh`.
 3. Open a new terminal. The plugin is back to its own colors.
 

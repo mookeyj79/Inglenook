@@ -43,7 +43,7 @@ docs/adr/                     recorded decisions and why
 PHILOSOPHY.md                 the design rules
 ```
 
-Nowhere's `theme` command reads some ports straight from `dist/`, at a commit pinned in Nowhere's `shared/themes.json`: bat, btop, eza, fzf, hexyl, less, nano, neovim and ripgrep, and the Windows Terminal schemes for its terminal colors. Renaming or moving those files under `dist/` breaks it, so such a change needs a pin bump in Nowhere, in its own PR there. Any other change reaches Nowhere users only when that pin moves.
+Nowhere's `theme` command reads some ports straight from `dist/`, at a commit pinned in Nowhere's `shared/themes.json`: bat, btop, carapace, docker, eza, fzf, gh, git, hexyl, k9s, less, nano, neovim and ripgrep, and the Windows Terminal schemes for its terminal colors. Renaming or moving those files under `dist/` breaks it, so such a change needs a pin bump in Nowhere, in its own PR there. Any other change reaches Nowhere users only when that pin moves.
 
 Requires [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/installing-powershell), and Docker to take Linux screenshots. A port with a `.png.svg` template also needs [resvg](https://github.com/linebender/resvg) at the version pinned in `build/photograph/pins.json` (`resvg.version`): the release binary from its GitHub releases, or your package manager's `resvg` when it is that version. CI and the Photographer image install the pinned release.
 

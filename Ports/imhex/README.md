@@ -68,7 +68,7 @@ ImHex can follow the system's light or dark setting only with its own **Native**
 
 - The selection in the hex editor keeps ImHex's own see-through blue-violet. Its color is a separate setting, **Selection highlight color** under **Extras** > **Settings** > **Hex Editor**, which a theme cannot set.
 - The colors a pattern paints over the bytes it reads, in the hex editor and in the pattern data list, come from ImHex or from the pattern itself, not from the theme.
-- ImHex draws highlights in the hex editor see-through, so the bytes under them stay readable. Pattern, search and diff highlights are therefore lighter than the colors in the theme file.
+- ImHex draws highlights in the hex editor see-through, so the bytes under them stay readable. Pattern, search and diff highlights are therefore lighter than the theme's other colors.
 - The dimmed background behind a popup and the shadow under windows keep ImHex's own.
 - The application icons and the welcome screen's pictures follow ImHex's own light or dark artwork.
 

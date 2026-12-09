@@ -56,7 +56,7 @@ Files to use:
 
 ### Install without Node.js
 
-VS Code's docs describe loading an extension by copying it into the extensions folder. Newer versions keep a list of installed extensions and may ignore folders copied by hand, so use this only if the steps above are not an option.
+Newer versions of VS Code may ignore extension folders copied by hand, so use this only if the steps above are not an option.
 
 1. Close every VS Code window.
 2. Open File Explorer, click the address bar, type `%USERPROFILE%\.vscode\extensions`, and press **Enter**. On macOS and Linux the folder is `~/.vscode/extensions`.

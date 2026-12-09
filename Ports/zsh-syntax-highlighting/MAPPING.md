@@ -36,6 +36,7 @@ Parity: the token to palette name table matches the syntax mapping in PHILOSOPHY
 - Zsh only: Bash has no line editor hook for coloring the command line as it is typed.
 - 0.7.1 has no `numeric-fd` highlighting; the rest works the same (checked against 0.7.1 and 0.8.0).
 - The screenshots show commands, builtins, reserved words, options, globs, strings, an escape, a parameter in a string, paths, separators, a redirection, a comment and an unknown command. They do not show the brackets highlighter (off by default), unclosed quotes, history expansion or `precommand`.
+- Nowhere's `theme` command colors zsh-syntax-highlighting its own way, from Inglenook's terminal colors, so that both of Nowhere's shells (Zsh and PowerShell) color each kind of token alike. A few tokens therefore differ from this port; the README's With Nowhere section says so and tells the reader a line at the end of the profile wins.
 
 ## Research
 

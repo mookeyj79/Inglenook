@@ -5,6 +5,8 @@
 [![check](https://github.com/mookeyj79/Inglenook/actions/workflows/check.yml/badge.svg)](https://github.com/mookeyj79/Inglenook/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+[Live preview](https://mookeyj79.github.io/Inglenook/) · [Ports](https://mookeyj79.github.io/Inglenook/ports/) · [Install a port](#install-a-port) · [Font](#font) · [Contributing](CONTRIBUTING.md)
+
 *inglenook: the warm corner beside a big open fireplace.*
 
 A cozy, soothing color theme for the tools you use every day. Technology meets simple life charm. Two equal variants, ported to every app, so your whole machine feels like one calm room.

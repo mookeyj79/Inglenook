@@ -45,7 +45,7 @@ Docker reads these colors from one environment variable, `BUILDKIT_COLORS`. The 
 
 ### With Nowhere
 
-Nowhere's `theme` command does not cover Docker. Add the line to the end of your profile as above, after Nowhere's own lines. Keep it out of Nowhere's theme file (`~/.config/nowhere/theme.zsh` or `theme.ps1`): the `theme` command writes that file, and will not replace one you wrote.
+Nowhere's `theme` command installs this port for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. `theme default` removes it again.
 
 ### Setting the variable another way
 

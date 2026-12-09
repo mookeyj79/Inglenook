@@ -100,7 +100,7 @@ Reload config after each change.
 ## Known limits
 
 - Halloy fades some things itself: the row under the mouse in a chat, the message you jumped to, and the names of people who are away. These are lighter versions of the theme's colors.
-- Halloy's default `"unique"` nickname colors are picked by Halloy, not by the theme. That is why the install sets `"solid"` or the theme's own list.
+- Halloy's default `"unique"` nickname colors are picked by Halloy, not by the theme. Keep `"solid"` or the theme's own list to stay on the theme's colors.
 - The theme's nickname list is for one variant at a time. While following your system, nicknames share one color.
 - Colors that people send in messages (mIRC colors) follow the theme. White text sent on Day, or black text sent on Night, is hard to read, as it is in a terminal.
 
