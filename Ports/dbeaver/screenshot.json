@@ -1,0 +1,22 @@
+{
+  "kind": "app",
+  "platform": "linux",
+  "version": "26.3.0",
+  "install": [
+    "apt-get install -y --no-install-recommends fonts-ibm-plex python3 libgtk-3-0 libwebkit2gtk-4.1-0",
+    "curl -fsSL --retry 5 --retry-all-errors -o /tmp/dbeaver.tar.gz \"https://github.com/dbeaver/dbeaver/releases/download/${INGLENOOK_VERSION}/dbeaver-ce-${INGLENOOK_VERSION}-linux-x86_64.tar.gz\" && echo '3d0653a4afbf0ffc7e7927ea793f1a59afb245c48702b5db757b83fd963a02d5  /tmp/dbeaver.tar.gz' | sha256sum -c - && tar -xzf /tmp/dbeaver.tar.gz -C /opt && rm /tmp/dbeaver.tar.gz",
+    "mkdir -p /opt/sqlite-jdbc && curl -fsSL --retry 5 --retry-all-errors -o /opt/sqlite-jdbc/sqlite-jdbc.jar 'https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.55.0.0/sqlite-jdbc-3.55.0.0.jar' && echo 'e3c658125a6faf6399baa84bb4418c739f4eab8266be9648c0c1a0df97ec2c0f  /opt/sqlite-jdbc/sqlite-jdbc.jar' | sha256sum -c -"
+  ],
+  "apply": [
+    "d=\"$HOME/.local/share/DBeaverData/workspace6/.metadata/.plugins/org.eclipse.core.runtime/.settings\"; mkdir -p \"$d\" && unzip -o -q \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT/inglenook-$INGLENOOK_VARIANT.zip\" -d \"$d\""
+  ],
+  "stage": [
+    "bash \"$INGLENOOK_SCENE/dbeaver/stage.sh\""
+  ],
+  "launch": [
+    "bash \"$INGLENOOK_SCENE/dbeaver/run.sh\""
+  ],
+  "window": {
+    "title": "Fireside\\.sql"
+  }
+}
