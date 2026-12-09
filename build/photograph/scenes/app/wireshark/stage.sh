@@ -7,7 +7,7 @@ mkdir -p ~/wireshark-scene ~/.config/wireshark
 python3 "$here/capture.py" ~/wireshark-scene/hearth.pcap
 
 # Window size and position, and the split between the packet list and the panes below.
-cat > ~/.config/wireshark/recent_common <<'RECENT'
+cat >> ~/.config/wireshark/recent_common <<'RECENT'
 gui.geometry_main_x: 160
 gui.geometry_main_y: 90
 gui.geometry_main_width: 1280
