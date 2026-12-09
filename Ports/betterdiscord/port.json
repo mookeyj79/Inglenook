@@ -1,0 +1,11 @@
+{
+  "name": "BetterDiscord",
+  "category": "app",
+  "tier": 2,
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "screenshots": "pending"
+}
