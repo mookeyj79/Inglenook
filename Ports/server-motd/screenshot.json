@@ -1,0 +1,28 @@
+{
+  "kind": "cli",
+  "platform": "linux",
+  "version": "8e0830f46b940f6d98e70962c642c245eda3646e",
+  "install": [
+    "apt-get install -y --no-install-recommends python3-venv gnome-terminal",
+    "python3 -m venv /opt/server-motd",
+    "curl -fsSL -o /tmp/server-motd.lock \"https://raw.githubusercontent.com/mookeyj79/Server-MOTD/$INGLENOOK_VERSION/ansible/roles/server_motd/files/requirements.lock\"",
+    "/opt/server-motd/bin/pip install --no-cache-dir --require-hashes -r /tmp/server-motd.lock && rm /tmp/server-motd.lock",
+    "/opt/server-motd/bin/pip install --no-cache-dir --no-deps \"git+https://github.com/mookeyj79/Server-MOTD@$INGLENOOK_VERSION\"",
+    "ln -s /opt/server-motd/bin/server-motd /usr/local/bin/server-motd"
+  ],
+  "apply": [
+    "mkdir -p ~/.config/inglenook",
+    "cp \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT/server-motd.toml\" ~/.config/inglenook/server-motd.toml"
+  ],
+  "stage": [
+    "bash \"$INGLENOOK_SCENE/font.sh\"",
+    "p=/org/gnome/terminal/legacy/profiles:/:b1dcc9dd-5262-4d8d-a863-c897e6d979b9/; dconf write ${p}cursor-blink-mode \"'off'\"; dconf write ${p}default-size-columns 70; dconf write ${p}default-size-rows 15; dconf write ${p}scrollbar-policy \"'never'\"",
+    "bash \"$INGLENOOK_SCENE/server-motd/stage.sh\""
+  ],
+  "launch": [
+    "gnome-terminal -- bash \"$INGLENOOK_SCENE/run.sh\""
+  ],
+  "window": {
+    "class": "gnome-terminal-server"
+  }
+}

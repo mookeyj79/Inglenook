@@ -1,0 +1,9 @@
+{
+  "name": "server-motd",
+  "category": "cli",
+  "tier": 1,
+  "platforms": [
+    "windows",
+    "linux"
+  ]
+}

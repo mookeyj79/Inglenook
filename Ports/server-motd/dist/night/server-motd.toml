@@ -1,0 +1,13 @@
+# Inglenook Night for server-motd. https://github.com/mookeyj79/Inglenook
+# Pass this file with --colors, or paste the table into config.toml.
+
+[colors]
+border = "#363331"
+title = "#f3a958"
+heading = "#d1c9bc"
+label = "#b1aa9e"
+info = "#d1c9bc"
+ok = "#91bc88"
+warn = "#bdb377"
+crit = "#d9897e"
+unavailable = "#d9897e"

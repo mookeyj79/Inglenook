@@ -1,0 +1,13 @@
+# {{variant.name}} for server-motd. {{meta.repository}}
+# Pass this file with --colors, or paste the table into config.toml.
+
+[colors]
+border = "{{line}}"
+title = "{{accent}}"
+heading = "{{text}}"
+label = "{{dim}}"
+info = "{{text}}"
+ok = "{{success}}"
+warn = "{{warning}}"
+crit = "{{error}}"
+unavailable = "{{error}}"
