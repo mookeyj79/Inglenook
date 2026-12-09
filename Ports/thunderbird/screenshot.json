@@ -1,0 +1,23 @@
+{
+  "kind": "app",
+  "platform": "linux",
+  "version": "161.0",
+  "install": [
+    "curl -fsSL --retry 5 --retry-all-errors -o /tmp/thunderbird.tar.xz \"https://archive.mozilla.org/pub/thunderbird/releases/$INGLENOOK_VERSION/linux-x86_64/en-US/thunderbird-$INGLENOOK_VERSION.tar.xz\" && echo 'dabba4ad768d14d3d840947ed966377a0978e3c16546fe429ac371ca2ae5c055  /tmp/thunderbird.tar.xz' | sha256sum -c - && tar -xJf /tmp/thunderbird.tar.xz -C /opt && ln -s /opt/thunderbird/thunderbird /usr/local/bin/thunderbird && rm /tmp/thunderbird.tar.xz",
+    "mkdir -p /opt/thunderbird/distribution && printf '{\"policies\":{\"DisableAppUpdate\":true,\"DisableTelemetry\":true}}\\n' > /opt/thunderbird/distribution/policies.json",
+    "printf 'pref(\"general.config.filename\", \"inglenook-scene.cfg\");\\npref(\"general.config.obscure_value\", 0);\\npref(\"general.config.sandbox_enabled\", false);\\n' > /opt/thunderbird/defaults/pref/autoconfig.js && printf '// The Inglenook scene: loads the startup script run.sh names, if any.\\ntry { const f = Services.env.get(\"INGLENOOK_TB_STARTUP\"); if (f) { const file = Cc[\"@mozilla.org/file/local;1\"].createInstance(Ci.nsIFile); file.initWithPath(f); eval(Cu.readUTF8File(file)); } } catch (e) { Cu.reportError(e); }\\n' > /opt/thunderbird/inglenook-scene.cfg",
+    "apt-get install -y --no-install-recommends python3 fonts-ibm-plex libgtk-3-0t64 libasound2t64 libx11-xcb1 libdbus-glib-1-2 libpci3"
+  ],
+  "apply": [
+    "id=\"inglenook-$INGLENOOK_VARIANT@mookeyj79.github.io\"; p=\"$HOME/.thunderbird/inglenook\"; mkdir -p \"$p/extensions\" && cp \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT/inglenook-$INGLENOOK_VARIANT.xpi\" \"$p/extensions/$id.xpi\" && printf 'user_pref(\"extensions.autoDisableScopes\", 0);\\n' > \"$p/user.js\""
+  ],
+  "stage": [
+    "bash \"$INGLENOOK_SCENE/thunderbird/stage.sh\""
+  ],
+  "launch": [
+    "bash \"$INGLENOOK_SCENE/thunderbird/run.sh\""
+  ],
+  "window": {
+    "class": "thunderbird"
+  }
+}
