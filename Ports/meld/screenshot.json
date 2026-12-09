@@ -1,0 +1,23 @@
+{
+  "kind": "app",
+  "platform": "linux",
+  "version": "3.22.2-1",
+  "install": [
+    "apt-get install -y --no-install-recommends meld=$INGLENOOK_VERSION"
+  ],
+  "apply": [
+    "mkdir -p ~/.local/share/gtksourceview-4/styles",
+    "cp \"$INGLENOOK_PORT/dist/day/inglenook-day.xml\" \"$INGLENOOK_PORT/dist/night/inglenook-night.xml\" ~/.local/share/gtksourceview-4/styles/",
+    "gsettings set org.gnome.meld style-scheme \"inglenook-$INGLENOOK_VARIANT\"",
+    "gsettings set org.gnome.meld prefer-dark-theme \"$([ \"$INGLENOOK_VARIANT\" = night ] && echo true || echo false)\""
+  ],
+  "stage": [
+    "bash \"$INGLENOOK_SCENE/meld/stage.sh\""
+  ],
+  "launch": [
+    "meld \"$HOME/meld-demo/before/hearth.py\" \"$HOME/meld-demo/after/hearth.py\""
+  ],
+  "window": {
+    "class": "Meld"
+  }
+}

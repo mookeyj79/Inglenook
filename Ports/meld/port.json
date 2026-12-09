@@ -1,0 +1,9 @@
+{
+  "name": "Meld",
+  "category": "app",
+  "tier": 1,
+  "platforms": [
+    "windows",
+    "linux"
+  ]
+}
