@@ -9,6 +9,11 @@ ARG FONT_URL
 ARG FONT_SHA256
 ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 LC_ALL=C.UTF-8
 
+# snapshot.ubuntu.com drops single downloads now and then (a 503, or a stall), and one
+# failed file fails the whole install. Retry each file, and give up on a stalled one.
+RUN printf 'Acquire::Retries "5";\nAcquire::http::Timeout "60";\nAcquire::https::Timeout "60";\n' \
+    > /etc/apt/apt.conf.d/80-inglenook-retries
+
 # Mint's own repo has no snapshots, and a global APT::Snapshot makes apt abort on Mint.
 # So only the Ubuntu lines carry the package date, and Mint packages pin by exact version.
 RUN rm -f /etc/apt/sources.list.d/official-source-repositories.list \
