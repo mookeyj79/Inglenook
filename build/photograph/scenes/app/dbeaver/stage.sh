@@ -58,8 +58,11 @@ cat > "$ws/General/.dbeaver/project-metadata.json" <<'EOF'
 }
 EOF
 
-# No tips, update checks, usage statistics or "what's new" on start.
 prefs="$ws/.metadata/.plugins/org.eclipse.core.runtime/.settings"
+# The README's font step: IBM Plex Mono as DBeaver's monospace font, the SQL editor's font.
+printf 'org.jkiss.dbeaver.dbeaver.ui.fonts.monospace=1|IBM Plex Mono|10.0|0|GTK|1|;\n' >> "$prefs/org.eclipse.ui.workbench.prefs"
+
+# No tips, update checks, usage statistics or "what's new" on start.
 cat >> "$prefs/org.jkiss.dbeaver.core.prefs" <<'EOF'
 ui.auto.update.check=false
 ui.show.tip=false
