@@ -43,9 +43,9 @@ Every color set (`[Colors:<set>]`) has the same twelve keys. The sets differ in 
 - **Derived colors.** KColorScheme computes some colors from the ones the file gives: the Light, Mid, Dark and Shadow bevel shades (from each background and `[KDE] contrast`), the Negative, Neutral, Positive, Link, Active and Visited background tints (each foreground mixed into its set's background), and disabled text. The file cannot set them. Disabled text uses the Fade contrast effect at 0.35: KDE mixes the text toward its background, which lands near faint on both variants. Turning every effect off would leave disabled text looking enabled.
 - **Kdenlive's own colors.** Clip colors on the timeline (audio, video, image, title clips), the monitor overlays and the audio meters are Kdenlive settings, not part of a color scheme, so they keep Kdenlive's colors. The timeline background, the track headers, and the ruler do follow the scheme.
 - **Widget style.** The scheme colors the app; the widget style draws it. KDE apps ship the Breeze style, which reads every set. Another style (Fusion, a platform style) reads only Qt's palette, so Header, Complementary and the Decoration keys are lost.
-- **Icons** are the app's icon theme (Breeze in Kdenlive), drawn in their own colors. KDE recolors monochrome icons from the scheme's text color.
+- **Icons** are the app's icon theme (Breeze), drawn in their own colors. On Plasma, KDE recolors monochrome icons from the scheme's text color; outside Plasma (Kate on Cinnamon in the shots) they keep Breeze's dark glyphs, which are faint on Night's surfaces.
 - **Title bar.** Outside Plasma, the window frame is the desktop's (Cinnamon's on Mint). The `WM` keys reach only KDE window decorations.
-- The scene cannot show: links, the negative, neutral and positive text colors, tooltips, disabled controls, and the Complementary set.
+- The scene cannot show: the negative, neutral and positive text colors, selection, tooltips, and the Complementary set.
 
 ## Research
 
@@ -58,7 +58,8 @@ Every color set (`[Colors:<set>]`) has the same twelve keys. The sets differ in 
 
 ## Screenshot recipe
 
-- Kdenlive needs no login or license (GPL-2.0-or-later).
-- The recipe uses the official 26.08.3 AppImage from download.kde.org, extracted, since Ubuntu 24.04 ships an older Kdenlive.
-- Apply writes `[UiSettings] ColorScheme=<name>` to `kdenliverc` instead of picking the scheme in **Settings** > **Color Scheme**: not tested by hand.
-- Stage writes `[version]` and the `[env]` tool paths (the AppImage's `kdenlive_render`, `ffmpeg`, `melt`) and turns off the update check, so the first-run setup wizard does not open; the launch passes `--no-welcome` for the welcome screen.
+- The shots are Kate, not Kdenlive: Kdenlive's video monitors need an audio output, which the Photographer's container doesn't have (its AppImage forces PulseAudio), and it shows an error dialog that closes the app. Kate reads the same scheme through the same `KColorSchemeManager`.
+- Kate needs no login or license (LGPL-2.0-or-later). The recipe installs Ubuntu noble's `kate` (`4:23.08.5-0ubuntu3`, checked with `apt-cache policy kate` in the base image), with the Breeze widget style and icons.
+- Kate is shot on its welcome view with no file open: a document would be drawn by Kate's own editor color theme, which the scheme doesn't set.
+- Apply writes `[UiSettings] ColorScheme=<name>` to `katerc` instead of picking the scheme in **Settings** > **Window Color Scheme**: not tested by hand.
+- Stage starts a new session with the welcome view on.

@@ -1,21 +1,15 @@
 #!/usr/bin/env bash
-# The Kdenlive scene: no first-run wizard, no update check.
-# Kdenlive runs its setup wizard when kdenliverc has no [version] group or no renderer
-# path, so both are written here, pointing at the extracted AppImage's own tools.
-# Changes no color: the color scheme was picked by the recipe's apply steps.
+# The KDE scene, in Kate: a new session on Kate's welcome view, with no file open, so
+# everything on screen is drawn from the color scheme (a document would show Kate's own
+# editor color theme instead). Changes no color: the recipe's apply steps picked the scheme.
 set -euo pipefail
-rc="$HOME/.config/kdenliverc"
-bin=/opt/kdenlive/usr/bin
+rc="$HOME/.config/katerc"
 mkdir -p "$(dirname "$rc")"
 touch "$rc"
-cat >> "$rc" <<EOF
+cat >> "$rc" <<'RC'
 
-[version]
-version=$INGLENOOK_VERSION
-
-[env]
-kdenliverendererpath=$bin/kdenlive_render
-ffmpegpath=$bin/ffmpeg
-meltpath=$bin/melt
-checkForUpdate=false
-EOF
+[General]
+Startup Session=new
+Show welcome view for new window=true
+Show Full Path in Title=false
+RC

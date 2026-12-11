@@ -4,6 +4,10 @@
 **Variants:** Inglenook Day, Inglenook Night\
 **Tested with:** Not tested yet
 
+| Day | Night |
+|---|---|
+| ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
+
 Each variant is a KDE color scheme: `dist/day/inglenook-day.colors` is **Inglenook Day** and `dist/night/inglenook-night.colors` is **Inglenook Night**. KDE apps pick a color scheme from their own menu, on any desktop, so this works in Kdenlive on Cinnamon or Windows as well as on KDE Plasma. Okular, K3b, Krita and other KDE apps read the same files.
 
 ## Before you start
@@ -78,7 +82,7 @@ On Plasma, pick another scheme in **System Settings** > **Colors & Themes** > **
 
 - **Clip colors on the timeline**, the monitor overlays, and the audio meters are Kdenlive's own and keep their colors.
 - **The title bar** is drawn by your desktop, not by the app, except on KDE Plasma.
-- **Icons** keep the colors of the app's icon theme.
+- **Icons** keep the colors of the app's icon theme. Outside KDE Plasma they stay dark, so in Inglenook Night some toolbar icons are hard to see.
 - **Disabled controls and some soft tints** (error and warning banners, hover shading) are blended by KDE from the scheme's colors.
 
 ## Sources
