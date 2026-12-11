@@ -4,6 +4,10 @@
 **Variants:** Inglenook Day, Inglenook Night\
 **Tested with:** Not tested yet
 
+| Day | Night |
+|---|---|
+| ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
+
 Each variant is a DBeaver preferences archive: `dist/day/inglenook-day.zip` is **Inglenook Day** and `dist/night/inglenook-night.zip` is **Inglenook Night**. It colors the SQL editor and the result grid, and switches DBeaver to its own Light theme for Day or Dark theme for Night.
 
 This is for DBeaver Community. Keep the archive as it is: DBeaver imports the ZIP file, not the files inside it.

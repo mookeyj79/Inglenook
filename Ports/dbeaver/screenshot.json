@@ -17,6 +17,6 @@
     "bash \"$INGLENOOK_SCENE/dbeaver/run.sh\""
   ],
   "window": {
-    "title": "Fireside\\.sql"
+    "title": "Fireside"
   }
 }

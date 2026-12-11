@@ -94,7 +94,7 @@ The data type colors show only when **Colorize data types** is on in the results
 - The current find match is the editor's selection, so it is a firelight wash, not a firelight fill. Eclipse's find has no separate color for it.
 - The import wizard replaces each of the three files whole. Other settings in them (fonts set under **Colors and Fonts**, other text editor settings) go back to their defaults, so the README sets the font after the import and suggests exporting the old preferences first.
 - Not themed: the XML, hex and ERD editors, the navigator's node colors, charts, and connection type colors (those are the user's own choice per connection).
-- The scene cannot show: modified, new, deleted and error cells (they need an edit), grid search matches, the transaction log, occurrences and squiggles.
+- The scene cannot show: the result grid (see Screenshot recipe), the transaction log, occurrences and squiggles.
 
 ## Research
 
@@ -103,6 +103,6 @@ The data type colors show only when **Colorize data types** is on in the results
 
 ## Screenshot recipe
 
-- DBeaver Community needs no login or license (Apache 2.0). It recommends nothing at start that blocks the window.
+- DBeaver Community needs no login or license (Apache 2.0). From 26.3 it opens a first-run Product Configuration wizard over the main window; the launch turns it off with `-Dproduct.config.disable=true`, and stage turns off the AI chat panel (`ai.disabled`).
 - Apply unzips the archive into the settings folder instead of running the import wizard. That is what the wizard does (`ConfigurationImportWizard`): not tested by hand.
-- The scene (`build/photograph/scenes/app/dbeaver/`) makes a small SQLite database and a connection to it, points the SQLite driver at a jar in the image so nothing is downloaded, opens a script bound to that connection, and runs it with Ctrl+Enter.
+- The scene (`build/photograph/scenes/app/dbeaver/`) makes a small SQLite database and a connection to it, points the SQLite driver at a jar in the image so nothing is downloaded, and opens a script bound to that connection. It does not run the query: the result's status line shows how long the query took ("0.002s"), which differs on every take, and DBeaver has no setting to hide it, so no two takes would match. Freezing the clock with libfaketime stalls DBeaver's jobs. So the shots show the SQL editor, not the result grid.
