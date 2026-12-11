@@ -4,6 +4,10 @@
 **Variants:** Inglenook Day, Inglenook Night\
 **Tested with:** Not tested yet
 
+| Day | Night |
+|---|---|
+| ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
+
 ## Before you start
 
 - Linux, with a desktop that is not KDE Plasma (Plasma sets Qt colors itself). This guide is for Cinnamon, MATE, Xfce and other GTK desktops.
