@@ -1,6 +1,6 @@
 # The user applies the theme
 
-Superseded by [ADR 0013](0013-nowheres-theme-script-applies-inglenook.md).
+Superseded by [ADR 0016](0016-inglenook-stands-alone.md). Earlier superseded by [ADR 0013](0013-nowheres-theme-script-applies-inglenook.md).
 
 Inglenook ships each port's files for both variants and a step-by-step guide to install them. It does not put them in place. The user does it by hand: copying a file, adding a `source` line, picking Day or Night, and switching between them. Nowhere made the same call for its side (its ADR 0002): it loads an optional theme file last and never creates, chooses or changes it. So neither repo applies the theme, and no suite-wide installer, variant setting, switch command or OS light and dark detection lives in either.
 

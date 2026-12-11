@@ -28,7 +28,7 @@ For maintainers. The install guide is [README.md](README.md).
 
 - No Catppuccin, Nord, Dracula, Gruvbox or Rose Pine port exists: `[colors]` is new in server-motd (PR mookeyj79/Server-MOTD#53, its ADR 0003 explains why colors live in the config, not the environment: `update-motd.d` runs before the user's profile).
 - The table's keys, the `#rrggbb` format and the `--colors` overlay are from `docs/configuration.md` on that branch. `title` and `heading` are always bold (`_BOLD_KEYS` in `render.py`). An unknown key or a bad value is a warning, and `check` fails on it; the dist files pass `server-motd check --no-probe --colors`.
-- The dist file holds only the table, so one file serves `--colors`, a paste into `config.toml`, and Nowhere's `theme` (which pins the path `dist/<variant>/server-motd.toml`).
+- The dist file holds only the table, so one file serves both `--colors` and a paste into `config.toml`.
 
 ## Screenshot recipe
 

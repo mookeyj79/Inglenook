@@ -27,12 +27,6 @@ The theme is one file that sets the plugin's `ZSH_HIGHLIGHT_STYLES`. Zsh loads i
 
 4. Open a new terminal.
 
-### With Nowhere
-
-Nowhere's `theme` command colors zsh-syntax-highlighting for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. Its colors come from Inglenook's terminal colors, so a few tokens look different from this port.
-
-For this port's colors, follow the steps above instead. A line at the end of your profile runs after Nowhere's theme, so it wins.
-
 Files to use:
 
 - Inglenook Day: `dist/day/zsh-syntax-highlighting.zsh`

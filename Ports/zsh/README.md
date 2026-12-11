@@ -34,10 +34,6 @@ The theme is one file that your `~/.zshrc` loads when Zsh starts.
 
 4. Open a new terminal.
 
-### With Nowhere
-
-Nowhere's `theme` command does not cover Zsh itself. Add the line to the end of `~/.zshrc` as above, after Nowhere's own lines. Keep it out of Nowhere's theme file (`~/.config/nowhere/theme.zsh`): the `theme` command writes that file, and will not replace one you wrote.
-
 Files to use:
 
 - Inglenook Day: `dist/day/zsh.zsh`

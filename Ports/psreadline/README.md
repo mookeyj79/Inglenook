@@ -31,12 +31,6 @@ PSReadLine is the command line editor in PowerShell. It colors what you type as 
 
 Windows PowerShell 5.1 and PowerShell 7 each have their own `$PROFILE`. To theme both, add the line to both profiles.
 
-### With Nowhere
-
-Nowhere's `theme` command colors PSReadLine for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. Its colors come from Inglenook's terminal colors, so a few tokens look different from this port.
-
-For this port's colors, follow the steps above instead. A line at the end of your profile runs after Nowhere's theme, so it wins.
-
 Files to use:
 
 - Inglenook Day: `dist/day/psreadline.ps1`

@@ -50,12 +50,6 @@ Each variant has three files:
 
 5. Open a new PowerShell window.
 
-### With Nowhere
-
-Nowhere's `theme` command colors Nowhere's prompt for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. It keeps Nowhere's own prompt and takes Inglenook's terminal colors, so it looks different from the screenshots above.
-
-For this port's prompt, follow the steps above instead. A line at the end of your profile runs after Nowhere's theme, so it wins.
-
 ### Setting the variable another way
 
 Set `STARSHIP_CONFIG` to the full path of the saved `starship.toml`. Or skip the variable and save `starship.toml` as `~/.config/starship.toml`, the file Starship reads by default.
@@ -122,4 +116,3 @@ If you only copied the palette into your own file, delete the `palette = ` line 
 - [Starship configuration](https://starship.rs/config/): config file location, `STARSHIP_CONFIG`, `palette` and `palettes`, the modules in this prompt
 - [Starship advanced configuration](https://starship.rs/advanced-config/): style strings and palettes
 - [Starship changelog](https://github.com/starship/starship/blob/master/CHANGELOG.md): palettes added in 1.11.0
-- The prompt layout comes from [Nowhere](https://github.com/mookeyj79/Nowhere)'s `shared/starship.toml`, MIT license.

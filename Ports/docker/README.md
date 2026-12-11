@@ -43,10 +43,6 @@ Docker reads these colors from one environment variable, `BUILDKIT_COLORS`. The 
 
 4. Open a new PowerShell window.
 
-### With Nowhere
-
-Nowhere's `theme` command installs this port for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. `theme default` removes it again.
-
 ### Setting the variable another way
 
 To set it yourself (Windows system variables, a dotfiles manager), use this value. It is the same for Inglenook Day and Inglenook Night, because the terminal supplies the colors.

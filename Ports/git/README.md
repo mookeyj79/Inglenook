@@ -33,10 +33,6 @@ Files to use:
 - Inglenook Day: `dist/day/gitconfig`
 - Inglenook Night: `dist/night/gitconfig`
 
-### With Nowhere
-
-Nowhere's `theme` command installs this port for you. Run `theme inglenook-day` or `theme inglenook-night`; the next Git command uses the new colors. `theme default` removes it again.
-
 ## Set the font
 
 Git uses your terminal's font and cannot change it. Set [IBM Plex Mono](https://github.com/IBM/plex) in your terminal's settings. If it is not installed yet, follow [Font](../../README.md#font) in the main README.

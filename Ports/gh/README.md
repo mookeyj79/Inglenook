@@ -45,10 +45,6 @@ The theme is two files: `gh-markdown.json`, the Markdown style, and a small shel
 
 5. Open a new PowerShell window.
 
-### With Nowhere
-
-Nowhere's `theme` command installs this port for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. `theme default` removes it again.
-
 ### Setting the variable another way
 
 The shell file sets one environment variable, `GLAMOUR_STYLE`, to the full path of `gh-markdown.json`. To set it yourself (Windows system variables, a dotfiles manager), use the full path, such as `/home/you/.config/inglenook/gh-markdown.json` or `C:\Users\you\.config\inglenook\gh-markdown.json`. gh does not expand `~` in it.

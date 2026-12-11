@@ -41,10 +41,6 @@ hexyl reads its colors from environment variables. The theme is a file that sets
 
 4. Open a new PowerShell window.
 
-### With Nowhere
-
-Nowhere's `theme` command installs this port for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. `theme default` removes it again.
-
 ### Setting the variables another way
 
 Copy the `HEXYL_COLOR_*` lines from [`dist/day/hexyl.sh`](dist/day/hexyl.sh) for Inglenook Day or [`dist/night/hexyl.sh`](dist/night/hexyl.sh) for Inglenook Night.

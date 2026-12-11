@@ -22,12 +22,12 @@ PowerShell parity: PSReadLine's inline prediction (#24) is the same thing and sh
 ## Research
 
 - No other theme ports zsh-autosuggestions (Catppuccin, Nord, Dracula, Gruvbox, Rose Pine have none, as of 2026-11-26; Catppuccin has only zsh-syntax-highlighting).
-- zsh-autosuggestions at Nowhere's pinned commit `85919cd` (v0.7.1 plus six commits): `src/config.zsh` sets `fg=8` only when unset; `src/highlight.zsh` adds `$ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE` to `region_highlight` each time a suggestion is drawn.
+- zsh-autosuggestions at commit `85919cd` (v0.7.1 plus six commits): `src/config.zsh` sets `fg=8` only when unset; `src/highlight.zsh` adds `$ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE` to `region_highlight` each time a suggestion is drawn.
 - Zsh manual, Character Highlighting: `fg=#RRGGBB` is 24-bit color; `zsh/nearcolor` maps it for 88 and 256 color terminals.
 
 ## Screenshot recipe
 
 - zsh-autosuggestions and Zsh need no login or license (MIT, [license](https://github.com/zsh-users/zsh-autosuggestions/blob/master/LICENSE); Zsh is MIT-style).
-- The plugin comes from the GitHub archive of Nowhere's pinned commit, checked against its SHA-256. Ubuntu packages an older release.
+- The plugin comes from the GitHub archive of commit `85919cd`, pinned in the recipe and checked against its SHA-256. Ubuntu packages an older release.
 - The install step loads the plugin from `/etc/zsh/zshrc`, standing in for the reader's own plugin line. It runs before `~/.zshrc`, so the theme line comes after it, as the README says. Not tested by hand.
 - The scene (`build/photograph/scenes/cli/zsh-autosuggestions/`) starts an interactive zsh that loads `~/.zshrc`, runs two real git commands, puts one older commit command in the history, and types `git c` with a `zle-line-init` hook so the plugin suggests the rest. The GNOME Terminal port hosts it.

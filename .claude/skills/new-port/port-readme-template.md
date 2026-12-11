@@ -45,12 +45,6 @@
 
 4. Open a new PowerShell window.
 
-### With Nowhere
-
-<If Nowhere's `theme` command reads this port (its `shared/themes.json`):> Nowhere's `theme` command installs this port for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. `theme default` removes it again.
-
-<Otherwise:> Nowhere's `theme` command does not cover <App>. Add the line to the end of your profile as above, after Nowhere's own lines. Keep it out of Nowhere's theme file (`~/.config/nowhere/theme.zsh` or `theme.ps1`): the `theme` command writes that file, and will not replace one you wrote.
-
 ### Setting the variable another way
 
 <Which variable the file sets, and where to copy its value from, for readers who set variables another way (Windows system variables, a dotfiles manager). "variables" when it sets several.>

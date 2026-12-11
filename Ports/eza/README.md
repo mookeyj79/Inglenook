@@ -36,10 +36,6 @@ To also color `ls`, fd, carapace and Zsh's completion list:
    - PowerShell (`$PROFILE`): `. ~/.config/inglenook/eza.ps1`
 7. Open a new shell.
 
-### With Nowhere
-
-Nowhere's `theme` command installs this port for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. `theme default` removes it again.
-
 ### Setting the variable another way
 
 The value of `LS_COLORS` is the quoted text in `eza.sh`.
