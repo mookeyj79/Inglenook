@@ -4,6 +4,10 @@
 **Variants:** Inglenook Day, Inglenook Night\
 **Tested with:** Not tested yet
 
+| Day | Night |
+|---|---|
+| ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
+
 This port sets Flameshot's capture screen colors: the selection frame and tool buttons, the button of the tool in use, and the pen colors in the color wheel.
 
 ## Before you start
