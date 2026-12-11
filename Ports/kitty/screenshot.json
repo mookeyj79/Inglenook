@@ -1,0 +1,20 @@
+{
+  "kind": "terminal",
+  "platform": "linux",
+  "version": "0.32.2-1ubuntu0.4",
+  "install": [
+    "apt-get install -y --no-install-recommends kitty=$INGLENOOK_VERSION kitty-terminfo kitty-shell-integration libgl1-mesa-dri"
+  ],
+  "apply": [
+    "mkdir -p ~/.config/kitty/themes",
+    "cp \"$INGLENOOK_PORT/dist/day/inglenook-day.conf\" \"$INGLENOOK_PORT/dist/night/inglenook-night.conf\" ~/.config/kitty/themes/",
+    "echo \"include themes/inglenook-$INGLENOOK_VARIANT.conf\" >> ~/.config/kitty/kitty.conf"
+  ],
+  "stage": [
+    "printf 'font_family BlexMono Nerd Font Mono\\nfont_size 12\\ncursor_blink_interval 0\\nremember_window_size no\\ninitial_window_width 110c\\ninitial_window_height 30c\\nupdate_check_interval 0\\nlinux_display_server x11\\n' >> ~/.config/kitty/kitty.conf"
+  ],
+  "launch": [
+    "LIBGL_ALWAYS_SOFTWARE=1 kitty bash \"$INGLENOOK_SCENE/run.sh\""
+  ],
+  "window": { "class": "kitty" }
+}
