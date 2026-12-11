@@ -1,0 +1,19 @@
+{
+  "name": "GIMP",
+  "category": "app",
+  "tier": 2,
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "icon": {
+    "kind": "brand",
+    "set": "Simple Icons 16.37.0",
+    "name": "gimp",
+    "author": "Simple Icons contributors",
+    "source": "https://simpleicons.org/?q=gimp",
+    "license": "CC-BY-SA-4.0",
+    "mark": "https://www.gimp.org/about/linking.html"
+  }
+}

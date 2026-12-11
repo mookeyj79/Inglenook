@@ -1,0 +1,23 @@
+{
+  "kind": "app",
+  "platform": "linux",
+  "version": "3.2.8",
+  "install": [
+    "curl -fsSL --retry 5 --retry-all-errors -o /tmp/gimp.AppImage \"https://download.gimp.org/gimp/v3.2/linux/GIMP-$INGLENOOK_VERSION-x86_64.AppImage\" && echo '8b43dc23e58a1b66ace9dd6d4d5f7e8532f3398e6109f95a1ec0b6ad036aa250  /tmp/gimp.AppImage' | sha256sum -c -",
+    "chmod +x /tmp/gimp.AppImage && cd /opt && /tmp/gimp.AppImage --appimage-extract >/dev/null && mv /opt/squashfs-root /opt/gimp && chmod -R a+rX /opt/gimp && rm /tmp/gimp.AppImage",
+    "sed 's#/usr/bin/org.gimp.GIMP.Stable#/usr/bin/gimp-console-3.2#' /opt/gimp/AppRun > /opt/gimp/AppRun-console && chmod 755 /opt/gimp/AppRun-console && ln -s /opt/gimp/AppRun /usr/local/bin/gimp && ln -s /opt/gimp/AppRun-console /usr/local/bin/gimp-console"
+  ],
+  "apply": [
+    "mkdir -p ~/.config/GIMP/3.2/themes && cp -r \"$INGLENOOK_PORT/dist/day/.\" \"$INGLENOOK_PORT/dist/night/.\" ~/.config/GIMP/3.2/themes/",
+    "printf '(theme \"Inglenook\")\\n(theme-color-scheme %s)\\n' \"$([ \"$INGLENOOK_VARIANT\" = night ] && echo dark || echo light)\" > ~/.config/GIMP/3.2/gimprc"
+  ],
+  "stage": [
+    "bash \"$INGLENOOK_SCENE/gimp/stage.sh\""
+  ],
+  "launch": [
+    "gimp --no-splash \"$HOME/gimp-demo/porch.xcf\""
+  ],
+  "window": {
+    "title": "GIMP$"
+  }
+}
