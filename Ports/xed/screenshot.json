@@ -1,0 +1,24 @@
+{
+  "kind": "editor",
+  "platform": "linux",
+  "version": "3.8.9+zena",
+  "install": [
+    "apt-get install -y --no-install-recommends xed=$INGLENOOK_VERSION xed-common=$INGLENOOK_VERSION fonts-ibm-plex"
+  ],
+  "apply": [
+    "mkdir -p ~/.local/share/xed/styles",
+    "cp \"$INGLENOOK_PORT/dist/day/inglenook-day.xml\" \"$INGLENOOK_PORT/dist/night/inglenook-night.xml\" ~/.local/share/xed/styles/",
+    "gsettings set org.x.editor.preferences.editor scheme \"inglenook-$INGLENOOK_VARIANT\"",
+    "gsettings set org.x.editor.preferences.editor prefer-dark-theme \"$([ \"$INGLENOOK_VARIANT\" = night ] && echo true || echo false)\""
+  ],
+  "stage": [
+    "bash \"$INGLENOOK_SCENE/repo.sh\"",
+    "bash \"$INGLENOOK_SCENE/xed/stage.sh\""
+  ],
+  "launch": [
+    "bash \"$INGLENOOK_SCENE/xed/launch.sh\""
+  ],
+  "window": {
+    "class": "xed"
+  }
+}

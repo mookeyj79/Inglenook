@@ -1,0 +1,16 @@
+{
+  "name": "xed",
+  "category": "editor",
+  "tier": 1,
+  "platforms": [
+    "linux"
+  ],
+  "icon": {
+    "kind": "glyph",
+    "set": "Lucide 1.72.0",
+    "name": "file-pen-line",
+    "author": "Lucide Icons and Contributors",
+    "source": "https://lucide.dev/icons/file-pen-line",
+    "license": "ISC"
+  }
+}
