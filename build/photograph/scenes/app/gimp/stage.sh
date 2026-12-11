@@ -12,11 +12,11 @@ cfg=$HOME/.config/GIMP/3.2
 mkdir -p "$cfg" "$HOME/gimp-demo"
 
 # gimprc may already hold the theme from the recipe's apply step: add to it, keep that.
+# Single-window mode is a sessionrc setting: in gimprc it is a parse error that drops the whole file.
 cat >> "$cfg/gimprc" <<'EOF'
 (show-welcome-dialog no)
 (show-tips no)
 (check-updates no)
-(single-window-mode yes)
 (restore-session no)
 (save-session-info no)
 EOF
@@ -54,7 +54,7 @@ img.delete()
 EOF
 
 SCENE_SRC="$PWD/wallpapers/cabin-porch-view.jpg" SCENE_DST="$HOME/gimp-demo/porch.xcf" \
-  gimp-console -i --batch-interpreter=python-fu-eval \
-  -b "exec(open('$HOME/gimp-demo/make.py').read())" -b "Gimp.get_pdb().run_procedure('gimp-quit', [True])" \
+  timeout 300 gimp-console -i --quit --batch-interpreter=python-fu-eval \
+  -b "exec(open('$HOME/gimp-demo/make.py').read())" \
   >/tmp/gimp-stage.log 2>&1 || { cat /tmp/gimp-stage.log >&2; exit 1; }
 [ -s "$HOME/gimp-demo/porch.xcf" ] || { cat /tmp/gimp-stage.log >&2; echo "stage: porch.xcf was not written" >&2; exit 1; }
