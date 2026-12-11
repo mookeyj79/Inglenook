@@ -4,6 +4,10 @@
 **Variants:** Inglenook Day, Inglenook Night\
 **Tested with:** Not tested yet
 
+| Day | Night |
+|---|---|
+| ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
+
 Each variant is a FreeCAD theme (a preference pack): `dist/day/inglenook-day/` is **Inglenook Day** and `dist/night/inglenook-night/` is **Inglenook Night**. A theme colors FreeCAD's windows, panels and dialogs through FreeCAD's own stylesheet, and sets the colors of the 3D view, the Sketcher, the Report view, the Python console and the macro editor.
 
 ## Before you start
