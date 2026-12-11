@@ -1,5 +1,6 @@
 # FreeCAD's part of the app scene, before it starts: no Start page, no update checks,
-# no animations, the Report view showing every kind of message, and the editor font.
+# no animations, the Report view showing warnings and errors (logs once the scene is
+# built), and the editor font.
 # Run by FreeCADCmd. Changes no color: the theme was applied by the recipe's apply steps.
 import FreeCAD
 
@@ -14,7 +15,10 @@ group("Addons").SetBool("AutoCheck", False)
 group("General").SetString("AutoloadModule", "PartDesignWorkbench")
 group("View").SetBool("UseNavigationAnimations", False)
 group("View").SetBool("ShowFPS", False)
-group("OutputWindow").SetBool("checkLogging", True)
+# No timecode on each line, and log messages off until the scene's own: FreeCAD logs
+# every recompute with its timings, which differ on every take.
+group("OutputWindow").SetBool("checkShowReportTimecode", False)
+group("OutputWindow").SetBool("checkLogging", False)
 group("OutputWindow").SetBool("checkWarning", True)
 group("OutputWindow").SetBool("checkError", True)
 group("OutputWindow").SetBool("checkShowReportViewOnWarning", False)

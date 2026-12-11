@@ -37,6 +37,8 @@ def build():
     mw.addDockWidget(QtCore.Qt.BottomDockWidgetArea, report)
     mw.splitDockWidget(report, console, QtCore.Qt.Horizontal)
 
+    # Log messages on only now, after the recompute's own timing logs (stage.py).
+    App.ParamGet("User parameter:BaseApp/Preferences/OutputWindow").SetBool("checkLogging", True)
     App.Console.PrintMessage("Opened Hearth: one body, three features\n")
     App.Console.PrintLog("Recomputed Hearth in 0.02 s\n")
     App.Console.PrintWarning("Andiron: the cylinder touches the edge of Hearthstone\n")
