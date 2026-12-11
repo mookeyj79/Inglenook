@@ -4,6 +4,10 @@
 **Variants:** Inglenook Day, Inglenook Night\
 **Tested with:** Not tested yet
 
+| Day | Night |
+|---|---|
+| ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
+
 This port is a GIMP theme: the window around your image, the docks and their tabs, the toolbox, tool options, menus, dialogs and the area around the canvas. It does not change your images.
 
 ## Before you start
