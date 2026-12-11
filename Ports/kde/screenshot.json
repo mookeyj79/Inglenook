@@ -1,0 +1,21 @@
+{
+  "kind": "app",
+  "platform": "linux",
+  "version": "4:23.08.5-0ubuntu3",
+  "install": [
+    "apt-get install -y --no-install-recommends kate=$INGLENOOK_VERSION kde-style-breeze breeze-icon-theme"
+  ],
+  "apply": [
+    "mkdir -p ~/.local/share/color-schemes && cp \"$INGLENOOK_PORT\"/dist/$INGLENOOK_VARIANT/*.colors ~/.local/share/color-schemes/",
+    "name=$(sed -n 's/^Name=//p' \"$INGLENOOK_PORT\"/dist/$INGLENOOK_VARIANT/*.colors) && mkdir -p ~/.config && printf '[UiSettings]\\nColorScheme=%s\\n' \"$name\" > ~/.config/katerc"
+  ],
+  "stage": [
+    "bash \"$INGLENOOK_SCENE/kde/stage.sh\""
+  ],
+  "launch": [
+    "bash \"$INGLENOOK_SCENE/kde/run.sh\""
+  ],
+  "window": {
+    "class": "kate"
+  }
+}
