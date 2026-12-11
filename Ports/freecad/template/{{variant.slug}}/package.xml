@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
+  <name>{{variant.name}}</name>
+  <description>{{variant.name}}, a {{variant.mode}} theme for FreeCAD from {{meta.name}} {{meta.version}}</description>
+  <version>{{meta.version}}</version>
+  <maintainer email="noreply@github.com">{{meta.name}}</maintainer>
+  <license>MIT</license>
+  <url type="repository" branch="main">{{meta.repository}}</url>
+  <content>
+    <preferencepack>
+      <name>{{variant.name}}</name>
+      <type>Theme</type>
+      <description>{{variant.name}}: the interface, the 3D view, the sketcher, the editor and the report view</description>
+      <version>{{meta.version}}</version>
+      <tag>theme</tag>
+      <tag>{{variant.mode}}</tag>
+    </preferencepack>
+  </content>
+</package>

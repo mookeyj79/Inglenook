@@ -1,0 +1,139 @@
+# Inglenook Day for FreeCAD, from Inglenook 1.1.0: https://github.com/mookeyj79/Inglenook
+# FreeCAD runs this file right after it applies the theme's .cfg file. FreeCAD keeps
+# these colors as whole numbers (red, green, blue and alpha in one number), so they
+# are set here from their hex values instead of written into the .cfg file.
+import FreeCAD
+
+OPAQUE = "ff"  # the 3D view, the report view and the workbenches
+EDITOR = "00"  # the editor and the Python console keep 00 in the alpha byte, as FreeCAD writes them
+
+
+def put(group, colors, alpha=OPAQUE):
+    params = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/" + group)
+    for name, value in colors.items():
+        params.SetUnsigned(name, int(value + alpha, 16))
+
+
+put("Themes", {
+    "ThemeAccentColor1": "9b5a00",
+    "ThemeAccentColor2": "9b5a00",
+    "ThemeAccentColor3": "9b5a00",
+})
+
+put("View", {
+    "BackgroundColor": "f1f3ee",
+    "BackgroundColor2": "f1f3ee",
+    "BackgroundColor3": "f1f3ee",
+    "BackgroundColor4": "f1f3ee",
+    "SelectionColor": "9b5a00",
+    "HighlightColor": "9b5a00",
+    "DefaultShapeColor": "657178",
+    "DefaultShapeLineColor": "2d373f",
+    "DefaultShapeVertexColor": "2d373f",
+    "BoundingBoxColor": "49545d",
+    "AnnotationTextColor": "2d373f",
+    "CbLabelColor": "2d373f",
+    "AxisLetterColor": "2d373f",
+    "AxisXColor": "a04037",
+    "AxisYColor": "407135",
+    "AxisZColor": "326893",
+    "SketchEdgeColor": "2d373f",
+    "SketchVertexColor": "2d373f",
+    "EditedEdgeColor": "2d373f",
+    "EditedVertexColor": "2d373f",
+    "ConstructionColor": "326893",
+    "ExternalColor": "017272",
+    "InternalAlignedGeoColor": "5e5a9a",
+    "InvalidSketchColor": "a04037",
+    "FullyConstrainedColor": "407135",
+    "FullyConstraintElementColor": "407135",
+    "FullyConstraintConstructionElementColor": "407135",
+    "FullyConstraintInternalAlignmentColor": "407135",
+    "FullyConstraintConstructionPointColor": "407135",
+    "ConstrainedIcoColor": "915023",
+    "ConstrainedDimColor": "915023",
+    "NonDrivingConstrDimColor": "017272",
+    "ExprBasedConstrDimColor": "844b80",
+    "DeactivatedConstrDimColor": "657178",
+    "CursorTextColor": "49545d",
+    "CursorCrosshairColor": "9b5a00",
+    "CreateLineColor": "9b5a00",
+})
+
+put("NaviCube", {
+    "BaseColor": "f9fbf8",
+    "EmphaseColor": "2d373f",
+    "HiliteColor": "9b5a00",
+})
+
+put("TreeView", {
+    "TreeActiveColor": "e3dbc8",
+    "TreeEditColor": "dcdccb",
+})
+
+put("OutputWindow", {
+    "colorText": "2d373f",
+    "colorLogging": "49545d",
+    "colorWarning": "706416",
+    "colorError": "a04037",
+    "colorCriticalText": "a04037",
+})
+
+put("Editor", {
+    "Text": "2d373f",
+    "Bookmark": "326893",
+    "Breakpoint": "a04037",
+    "Keyword": "844b80",
+    "Comment": "657178",
+    "Block comment": "657178",
+    "Number": "915023",
+    "String": "407135",
+    "Character": "407135",
+    "Class name": "5e5a9a",
+    "Define name": "326893",
+    "Operator": "49545d",
+    "Python output": "49545d",
+    "Python error": "a04037",
+    "Current line highlight": "dbded6",
+}, EDITOR)
+
+put("Mod/Sketcher/General", {
+    "GridLineColor": "cfd2cb",
+    "GridDivLineColor": "cfd2cb",
+})
+
+put("Mod/Draft", {
+    "gridColor": "cfd2cb",
+    "constructioncolor": "326893",
+    "snapcolor": "9b5a00",
+})
+
+put("Mod/Measure/Appearance", {
+    "DefaultLineColor": "2d373f",
+    "DefaultTextColor": "2d373f",
+    "DefaultTextBackgroundColor": "f9fbf8",
+})
+
+put("Mod/PartDesign", {
+    "DefaultDatumLineColor": "017272",
+})
+
+put("Mod/TechDraw/Colors", {
+    "Background": "e9ebe5",
+    "PreSelectColor": "9b5a00",
+    "SelectColor": "9b5a00",
+    "NormalColor": "2d373f",
+    "HiddenColor": "49545d",
+    "CutSurfaceColor": "f9fbf8",
+    "FaceColor": "f9fbf8",
+    "Hatch": "49545d",
+    "GeomHatch": "49545d",
+    "LightTextColor": "f9fbf8",
+})
+
+put("Mod/TechDraw/Decorations", {
+    "CenterColor": "49545d",
+    "HighlightColor": "2d373f",
+    "SectionColor": "2d373f",
+    "VertexColor": "2d373f",
+})

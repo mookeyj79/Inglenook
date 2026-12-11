@@ -1,0 +1,25 @@
+{
+  "kind": "app",
+  "platform": "linux",
+  "version": "26.3",
+  "install": [
+    "curl -fsSL --retry 5 --retry-all-errors -o /tmp/freecad.AppImage \"https://github.com/FreeCAD/FreeCAD/releases/download/$INGLENOOK_VERSION/FreeCAD_$INGLENOOK_VERSION-Linux-x86_64.AppImage\"",
+    "echo 'e2028091b1e4168ce75f62f49e9a6694932f7865911a712efed1368ee96c39b2  /tmp/freecad.AppImage' | sha256sum -c -",
+    "chmod 755 /tmp/freecad.AppImage && cd /opt && /tmp/freecad.AppImage --appimage-extract >/dev/null && mv squashfs-root freecad && chmod -R a+rX freecad && rm /tmp/freecad.AppImage",
+    "printf '#!/bin/sh\\nexec /opt/freecad/AppRun \"$@\"\\n' > /usr/local/bin/freecad && printf '#!/bin/sh\\nexec /opt/freecad/AppRun freecadcmd \"$@\"\\n' > /usr/local/bin/freecadcmd && chmod 755 /usr/local/bin/freecad /usr/local/bin/freecadcmd",
+    "apt-get install -y --no-install-recommends libgl1 libegl1 libgl1-mesa-dri libglx-mesa0 libxkbcommon-x11-0 libxcb-cursor0 libfontconfig1 && apt-get clean"
+  ],
+  "apply": [
+    "d=$(freecadcmd -c 'print(App.getUserAppDataDir())' 2>/dev/null | tail -n 1) && mkdir -p \"$d/Mod\" && cp -r \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT/inglenook-$INGLENOOK_VARIANT\" \"$d/Mod/\"",
+    "d=$(freecadcmd -c 'print(App.getUserAppDataDir())' 2>/dev/null | tail -n 1) && FREECAD_PACK=\"$(ls -d \"$d/Mod/inglenook-$INGLENOOK_VARIANT\"/Inglenook*/)\" freecadcmd \"$INGLENOOK_SCENE/freecad/apply.py\""
+  ],
+  "stage": [
+    "freecadcmd \"$INGLENOOK_SCENE/freecad/stage.py\""
+  ],
+  "launch": [
+    "freecad \"$INGLENOOK_SCENE/freecad/scene.py\""
+  ],
+  "window": {
+    "title": "^FreeCAD 26\\.3"
+  }
+}
