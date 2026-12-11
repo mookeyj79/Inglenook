@@ -1,0 +1,21 @@
+{
+  "kind": "app",
+  "platform": "linux",
+  "version": "12.1.0-2build2",
+  "install": [
+    "apt-get install -y --no-install-recommends flameshot=$INGLENOOK_VERSION"
+  ],
+  "apply": [
+    "mkdir -p ~/.config/flameshot",
+    "cp \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT/flameshot.ini\" ~/.config/flameshot/flameshot.ini"
+  ],
+  "stage": [
+    "bash \"$INGLENOOK_SCENE/flameshot/stage.sh\""
+  ],
+  "launch": [
+    "bash \"$INGLENOOK_SCENE/flameshot/run.sh\""
+  ],
+  "window": {
+    "class": "flameshot"
+  }
+}
