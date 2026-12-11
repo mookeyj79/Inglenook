@@ -9,10 +9,12 @@
 
 *inglenook: the warm corner beside a big open fireplace.*
 
-A cozy, soothing color theme for the tools you use every day. Technology meets simple life charm. Two equal variants, ported to every app, so your whole machine feels like one calm room.
+A cozy, soothing color theme for the tools you use every day. Technology meets simple life charm. Two equal variants, ported to the apps you use, so your whole machine feels like one calm room.
 
 - **Inglenook Day**: a cabin room in natural light, with plants on the sill. A soft neutral background that leans faintly green.
 - **Inglenook Night**: a Victorian library by the fire. A warm smoked-walnut background.
+
+Inglenook installs nothing on its own. Each port ships its files for both variants and a step-by-step guide to install them by hand, with only the app and this repo.
 
 **[Open the live preview](https://mookeyj79.github.io/Inglenook/)** to see Day and Night, or **[browse the ports](https://mookeyj79.github.io/Inglenook/ports/)**.
 
@@ -45,8 +47,10 @@ Each port says how far it gets:
 ### Install a port
 
 1. Open the port's folder, `Ports/<app_name>/`, and read its `README.md`, or open the port from the [ports page](https://mookeyj79.github.io/Inglenook/ports/). It is a step-by-step install guide, with screenshots of both variants.
-2. Take the theme file from `dist/day/` or `dist/night/`. Generated files are committed, so there is nothing to build.
-3. Follow the guide, including **Set the font**.
+2. Take the files the guide names from `dist/day/` or `dist/night/`. Generated files are committed, so there is nothing to build.
+3. Follow the guide, including **Set the font**. Some guides hand you a script or a package for that app, such as a VS Code extension. You run it as a step of the guide; nothing runs on its own.
+
+Each guide also says how to switch between Day and Night.
 
 ## Font
 
@@ -96,7 +100,7 @@ To run the tests and checks before every commit, turn on the hook once in a new 
 git config core.hooksPath .githooks
 ```
 
-The [check workflow](.github/workflows/check.yml) runs the same tests and checks on every pull request and push to `main`. The preview site and install guides are published to GitHub Pages on each push to `main`. See [CONTRIBUTING.md](CONTRIBUTING.md#layout-and-build) for the full list of commands.
+The [check workflow](.github/workflows/check.yml) runs the same tests and checks on every pull request and push to `main`. The preview site and install guides are published to GitHub Pages when a push to `main` changes a port or the site. See [CONTRIBUTING.md](CONTRIBUTING.md#layout-and-build) for the full list of commands.
 
 ## Contributing
 
@@ -104,4 +108,4 @@ Ports, fixes, and wallpaper suggestions are welcome. Read [CONTRIBUTING.md](CONT
 
 ## License
 
-[MIT](LICENSE), except for third-party assets, which keep their own licenses: wallpapers are listed per image in [`wallpapers/README.md`](wallpapers/README.md).
+[MIT](LICENSE), except for third-party assets, which keep their own licenses: wallpapers are listed per image in [`wallpapers/README.md`](wallpapers/README.md), and the app and category icons are credited on the [ports page](https://mookeyj79.github.io/Inglenook/ports/).
