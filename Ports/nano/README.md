@@ -27,10 +27,6 @@ Files to use:
 - Inglenook Day: `dist/day/nanorc`
 - Inglenook Night: `dist/night/nanorc`
 
-### With Nowhere
-
-Nowhere's `theme` command installs this port for you, and themes nano only when you ask for the editors. Run `theme inglenook-day --editors` or `theme inglenook-night --editors`, then restart nano. `theme default` removes it again.
-
 ## Set the font
 
 nano uses the terminal's font. Set IBM Plex Mono in your terminal, as its Inglenook guide shows.

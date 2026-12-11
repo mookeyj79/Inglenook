@@ -38,10 +38,6 @@ Files to use:
 - Inglenook Day: `dist/day/ripgreprc`
 - Inglenook Night: `dist/night/ripgreprc`
 
-### With Nowhere
-
-Nowhere's `theme` command installs this port for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. `theme default` removes it again.
-
 ## Set the font
 
 ripgrep prints in your terminal's font, so set the font in the terminal. Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex); if it is not installed yet, follow [Font](../../README.md#font) in the main README.

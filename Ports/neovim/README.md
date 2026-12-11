@@ -38,10 +38,6 @@ Files to use:
 
 If you only want one variant, copy only its file in step 4. Neovim then always shows that variant.
 
-### With Nowhere
-
-Nowhere's `theme` command installs this port for you, and themes Neovim only when you ask for the editors. Run `theme inglenook-day --editors` or `theme inglenook-night --editors`, then restart Neovim. `theme default` removes it again.
-
 ## Set the font
 
 Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). Neovim shows icons in many plugins, so use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads), the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.

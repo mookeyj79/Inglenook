@@ -33,12 +33,6 @@ Files to use:
 - Inglenook Day: `dist/day/styles.json`
 - Inglenook Night: `dist/night/styles.json`
 
-### With Nowhere
-
-Nowhere's `theme` command installs this port for you, as long as carapace's config folder has no `styles.json` of its own yet. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. `theme default` removes it again.
-
-carapace colors file and folder names from the `LS_COLORS` variable, not from `styles.json`, so they keep the colors your `ls` already uses, or none if `LS_COLORS` is not set. Everything else works without it. If you want Inglenook file colors too, you can also install the `LS_COLORS` file from the [eza port](../eza/README.md) (steps 5 to 7 there).
-
 ## Set the font
 
 Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). Where the app shows icons, use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads) instead, the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
@@ -73,7 +67,7 @@ carapace cannot follow the system's light or dark setting by itself.
 ## Known limits
 
 - carapace sets text colors only. The background, and the highlight on the entry you pick in a menu, come from your terminal and your shell.
-- File and folder names follow `LS_COLORS`, so they only match Inglenook with a matching `LS_COLORS`.
+- File and folder names follow `LS_COLORS`, not `styles.json`, so they keep the colors your `ls` already uses, or none if `LS_COLORS` is not set. For Inglenook file colors too, install the `LS_COLORS` file from the [eza port](../eza/README.md) (steps 5 to 7 there).
 - In Zsh, carapace turns its colors off for very long lists, to stay fast.
 
 ## Sources

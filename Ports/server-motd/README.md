@@ -57,10 +57,6 @@ server_motd_config:
   modules: [...]
 ```
 
-### With Nowhere
-
-Support is coming to Nowhere's `theme` command. Once it ships, `theme inglenook-day` or `theme inglenook-night` will apply this port for you. Until then, use one of the ways above.
-
 ## Set the font
 
 Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). If it is not installed yet, follow [Font](../../README.md#font) in the main README.

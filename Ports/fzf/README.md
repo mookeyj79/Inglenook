@@ -41,10 +41,6 @@ The same file also colors the interactive picker of [zoxide](https://github.com/
 
 4. Open a new PowerShell window.
 
-### With Nowhere
-
-Nowhere's `theme` command installs this port for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. `theme default` removes it again.
-
 ### Setting the variable another way
 
 The file sets one environment variable, `FZF_DEFAULT_OPTS`. To set it yourself (Windows system variables, a dotfiles manager), copy the value between the single quotes from the file for your variant.

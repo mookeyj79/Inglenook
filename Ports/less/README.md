@@ -39,10 +39,6 @@
 
 4. Open a new PowerShell window.
 
-### With Nowhere
-
-Nowhere's `theme` command installs this port for you. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. `theme default` removes it again.
-
 ### Setting the variable another way
 
 The file adds these options to the end of `LESS`, and adds `-R` first when `LESS` was empty. Use them as they are if you set `LESS` yourself. Each `-D` option ends with `$`, which tells less where its color ends.
@@ -74,7 +70,7 @@ less cannot follow the system's light or dark setting.
 
 ## Uninstall
 
-1. Delete the source line from `~/.zshrc`, `~/.bashrc` or `$PROFILE`. If Nowhere installed it, run `theme default` instead.
+1. Delete the source line from `~/.zshrc`, `~/.bashrc` or `$PROFILE`.
 2. Delete `~/.config/inglenook/less.sh` and `less.ps1`.
 3. Open a new terminal.
 

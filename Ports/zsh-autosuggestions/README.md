@@ -27,10 +27,6 @@ zsh-autosuggestions reads its color from a shell variable. The theme is a file t
 
 4. Open a new terminal.
 
-### With Nowhere
-
-Nowhere's `theme` command colors the suggestion for you, in the same color as this port. Run `theme inglenook-day` or `theme inglenook-night`, then open a new shell. `theme default` removes it again.
-
 ### Setting the variable another way
 
 Copy the `ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE` line from [`dist/day/zsh-autosuggestions.zsh`](dist/day/zsh-autosuggestions.zsh) for Inglenook Day or [`dist/night/zsh-autosuggestions.zsh`](dist/night/zsh-autosuggestions.zsh) for Inglenook Night.
@@ -65,7 +61,7 @@ zsh-autosuggestions has no light or dark setting of its own, so it cannot follow
 
 ## Troubleshooting
 
-- **The suggestion is still the old gray**: the line runs before something else sets `ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE`, such as an Oh My Zsh or Nowhere setting. Move the line to the end of `~/.zshrc`.
+- **The suggestion is still the old gray**: the line runs before something else sets `ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE`, such as an Oh My Zsh setting. Move the line to the end of `~/.zshrc`.
 - **The suggestion color looks wrong**: your terminal may not show 24-bit color. In a 256-color terminal, add `zmodload zsh/nearcolor` above the line, so Zsh picks the nearest color it can show.
 - **No suggestion at all**: zsh-autosuggestions is not loading. Follow its [install guide](https://github.com/zsh-users/zsh-autosuggestions/blob/master/INSTALL.md).
 
