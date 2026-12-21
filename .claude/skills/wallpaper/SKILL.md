@@ -26,6 +26,7 @@ What to look for:
 
 - **Day**: sunlit cabin interiors, window light on plants, a forest seen through a window.
 - **Night**: firelit or lamplit libraries and reading rooms, fireplaces.
+- **Paintings** (ADR 0017): public domain landscape paintings, a cabin, chalet, cottage or mill in its landscape, and open country. Search for the museum's upload on Commons, such as `"<artist> <title>" Art Institute of Chicago`. Skip a strong yellow cast, a washed-out or hazy look, very dark and very light at once, mostly dark, and abstract work.
 
 Make day and night pairs where possible: the same kind of room, once in daylight and once by the fire.
 
@@ -57,7 +58,7 @@ The script paces its requests to Commons, even across parallel runs. If Commons 
 Open the candidate's Commons page (the Source link `-Check` printed). The script reads the license field, but confirm:
 
 - The license on the page matches, and there is no extra restriction (personality rights, trademarks, a "do not use" note).
-- The author is the real author. For "Public domain", the reason it is public domain applies worldwide, not just in one country.
+- The author is the real author. For "Public domain", the reason it is public domain applies worldwide, not just in one country. For a painting, the painter died more than 70 years ago and the work is public domain in the United States; the museum's own record is the best proof.
 
 If anything is unclear, stop and ask the user. Do not add it.
 
