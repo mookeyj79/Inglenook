@@ -271,3 +271,31 @@ Every image is a found photo or a public domain painting, with a license that al
 | Date | c. 1889 |
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:John_Henry_Twachtman_-_Icebound_-_1917.200_-_Art_Institute_of_Chicago.jpg), from the [Art Institute of Chicago](https://www.artic.edu/artworks/72801) |
 | License | Public domain |
+
+## The Petite Creuse River
+
+[![The Petite Creuse River](thumbs/creuse-river.jpg)](creuse-river.jpg)
+
+| | |
+|---|---|
+| File | [`creuse-river.jpg`](creuse-river.jpg), 3000 × 2111, unmodified original |
+| Variant | Both |
+| Subject | A river in sunlight below steep purple and green hills |
+| Author | [Claude Monet](https://en.wikipedia.org/wiki/Claude_Monet), 1840 to 1926 |
+| Date | 1889 |
+| Source | [Art Institute of Chicago](https://www.artic.edu/artworks/81546) |
+| License | Public domain |
+
+## Distant View of Niagara Falls
+
+[![Distant View of Niagara Falls](thumbs/niagara-distant.jpg)](niagara-distant.jpg)
+
+| | |
+|---|---|
+| File | [`niagara-distant.jpg`](niagara-distant.jpg), 3000 × 2324, unmodified original |
+| Variant | Night |
+| Subject | The falls under a stormy sky, seen from a ledge in autumn woods |
+| Author | [Thomas Cole](https://en.wikipedia.org/wiki/Thomas_Cole), 1801 to 1848 |
+| Date | 1830 |
+| Source | [Art Institute of Chicago](https://www.artic.edu/artworks/90048) |
+| License | Public domain |

@@ -75,6 +75,14 @@ pwsh build/wallpaper.ps1 -Add "File:<one>.jpg|File:<two>.jpg" -Name <one-name>,<
 
 Add every picked image in one run: titles separated by `|`, one name each, and one mark for all or one each, separated by commas. `-Variant` is required; the script shows the suggestion beside it. For each image it saves the original byte for byte to `wallpapers/<short-name>.jpg` (from the cache `-Check` filled), writes the 640 px thumbnail, and prints a credit section with the mark.
 
+A painting that is not on Commons comes from the museum's own download instead (ADR 0017). Give the image URL (or a downloaded copy) and the museum's page for it, which must say public domain:
+
+```
+pwsh build/wallpaper.ps1 -Add "<image url>|<image url>" -Source "<museum page>|<museum page>" -Name <one-name>,<two-name> -Variant both,night
+```
+
+For the Art Institute of Chicago, the image URL is `https://www.artic.edu/iiif/2/<image_id>/full/3000,/0/default.jpg`, the same 3000 px copy the museum's own download button gives; `image_id` is in `https://api.artic.edu/api/v1/artworks/<id>`. Fill in the section's Author, Date and Subject from the museum's page, and name the museum in Source: `[Art Institute of Chicago](<page>)`.
+
 Paste it into `wallpapers/README.md`:
 
 - Add each image as a single. Make a pair only when the user asks for one.

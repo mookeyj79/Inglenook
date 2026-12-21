@@ -62,7 +62,7 @@ build/contrast.ps1          every contrast measurement, and trying values before
 build/roles.ps1             which palette names each port uses
 build/site.ps1              assembles the GitHub Pages site, the port list, and the install guides into _site/
 build/icon.ps1              finds and fetches a port's card icon
-build/wallpaper.ps1         finds, checks, and adds wallpapers from Wikimedia Commons
+build/wallpaper.ps1         finds, checks, and adds wallpapers from Wikimedia Commons or a museum's download
 build/photograph.ps1        takes a port's Day and Night screenshots (the Photographer): Linux in
                             Docker, Windows only on a hosted runner in the screenshots workflow
 build/photograph/           pins.json, the Linux base image and take script, the Windows desktop
