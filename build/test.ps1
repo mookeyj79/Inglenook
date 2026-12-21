@@ -2120,6 +2120,14 @@ Test 'Wallpaper: credit and README section of a Commons file' {
     }
 }
 
+Test 'Wallpaper: a museum download is credited to its museum page' {
+    $c = [pscustomobject]@{ Title = 'https://example.org/iiif/a.jpg'; Width = 3000; Height = 2000; Page = 'https://example.org/artworks/1'
+        SourceName = 'example.org'; License = 'Public domain'; LicenseUrl = ''; Author = ''; AuthorUrl = $null; Date = ''; Description = '' }
+    $credit = Get-WallpaperCredit -Candidate $c
+    Assert-Equal '[example.org](https://example.org/artworks/1)' $credit['Source'] 'source names the museum'
+    Assert-Equal 'Public domain' $credit['License'] 'unlinked license'
+}
+
 Test 'Wallpaper: candidates filtered and ranked by variant' {
     $c = { param($Name, $L, $S, $D) [pscustomobject]@{ Name = $Name; Fit = @{ Lightness = $L; Saturation = $S; Detail = $D; Variant = (Get-WallpaperVariant -Lightness $L) } } }
     $all = @(
@@ -2277,6 +2285,18 @@ Test 'Entry: wallpaper.ps1 -Check passes a wide image and fails a small one' {
     $r = Invoke-Script 'wallpaper.ps1' @('-Check', $small)
     Assert-Equal 1 $r.Exit "exit code, output:`n$($r.Text)"
     Assert-True ($r.Text -like "*Fails:*- 200 px wide, needs at least 1920.*") "no reason in:`n$($r.Text)"
+}
+
+Test 'Entry: wallpaper.ps1 -Add -Source refuses a museum download that is not a JPEG' {
+    # Refused before anything is written, so the repo's wallpapers/ is untouched.
+    $wide = Join-Path $Tmp 'museum.ppm'
+    New-TestImage $wide 1920 1080
+    $r = Invoke-Script 'wallpaper.ps1' @('-Add', $wide, '-Source', 'https://example.org/artworks/1', '-Name', 'test-museum-refusal', '-Variant', 'day')
+    Assert-Equal 1 $r.Exit "exit code, output:`n$($r.Text)"
+    Assert-True ($r.Text -like '*not a JPEG*') "no reason in:`n$($r.Text)"
+    Assert-True (-not (Test-Path (Join-Path (Split-Path -Parent $PSScriptRoot) 'wallpapers' 'test-museum-refusal.jpg'))) 'nothing written'
+    $r = Invoke-Script 'wallpaper.ps1' @('-Add', $wide, '-Source', 'not-a-url', '-Name', 'test-museum-refusal', '-Variant', 'day')
+    Assert-True ($r.Exit -ne 0 -and $r.Text -like '*-Source*') "a bad -Source is not refused:`n$($r.Text)"
 }
 
 Test 'Entry: contrast.ps1 lists every measurement of the palette and passes' {

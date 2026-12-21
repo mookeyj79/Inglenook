@@ -217,10 +217,11 @@ pwsh build/wallpaper.ps1 -Search "cabin window plants"                    # grad
 pwsh build/wallpaper.ps1 -Search "library fireplace" -Variant night       # only images that suit Night
 pwsh build/wallpaper.ps1 -Check "File:One.jpg|File:Two.jpg"              # grade originals, print their credits
 pwsh build/wallpaper.ps1 -Add "File:Example.jpg" -Name example -Variant night  # save it, its thumbnail, and its credit
+pwsh build/wallpaper.ps1 -Add "<image url>" -Source "<museum page>" -Name example -Variant day  # a painting from a museum's own download
 pwsh build/wallpaper.ps1 -Web example                                     # a smaller copy for the preview site
 ```
 
-Wallpapers are chosen by taste: calm and cozy, with warm color that sits well with the palette. Day: sunlit cabin interiors, window light on plants, a forest through a window. Night: firelit or lamplit libraries and reading rooms, fireplaces. Paintings: public domain landscape paintings of a cabin, chalet, cottage or mill in its landscape, and open country, with even color; museums upload many to Commons ([ADR 0017](docs/adr/0017-wallpapers-include-paintings.md)). Two rules are hard:
+Wallpapers are chosen by taste: calm and cozy, with warm color that sits well with the palette. Day: sunlit cabin interiors, window light on plants, a forest through a window. Night: firelit or lamplit libraries and reading rooms, fireplaces. Paintings: public domain landscape paintings of a cabin, chalet, cottage or mill in its landscape, and open country, with even color; museums upload many to Commons, and the rest come from the museum's own download ([ADR 0017](docs/adr/0017-wallpapers-include-paintings.md)). Two rules are hard:
 
 - **License**: allows redistribution: CC0, public domain, CC BY, or CC BY-SA. No NonCommercial or NoDerivatives.
 - **Format**: a landscape JPEG at least 1920 px wide.

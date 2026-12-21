@@ -70,8 +70,9 @@ function Get-WallpaperRetryDelay {
 }
 
 function Get-WallpaperCredit {
-    # A Commons candidate's credit as wallpapers/README.md shows it: Author,
-    # Date, Source, and License, in Markdown, linked where Commons gives a link.
+    # A candidate's credit as wallpapers/README.md shows it: Author, Date,
+    # Source, and License, in Markdown, linked where the source gives a link.
+    # A museum download names its museum in SourceName; the rest are Commons.
     param([Parameter(Mandatory)]$Candidate)
     $c = $Candidate
     $author = if ($c.AuthorUrl) { "[$($c.Author)]($($c.AuthorUrl))" } elseif ($c.Author) { $c.Author } else { 'Unknown' }
@@ -79,7 +80,7 @@ function Get-WallpaperCredit {
     return [ordered]@{
         Author  = $author
         Date    = $(if ($c.Date) { $c.Date } else { 'Unknown' })
-        Source  = "[Wikimedia Commons]($($c.Page))"
+        Source  = "[$(if ($c.PSObject.Properties['SourceName']) { $c.SourceName } else { 'Wikimedia Commons' })]($($c.Page))"
         License = $license
     }
 }

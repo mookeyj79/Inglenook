@@ -32,6 +32,13 @@
     across parallel runs. If Commons still says it is busy (429 or 503), the
     script prints how long to wait and exits 3: wait that long, then run the
     same command again. Retrying sooner extends the block.
+    -Add -Source takes a museum's own download instead of a Commons title,
+    for a public domain painting that is not on Commons (ADR 0017): the
+    image's URL or a local copy, and the museum's record of it, which must
+    say it is public domain. The license gate is that record, read by you;
+    the format gate still runs. The credit names the museum as the source,
+    and Author, Date, and Subject are left for you to fill in from it.
+
     -Web writes wallpapers/web/<name>.jpg, a 2400 px copy of a wallpaper for
     the preview site, so its page stays light.
 
@@ -59,7 +66,13 @@
     Local image paths, or Commons titles such as "File:Example.jpg".
 
 .PARAMETER Add
-    Commons titles such as "File:Example.jpg". Needs -Name.
+    Commons titles such as "File:Example.jpg". Needs -Name. With -Source,
+    museum image URLs or local files instead.
+
+.PARAMETER Source
+    For -Add: the museum's page for each painting, one per file, separated
+    by |, such as "https://www.artic.edu/artworks/81546". Turns -Add's items
+    into museum downloads.
 
 .PARAMETER Name
     For -Add: one short name per file, such as "cabin-window-plants".
@@ -85,6 +98,9 @@
 
 .EXAMPLE
     pwsh build/wallpaper.ps1 -Add "File:One.jpg|File:Two.jpg" -Name reading-room,library-fire -Variant day,night
+
+.EXAMPLE
+    pwsh build/wallpaper.ps1 -Add "https://www.artic.edu/iiif/2/<image_id>/full/3000,/0/default.jpg" -Source "https://www.artic.edu/artworks/81546" -Name creuse-river -Variant both
 
 .EXAMPLE
     pwsh build/wallpaper.ps1 -Web cabin-seating
@@ -113,6 +129,9 @@ param(
 
     [Parameter(Mandatory, ParameterSetName = 'Add')]
     [string[]]$Name,
+
+    [Parameter(ParameterSetName = 'Add')]
+    [string[]]$Source,
 
     [Parameter(Mandatory, ParameterSetName = 'Web')]
     [string]$Web
@@ -396,6 +415,35 @@ function Save-Original($Candidate) {
     return Save-Url $Candidate.Url (Get-CachePath ('full-' + (Get-SafeFileName $Candidate.Title)))
 }
 
+function Get-MuseumCandidates([string[]]$Items, [string[]]$Pages) {
+    # Each museum download's candidate, or the reason there is none, as a
+    # hashtable by item. An item is an image URL (downloaded once, cached)
+    # or a local file. The museum record is the license: you read it.
+    $out = @{}
+    for ($i = 0; $i -lt $Items.Count; $i++) {
+        $item = $Items[$i]; $page = $Pages[$i]
+        if ($page -notmatch '^https://[^/\s]+/\S*$') { throw "-Source '$page' is not an https URL of the museum's page." }
+        if (Test-Path -LiteralPath $item -PathType Leaf) { $path = (Resolve-Path -LiteralPath $item).Path }
+        elseif ($item -match '^https://') {
+            $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($item))).Substring(0, 16)
+            $path = Save-Url $item (Get-CachePath "museum-$hash")
+        }
+        else { $out[$item] = "'$item' is neither a file nor an https URL."; continue }
+        $head = [byte[]]::new(3)
+        $fs = [System.IO.File]::OpenRead($path)
+        try { $null = $fs.Read($head, 0, 3) } finally { $fs.Dispose() }
+        $img = Read-Image $path
+        $out[$item] = [pscustomobject]@{
+            Title = $item; Path = $path; Width = $img.Width; Height = $img.Height
+            Mime = $(if ($head[0] -eq 0xFF -and $head[1] -eq 0xD8 -and $head[2] -eq 0xFF) { 'image/jpeg' } else { 'not image/jpeg' })
+            Url = $item; ThumbUrl = $null; Page = $page; SourceName = ([uri]$page).Host -replace '^www\.', ''
+            License = 'Public domain'; LicenseUrl = ''; Author = ''; AuthorUrl = $null; Date = ''; Description = ''
+        }
+        $img.Dispose()
+    }
+    return $out
+}
+
 function Write-Credit($Candidate) {
     Write-Host 'Credit'
     $credit = Get-WallpaperCredit -Candidate $Candidate
@@ -535,7 +583,9 @@ foreach ($n in $names) {
 }
 if (@($names | Sort-Object -Unique).Count -ne $names.Count) { throw '-Name has the same name twice.' }
 
-$found = Get-Candidates $adds
+$sources = @(Split-List $Source '\|')
+if ($sources -and $sources.Count -ne $adds.Count) { throw "-Add has $($adds.Count) file(s) and -Source $($sources.Count) page(s). Give one museum page per file." }
+$found = if ($sources) { Get-MuseumCandidates $adds $sources } else { Get-Candidates $adds }
 $failed = 0
 $sections = [System.Collections.Generic.List[string]]::new()
 for ($i = 0; $i -lt $adds.Count; $i++) {
@@ -549,7 +599,7 @@ for ($i = 0; $i -lt $adds.Count; $i++) {
 
     $target = Join-Path $WallpaperDir "$short.jpg"
     $thumb  = Join-Path $WallpaperDir 'thumbs' "$short.jpg"
-    $cached = Save-Original $c
+    $cached = if ($c.PSObject.Properties['Path']) { $c.Path } else { Save-Original $c }
     $img = Read-Image $cached
     $fit = Measure-Image $img
     Write-Report $fit @()
@@ -581,7 +631,8 @@ if ($sections.Count) {
     Write-Host ''
     Write-Host 'Add each section to wallpapers/README.md, after the last section. For a pair, make'
     Write-Host 'it a ### subsection of the pair section instead. Rewrite the Subject in one plain'
-    Write-Host 'line, and check the author and license against the Commons page:'
+    if ($sources) { Write-Host "line, and fill in the title, author, and date from the museum's page:" }
+    else { Write-Host 'line, and check the author and license against the Commons page:' }
     foreach ($s in $sections) { Write-Host ''; Write-Host $s }
 }
 if ($failed) { exit 1 }
