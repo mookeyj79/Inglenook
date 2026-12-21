@@ -4,7 +4,7 @@ Optional desktop wallpapers that go well with Inglenook, each marked with the va
 
 Port screenshots and the preview site show Cabin Seating in Day and Mission Fireplace in Night. The `web/` folder holds the smaller copies the site loads.
 
-Every image is a found photo with a license that allows redistribution. Its author, source, and license are listed in its section below. Pairs (the same kind of scene for Day and Night) come first, then single images.
+Every image is a found photo or a public domain painting, with a license that allows redistribution. Its author, source, and license are listed in its section below. Pairs (the same kind of scene for Day and Night) come first, then single photos, then paintings.
 
 ## Cabin Seating
 
@@ -159,3 +159,115 @@ Every image is a found photo with a license that allows redistribution. Its auth
 | Date | 2013-08-15 |
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Candlelight_(11622436113).jpg) |
 | License | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+
+## An Alpine Scene
+
+[![An Alpine Scene](thumbs/alpine-scene.jpg)](alpine-scene.jpg)
+
+| | |
+|---|---|
+| File | [`alpine-scene.jpg`](alpine-scene.jpg), 2725 × 2250, unmodified original |
+| Variant | Night |
+| Subject | A timber chalet under snowy peaks, with autumn trees beside it |
+| Author | [Gustave Courbet](https://en.wikipedia.org/wiki/Gustave_Courbet), 1819 to 1877 |
+| Date | 1874 |
+| Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_An_Alpine_Scene_-_1901.456_-_Art_Institute_of_Chicago.jpg), from the [Art Institute of Chicago](https://www.artic.edu/artworks/39554) |
+| License | Public domain |
+
+## The Old Mill
+
+[![The Old Mill](thumbs/old-mill.jpg)](old-mill.jpg)
+
+| | |
+|---|---|
+| File | [`old-mill.jpg`](old-mill.jpg), 3000 × 2057, unmodified original |
+| Variant | Night |
+| Subject | A red mill by a stream under tall oaks, in summer |
+| Author | [George Inness](https://en.wikipedia.org/wiki/George_Inness), 1825 to 1894 |
+| Date | 1849 |
+| Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:George_Inness_-_The_Old_Mill_-_1939.388_-_Art_Institute_of_Chicago.jpg), from the [Art Institute of Chicago](https://www.artic.edu/artworks/30701) |
+| License | Public domain |
+
+## The Cottage by the Roadside, Stormy Sky
+
+[![The Cottage by the Roadside, Stormy Sky](thumbs/roadside-cottage.jpg)](roadside-cottage.jpg)
+
+| | |
+|---|---|
+| File | [`roadside-cottage.jpg`](roadside-cottage.jpg), 2923 × 2250, unmodified original |
+| Variant | Night |
+| Subject | A cottage under a great oak at dusk, with storm clouds coming in |
+| Author | [Jules Dupré](https://en.wikipedia.org/wiki/Jules_Dupr%C3%A9), 1811 to 1889 |
+| Date | c. 1860 |
+| Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jules_Dupr%C3%A9_-_The_Cottage_by_the_Roadside,_Stormy_Sky_-_1894.1058_-_Art_Institute_of_Chicago.jpg), from the [Art Institute of Chicago](https://www.artic.edu/artworks/891) |
+| License | Public domain |
+
+## Landscape
+
+[![Landscape](thumbs/hillside-house.jpg)](hillside-house.jpg)
+
+| | |
+|---|---|
+| File | [`hillside-house.jpg`](hillside-house.jpg), 2829 × 2250, unmodified original |
+| Variant | Night |
+| Subject | A small house on a green hillside under grey cloud |
+| Author | [Jean-Charles Cazin](https://en.wikipedia.org/wiki/Jean-Charles_Cazin), 1841 to 1901 |
+| Date | c. 1895 |
+| Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jean_Charles_Cazin_-_Landscape_-_1894.1037_-_Art_Institute_of_Chicago.jpg), from the [Art Institute of Chicago](https://www.artic.edu/artworks/874) |
+| License | Public domain |
+
+## After a Summer Shower
+
+[![After a Summer Shower](thumbs/summer-shower.jpg)](summer-shower.jpg)
+
+| | |
+|---|---|
+| File | [`summer-shower.jpg`](summer-shower.jpg), 2965 × 2250, unmodified original |
+| Variant | Both |
+| Subject | A green meadow with a faint rainbow after rain |
+| Author | [George Inness](https://en.wikipedia.org/wiki/George_Inness), 1825 to 1894 |
+| Date | 1894 |
+| Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:George_Inness_-_After_a_Summer_Shower_-_1911.29_-_Art_Institute_of_Chicago.jpg), from the [Art Institute of Chicago](https://www.artic.edu/artworks/64715) |
+| License | Public domain |
+
+## Catskill Mountains
+
+[![Catskill Mountains](thumbs/catskill-mountains.jpg)](catskill-mountains.jpg)
+
+| | |
+|---|---|
+| File | [`catskill-mountains.jpg`](catskill-mountains.jpg), 3000 × 1993, unmodified original |
+| Variant | Both |
+| Subject | Light breaking over a valley, with a farm and trees in front |
+| Author | [George Inness](https://en.wikipedia.org/wiki/George_Inness), 1825 to 1894 |
+| Date | 1870 |
+| Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:George_Inness_-_Catskill_Mountains_-_1912.1623_-_Art_Institute_of_Chicago.jpg), from the [Art Institute of Chicago](https://www.artic.edu/artworks/68388) |
+| License | Public domain |
+
+## View of Cotopaxi
+
+[![View of Cotopaxi](thumbs/cotopaxi.jpg)](cotopaxi.jpg)
+
+| | |
+|---|---|
+| File | [`cotopaxi.jpg`](cotopaxi.jpg), 3000 × 2008, unmodified original |
+| Variant | Night |
+| Subject | A volcano over a jungle valley and waterfall in Ecuador |
+| Author | [Frederic Edwin Church](https://en.wikipedia.org/wiki/Frederic_Edwin_Church), 1826 to 1900 |
+| Date | 1857 |
+| Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frederic_Edwin_Church_-_View_of_Cotopaxi_-_1919.753_-_Art_Institute_of_Chicago.jpg), from the [Art Institute of Chicago](https://www.artic.edu/artworks/76571) |
+| License | Public domain |
+
+## Icebound
+
+[![Icebound](thumbs/icebound.jpg)](icebound.jpg)
+
+| | |
+|---|---|
+| File | [`icebound.jpg`](icebound.jpg), 3000 × 2510, unmodified original |
+| Variant | Day |
+| Subject | A frozen stream in snow, with a few autumn leaves |
+| Author | [John Henry Twachtman](https://en.wikipedia.org/wiki/John_Henry_Twachtman), 1853 to 1902 |
+| Date | c. 1889 |
+| Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:John_Henry_Twachtman_-_Icebound_-_1917.200_-_Art_Institute_of_Chicago.jpg), from the [Art Institute of Chicago](https://www.artic.edu/artworks/72801) |
+| License | Public domain |

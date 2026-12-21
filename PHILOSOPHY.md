@@ -182,6 +182,7 @@ Wallpapers are optional. The theme must look complete without them. When the rep
 
 - **Day**: sunlit cabin interiors, window light on plants, a forest seen through a window.
 - **Night**: firelit or lamplit libraries and reading rooms, fireplaces.
+- **Paintings**: public domain landscape paintings of a cabin, chalet, cottage or mill in its landscape, and the open country around it. Painterly, with even color. Marked by their light like a photo. See [ADR 0017](docs/adr/0017-wallpapers-include-paintings.md).
 
 Every port screenshot and the preview site sit on one pair, shown as it is, with no tint: Cabin Seating in Day and Mission Fireplace in Night. Everything on top of it stays solid, so contrast is still measured on solid surfaces.
 
@@ -237,7 +238,7 @@ Every palette change rebuilds every port. CI fails if any committed output does 
 - **Accent.** Firelight, and only firelight. See [ADR 0004](docs/adr/0004-one-accent-firelight.md).
 - **Bright terminal colors.** Same hue, slightly stronger. See [ADR 0005](docs/adr/0005-bright-ansi-same-hue-slightly-stronger.md).
 - **Font.** IBM Plex Mono. See [ADR 0006](docs/adr/0006-ibm-plex-mono.md).
-- **Wallpapers.** Found images, chosen by taste. See [ADR 0007](docs/adr/0007-wallpapers-are-found-images-chosen-by-taste.md).
+- **Wallpapers.** Found images, chosen by taste. See [ADR 0007](docs/adr/0007-wallpapers-are-found-images-chosen-by-taste.md). Paintings count, and palette-made art does not. See [ADR 0017](docs/adr/0017-wallpapers-include-paintings.md).
 - **Port icons.** Single-color, colored by the page. See [ADR 0008](docs/adr/0008-port-icons-are-single-color.md).
 - **Search matches.** A steel wash for every match, firelight for the one at the cursor. See [ADR 0009](docs/adr/0009-matches-are-steel-the-current-match-is-firelight.md).
 - **Pending screenshots.** A port with hand-taken shots may ship before they are taken, marked on its card. See [ADR 0011](docs/adr/0011-hand-shot-ports-may-ship-before-their-shots.md).
