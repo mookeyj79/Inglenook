@@ -20,7 +20,7 @@ Thanks for helping. Inglenook only works if every port looks like it belongs in 
 6. **Solid surfaces only.** The theme never sets transparency.
 7. **Do not guess an app's theme format.** Follow the app's official docs and link them in the port README.
 8. **Every port gets its own folder and its own README**, written as a step-by-step install guide.
-9. **Real screenshots of both variants**, and the owner's approval, before a port ships.
+9. **Real screenshots of both variants**, and the owner's approval, before a port ships. A port whose screenshots can only be taken by hand may ship before they are taken, if the owner agrees ([ADR 0011](docs/adr/0011-hand-shot-ports-may-ship-before-their-shots.md)).
 
 Studying how Catppuccin, Nord, Dracula, and other themes ported to the same app is expected. Borrow their method, never their colors or names, and credit them if you reuse more than the basic structure.
 
@@ -210,7 +210,7 @@ A pin is the exact version of an app, font, base image, or runner that screensho
 
 ## Add a wallpaper
 
-Wallpapers come from [Wikimedia Commons](https://commons.wikimedia.org/), where every file has a recorded license and author. `build/wallpaper.ps1` finds, checks, and adds them:
+Wallpapers come from [Wikimedia Commons](https://commons.wikimedia.org/), where every file has a recorded license and author, or, for a public domain painting that is not there, from a museum's own download. `build/wallpaper.ps1` finds, checks, and adds them:
 
 ```sh
 pwsh build/wallpaper.ps1 -Search "cabin window plants"                    # grade Commons candidates from previews
