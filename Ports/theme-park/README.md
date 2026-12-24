@@ -95,7 +95,7 @@ theme.park cannot follow the OS light or dark setting.
 
 1. Stylus: delete the style.
 2. Docker mod: remove the `DOCKER_MODS` and `TP_` variables and recreate the container.
-3. Nginx or SWAG: remove the three `sub_filter` lines and reload Nginx.
+3. Nginx or SWAG: remove the three lines you added and reload Nginx.
 4. Delete the two files from `www/css/theme-options/` and restart the theme.park container.
 
 ## Troubleshooting

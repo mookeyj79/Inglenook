@@ -46,7 +46,7 @@ Each port says how far it gets:
 
 ### Install a port
 
-1. Open the port's folder, `Ports/<app_name>/`, and read its `README.md`, or open the port from the [ports page](https://mookeyj79.github.io/Inglenook/ports/). It is a step-by-step install guide, with screenshots of both variants.
+1. Open the port's folder, `Ports/<app_name>/`, and read its `README.md`, or open the port from the [ports page](https://mookeyj79.github.io/Inglenook/ports/). It is a step-by-step install guide, and most have screenshots of both variants.
 2. Take the files the guide names from `dist/day/` or `dist/night/`. Generated files are committed, so there is nothing to build.
 3. Follow the guide, including **Set the font**. Some guides hand you a script or a package for that app, such as a VS Code extension. You run it as a step of the guide; nothing runs on its own.
 
@@ -84,7 +84,7 @@ or run `/new-port typora`. Doing it by hand works too: see [CONTRIBUTING.md](CON
 
 ## Development
 
-You only need this to change the palette or a port. Requires [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/installing-powershell), and Docker to take Linux screenshots.
+You only need this to change the palette or a port. Requires [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/installing-powershell), and Docker to take Linux screenshots. Building every port and running the checks also needs [resvg](https://github.com/linebender/resvg), at the version pinned in [`build/photograph/pins.json`](build/photograph/pins.json).
 
 ```sh
 pwsh build/build.ps1                     # rebuild every port from the palette and templates
