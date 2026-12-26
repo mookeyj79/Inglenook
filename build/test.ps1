@@ -596,6 +596,56 @@ Test 'Build: a .png.svg template draws an ornament from assets/ornaments with {{
     Assert-Throws { Update-Port -Palette $p -PortDir $port } '*svgorn/template/mark.png.svg*nope.svg*assets/ornaments*'
 }
 
+Test 'Build: a .tar.gz folder becomes an archive with its links, the same whoever packs it' {
+    $port = New-TestPort 'tarport' @{ 'pack.tar.gz/{{variant.name}}/a.css' = 'bg: {{base}};'; 'pack.tar.gz/{{variant.name}}/more.links' = "b.css -> a.css`n" }
+    $p = Get-TestPalette (New-PaletteData)
+    $r = Update-Port -Palette $p -PortDir $port
+    Assert-Equal 2 $r.Written 'one archive per variant'
+    $path = Join-Path $port 'dist' 'night' 'pack.tar.gz'
+    $file = [System.IO.File]::OpenRead($path)
+    try {
+        $tar = [System.Formats.Tar.TarReader]::new([System.IO.Compression.GZipStream]::new($file, [System.IO.Compression.CompressionMode]::Decompress))
+        $seen = @(while ($e = $tar.GetNextEntry($true)) { "$($e.Name) $($e.EntryType) $($e.LinkName)".Trim() })
+    }
+    finally { $file.Dispose() }
+    $name = $p.Variants['night'].Name
+    Assert-Equal "$name/a.css RegularFile|$name/b.css SymbolicLink a.css" ($seen -join '|') 'the file, the link, and not the .links file'
+    # The same content squeezed another way is no change, and keeps the committed bytes.
+    $in = [System.IO.Compression.GZipStream]::new([System.IO.MemoryStream]::new([System.IO.File]::ReadAllBytes($path)), [System.IO.Compression.CompressionMode]::Decompress)
+    $out = [System.IO.MemoryStream]::new()
+    $gz = [System.IO.Compression.GZipStream]::new($out, [System.IO.Compression.CompressionLevel]::NoCompression, $true)
+    $in.CopyTo($gz); $gz.Dispose()
+    [System.IO.File]::WriteAllBytes($path, $out.ToArray())
+    $hash = (Get-FileHash $path).Hash
+    Assert-Equal 'unchanged' (Get-PortStatus -Palette $p -PortDir $port).Status 'compared by content'
+    $null = Update-Port -Palette $p -PortDir $port
+    Assert-Equal $hash (Get-FileHash $path).Hash 'the committed bytes stay'
+    $bad = New-TestPort 'tarbad' @{ 'pack.tar.gz/x.links' = 'b -> nope' }
+    Assert-Throws { Update-Port -Palette $p -PortDir $bad } '*x.links*nope*not there*'
+}
+
+Test 'Build: an .xcursors folder becomes X11 cursor files at every size' {
+    $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="128" height="256" fill="{{accent}}"/></svg>'
+    $json = '{ "sizes": [16, 32], "delay": 40, "cursors": { "arrow": { "hotspot": [128, 0], "frames": "a.svg" }, "wait": { "hotspot": [128, 128], "frames": "w-*.svg" } } }'
+    $port = New-TestPort 'curport' @{ 'cursors.xcursors/a.svg' = $svg; 'cursors.xcursors/w-1.svg' = $svg; 'cursors.xcursors/w-2.svg' = $svg; 'cursors.xcursors/cursors.json' = $json }
+    $p = Get-TestPalette (New-PaletteData)
+    $r = Update-Port -Palette $p -PortDir $port
+    Assert-Equal 4 $r.Written 'two cursors per variant, no drawings'
+    $b = [System.IO.File]::ReadAllBytes((Join-Path $port 'dist' 'night' 'cursors' 'arrow'))
+    Assert-Equal 'Xcur' ([System.Text.Encoding]::ASCII.GetString($b, 0, 4)) 'magic'
+    Assert-Equal 2 ([BitConverter]::ToUInt32($b, 12)) 'one picture per size'
+    $at = [BitConverter]::ToUInt32($b, 16 + 12 + 8)
+    Assert-Equal '32 32 32 16 0 0' (@(foreach ($o in 8, 16, 20, 24, 28, 32) { [BitConverter]::ToUInt32($b, $at + $o) }) -join ' ') 'nominal size, width, height, hotspot x and y, no delay'
+    $hex = Expand-Template -Text '{{accent}}' -Palette $p -Variant $p.Variants['night'] -Source 'test'
+    Assert-Equal "ff$($hex.Substring(1))" ('{0:x8}' -f [BitConverter]::ToUInt32($b, $at + 36)) 'the left half is the color'
+    Assert-Equal 0 ([BitConverter]::ToUInt32($b, $at + 36 + 31 * 4)) 'the right half is clear'
+    $w = [System.IO.File]::ReadAllBytes((Join-Path $port 'dist' 'night' 'cursors' 'wait'))
+    Assert-Equal 4 ([BitConverter]::ToUInt32($w, 12)) 'two frames at two sizes'
+    Assert-Equal 40 ([BitConverter]::ToUInt32($w, [BitConverter]::ToUInt32($w, 24) + 32)) 'the frame delay'
+    $bad = New-TestPort 'curbad' @{ 'c.xcursors/a.svg' = $svg; 'c.xcursors/cursors.json' = '{ "sizes": [16], "delay": 40, "cursors": { "x": { "hotspot": [0, 0], "frames": "nope.svg" } } }' }
+    Assert-Throws { Update-Port -Palette $p -PortDir $bad } "*cursors.json*'x'*nope.svg*"
+}
+
 Test 'Build: an .svg template draws an ornament with {{ornament:<file>}} and stays an SVG' {
     $root = Join-Path $Tmp 'plainsvgornrepo'
     $orn = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 2"><rect width="2" height="2" fill="currentColor"/></svg>'

@@ -1,0 +1,21 @@
+{
+  "kind": "app",
+  "platform": "linux",
+  "install": [
+    "apt-get install -y --no-install-recommends python3-gi gir1.2-gtk-3.0 python3-gi-cairo"
+  ],
+  "apply": [
+    "mkdir -p ~/.icons",
+    "tar -xzf \"$INGLENOOK_PORT\"/dist/$INGLENOOK_VARIANT/*-cursors.tar.gz -C ~/.icons",
+    "printf 'gtk-cursor-theme-name=%s\\n' \"$(ls ~/.icons)\" >> ~/.config/gtk-3.0/settings.ini"
+  ],
+  "stage": [
+    "printf 'gtk-cursor-theme-size=64\\n' >> ~/.config/gtk-3.0/settings.ini"
+  ],
+  "launch": [
+    "python3 \"$INGLENOOK_SCENE/linux-cursors/cursors.py\""
+  ],
+  "window": {
+    "class": "inglenook-cursors"
+  }
+}

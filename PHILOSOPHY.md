@@ -69,7 +69,7 @@ Roles sit on top of the named colors. Each role points at one named color and ke
 
 | Role | Points at | Means |
 |---|---|---|
-| **accent** | firelight | "You are here": focus, cursor, selection, links, primary buttons. Nothing else |
+| **accent** | firelight | "You are here": focus, text cursor, selection, links, primary buttons. Nothing else |
 | **on_accent** | raised (Day), deeper (Night) | Text on an accent fill |
 | **error** | ember | Failure, removal |
 | **warning** | brass | Caution, change |
