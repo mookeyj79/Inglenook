@@ -8,7 +8,7 @@
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
-Cinnamon is the desktop of Linux Mint. Its **desktop theme** draws the panel, the menu, applets and their popups, the calendar, notifications, on-screen displays (volume, workspace switch), Alt-Tab, the run dialog, and tooltips. Each variant is one theme folder: `Inglenook Day` or `Inglenook Night`.
+Cinnamon is the desktop of Linux Mint. Its **desktop theme** draws the panel, the menu, applets and their popups, the calendar, notifications, on-screen displays (volume, workspace switch), Alt-Tab, the run dialog, and tooltips. Its **applications theme** draws the inside of your apps and the borders of every window. Each variant is one theme folder with both: `Inglenook Day` or `Inglenook Night`.
 
 ## Before you start
 
@@ -22,22 +22,26 @@ Cinnamon is the desktop of Linux Mint. Its **desktop theme** draws the panel, th
 3. Create a folder named `.themes` if there is none.
 4. Copy the folder `Inglenook Day` from `Ports/cinnamon/dist/day/` into `.themes`. For Night, copy `Inglenook Night` from `Ports/cinnamon/dist/night/`. You can copy both.
 5. Open **System Settings** > **Themes**.
-6. Under **Themes**, click **Desktop** and pick **Inglenook Day** or **Inglenook Night**.
+6. If you see a short page with an **Advanced settings...** button, click that button.
+7. Click **Applications** and pick **Inglenook Day** or **Inglenook Night**. This also sets the window borders.
+8. Click **Desktop** and pick the same one.
+9. Close and reopen any app that still shows its old colors.
 
 Or from a terminal in the repo folder:
 
 ```sh
 mkdir -p ~/.themes
 cp -r "Ports/cinnamon/dist/night/Inglenook Night" ~/.themes/
+gsettings set org.cinnamon.desktop.interface gtk-theme "Inglenook Night"
 gsettings set org.cinnamon.theme name "Inglenook Night"
 ```
 
 Files to use:
 
-- Inglenook Day: [`dist/day/Inglenook Day/`](<dist/day/Inglenook Day/cinnamon/cinnamon.css>)
-- Inglenook Night: [`dist/night/Inglenook Night/`](<dist/night/Inglenook Night/cinnamon/cinnamon.css>)
+- Inglenook Day: [`dist/day/Inglenook Day/`](<dist/day/Inglenook Day/>)
+- Inglenook Night: [`dist/night/Inglenook Night/`](<dist/night/Inglenook Night/>)
 
-The Inglenook theme folders for GTK apps and window borders use the same names, so both can live in one folder in `.themes`.
+You don't need the separate [Inglenook for GTK and MATE](../gtk/README.md): its theme for apps is already in these folders. Its guide does have one optional extra, for [apps built with libadwaita](../gtk/README.md#gtk-4-apps-built-with-libadwaita-optional).
 
 ## Set the font
 
@@ -50,28 +54,31 @@ The theme does not change the desktop font. Cinnamon uses your **Default font** 
 
 ## Check that it worked
 
-The panel turns a soft green-gray in Day, or a dark walnut brown in Night. Open the menu: the item under the pointer has a warm amber tint.
+The panel turns a soft green-gray in Day, or a dark walnut brown in Night. Open the menu: the item under the pointer has a warm amber tint. Open the file manager: its window and title bar match the panel, and the selected file has the same amber tint.
 
 ## Switch between Day and Night
 
 1. Open **System Settings** > **Themes**.
-2. Click **Desktop** and pick the other variant.
+2. Click **Applications** and pick the other variant.
+3. Click **Desktop** and pick the same one.
 
-The change shows at once. Each variant is its own theme, so switching means picking the other one.
+The change shows at once in the desktop and in most open apps. Reopen an app that keeps its old colors. Each variant is its own theme, so switching means picking the other one.
 
 ## Uninstall
 
-1. Open **System Settings** > **Themes**, click **Desktop**, and pick **Mint-Y** (or your previous theme).
-2. Delete `Inglenook Day` and `Inglenook Night` from `~/.themes`, unless you also use the Inglenook GTK theme from the same folders. Then delete only the `cinnamon` folder inside each.
+1. Open **System Settings** > **Themes**, and pick **Mint-Y** (or your previous theme) under both **Applications** and **Desktop**.
+2. Delete `Inglenook Day` and `Inglenook Night` from `~/.themes`.
 
 ## Troubleshooting
 
 - **The theme is not in the list**: the folder must sit directly in `~/.themes`, as `~/.themes/Inglenook Night/cinnamon/cinnamon.css`. Check that you copied the folder, not its contents.
+- **Apps and window borders did not change**: check that **Applications** is set too, not only **Desktop**. If **Applications** does not list Inglenook, your folder is from an older copy of this repo: copy it again.
 - **Some parts still look like Mint-Y after switching**: press **Ctrl+Alt+Escape** to restart Cinnamon, or log out and back in.
 
 ## Known limits
 
-- **Apps and window borders keep their own theme.** Windows, their title bars, and dialogs from apps are drawn by the GTK and window border themes (**Applications** and **Window borders** in **Themes**), not by the desktop theme.
+- **Some apps keep their own colors.** GTK 2 apps, apps built with libadwaita, and apps that draw their own interface, such as many browsers and chat apps, do not follow the **Applications** theme.
+- **Icons and the mouse pointer** come from their own themes, not from this one. A panel icon that an app supplies as a fixed-color picture keeps that color in both variants.
 - **The panel is solid.** Mint-Y's slightly see-through panel and the drop shadows under menus are left out; menus get a thin border instead.
 - **The hot corner shows no ripple** when the pointer reaches it, and the trash area in the workspace overview has no icon.
 
