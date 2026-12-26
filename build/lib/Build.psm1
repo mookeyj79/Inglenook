@@ -157,6 +157,19 @@ function Expand-OrnamentReference([string]$Text, [string]$Dir, [string]$Source) 
     })
 }
 
+# The template file a .from names, by its path under Ports/, such as
+# 'gtk/template/{{variant.name}}/gtk-3.0/gtk.css': the placeholders in it are
+# part of the file's name, so it is written as it is in the repo.
+function Get-BorrowedTemplate([string]$PortsDir, [string]$Text, [string]$Source) {
+    $path = $Text.Trim()
+    $isTemplate = $path -match '^[a-z0-9-]+/template/' -and $path -notmatch '(^|/)\.\.(/|$)' -and $path -notlike '*.from'
+    $full = Join-Path $PortsDir $path
+    if (-not $isTemplate -or -not (Test-Path -LiteralPath $full -PathType Leaf)) {
+        throw "${Source}: a .from names a template file of another port, such as 'gtk/template/colors.css', and '$path' is not one."
+    }
+    return $full
+}
+
 # What the build makes of a template file, by the end of its built name. Each
 # handler takes the file's context ($c: Target, Tpl, Source, OrnamentDir, and the
 # Palette, Variant and port Values that Expand-Kind fills placeholders from) and returns the files to write, as
@@ -225,8 +238,18 @@ function Write-PortFiles {
             $targetDir = Split-Path -Parent $target
             if (-not (Test-Path $targetDir)) { New-Item -ItemType Directory -Path $targetDir -Force | Out-Null }
             $tpl = Read-TemplateFile -Path $file.FullName
+            $portValues = $values
+            # <name>.from is another port's template file, built here as <name>.
+            if ($target -like '*.from') {
+                $from = Get-BorrowedTemplate -PortsDir (Split-Path -Parent $PortDir) -Text $tpl.Text -Source $source
+                $lender = [System.IO.Path]::GetRelativePath((Split-Path -Parent $PortDir), $from) -replace '\\', '/'
+                $portValues = Read-PortValues (Join-Path (Split-Path -Parent $PortDir) ($lender -split '/')[0])
+                $tpl = Read-TemplateFile -Path $from
+                $target = Remove-Suffix $target '.from'
+                $source = "Ports/$lender"
+            }
             if ($tpl.Binary) { [System.IO.File]::WriteAllBytes($target, $tpl.Bytes); $count++; continue }
-            $c = @{ Target = $target; Tpl = $tpl; Source = $source; OrnamentDir = $ornamentDir; Palette = $Palette; Variant = $variant; Values = $values }
+            $c = @{ Target = $target; Tpl = $tpl; Source = $source; OrnamentDir = $ornamentDir; Palette = $Palette; Variant = $variant; Values = $portValues }
             $kind = @($TemplateKinds.Keys | Where-Object { $target -like "*$_" }) | Select-Object -First 1
             $outputs = if ($kind) { & $TemplateKinds[$kind] $c } else { [ordered]@{ $target = (Expand-Kind $c $tpl.Text) } }
             foreach ($out in $outputs.Keys) {

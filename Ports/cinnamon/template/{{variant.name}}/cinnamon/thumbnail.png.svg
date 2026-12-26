@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="62" viewBox="0 0 125 31">
+  <!-- The picture Cinnamon shows for this theme under Desktop: a piece of the panel with the
+       menu button, a file manager, a browser and a terminal, the last one the active window. -->
+  <rect width="125" height="31" fill="{{deeper}}"/>
+  <circle cx="15" cy="15.5" r="9.6" fill="none" stroke="{{text}}" stroke-width="1.6"/>
+  <g fill="{{text}}">
+    <rect x="10.6" y="11.1" width="3.8" height="3.8" rx=".8"/><rect x="15.6" y="11.1" width="3.8" height="3.8" rx=".8"/>
+    <rect x="10.6" y="16.1" width="3.8" height="3.8" rx=".8"/><rect x="15.6" y="16.1" width="3.8" height="3.8" rx=".8"/>
+  </g>
+  <rect x="31.5" y="5" width="1" height="21" fill="{{line}}"/>
+  <rect x="96" y="0" width="28" height="31" fill="{{accent|wash}}"/>
+  <!-- Folder -->
+  <path d="M40 8.5a1.5 1.5 0 0 1 1.5-1.5h5.7l2.3 2.5h9a1.5 1.5 0 0 1 1.5 1.5v3H40z" fill="{{dim}}"/>
+  <rect x="40" y="11.5" width="20" height="12.5" rx="1.5" fill="{{ivy}}"/>
+  <!-- Browser: a globe -->
+  <circle cx="80" cy="15.5" r="9" fill="{{oxblood}}"/>
+  <g fill="none" stroke="{{deeper}}" stroke-width="1.1"><ellipse cx="80" cy="15.5" rx="3.9" ry="9"/><path d="M71 15.5h18M72.4 11h15.2M72.4 20h15.2"/></g>
+  <!-- Terminal -->
+  <rect x="100.5" y="7.5" width="19" height="16" rx="2" fill="{{text}}"/>
+  <path d="M104 12l3 2.7-3 2.7M109 18.4h4.5" fill="none" stroke="{{deeper}}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="36" y="29" width="28" height="2" fill="{{faint}}"/><rect x="66" y="29" width="28" height="2" fill="{{faint}}"/>
+  <rect x="96" y="29" width="28" height="2" fill="{{accent}}"/>
+</svg>

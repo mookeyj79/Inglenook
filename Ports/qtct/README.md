@@ -12,7 +12,7 @@
 
 - Linux, with a desktop that is not KDE Plasma (Plasma sets Qt colors itself). This guide is for Cinnamon, MATE, Xfce and other GTK desktops.
 - qt5ct for Qt 5 apps and qt6ct for Qt 6 apps. Install both, so every Qt app is covered. On Linux Mint, Ubuntu and Debian: `sudo apt install qt5ct qt6ct`
-- To match the rest of the desktop, also install the [GTK and MATE](../gtk/README.md) theme, and the [Cinnamon](../cinnamon/README.md) theme on Cinnamon.
+- To match the rest of the desktop, also install the [Cinnamon](../cinnamon/README.md) theme on Cinnamon, or the [GTK and MATE](../gtk/README.md) theme on other desktops.
 
 ## Install
 

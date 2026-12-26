@@ -11,6 +11,9 @@ set -euo pipefail
 source /work/scene.env   # KIND, SCREEN, BACKDROP_KIND, BACKDROP, FRAME_THEME, CLOCK, TIMEOUT, RECIPE
 
 fail() { echo "photograph: $*" >&2; exit 1; }
+# scene.env exports GTK_THEME, which beats the desktop's own theme setting. The stock frame
+# is set there instead (FRAME_THEME), so a recipe can pick its port's theme over it.
+unset GTK_THEME
 # Software rendering. Without XDG_SESSION_TYPE, Muffin exits ("Unsupported session type").
 export DISPLAY=:99 XDG_RUNTIME_DIR=/tmp/xdg-$UID LIBGL_ALWAYS_SOFTWARE=1 XDG_SESSION_TYPE=x11 XDG_CURRENT_DESKTOP=X-Cinnamon
 export BACKDROP_KIND BACKDROP FRAME_THEME CLOCK TIMEOUT RECIPE

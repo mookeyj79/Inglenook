@@ -12,7 +12,7 @@
 
 - A Linux desktop that uses GTK themes: MATE, Cinnamon, Xfce, or GNOME Flashback.
 - GTK 3 apps get the full theme. GTK 4 apps get it too, unless they are built with libadwaita (see [Known limits](#known-limits)).
-- Window borders work in Marco (MATE), Muffin (Cinnamon), and Metacity.
+- Window borders work in Marco (MATE), Metacity, and Cinnamon.
 
 ## Install
 
@@ -20,7 +20,7 @@
 2. Copy both theme folders into it, keeping their names: `Inglenook Day` and `Inglenook Night`.
 3. Pick the theme for your desktop:
    - **MATE**: open **Control Center** > **Appearance** > **Theme** > **Customize...**. On the **Controls** tab pick **Inglenook Day** or **Inglenook Night**. On the **Window Border** tab pick the same name. Click **Close**.
-   - **Cinnamon**: open **System Settings** > **Themes**. Set **Applications** and **Window borders** to **Inglenook Day** or **Inglenook Night**.
+   - **Cinnamon**: use [Inglenook for Cinnamon](../cinnamon/README.md) instead. It includes this theme and adds the panel and menus. To use this one alone, open **System Settings** > **Themes** and set **Applications** to **Inglenook Day** or **Inglenook Night**, which sets the window borders too.
    - **Any other desktop**: open `~/.config/gtk-3.0/settings.ini` (make it if it is missing) and put `gtk-theme-name=Inglenook Day` under a `[Settings]` line. Do the same in `~/.config/gtk-4.0/settings.ini`.
 4. Close and reopen your apps.
 
@@ -28,8 +28,6 @@ Files to use:
 
 - Inglenook Day: `dist/day/Inglenook Day/`
 - Inglenook Night: `dist/night/Inglenook Night/`
-
-The Inglenook theme for the Cinnamon desktop uses the same folder names, so both can share one folder. Each also works on its own.
 
 ### GTK 4 apps built with libadwaita (optional)
 
@@ -69,7 +67,7 @@ The theme does not follow a light or dark setting on its own: each variant is it
 
 - **The theme is not in the list**: check that the folders are directly in `~/.themes`, such as `~/.themes/Inglenook Day/gtk-3.0/gtk.css`, not one folder deeper.
 - **An app still looks the same**: close every window of it and open it again. An app started with a `GTK_THEME` setting in its environment ignores the theme you pick.
-- **The window border did not change**: pick the theme on the **Window Border** tab (MATE) or under **Window borders** (Cinnamon) too.
+- **The window border did not change**: on MATE, pick the theme on the **Window Border** tab too.
 
 ## Known limits
 
@@ -83,7 +81,7 @@ The theme does not follow a light or dark setting on its own: each variant is it
 
 - [GTK 3 CSS overview](https://docs.gtk.org/gtk3/css-overview.html) and [GTK 3 CSS properties](https://docs.gtk.org/gtk3/css-properties.html)
 - [GTK 4 CSS overview](https://docs.gtk.org/gtk4/css-overview.html) and [GTK 4 CSS properties](https://docs.gtk.org/gtk4/css-properties.html)
-- [Metacity theme format](https://gitlab.gnome.org/GNOME/metacity/-/blob/master/doc/theme-format.txt), which Marco and Muffin also read
+- [Metacity theme format](https://gitlab.gnome.org/GNOME/metacity/-/blob/master/doc/theme-format.txt), which Marco also reads
 - [GtkSettings: gtk-theme-name and settings.ini](https://docs.gtk.org/gtk3/class.Settings.html)
 - [Libadwaita colors](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1-latest/css-variables.html)
 - [GTK 4 user stylesheet: `~/.config/gtk-4.0/gtk.css`](https://docs.gtk.org/gtk4/const.STYLE_PROVIDER_PRIORITY_USER.html)

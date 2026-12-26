@@ -35,6 +35,14 @@ The template is Mint-Y's Cinnamon stylesheet with every color replaced. Mint-Y b
 | Workspace graph applet windows | hover (active), deep (inactive), faint and line borders | |
 | Invisible borders, the label shadow, separator ends | `base|clear` | Mint-Y draws these fully transparent to keep their space; nothing is see-through |
 
+## Applications theme
+
+`gtk-3.0/` and `gtk-4.0/` are the GTK port's files, built from its templates by `.from` templates, so there is one source and no copy to keep in step. They are here because Cinnamon users expect one theme to fill both **Applications** and **Desktop**, and it saves an install step. The colors are mapped in the [GTK port's MAPPING.md](../gtk/MAPPING.md). Its `metacity-1/` is left out: Muffin draws window borders from the GTK 3 stylesheet, and Cinnamon's **Themes** settings have no **Window borders** choice.
+
+## Theme pictures
+
+Cinnamon's **Themes** settings show `cinnamon/thumbnail.png` for **Desktop** and `gtk-3.0/thumbnail.png` for **Applications**, and a stock gray picture when a theme has none. Both are drawn from the palette at twice the 125 pixels they are shown at. The desktop one is a piece of panel: deeper, icons in text, the active window with an accent wash and accent line, open windows with a faint line. The folder is ivy and the globe oxblood, the two colors with no meaning. They are generic icons, not the Mint and Firefox logos Mint-Y's picture shows.
+
 ## Ornaments
 
 This port uses ornaments (ADR 0014). The theme is a folder the reader copies whole, so the extra file adds no install step.
@@ -47,11 +55,11 @@ Assets (`assets/`) are redrawn as plain shapes with the same placeholders: check
 
 ## Gaps and trade-offs
 
-- Tier 1: every color the desktop theme draws comes from the palette. Apps and window borders belong to the GTK and window border themes, which this port does not ship.
+- Tier 1: every color the desktop theme draws comes from the palette. Apps and window borders are the GTK port's stylesheets, whose own gaps are in its [MAPPING.md](../gtk/MAPPING.md).
 - Solid surfaces: Mint-Y's panel is 1 % see-through, its menus and OSDs have drop shadows, and several overlays (workspace overview shade, window tiling preview, panel drop zones) are translucent. All are solid here, or the shadow is dropped. The tiling preview and the drag placeholder are a solid accent wash, so they hide what is under them.
 - Gradients: Mint-Y's panel drop zones and urgent-window highlights are vertical gradients; here they are solid fills.
 - Left out: the hot-corner ripple image, the overview corner image, the trash icon in the expo view, and the notification card image in the tray popup (a border and fill instead).
-- **What the screenshots show:** the panel (deeper), the open menu (raised, with its deep sidebar, line border and ornament corner brackets), the selected category (accent wash), the focused search entry (accent border), the shutdown button (error wash), and the focused window in the window list (accent wash and underline).
+- **What the screenshots show:** the panel (deeper), the open menu (raised, with its deep sidebar, line border and ornament corner brackets), the selected category (accent wash), the focused search entry (accent border), the shutdown button (error wash), the focused window in the window list (accent wash and underline), and the file manager in the applications theme: title bar and tool bar (deeper), pressed view button and zoom slider (accent), files on base.
 - **Not checked:** the calendar popup's brackets (the scene opens only the app menu), and the frame on a scaled (HiDPI) display, where St loads the SVG at its own pixel size.
 - **Colors the screenshots cannot show:** the calendar, notifications, OSDs, Alt-Tab, tooltips, dialogs, check boxes, switches, the warning color, running but unfocused windows, and the drop zones.
 
@@ -67,6 +75,7 @@ Assets (`assets/`) are redrawn as plain shapes with the same placeholders: check
 
 - Cinnamon needs no login or license (GPL-2.0-or-later).
 - `screenshot.json` installs Cinnamon 6.6.9 and Nemo 6.6.3, the Linux Mint 22.3 packages, and shoots the desktop scene: the panel and the open menu, over the file manager.
+- `desktop.sh` leaves `GTK_THEME` unset, because it would beat the **Applications** theme the recipe picks.
 - **apply** is the README's terminal install for the shot's variant.
 - **stage** sets one keyboard layout. With none set, Cinnamon asks the system bus (`org.freedesktop.locale1`) for one, and the Photographer's container has no system bus, so Cinnamon stopped before drawing its panel. A real session sets this on first login. No color changes; not something a reader does.
-- The file manager and its window frame are the Photographer's stock GTK theme, not this port.
+- The second **launch** step moves and sizes the file manager window, so its title bar shows above the open menu inside the crop. It runs beside the session and waits for the window. Not something a reader does.

@@ -8,12 +8,14 @@
   "apply": [
     "mkdir -p ~/.themes",
     "cp -r \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT/\"* ~/.themes/",
-    "gsettings set org.cinnamon.theme name \"$(ls \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT\")\""
+    "gsettings set org.cinnamon.theme name \"$(ls \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT\")\"",
+    "gsettings set org.cinnamon.desktop.interface gtk-theme \"$(ls \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT\")\""
   ],
   "stage": [
     "gsettings set org.cinnamon.desktop.input-sources sources \"[('xkb', 'us')]\""
   ],
   "launch": [
-    "cinnamon-session --session cinnamon"
+    "cinnamon-session --session cinnamon",
+    "until w=$(xdotool search --onlyvisible --class '^nemo$' 2>/dev/null | tail -1); [ -n \"$w\" ]; do sleep 0.1; done; xdotool windowsize \"$w\" 720 500 windowmove \"$w\" 255 393"
   ]
 }

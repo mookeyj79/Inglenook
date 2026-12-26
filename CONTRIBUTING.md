@@ -119,6 +119,10 @@ The quickest way is [Claude Code](https://claude.com/claude-code): open the repo
 
    An app that takes only raster images, where an ornament from `assets/ornaments/` belongs (ADR 0014), gets it as a PNG from a template `<name>.png.svg`: an SVG with its size in pixels on the `<svg>` element and its color from a placeholder (the ornament role, or an oxblood or ivy wash for a large backdrop, per ADR 0015), such as `<svg width="32" height="32" viewBox="..." color="{{ornament}}">` around shapes filled with `currentColor`. The build renders it with resvg into `<name>.png`, clear where the SVG draws nothing. To draw an ornament, put `{{ornament:<file>}}` inside the `<svg>` element, such as `{{ornament:backdrop-damask.svg}}`: the build puts in the shapes of that file from `assets/ornaments/`, so the template sets the size and color and never copies the ornament.
 
+   The same template draws a theme's preview picture, such as Cinnamon's `thumbnail.png`, when the app shows one in its theme list. Draw letters as shapes: text would depend on the fonts of the machine that builds.
+
+   **A port that includes another port's file** (Cinnamon ships the GTK port's stylesheets) borrows its template, never a copy of it. A template `<name>.from` holds the path of that template file under `Ports/`, such as `gtk/template/{{variant.name}}/gtk-3.0/gtk.css`, and builds into `<name>`, exactly as the other port builds it. Changing the lent file changes both ports, so rebuild both.
+
    An app whose theme is one ZIP archive (Telegram's `.tdesktop-theme`) gets it from a template folder `<name>.zip/`: the build renders the folder's files as usual, then packs them into the archive `<name>`, stored and dated so the same files always give the same bytes.
 
 5. **Build and check**:

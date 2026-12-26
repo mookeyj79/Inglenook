@@ -2,7 +2,9 @@
 
 For maintainers. The install guide is [README.md](README.md).
 
-The port is one theme folder per variant, named after the variant (`{{variant.name}}`), with `gtk-3.0/gtk.css`, `gtk-4.0/gtk.css` and `metacity-1/metacity-theme-3.xml`. The Cinnamon port uses the same folder names for its `cinnamon/` folder, so both can be copied into one theme folder; neither needs the other. There is no `index.theme`, so the two ports never ship the same file.
+The port is one theme folder per variant, named after the variant (`{{variant.name}}`), with `gtk-3.0/gtk.css`, `gtk-4.0/gtk.css` and `metacity-1/metacity-theme-3.xml`. The Cinnamon port ships the same `gtk-3.0/` and `gtk-4.0/` files in its own folder of the same name, built from the templates here (`.from` templates), so a change here changes both ports. It leaves out `metacity-1/`: Muffin has not read Metacity themes since it was rebased for Cinnamon 5.4, and draws window borders from the GTK 3 stylesheet (`headerbar`, `.titlebar`, `button.titlebutton`, `decoration`).
+
+`gtk-3.0/thumbnail.png` is the picture Cinnamon's **Themes** settings show for the theme: a raised button on deep, and a check box and a radio button in accent with on_accent marks. Its letters are drawn as strokes, so the build needs no font.
 
 Each stylesheet names every palette color once, in `@define-color` lines at the top, and the rules use those names. Nothing else in the files is a color.
 
@@ -31,7 +33,7 @@ Each stylesheet names every palette color once, in `@define-color` lines at the 
 | Level bar full | success | |
 | Error, warning, success labels and entries | error, warning, success | |
 | Info bars: info and question, warning, error | steel wash, brass wash, ember wash, with text | Washes of the state colors |
-| Window border (Marco, Muffin, Metacity): focused title bar | deeper, title in text | |
+| Window border (Marco, Metacity): focused title bar | deeper, title in text | |
 | Window border: unfocused title bar | deep, title in faint | |
 | Window border outline, title bar bottom line | line | |
 | Window border buttons | glyph in dim (faint unfocused); hover surface with text glyph; pressed accent with on_accent glyph | |

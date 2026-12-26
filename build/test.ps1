@@ -521,6 +521,35 @@ Test 'Build: a .ornament template becomes a copy of that ornament from assets/or
     Assert-Throws { Update-Port -Palette $p -PortDir $port } '*ornport/template/media/rule.svg.ornament*nope.svg*assets/ornaments*'
 }
 
+Test 'Build: a .from template is built from another port''s template file' {
+    $ports = Join-Path $Tmp 'fromrepo' 'Ports'
+    foreach ($d in 'lender', 'borrower') { New-Item -ItemType Directory -Path (Join-Path $ports $d 'template' '{{variant.key}}') -Force | Out-Null }
+    $lent = Join-Path $ports 'lender' 'template' '{{variant.key}}'
+    Set-Content -LiteralPath (Join-Path $lent 'app.css') -Value 'bg: {{base}}; {{port.size}}' -NoNewline
+    Set-Content -LiteralPath (Join-Path $lent 'pic.png.fill') -Value '{{accent}} 4x2' -NoNewline
+    Set-Content -Path (Join-Path $ports 'lender' 'values.json') -Value '{ "day": { "size": "1" }, "night": { "size": "2" } }'
+    $borrower = Join-Path $ports 'borrower'
+    $css = Join-Path $borrower 'template' '{{variant.key}}' 'app.css.from'
+    Set-Content -LiteralPath $css -Value "lender/template/{{variant.key}}/app.css`n" -NoNewline
+    Set-Content -LiteralPath (Join-Path $borrower 'template' '{{variant.key}}' 'pic.png.fill.from') -Value 'lender/template/{{variant.key}}/pic.png.fill' -NoNewline
+    $p = Get-TestPalette (New-PaletteData)
+    $null = Update-Port -Palette $p -PortDir (Join-Path $ports 'lender')
+    $r = Update-Port -Palette $p -PortDir $borrower
+    Assert-Equal 4 $r.Written 'files written'
+    foreach ($v in 'day', 'night') {
+        foreach ($f in 'app.css', 'pic.png') {
+            Assert-Equal (Get-FileHash (Join-Path $ports 'lender' 'dist' $v $v $f)).Hash (Get-FileHash (Join-Path $borrower 'dist' $v $v $f)).Hash "$v/$f is the lender's own build, with the lender's values"
+        }
+    }
+    Assert-Equal 0 @(Get-ChildItem (Join-Path $borrower 'dist') -Recurse -Filter '*.from').Count 'the .from itself is not shipped'
+    Set-Content -LiteralPath (Join-Path $lent 'app.css') -Value 'fg: {{text}};' -NoNewline
+    Assert-Equal 'changed' (Get-PortStatus -Palette $p -PortDir $borrower).Status 'the lender changed'
+    foreach ($bad in 'lender/template/nope.css', '../lender/template/x', 'lender/template/../values.json', 'lender/values.json') {
+        Set-Content -LiteralPath $css -Value $bad -NoNewline
+        Assert-Throws { Update-Port -Palette $p -PortDir $borrower } '*borrower/template/*app.css.from*template file of another port*'
+    }
+}
+
 Test 'Build: a .png.svg template becomes a PNG of the SVG at its own size, in its palette colors' {
     $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="2" viewBox="0 0 4 2" color="{{accent}}"><rect width="2" height="2" fill="currentColor"/></svg>'
     $port = New-TestPort 'svgport' @{ 'mark.png.svg' = $svg }
