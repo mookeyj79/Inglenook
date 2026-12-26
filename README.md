@@ -108,4 +108,4 @@ Ports, fixes, and wallpaper suggestions are welcome. Read [CONTRIBUTING.md](CONT
 
 ## License
 
-[MIT](LICENSE), except for third-party assets, which keep their own licenses: wallpapers are listed per image in [`wallpapers/README.md`](wallpapers/README.md), and the app and category icons are credited on the [ports page](https://mookeyj79.github.io/Inglenook/ports/).
+[MIT](LICENSE), except for third-party assets, which keep their own licenses: [Linux Folders](Ports/linux-folders/) and [Linux Cursors](Ports/linux-cursors/) are recolored from Mint-Y icons and Bibata Cursor and stay under the [GPL 3.0](Ports/linux-cursors/LICENSE), wallpapers are listed per image in [`wallpapers/README.md`](wallpapers/README.md), and the app and category icons are credited on the [ports page](https://mookeyj79.github.io/Inglenook/ports/).

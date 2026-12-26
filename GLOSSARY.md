@@ -31,7 +31,7 @@ _Avoid_: Token, semantic color
 A named color with no role: oxblood and ivy. Used for badges and small accents, never to carry meaning.
 
 **Accent**:
-The role that means "you are here": focus, cursor, selection, links, primary buttons. Always firelight.
+The role that means "you are here": focus, text cursor, selection, links, primary buttons. Always firelight.
 
 **Ornament**:
 A single-color decoration from `assets/ornaments/`: filigree, frame corners, brackets, dividers, diamonds. Drawn in the ornament role, ivy in Day and firelight in Night. Never interactive, never under text.
@@ -76,6 +76,22 @@ Tier 3. Background, accent, and status colors only.
 The single-color mark on a port's card on the ports page, colored by the page. A brand mark or a glyph. A port without one shows its category's icon, a glyph; the monogram stands in only when an icon fails to load.
 _Avoid_: Logo, favicon
 
+**Mouse cursor**:
+The arrow, hand and other shapes that follow the mouse. Drawn in neutrals, never in the accent: it shows where the mouse is, not where you are working.
+_Avoid_: Pointer, cursor (on its own)
+
+**Text cursor**:
+The mark where typing goes. Always the accent.
+_Avoid_: Caret, cursor (on its own)
+
+**File icon theme**:
+A port that sets the icons a code editor shows beside files.
+_Avoid_: Icon theme (on its own)
+
+**Folder icons**:
+The pictures a Linux desktop shows for folders and places, such as Downloads and the trash. App icons are not part of them.
+_Avoid_: Icon theme, icons (on its own)
+
 **Preview site**:
 The published pages built from `Ports/preview/`: the landing page with live demos of both variants, the ports page, and one install-guide page per port.
 
@@ -94,13 +110,13 @@ What a port's screenshot shows: the staged content, window size, font, frame and
 _Avoid_: Demo, sample
 
 **Scene kind**:
-The group a port belongs to for its scene: terminal, prompt, CLI/TUI, editor, icon theme, document, desktop, web or app (any other desktop app with its own window). Its folder, `build/photograph/scenes/<kind>/`, holds the shared content, and one subfolder per port that stages content of its own, named exactly after the port.
+The group a port belongs to for its scene: terminal, prompt, CLI/TUI, editor, file icon theme, document, desktop, web or app (any other desktop app with its own window). Its folder, `build/photograph/scenes/<kind>/`, holds the shared content, and one subfolder per port that stages content of its own, named exactly after the port.
 
 **Backdrop**:
 What is behind every shot of a variant: that variant's wallpaper, shown as it is: Cabin Seating in Day and Mission Fireplace in Night. The preview site shows the same pair behind its page.
 
 **Host**:
-The app a port lives inside, shot wearing its own Inglenook port in the same variant. A prompt is hosted by a terminal, an icon theme by an editor.
+The app a port lives inside, shot wearing its own Inglenook port in the same variant. A prompt is hosted by a terminal, a file icon theme by an editor.
 
 **Shot list**:
 The preview's own list of screenshots of its page (`shots.json`), in place of a recipe.

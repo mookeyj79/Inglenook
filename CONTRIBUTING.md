@@ -123,6 +123,10 @@ The quickest way is [Claude Code](https://claude.com/claude-code): open the repo
 
    **A port that includes another port's file** (Cinnamon ships the GTK port's stylesheets) borrows its template, never a copy of it. A template `<name>.from` holds the path of that template file under `Ports/`, such as `gtk/template/{{variant.name}}/gtk-3.0/gtk.css`, and builds into `<name>`, exactly as the other port builds it. Changing the lent file changes both ports, so rebuild both.
 
+   **A theme that is many files and links** (an icon or cursor theme) ships as one archive. A template folder `<name>.tar.gz/` builds into the archive `<name>.tar.gz` of its built files. Never commit a link: Git cannot check one out on every Windows drive. A file ending in `.links` in that folder lists them instead, one `name -> target` a line, relative to its own folder, and is not shipped itself.
+
+   **Mouse cursors** come from a template folder `<name>.xcursors/` of SVG drawings and a `cursors.json` (sizes, frame delay, and each cursor's hotspot and drawing), which builds into the folder `<name>/` of X11 cursor files. `build/lib/Cursor.psm1` describes the fields.
+
    An app whose theme is one ZIP archive (Telegram's `.tdesktop-theme`) gets it from a template folder `<name>.zip/`: the build renders the folder's files as usual, then packs them into the archive `<name>`, stored and dated so the same files always give the same bytes.
 
 5. **Build and check**:
@@ -148,7 +152,7 @@ The quickest way is [Claude Code](https://claude.com/claude-code): open the repo
    }
    ```
 
-   - `kind` is the scene kind. Its staged content is in `build/photograph/scenes/<kind>/` (an icon theme's is in `editor/`). If none fits, open an issue before adding one.
+   - `kind` is the scene kind. Its staged content is in `build/photograph/scenes/<kind>/` (a file icon theme's is in `editor/`). If none fits, open an issue before adding one.
      - `terminal`: a terminal emulator. `prompt`: a shell prompt, in a host terminal. `cli`: a command-line or full-screen terminal tool.
      - `editor`: a code editor, showing the shared file. `icon-theme`: file icons, in the editor's Explorer. `document`: a viewer or editor of documents, such as PDFs or notes.
      - `desktop`: a whole desktop or shell: wallpaper, panel, menus. `web`: a web page or web app's own pages, in Chromium.

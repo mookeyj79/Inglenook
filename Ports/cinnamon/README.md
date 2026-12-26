@@ -43,6 +43,13 @@ Files to use:
 
 You don't need the separate [Inglenook for GTK and MATE](../gtk/README.md): its theme for apps is already in these folders. Its guide does have one optional extra, for [apps built with libadwaita](../gtk/README.md#gtk-4-apps-built-with-libadwaita-optional).
 
+### Folders and mouse cursors (optional)
+
+Two more ports fill the other rows of **Themes**, with the same names:
+
+- [Inglenook for Linux Folders](../linux-folders/README.md): folder icons, under **Icons**.
+- [Inglenook for Linux Cursors](../linux-cursors/README.md): the mouse cursor, under **Mouse Pointer**.
+
 ## Set the font
 
 Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). If it is not installed yet, follow [Font](../../README.md#font) in the main README.
@@ -78,7 +85,7 @@ The change shows at once in the desktop and in most open apps. Reopen an app tha
 ## Known limits
 
 - **Some apps keep their own colors.** GTK 2 apps, apps built with libadwaita, and apps that draw their own interface, such as many browsers and chat apps, do not follow the **Applications** theme.
-- **Icons and the mouse pointer** come from their own themes, not from this one. A panel icon that an app supplies as a fixed-color picture keeps that color in both variants.
+- **Icons and the mouse cursor** come from their own themes, not from this one. See [Folders and mouse cursors](#folders-and-mouse-cursors-optional). A panel icon that an app supplies as a fixed-color picture keeps that color in both variants.
 - **The panel is solid.** Mint-Y's slightly see-through panel and the drop shadows under menus are left out; menus get a thin border instead.
 - **The hot corner shows no ripple** when the pointer reaches it, and the trash area in the workspace overview has no icon.
 

@@ -7,6 +7,7 @@ Set-StrictMode -Version Latest
 
 Import-Module (Join-Path $PSScriptRoot 'Placeholders.psm1')
 Import-Module (Join-Path $PSScriptRoot 'Shell.psm1')
+Import-Module (Join-Path $PSScriptRoot 'Cursor.psm1')
 
 function Read-PortValues([string]$PortDir) {
     $path = Join-Path $PortDir 'values.json'
@@ -129,6 +130,82 @@ function New-StoredZip {
         @(& $le32 $cd.Length) + @(& $le32 $start) + @(& $le16 0))
     $out.Write($end, 0, $end.Length)
     return $out.ToArray()
+}
+
+# The links of an archive folder, from its .links files: one 'name -> target' a
+# line, both relative to the .links file's folder, the target as the link holds it.
+function Read-ArchiveLinks([string]$Dir, [string]$Source) {
+    foreach ($file in Get-ChildItem -Path $Dir -Recurse -File -Force -Filter '*.links' | Sort-Object FullName -Culture '') {
+        $base = ([System.IO.Path]::GetRelativePath($Dir, $file.DirectoryName) -replace '\\', '/')
+        foreach ($line in [System.IO.File]::ReadAllLines($file.FullName)) {
+            if (-not $line.Trim()) { continue }
+            $m = [regex]::Match($line, '^(\S+) -> (\S+)$')
+            if (-not $m.Success) { throw "$Source/$($file.Name): '$line' is not 'name -> target'." }
+            $name = if ($base -eq '.') { $m.Groups[1].Value } else { "$base/$($m.Groups[1].Value)" }
+            $target = Join-Path $Dir (Split-Path -Parent $name) $m.Groups[2].Value
+            if (-not (Test-Path -LiteralPath $target)) { throw "$Source/$($file.Name): '$($m.Groups[1].Value)' links to '$($m.Groups[2].Value)', which is not there." }
+            @{ Name = $name; Path = ''; Link = $m.Groups[2].Value }
+        }
+    }
+}
+
+# A .tar.gz of a folder's files and links (Read-ArchiveLinks), sorted by path and
+# dated 1980-01-01 in the ustar format. For a theme that is many files and links,
+# which a git checkout on Windows cannot hold. The same files always give the same
+# tar; the gzip around it can differ between .NET versions, so builds compare the tar.
+function New-TarGz {
+    param([Parameter(Mandatory)][string]$Dir, [Parameter(Mandatory)][string]$Source)
+    $entries = [System.Collections.Generic.SortedDictionary[string, object]]::new([StringComparer]::Ordinal)
+    foreach ($link in Read-ArchiveLinks -Dir $Dir -Source $Source) {
+        if ($entries.ContainsKey($link.Name)) { throw "${Source}: '$($link.Name)' is linked twice." }
+        $entries[$link.Name] = $link
+    }
+    foreach ($f in Get-ChildItem -Path $Dir -Recurse -File -Force | Where-Object Extension -ne '.links') {
+        $name = [System.IO.Path]::GetRelativePath($Dir, $f.FullName) -replace '\\', '/'
+        if ($entries.ContainsKey($name)) { throw "${Source}: '$name' is both a file and a link." }
+        $entries[$name] = @{ Name = $name; Path = $f.FullName; Link = '' }
+    }
+    $out = [System.IO.MemoryStream]::new()
+    $gzip = [System.IO.Compression.GZipStream]::new($out, [System.IO.Compression.CompressionLevel]::SmallestSize, $true)
+    foreach ($e in $entries.Values) {
+        [byte[]]$data = @()
+        if ($e.Path) { $data = [System.IO.File]::ReadAllBytes($e.Path) }
+        $head = [byte[]]::new(512)
+        $put = { param([int]$At, [string]$Text, [int]$Max)
+            $b = [System.Text.Encoding]::UTF8.GetBytes($Text)
+            if ($b.Length -gt $Max) { throw "${Source}: '$Text' is too long for the archive ($Max bytes)." }
+            [Array]::Copy($b, 0, $head, $At, $b.Length)
+        }
+        & $put 0 $e.Name 100
+        & $put 100 $(if ($e.Link) { '0000777' } else { '0000644' }) 7
+        & $put 108 '0000000' 7
+        & $put 116 '0000000' 7
+        & $put 124 ([Convert]::ToString($data.Length, 8).PadLeft(11, '0')) 11
+        & $put 136 ([Convert]::ToString(315532800, 8).PadLeft(11, '0')) 11   # 1980-01-01
+        & $put 148 '        ' 8
+        & $put 156 $(if ($e.Link) { '2' } else { '0' }) 1
+        & $put 157 $e.Link 100
+        & $put 257 "ustar`0" 6
+        & $put 263 '00' 2
+        $sum = 0
+        foreach ($b in $head) { $sum += $b }
+        & $put 148 ([Convert]::ToString($sum, 8).PadLeft(6, '0') + "`0 ") 8
+        $gzip.Write($head, 0, 512)
+        $gzip.Write($data, 0, $data.Length)
+        $pad = (512 - $data.Length % 512) % 512
+        if ($pad) { $gzip.Write([byte[]]::new($pad), 0, $pad) }
+    }
+    $gzip.Write([byte[]]::new(1024), 0, 1024)
+    $gzip.Dispose()
+    return , $out.ToArray()   # whole, not one byte at a time
+}
+
+# The bytes inside a .gz.
+function Expand-Gzip([byte[]]$Bytes) {
+    $gzip = [System.IO.Compression.GZipStream]::new([System.IO.MemoryStream]::new($Bytes), [System.IO.Compression.CompressionMode]::Decompress)
+    $out = [System.IO.MemoryStream]::new()
+    try { $gzip.CopyTo($out) } finally { $gzip.Dispose() }
+    return , $out.ToArray()   # whole, not one byte at a time
 }
 
 # The path without its suffix: 'media/divider.svg.ornament' less '.ornament'.
@@ -259,6 +336,25 @@ function Write-PortFiles {
                 $count++
             }
         }
+        # A folder named <name>.xcursors becomes the folder <name> of X11 cursor files.
+        foreach ($set in @(Get-ChildItem -Path $outDir -Recurse -Directory -Force | Where-Object Name -like '*.xcursors')) {
+            $inside = @(Get-ChildItem -Path $set.FullName -Recurse -File -Force).Count
+            $source = "Ports/$name/template/.../$($set.Name)"
+            $made = New-XcursorSet -Dir $set.FullName -Source $source -RenderSvg { param($Svg) ConvertTo-SvgPng -Svg $Svg -Source $source }
+            Remove-Item -Path $set.FullName -Recurse -Force
+            $into = Remove-Suffix $set.FullName '.xcursors'
+            New-Item -ItemType Directory -Path $into -Force | Out-Null
+            foreach ($cursor in $made.Keys) { [System.IO.File]::WriteAllBytes((Join-Path $into $cursor), $made[$cursor]) }
+            $count = $count - $inside + $made.Count
+        }
+        # A folder named <name>.tar.gz becomes the archive <name>.tar.gz of its built files and links.
+        foreach ($pack in @(Get-ChildItem -Path $outDir -Recurse -Directory -Force | Where-Object Name -like '*.tar.gz')) {
+            $inside = @(Get-ChildItem -Path $pack.FullName -Recurse -File -Force).Count
+            $tar = New-TarGz -Dir $pack.FullName -Source "Ports/$name/template/.../$($pack.Name)"
+            Remove-Item -Path $pack.FullName -Recurse -Force
+            [System.IO.File]::WriteAllBytes($pack.FullName, $tar)
+            $count = $count - $inside + 1
+        }
         # A folder named <name>.zip, such as {{variant.slug}}.tdesktop-theme.zip/,
         # becomes the ZIP archive <name> of its built files.
         $packs = @(Get-ChildItem -Path $outDir -Recurse -Directory -Force | Where-Object Name -like '*.zip' |
@@ -294,12 +390,13 @@ function Remove-VersionStamp {
 
 function Get-Snapshot([string]$Root) {
     # Relative path -> content. Text has line endings normalized, so a CRLF
-    # checkout is not a change; binary files are compared by hash.
+    # checkout is not a change; binary files are compared by hash, a .gz by what is in it.
     $snap = @{}
     if (-not (Test-Path $Root)) { return $snap }
     foreach ($f in Get-ChildItem -Path $Root -Recurse -File -Force) {
         $rel = [System.IO.Path]::GetRelativePath($Root, $f.FullName) -replace '\\', '/'
         $bytes = [System.IO.File]::ReadAllBytes($f.FullName)
+        if ($f.Name -like '*.gz') { $snap[$rel] = 'gz:' + [Convert]::ToHexString([System.Security.Cryptography.SHA256]::HashData((Expand-Gzip $bytes))); continue }
         $snap[$rel] = if ([Array]::IndexOf($bytes, [byte]0) -ge 0) { 'bin:' + (Get-FileHash -Path $f.FullName -Algorithm SHA256).Hash }
                       else { 'txt:' + ([System.Text.Encoding]::UTF8.GetString($bytes) -replace "`r`n", "`n") }
     }
@@ -356,8 +453,16 @@ function Update-Port {
     param($Palette, [string]$PortDir)
     $dist = Join-Path $PortDir 'dist'
     $old = Get-Snapshot $dist
+    $archives = @{}
+    if (Test-Path $dist) { foreach ($f in Get-ChildItem -Path $dist -Recurse -File -Filter '*.gz') { $archives[$f.FullName] = [System.IO.File]::ReadAllBytes($f.FullName) } }
     $written = Write-PortFiles -Palette $Palette -PortDir $PortDir -OutRoot $dist
-    $result = Compare-Snapshot $old (Get-Snapshot $dist)
+    $new = Get-Snapshot $dist
+    # An archive with the same content keeps its bytes, whatever .NET version packed it.
+    foreach ($path in $archives.Keys) {
+        $rel = [System.IO.Path]::GetRelativePath($dist, $path) -replace '\\', '/'
+        if ($new.ContainsKey($rel) -and $new[$rel] -ceq $old[$rel]) { [System.IO.File]::WriteAllBytes($path, $archives[$path]) }
+    }
+    $result = Compare-Snapshot $old $new
     $result['Written'] = $written
     return $result
 }
