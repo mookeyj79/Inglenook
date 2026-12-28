@@ -20,4 +20,5 @@ The first port to do this is GNOME Terminal (`install.sh --shared`). From the ap
 - A port's guide gets an optional **Switch automatically** section when one command can switch the app. It gives the Light and Dark commands and links to the Cinnamon guide, the one place that explains how to set the applet up.
 - The Cinnamon guide lists the ports that have commands.
 - The applet is only for Cinnamon. Another desktop's switcher that can run a command can use the same ones, but none has been tested, and the guides say so.
+- On Windows, Auto Dark Mode is the likely counterpart: it switches `.theme` files and runs a command per mode. The Windows guide describes it, marked untested until it has been tried.
 - The applet is somebody else's. If it goes away, the commands still work from anything else that can run them.
