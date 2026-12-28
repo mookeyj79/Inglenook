@@ -6,7 +6,9 @@ name: screenshots
 # An image a retake matched exactly gets only a new stamp, listed as stamp only, so
 # its port is fresh again. Stamps ride along with a real change: on their own (no
 # pixel changed, no README table added) they never open or update the pull request.
-# On a pull request: the ports it changed are shot, the images are attached to the
+# On a pull request: the ports whose own files it changed are shot, and one port of each
+# scene kind when it changed something they share (the font, the Photographer), since the
+# run on main shoots them all. The images are attached to the
 # run, and the summary says whether they match the ones committed in the pull request.
 # Not on the rolling pull request itself: its images are the ones the run on main just
 # shot, so shooting them again proves nothing.

@@ -27,7 +27,7 @@ function Get-ShotTargets {
     .SYNOPSIS
         The jobs a run shoots, each with its runner label, the preview's
         shot list among them (on the Linux runner). Returns
-        @{ Shoot; Manual; ManualFresh; Skipped; Errors }.
+        @{ Shoot; Manual; ManualFresh; Skipped; Later; Errors }.
     .DESCRIPTION
         Shoot: @{ port; runner; variant; take } for each chosen port whose platform
         has a runner in the pins file (build/photograph/pins.json, 'runners').
@@ -43,8 +43,11 @@ function Get-ShotTargets {
         whatever the run chooses.
 
         Chosen: with -Port, that port; with -All, every recipe; with -BaseRoot
-        (a checkout of a pull request's base), every port whose fingerprint or
-        committed shots differ from the base's; otherwise every stale port.
+        (a checkout of a pull request's base), every port whose own files or
+        committed shots differ from the base's, and, when something shared changed
+        (the Photographer, its pins, a host, a scene's shared files, a backdrop), one
+        port of each scene kind and platform it touches. Later: the names of the
+        other ports it touches, which the run on main shoots; otherwise every stale port.
     #>
     param([Parameter(Mandatory)][string]$RepoRoot, [string]$Port, [switch]$All, [string]$BaseRoot)
     $catalog = Get-PortCatalog -PortsRoot (Join-Path $RepoRoot 'Ports')
@@ -63,13 +66,29 @@ function Get-ShotTargets {
     $manual = [System.Collections.Generic.List[object]]::new()
     $manualFresh = [System.Collections.Generic.List[object]]::new()
     $skipped = [System.Collections.Generic.List[object]]::new()
+    $change = @{}
+    $later = @()
+    if ($BaseRoot) {
+        foreach ($p in $withRecipe) {
+            if ($p.Recipe.Contains('manual')) { continue }
+            $change[$p.Name] = Get-ShotChange -RepoRoot $RepoRoot -BaseRoot $BaseRoot -Port $p.Name -Recipe $p.Recipe
+        }
+        # A shared change breaks every port of a kind the same way, so one of each is enough.
+        $group = { "$($_.Recipe['kind'])/$($_.Recipe['platform'])" }
+        $covered = @($withRecipe | Where-Object { $change[$_.Name] -eq 'own' } | ForEach-Object $group)
+        foreach ($g in @($withRecipe | Where-Object { $change[$_.Name] -eq 'shared' } | Group-Object $group)) {
+            $names = @($g.Group | ForEach-Object Name)
+            if ($g.Name -cnotin $covered) { $change[$names[0]] = 'sample'; $names = @($names | Select-Object -Skip 1) }
+            $later += $names
+        }
+    }
     # A shot list (the preview) is shot on Linux, in the pinned Chromium.
     foreach ($p in $withList) {
         $fingerprint = Get-PreviewFingerprint -RepoRoot $RepoRoot -Port $p.Name
         $names = @($p.Shots | ForEach-Object { $_['name'] })
         $chosen = if ($Port) { $p.Name -eq $Port }
                   elseif ($All) { $true }
-                  elseif ($BaseRoot) { Test-ShotAffected -RepoRoot $RepoRoot -BaseRoot $BaseRoot -Port $p.Name -Fingerprint $fingerprint.Fingerprint -Names $names -List }
+                  elseif ($BaseRoot) { Test-ShotListChange -RepoRoot $RepoRoot -BaseRoot $BaseRoot -Port $p.Name -Fingerprint $fingerprint.Fingerprint -Names $names }
                   else { Test-ShotStale -Dir (Join-Path $p.Dir 'screenshots') -Fingerprint $fingerprint.Fingerprint -Names $names }
         if (-not $chosen) { continue }
         if ($runners.Contains('linux')) { $shoot.Add([ordered]@{ port = $p.Name; runner = [string]$runners['linux']; variant = ''; take = '' }) }
@@ -87,7 +106,7 @@ function Get-ShotTargets {
         }
         $chosen = if ($Port) { $p.Name -eq $Port }
                   elseif ($All) { $true }
-                  elseif ($BaseRoot) { Test-ShotAffected -RepoRoot $RepoRoot -BaseRoot $BaseRoot -Port $p.Name -Fingerprint $fingerprint.Fingerprint }
+                  elseif ($BaseRoot) { $change[$p.Name] -in 'own', 'sample' }
                   else { $stale }
         if (-not $chosen) { continue }
         $platform = [string]$recipe['platform']
@@ -99,7 +118,7 @@ function Get-ShotTargets {
         else { $skipped.Add([ordered]@{ port = $p.Name; platform = $platform }) }
     }
     return [pscustomobject]@{ Shoot = $shoot.ToArray(); Manual = $manual.ToArray(); ManualFresh = $manualFresh.ToArray()
-                              Skipped = $skipped.ToArray(); Errors = $errors.ToArray() }
+                              Skipped = $skipped.ToArray(); Later = [string[]]@($later | Sort-Object); Errors = $errors.ToArray() }
 }
 
 function Get-ManualState([string]$RepoRoot, $Entry, [string]$App, $Fingerprint) {
@@ -127,24 +146,45 @@ function Get-ManualState([string]$RepoRoot, $Entry, [string]$App, $Fingerprint) 
     }
 }
 
-function Test-ShotAffected([string]$RepoRoot, [string]$BaseRoot, [string]$Port, [string]$Fingerprint, [string[]]$Names = @('day', 'night'), [switch]$List) {
-    # True if a pull request changed this port's inputs or its committed shots.
-    # -List: the port has a shot list (shots.json), not a recipe.
-    if ($List) {
-        if (-not (Test-Path (Join-Path $BaseRoot 'Ports' $Port 'shots.json'))) { return $true }
-        $baseFingerprint = Get-PreviewFingerprint -RepoRoot $BaseRoot -Port $Port
-    }
-    else {
-        $baseRecipe = Read-JsonFile (Join-Path $BaseRoot 'Ports' $Port 'screenshot.json') -Quiet
-        if ($baseRecipe -isnot [System.Collections.IDictionary] -or -not $baseRecipe.Contains('kind')) { return $true }
-        $baseFingerprint = Get-ShotFingerprint -RepoRoot $BaseRoot -Port $Port -Recipe $baseRecipe
-    }
-    if ($baseFingerprint.Fingerprint -cne $Fingerprint) { return $true }
+function Test-CommittedShotChange([string]$RepoRoot, [string]$BaseRoot, [string]$Port, [string[]]$Names = @('day', 'night')) {
     foreach ($v in $Names) {
         $rel = Join-Path 'Ports' $Port 'screenshots' "$v.png"
         if ((Get-FileBytesHash (Join-Path $RepoRoot $rel)) -cne (Get-FileBytesHash (Join-Path $BaseRoot $rel))) { return $true }
     }
     return $false
+}
+
+function Test-ShotListChange([string]$RepoRoot, [string]$BaseRoot, [string]$Port, [string]$Fingerprint, [string[]]$Names) {
+    # True if a pull request changed the inputs or the committed shots of a port with a shot list.
+    if (-not (Test-Path (Join-Path $BaseRoot 'Ports' $Port 'shots.json'))) { return $true }
+    if ((Get-PreviewFingerprint -RepoRoot $BaseRoot -Port $Port).Fingerprint -cne $Fingerprint) { return $true }
+    return Test-CommittedShotChange -RepoRoot $RepoRoot -BaseRoot $BaseRoot -Port $Port -Names $Names
+}
+
+function Get-FolderHash([string]$Path) {
+    # Every file's path and bytes, so a file added, removed or changed changes it. '' without the folder.
+    if (-not (Test-Path -LiteralPath $Path -PathType Container)) { return '' }
+    return @(foreach ($f in Get-ChildItem -LiteralPath $Path -Recurse -File | Sort-Object FullName) {
+        "$([System.IO.Path]::GetRelativePath($Path, $f.FullName))=$(Get-FileBytesHash $f.FullName)"
+    }) -join "`n"
+}
+
+function Get-ShotChange([string]$RepoRoot, [string]$BaseRoot, [string]$Port, $Recipe) {
+    # What a pull request changed of a port's shots: 'own' (its dist/, recipe, own scene
+    # folder or committed shots, or the port is new), 'shared' (only what it shares with
+    # other ports), or 'none'.
+    $baseRecipe = Read-JsonFile (Join-Path $BaseRoot 'Ports' $Port 'screenshot.json') -Quiet
+    if ($baseRecipe -isnot [System.Collections.IDictionary] -or -not $baseRecipe.Contains('kind')) { return 'own' }
+    if (Test-CommittedShotChange -RepoRoot $RepoRoot -BaseRoot $BaseRoot -Port $Port) { return 'own' }
+    $now = Get-ShotFingerprint -RepoRoot $RepoRoot -Port $Port -Recipe $Recipe
+    $was = Get-ShotFingerprint -RepoRoot $BaseRoot -Port $Port -Recipe $baseRecipe
+    if ($now.Fingerprint -ceq $was.Fingerprint) { return 'none' }
+    foreach ($k in 'port', 'recipe') { if ($now.Inputs[$k] -cne $was.Inputs[$k]) { return 'own' } }
+    if ($now.Inputs['scene'] -cne $was.Inputs['scene']) {
+        $own = Join-Path (Get-SceneInput -RepoRoot $RepoRoot -Port $Port -Kind $Recipe['kind']).Folder $Port
+        if ((Get-FolderHash (Join-Path $RepoRoot $own)) -cne (Get-FolderHash (Join-Path $BaseRoot $own))) { return 'own' }
+    }
+    return 'shared'
 }
 
 function Merge-ShotParts([object[]]$Parts) {

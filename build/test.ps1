@@ -1803,6 +1803,35 @@ Test 'Run: a pull request shoots the ports whose inputs or committed shots it ch
     Assert-Equal @('editor@ubuntu-24.04', 'icons@ubuntu-24.04') (Get-TargetNames (Get-ShotTargets -RepoRoot $head -BaseRoot $base)) 'new port'
 }
 
+Test 'Run: on a pull request, a shared change shoots one port of each kind and leaves the rest to main' {
+    $base = New-ShotRepo
+    Set-TestRunners $base @{ linux = 'ubuntu-24.04' }
+    # A second terminal, so one kind has two ports.
+    Copy-Item -Path (Join-Path $base 'Ports/term') -Destination (Join-Path $base 'Ports/term2') -Recurse
+    $f = Get-PortFingerprint $base 'term2'
+    foreach ($v in 'day', 'night') { Write-ShotStamp -Path (Join-Path $base 'Ports/term2/screenshots' "$v.png") -Stamp @{ fingerprint = $f.Fingerprint } }
+    $copy = { $r = Join-Path $Tmp ('head-' + [guid]::NewGuid().ToString('N')); Copy-Item -Path $base -Destination $r -Recurse; $r }
+    $head = & $copy
+    Add-Content (Join-Path $head 'build/photograph.ps1') '# changed'
+    $t = Get-ShotTargets -RepoRoot $head -BaseRoot $base
+    Assert-Equal @('editor@ubuntu-24.04', 'icons@ubuntu-24.04', 'prompt@ubuntu-24.04', 'term@ubuntu-24.04') (Get-TargetNames $t) 'one of each kind'
+    Assert-Equal @('term2') @($t.Later) 'the other terminal waits for main'
+    Assert-True ((Get-TargetNames (Get-ShotTargets -RepoRoot $head)) -contains 'term2@ubuntu-24.04') 'main shoots every stale port'
+    # A port with a change of its own is shot, and stands for its kind.
+    Add-Content (Join-Path $head 'Ports/term2/dist/day/install.sh') 'changed'
+    $t = Get-ShotTargets -RepoRoot $head -BaseRoot $base
+    Assert-Equal @('editor@ubuntu-24.04', 'icons@ubuntu-24.04', 'prompt@ubuntu-24.04', 'term2@ubuntu-24.04') (Get-TargetNames $t) 'its own change'
+    Assert-Equal @('term') @($t.Later) 'the terminal with only the shared change'
+    # A port's own scene folder is its own.
+    $head = & $copy
+    $folder = (Get-SceneInput -RepoRoot $head -Port 'term2' -Kind 'terminal').Folder
+    New-Item -ItemType Directory -Force -Path (Join-Path $head $folder 'term2') | Out-Null
+    Set-Content (Join-Path $head $folder 'term2/stage.sh') 'echo'
+    $t = Get-ShotTargets -RepoRoot $head -BaseRoot $base
+    Assert-Equal @('term2@ubuntu-24.04') (Get-TargetNames $t) 'its own scene folder'
+    Assert-Equal @() @($t.Later) 'nothing left for main'
+}
+
 Test 'Run: a Windows port is shot on a fresh job per take of each variant, and runner labels are pinned' {
     $root = New-ShotRepo
     Set-TestRunners $root @{ linux = 'ubuntu-24.04'; windows = 'windows-2025' }

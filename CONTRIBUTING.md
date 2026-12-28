@@ -178,7 +178,7 @@ The quickest way is [Claude Code](https://claude.com/claude-code): open the repo
 
    **How it stays current.** Each image carries a fingerprint of what it was made from: the port's `dist/` and recipe, its host's, its scene (the kind's shared files and its own folder), the Photographer (`build/photograph/`, `photograph.ps1` and its rules modules), and each variant's backdrop wallpaper. When one changes, the port is stale. `pwsh build/photograph.ps1` with no `-Port` retakes every stale Linux port. A take that differs from the committed shot is taken again to confirm it, and only images whose exact pixels changed are written. An image a take matches exactly keeps its pixels and gets the new fingerprint, so the port is fresh again. `check.ps1` never fails on a stale port.
 
-   The `screenshots` workflow does the same in GitHub Actions. On a pull request it shoots the ports the pull request changed, attaches the images, and says in the run summary whether they match the ones you committed. It never blocks a merge. After a merge to `main` it retakes every stale port and puts the changed images in one pull request from `build/screenshots`, rebuilt from `main` on each run. Merge it when you choose. Fix a bad shot on `main`, never on that branch: hand edits to it are lost. **Run workflow** retakes one port, or every port with **all**.
+   The `screenshots` workflow does the same in GitHub Actions. On a pull request it shoots the ports whose own files the pull request changed, plus one port of each scene kind when it changed something they share, such as the font, attaches the images, and says in the run summary whether they match the ones you committed. It never blocks a merge. After a merge to `main` it retakes every stale port and puts the changed images in one pull request from `build/screenshots`, rebuilt from `main` on each run. Merge it when you choose. Fix a bad shot on `main`, never on that branch: hand edits to it are lost. **Run workflow** retakes one port, or every port with **all**.
 8. **List the port** on the ports page by adding `Ports/<app_name>/port.json`:
 
    ```json
@@ -214,7 +214,7 @@ The quickest way is [Claude Code](https://claude.com/claude-code): open the repo
 A pin is the exact version of an app, font, base image, or runner that screenshots are made with: a recipe's `version`, or an entry in `build/photograph/pins.json`. Pins move by hand, never on a schedule. Good times are a port's first recipe, an app update that changes or breaks a port, and before a palette major version.
 
 1. Move one pin in its own pull request. The one exception: a port fix that needs a newer app moves that app's pin in the same pull request.
-2. Every port that uses the pin goes stale. Look at their new shots on the pull request run. If an app version moved, update that port's **Tested with** line.
+2. Every port that uses the pin goes stale. Look at the new shots on the pull request run, which shoots one port of each scene kind for a shared pin, and at the rest in the rolling screenshots pull request after the merge. If an app version moved, update that port's **Tested with** line.
 
 ## Add a wallpaper
 
