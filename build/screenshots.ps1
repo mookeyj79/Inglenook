@@ -89,6 +89,7 @@ switch ($Step) {
         Set-Content -Path $Out -Value (ConvertTo-Json -InputObject $planData -Depth 5 -Compress)
         Write-Host "To shoot: $(if ($t.Shoot.Count) { @($t.Shoot | ForEach-Object { "$($_.port)$(if ($_.variant) { " ($($_.variant))" }) on $($_.runner)" }) -join ', ' } else { 'nothing' })"
         foreach ($s in $t.Skipped) { Write-Host "$($s.port): shot on $($s.platform), which this workflow does not shoot yet." }
+        if ($t.Later.Count) { Write-Host "Shot on main after the merge, since only shared files changed: $($t.Later -join ', ')" }
         foreach ($m in $t.Manual) { Write-Host "$($m.port): manual recipe, stale." }
         if ($t.Errors.Count) { exit 1 }
     }
