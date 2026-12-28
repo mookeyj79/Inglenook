@@ -47,5 +47,5 @@ Each variant has a fixed profile UUID, kept in `values.json`, so running the scr
 - **apply** runs Install step 3 for the shot's variant, with `--default`.
 - **stage** turns off the cursor blink on the default profile, so two grabs can match. No color changes.
 - The install and uninstall scripts were also run in the base image on a fresh account: install, a second install (no duplicate entry), `--default`, and uninstall handing the default back to the stock profile.
-- `--shared` was run against a separate settings store: first run, switching both ways with a changed name, font and transparency (all kept), `--default`, and uninstall. Not tested yet: the applet running it, and open tabs changing on a real desktop.
+- `--shared` was run against a separate settings store: first run, switching both ways with a changed name, font and transparency (all kept), `--default`, and uninstall. The owner also ran it from the Automatic dark/light themes applet on a Cinnamon desktop, where open tabs switched.
 - The window frame in the shots is the Photographer's, from `GTK_THEME`, not the README's **Theme variant** step, which is not tested by hand.

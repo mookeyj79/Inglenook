@@ -95,7 +95,18 @@ A desktop tool that runs a command when it switches between light and dark can s
    | Light | `bash ~/.local/share/inglenook/gnome-terminal/day.sh --shared` |
    | Dark | `bash ~/.local/share/inglenook/gnome-terminal/night.sh --shared` |
 
-   On Cinnamon, the **Automatic dark/light themes** applet can run them: see [Switch automatically](../cinnamon/README.md#switch-automatically-optional) in the Cinnamon guide. Other desktops are not tested.
+   On Cinnamon, the **Automatic dark/light themes** applet can run them. [Switch automatically](../cinnamon/README.md#switch-automatically-optional) in the Cinnamon guide sets it up and shows a finished tab. Then:
+
+   1. Right-click the applet, choose **Configure**, and open the **Light mode** tab.
+   2. Turn on **Launch custom commands**.
+   3. Under **Custom commands**, click **+**. Type a name, such as `GNOME Terminal`, paste the Light command into **Command**, and click **OK**. Leave **Active** on and **Expiry** at 10.
+
+      ![The applet's Add new entry window, with a name and the command filled in](screenshots/applet-add-command.png)
+
+   4. Click **Test commands launch**. Open tabs on the shared profile turn to Day.
+   5. Do the same on the **Dark mode** tab with the Dark command.
+
+   Other desktops are not tested.
 5. If you changed **Theme variant** in **Preferences** > **General**, set it back to **Default**, so the window frame follows your desktop theme.
 
 Switching changes only the colors. A font or size you set in the shared profile stays.
