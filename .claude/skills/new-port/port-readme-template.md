@@ -73,6 +73,10 @@ Files to use:
 
 <Say whether the app can follow the OS light/dark setting, and how to turn that on.>
 
+## Switch automatically (optional)
+
+<Only on Linux, and only if one command can switch the app (ADR 0019). Delete this section otherwise. Have the reader copy the script to ~/.local/share/inglenook/<app_name>/, give the Light and Dark commands, and link to ../cinnamon/README.md#switch-automatically-optional for the applet.>
+
 ## Make it see-through (optional)
 
 <Only if the app has its own transparency setting: where it is. The theme itself is solid. Delete this section otherwise.>

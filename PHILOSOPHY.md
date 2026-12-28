@@ -244,4 +244,5 @@ Every palette change rebuilds every port. CI fails if any committed output does 
 - **Pending screenshots.** A port with hand-taken shots may ship before they are taken, marked on its card. See [ADR 0011](docs/adr/0011-hand-shot-ports-may-ship-before-their-shots.md).
 - **Ornaments.** Only where they add no install step, and on the preview site. See [ADR 0014](docs/adr/0014-ornaments-where-they-add-no-install-step.md), which supersedes ADR 0010.
 - **Ornament color.** The ornament role: ivy in Day, firelight in Night, on a solid surface, never over a wallpaper. See [ADR 0015](docs/adr/0015-ornaments-use-the-ornament-role.md).
+- **Switching automatically.** On Linux, a Cinnamon applet that runs each port's command. See [ADR 0019](docs/adr/0019-the-cinnamon-applet-is-the-main-automatic-switch.md).
 - **Applying the theme.** Inglenook installs nothing; each port's guide is how to install it by hand, and names no other project as an installer. See [ADR 0016](docs/adr/0016-inglenook-stands-alone.md), which supersedes ADRs 0012 and 0013.
