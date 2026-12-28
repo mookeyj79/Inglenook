@@ -56,10 +56,10 @@ Files to use:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). Where the app shows icons, use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads) instead, the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+<For a terminal or code:> Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. <For app text:> Inglenook uses [Ubuntu Sans](https://github.com/canonical/Ubuntu-Sans-fonts) for app text. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 1. <Where to set the font in this app. Real menu or setting name.>
-2. <Pick **IBM Plex Mono** or **BlexMono Nerd Font Mono**. Say which name the app shows if it differs.>
+2. <Pick **FiraCode Nerd Font Mono** or **Ubuntu Sans**. Say which name the app shows if it differs.>
 
 <If the app cannot change its font, say so in one line and delete the steps.>
 

@@ -41,10 +41,11 @@ libadwaita does not officially support this file, so a libadwaita update can sto
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). If it is not installed yet, follow [Font](../../README.md#font) in the main README. The theme does not set your interface font; set the fixed-width font where your desktop keeps it:
+Inglenook uses [Ubuntu Sans](https://github.com/canonical/Ubuntu-Sans-fonts) for the desktop and its apps, and its fixed-width version, [Ubuntu Sans Mono](https://github.com/canonical/Ubuntu-Sans-Mono-fonts), as the desktop's fixed-width font. If they are not installed yet, follow [Font](../../README.md#font) in the main README. The theme does not set them; your desktop does:
 
-1. **MATE**: **Control Center** > **Appearance** > **Fonts** > **Fixed width font**. **Cinnamon**: **System Settings** > **Font Selection** > **Monospace font**.
-2. Pick **IBM Plex Mono**.
+1. Open **Control Center** > **Appearance** > **Fonts** on **MATE**, or **System Settings** > **Font Selection** on **Cinnamon**.
+2. Pick **Ubuntu Sans** for every font but the fixed-width one.
+3. Pick **Ubuntu Sans Mono** for **Fixed width font** (MATE) or **Monospace font** (Cinnamon).
 
 ## Check that it worked
 

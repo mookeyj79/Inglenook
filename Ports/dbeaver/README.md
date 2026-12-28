@@ -33,12 +33,12 @@ Files to use:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 1. Open **Window** > **Preferences** (on macOS, **DBeaver** > **Settings**).
 2. Go to **User Interface** > **Appearance** > **Colors and Fonts**.
 3. Open **DBeaver Fonts**, select **Monospace font**, and click **Edit**.
-4. Pick **IBM Plex Mono** and click **OK**, then **Apply and Close**.
+4. Pick **FiraCode Nerd Font Mono** and click **OK**, then **Apply and Close**.
 
 The monospace font is the SQL editor's font. Set it after the import: the import resets it.
 

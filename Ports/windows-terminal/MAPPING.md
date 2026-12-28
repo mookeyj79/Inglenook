@@ -25,7 +25,7 @@ Theme (`themes-<variant>.json`, pasted into `settings.json`):
 | `tab.background` (active tab) | base | Joins the active tab to the terminal below it |
 | `tab.unfocusedBackground` | not set (`null`) | Inactive tabs show the tab row |
 
-Profile defaults (in the README, not a file): `colorScheme` and `theme` as dark and light pairs, `intenseTextStyle: bold`, `font.face: BlexMono Nerd Font Mono`.
+Profile defaults (in the README, not a file): `colorScheme` and `theme` as dark and light pairs, `intenseTextStyle: bold`, `font.face: FiraCode Nerd Font Mono`.
 
 ## Gaps and trade-offs
 

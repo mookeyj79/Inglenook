@@ -36,7 +36,7 @@ gdu is a fast disk usage analyzer for the terminal. It reads its colors from the
 
 ## Set the font
 
-gdu draws in your terminal, so it uses the terminal's font. Set [IBM Plex Mono](https://github.com/IBM/plex) in the terminal; see that terminal's Inglenook guide, such as [Windows Terminal](../windows-terminal/README.md) or [GNOME Terminal](../gnome-terminal/README.md).
+gdu draws in your terminal, so it uses the terminal's font. Set [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in the terminal; see that terminal's Inglenook guide, such as [Windows Terminal](../windows-terminal/README.md) or [GNOME Terminal](../gnome-terminal/README.md).
 
 ## Check that it worked
 

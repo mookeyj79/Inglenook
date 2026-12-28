@@ -19,7 +19,7 @@ So the images are made by the build, not committed as raw pixels: each `template
 | `scrollbar_thumb` `scrollbar_thumb_c.png` | `faint` | Like a scroll thumb elsewhere; carries no meaning |
 | `label` `__timeout__` color | `dim` | Supporting text |
 | `label` `@KEYMAP_MIDDLE@` color | `faint` | Key help is metadata |
-| `item_font`, `terminal-font`, label `font` | IBM Plex Mono Regular 20 | The name `grub-mkfont -s 20` writes for `IBMPlexMono-Regular.ttf` (checked) |
+| `item_font`, `terminal-font`, label `font` | FiraCode Nerd Font Mono Regular 20 | The name `grub-mkfont -s 20` writes for `FiraCodeNerdFontMono-Regular.ttf` (checked) |
 
 ## Gaps and trade-offs
 
@@ -28,7 +28,7 @@ So the images are made by the build, not committed as raw pixels: each `template
 - No entry icons (`icon_width = 0`): the icons are images of distro logos, not colors, and distros ship different classes.
 - One font size for every resolution; GRUB fonts are bitmaps at a fixed size.
 - No firelight fill with `on_accent` text: GRUB has one selected-entry style, and a selection is a firelight wash.
-- The font is not shipped. IBM Plex is under the SIL Open Font License, which allows redistribution, but its license names "Plex" as a Reserved Font Name, and a `.pf2` conversion is a Modified Version under the OFL: it could not be shipped under the name IBM Plex Mono, and the theme refers to the font by that name. The README has the reader make it with `grub-mkfont` instead, which also keeps binaries out of `dist/`.
+- The font is not shipped. The README has the reader make it with `grub-mkfont`, which keeps binaries out of `dist/`. The SIL Open Font License would allow shipping it.
 
 ## Research
 

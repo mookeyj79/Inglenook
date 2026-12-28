@@ -13,7 +13,7 @@
     "bash \"$INGLENOOK_SCENE/fzf/stage.sh\""
   ],
   "launch": [
-    "xterm -b 0 -geometry 110x30 -fa \"BlexMono Nerd Font Mono\" -fs 12 -xrm \"XTerm*forceBoxChars: true\" -e bash \"$INGLENOOK_SCENE/run.sh\""
+    "xterm -b 0 -geometry 110x30 -fa \"FiraCode Nerd Font Mono\" -fs 12 -xrm \"XTerm*forceBoxChars: true\" -e bash \"$INGLENOOK_SCENE/run.sh\""
   ],
   "window": {
     "class": "xterm"

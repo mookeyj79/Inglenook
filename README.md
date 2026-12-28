@@ -32,7 +32,7 @@ Inglenook is ported to terminals, shells and prompts, command-line tools, code e
 - **One warm accent.** Firelight amber marks where you are: the cursor, focus, selection, and links. Nothing else uses it.
 - **Colors with one job each.** Ember is failure, moss is success, brass is a warning, steel is information, in every app. See [PHILOSOPHY.md](PHILOSOPHY.md).
 - **Solid colors.** The theme never depends on transparency. If your app has its own see-through setting, you can still turn it on.
-- **One font everywhere:** IBM Plex Mono.
+- **Two fonts:** FiraCode for terminals and code, Ubuntu Sans for everything else.
 
 ## Ports
 
@@ -54,16 +54,19 @@ Each guide also says how to switch between Day and Night.
 
 ## Font
 
-Inglenook recommends **[IBM Plex Mono](https://github.com/IBM/plex)**. Where an app shows icons (shell prompts, file trees), use **BlexMono Nerd Font**, the same font with icons added.
+Inglenook recommends two fonts, both easy to look at for a long time:
 
-1. Download [IBMPlexMono.zip](https://github.com/ryanoasis/nerd-fonts/releases/latest/download/IBMPlexMono.zip) from the Nerd Fonts release. It contains BlexMono Nerd Font. For plain IBM Plex Mono, use the [IBM Plex release](https://github.com/IBM/plex/releases).
+- **[FiraCode Nerd Font](https://github.com/ryanoasis/nerd-fonts/tree/master/patched-fonts/FiraCode)** for terminals, terminal apps, and code. It is Fira Code with the icons that prompts and file trees show.
+- **[Ubuntu Sans](https://github.com/canonical/Ubuntu-Sans-fonts)** for the desktop, menus, and app text, with [Ubuntu Sans Mono](https://github.com/canonical/Ubuntu-Sans-Mono-fonts) as the desktop's fixed-width font. Linux Mint 22 and later has both already.
+
+1. Download [FiraCode.zip](https://github.com/ryanoasis/nerd-fonts/releases/latest/download/FiraCode.zip) from the Nerd Fonts release. If you need Ubuntu Sans, get the `.zip` from its [release page](https://github.com/canonical/Ubuntu-Sans-fonts/releases/latest), and Ubuntu Sans Mono from [its own](https://github.com/canonical/Ubuntu-Sans-Mono-fonts/releases/latest).
 2. Unzip it and install the fonts:
    - **Windows**: select the `.ttf` files, right-click, and choose **Install for all users**.
    - **macOS**: double-click each `.ttf` and choose **Install Font**.
    - **Linux**: copy the `.ttf` files to `~/.local/share/fonts/` and run `fc-cache -f`.
-3. In each app, pick **IBM Plex Mono**, or **BlexMono Nerd Font Mono** where you want icons.
+3. In each app, pick the font its guide names: **FiraCode Nerd Font Mono** or **Ubuntu Sans**.
 
-Free under the SIL Open Font License.
+Fira Code and the Ubuntu fonts are free to use and share.
 
 ## Wallpapers
 

@@ -38,7 +38,7 @@ if [ "$shared" = false ] || [ "$listed" = false ]; then
 [/]
 visible-name='$name'
 use-system-font=false
-font='BlexMono Nerd Font Mono 12'
+font='FiraCode Nerd Font Mono 12'
 EOF
 fi
 

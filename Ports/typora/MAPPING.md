@@ -2,7 +2,7 @@
 
 For maintainers. The install guide is [README.md](README.md).
 
-Each variant is its own theme file, `template/{{variant.slug}}.css`, built to `inglenook-day.css` and `inglenook-night.css`. Typora turns the lowercase, hyphenated file name into the menu label, so the files show as Inglenook Day and Inglenook Night. No asset folder: the font is the user's installed IBM Plex Mono.
+Each variant is its own theme file, `template/{{variant.slug}}.css`, built to `inglenook-day.css` and `inglenook-night.css`. Typora turns the lowercase, hyphenated file name into the menu label, so the files show as Inglenook Day and Inglenook Night. No asset folder: the font is the user's installed FiraCode Nerd Font Mono.
 
 ## Color mapping
 
@@ -92,7 +92,7 @@ Each variant is its own theme file, `template/{{variant.slug}}.css`, built to `i
 - **[Rosé Pine for Typora](https://github.com/rose-pine/typora)** (MIT, Copyright (c) Rosé Pine): the starting point. One CSS file in the theme folder, Typora's `:root` variables overridden first, then `#write` typography, tables, inline code, `.md-fences` with `.cm-s-inner` for fences and `.cm-s-typora-default` for source mode, `.md-search-hit` and `.md-search-select` for find, focus mode, sidebar file tree and outline, megamenu, dialogs, footer. Method only: none of its colors or names, and none of its transparency or shadows.
 - **[Dracula for Typora](https://github.com/dracula/typora)** (MIT): splits the theme into a main file plus `codeblock`, `sourcemode`, and `mermaid` files in an asset folder. Not needed here: one file per variant keeps install to two copies.
 - **Typora's docs**: [Write Custom Theme](https://theme.typora.io/doc/Write-Custom-Theme/) lists the CSS variables, the selectors for block and inline elements, `.cm-s-inner` for fences and `.cm-s-typora-default` for source mode, the file name rule (lowercase, hyphens), and `@media print`. [Code Block Styles](https://support.typora.io/Code-Block-Styles/) confirms `.cm-s-inner` and says to style `.md-fences` too, for fences before CodeMirror loads. [Install Theme](https://theme.typora.io/doc/Install-Theme/) gives the theme folder, the restart, and `<theme>.user.css`. [Dark Mode](https://support.typora.io/Dark-Mode/) says macOS and Windows can pick separate light and dark themes.
-- Typora has no font preference (only a size), so the theme sets `--monospace` to IBM Plex Mono and leaves the body font as Typora's default. The README shows a `.user.css` override.
+- Typora has no font preference (only a size), so the theme sets `--monospace` to FiraCode Nerd Font Mono and leaves the body font as Typora's default. The README shows a `.user.css` override.
 - `--select-text-font-color`, `--search-select-text-color`, `--blur-text-color`, `--focus-ring-color`, `--control-text-color` are not in the docs' short list; they come from Typora's built-in themes as used by Rosé Pine and Dracula. Harmless if Typora ignores one.
 
 ## Screenshot recipe

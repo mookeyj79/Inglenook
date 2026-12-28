@@ -2,7 +2,7 @@
   "kind": "web",
   "platform": "linux",
   "install": [
-    "apt-get install -y --no-install-recommends fonts-ibm-plex"
+    "apt-get install -y --no-install-recommends fonts-firacode fonts-ubuntu"
   ],
   "apply": [
     "mkdir -p ~/site/css",

@@ -16,7 +16,7 @@ For maintainers. The install guide is [README.md](README.md).
 | `highlight-foreground-color` (Highlight foreground) | text | GNOME Terminal sets both highlight colors together; text on a wash meets the floor |
 | `palette` 0 to 15 (Palette) | `ansi.black` to `ansi.bright_white` | ADR 0005 |
 | `use-theme-colors` (Use colors from system theme) | off | |
-| `font`, `use-system-font` (Custom font) | BlexMono Nerd Font Mono 12 | Prompts and file listings in a terminal show icons (ADR 0006) |
+| `font`, `use-system-font` (Custom font) | FiraCode Nerd Font Mono 12 | Prompts and file listings in a terminal show icons (ADR 0018) |
 
 Transparency keys (`use-transparent-background`, `background-transparency-percent`, `use-theme-transparency`) are not written: a new profile starts solid, and the README points to the setting as an optional extra.
 

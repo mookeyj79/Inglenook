@@ -52,12 +52,15 @@ Two more ports fill the other rows of **Themes**, with the same names:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [Ubuntu Sans](https://github.com/canonical/Ubuntu-Sans-fonts) for the desktop and its apps, and its fixed-width version, [Ubuntu Sans Mono](https://github.com/canonical/Ubuntu-Sans-Mono-fonts), as the desktop's fixed-width font. Linux Mint 22 and later has both. On another system, follow [Font](../../README.md#font) in the main README.
 
-The theme does not change the desktop font. Cinnamon uses your **Default font** for the panel and menus, and so do your apps. To use IBM Plex Mono everywhere:
+The theme does not change your fonts. To set them:
 
-1. Open **System Settings** > **Fonts**.
-2. Set **Default font** to **IBM Plex Mono**.
+1. Open **System Settings** > **Font Selection**.
+2. Set **Default font**, **Desktop font**, **Document font** and **Window title font** to **Ubuntu Sans**.
+3. Set **Monospace font** to **Ubuntu Sans Mono**.
+
+Terminals have their own font: see the guide of yours, such as [GNOME Terminal](../gnome-terminal/README.md#set-the-font).
 
 ## Check that it worked
 

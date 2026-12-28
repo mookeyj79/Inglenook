@@ -13,7 +13,7 @@
     acrylic or Mica on a runner), the screen size (set after the restart, which
     drops it to 1024x768), the variant's app and system mode with transparency
     effects off, the backdrop (a plain fill or a wallpaper), no blinking caret,
-    and BlexMono Nerd Font from the pins.
+    and FiraCode Nerd Font from the pins.
 #>
 param(
     [Parameter(Mandatory)]$Scene,
@@ -83,15 +83,15 @@ else {
 $null = [InglenookWin32]::SetCaretBlinkTime([uint32]::MaxValue)
 Set-ItemProperty -Path 'HKCU:\Control Panel\Desktop' -Name CursorBlinkRate -Value '-1'
 
-# BlexMono Nerd Font, checked against its pin, for every user.
+# FiraCode Nerd Font, checked against its pin, for every user.
 $fontKey = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts'
-if (-not (Get-ItemProperty -Path $fontKey -Name 'BlexMonoNerdFontMono-Regular (TrueType)' -ErrorAction SilentlyContinue)) {
+if (-not (Get-ItemProperty -Path $fontKey -Name 'FiraCodeNerdFontMono-Regular (TrueType)' -ErrorAction SilentlyContinue)) {
     $zip = Join-Path $Work 'font.zip'
     Invoke-WebRequest -Uri $Font.url -OutFile $zip
     if ((Get-FileHash -Path $zip -Algorithm SHA256).Hash -ne $Font.sha256) { throw "photograph: the font at $($Font.url) does not match its pinned sha256." }
     $dir = Join-Path $Work 'font'
     Expand-Archive -Path $zip -DestinationPath $dir -Force
-    foreach ($f in @(Get-ChildItem -Path $dir -Filter 'BlexMonoNerdFontMono-*.ttf')) {
+    foreach ($f in @(Get-ChildItem -Path $dir -Filter 'FiraCodeNerdFontMono-*.ttf')) {
         $dest = Join-Path $env:WINDIR 'Fonts' $f.Name
         Copy-Item -Path $f.FullName -Destination $dest -Force
         Set-ItemProperty -Path $fontKey -Name "$($f.BaseName) (TrueType)" -Value $f.Name

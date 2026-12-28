@@ -28,13 +28,13 @@ This port sets Flameshot's capture screen colors: the selection frame and tool b
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [Ubuntu Sans](https://github.com/canonical/Ubuntu-Sans-fonts) for app text. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 Flameshot's buttons and menus use your system font. The font for text you type on a screenshot is set in the capture screen:
 
 1. Take a screenshot, select an area, and pick the **Text** tool.
 2. Press **Space** to open the side panel.
-3. Pick **IBM Plex Mono** in the font list.
+3. Pick **Ubuntu Sans** in the font list.
 
 ## Check that it worked
 

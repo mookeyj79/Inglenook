@@ -590,7 +590,7 @@ in the Default Style colors, the first time it loads the theme.
     </LexerStyles>
     <GlobalStyles>
         <!-- Attention : Don't modify the name of styleID="0" -->
-        <WidgetStyle name="Default Style" styleID="32" fgColor="2d373f" bgColor="f1f3ee" fontName="IBM Plex Mono" fontStyle="0" fontSize="10" />
+        <WidgetStyle name="Default Style" styleID="32" fgColor="2d373f" bgColor="f1f3ee" fontName="FiraCode Nerd Font Mono" fontStyle="0" fontSize="10" />
         <WidgetStyle name="Indent guideline style" styleID="37" fgColor="cfd2cb" bgColor="f1f3ee" fontName="" fontStyle="0" fontSize="" />
         <WidgetStyle name="Brace highlight style" styleID="34" fgColor="2d373f" bgColor="e3dbc8" fontName="" fontStyle="1" fontSize="" />
         <WidgetStyle name="Bad brace colour" styleID="35" fgColor="a04037" bgColor="f1f3ee" fontName="" fontStyle="1" fontSize="" />

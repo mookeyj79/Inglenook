@@ -3,7 +3,7 @@
   "platform": "linux",
   "version": "3.8.9+zena",
   "install": [
-    "apt-get install -y --no-install-recommends xed=$INGLENOOK_VERSION xed-common=$INGLENOOK_VERSION fonts-ibm-plex"
+    "apt-get install -y --no-install-recommends xed=$INGLENOOK_VERSION xed-common=$INGLENOOK_VERSION"
   ],
   "apply": [
     "mkdir -p ~/.local/share/xed/styles",

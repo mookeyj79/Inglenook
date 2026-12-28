@@ -92,6 +92,6 @@ Values are 24-bit (`38;2;r;g;b`). GNU `ls`, fd (lscolors crate), carapace and Zs
 
 - eza needs no login or license (MIT, [repository](https://github.com/eza-community/eza)).
 - The recipe installs eza 0.23.5 from its GitHub release, checked by sha256, and the stock GNOME Terminal from the package date.
-- Stage sets the system monospace font to BlexMono Nerd Font Mono and turns off the cursor blink. Neither is a color.
+- Stage sets the system monospace font to FiraCode Nerd Font Mono and turns off the cursor blink. Neither is a color.
 - The scene (`build/photograph/scenes/cli/eza/`) runs an interactive bash, so the source line the apply steps add to `~/.bashrc` loads `LS_COLORS` as it does for a reader. Not tested by hand on Windows or macOS.
 - When the GNOME Terminal port lands, switch the recipe to `"host": "gnome-terminal"` (drop `launch` and `window`) and retake.

@@ -68,16 +68,16 @@ If the themes are not in the list, use the VSIX steps instead.
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). Where the app shows icons, use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads) instead, the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
-VS Code sets the editor and the terminal font separately. The editor shows no font icons, so it takes IBM Plex Mono. The terminal shows the icons of shell prompts and file listings, so it takes BlexMono Nerd Font Mono.
+VS Code sets the editor and the terminal font separately. Both take FiraCode Nerd Font Mono, which has the icons of shell prompts and file listings.
 
 1. Press **Ctrl+Shift+P**, type `Preferences: Open User Settings (JSON)`, and press **Enter**.
 2. Add these lines inside the outer braces:
 
    ```json
-   "editor.fontFamily": "'IBM Plex Mono'",
-   "terminal.integrated.fontFamily": "'BlexMono Nerd Font Mono'"
+   "editor.fontFamily": "'FiraCode Nerd Font Mono'",
+   "terminal.integrated.fontFamily": "'FiraCode Nerd Font Mono'"
    ```
 
 3. Save. The editor and the terminal switch font right away.

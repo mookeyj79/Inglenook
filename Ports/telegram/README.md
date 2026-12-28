@@ -33,10 +33,10 @@ You can also send a theme file to Saved Messages and click it in the chat to app
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). Telegram shows no font icons, so IBM Plex Mono is the one to use. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [Ubuntu Sans](https://github.com/canonical/Ubuntu-Sans-fonts) for app text. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 1. Open **Settings** > **Chat Settings**.
-2. Click **Font family** and pick **IBM Plex Mono**.
+2. Click **Font family** and pick **Ubuntu Sans**.
 
 ## Check that it worked
 

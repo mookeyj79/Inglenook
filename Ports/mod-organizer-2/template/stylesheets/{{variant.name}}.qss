@@ -5,7 +5,7 @@
 QWidget {
   background-color: {{deep}};
   color: {{text}};
-  font-family: "IBM Plex Mono";
+  font-family: "Ubuntu Sans";
   selection-background-color: {{accent|wash}};
   selection-color: {{text}};
 }

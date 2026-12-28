@@ -39,12 +39,12 @@ Files to use:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 FreeCAD's menus and panels use your system font. The Python console and the macro editor have their own:
 
 1. Open **Edit** > **Preferences** and select **Python** > **Editor**.
-2. Set **Family** to **IBM Plex Mono**.
+2. Set **Family** to **FiraCode Nerd Font Mono**.
 3. Click **OK**.
 
 ## Check that it worked

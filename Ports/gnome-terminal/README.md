@@ -29,6 +29,19 @@ GNOME Terminal is the default terminal in Linux Mint Cinnamon, Ubuntu, Fedora Wo
    Each script prints a line such as `Inglenook Night is installed and is now the default profile.` Use `--default` on the variant you want new windows to open with.
 4. Close the window and open a new one. It opens with the default profile.
 
+The scripts take these options:
+
+| Script | Option | What it does |
+|---|---|---|
+| `install.sh` | none | Adds or updates the variant's own profile, `Inglenook Day` or `Inglenook Night` |
+| `install.sh` | `--default` | Also makes that profile the default for new windows |
+| `install.sh` | `--shared` | Puts the variant's colors in one shared profile named `Inglenook` instead. It holds one variant at a time: Day's script turns it to Day, Night's to Night, in every open tab that uses it. Its name, font and size are set only the first time, so your changes stay |
+| `install.sh` | `--shared --default` | Does that, and makes the shared profile the default |
+| `uninstall.sh` | none | Removes the variant's own profile |
+| `uninstall.sh` | `--shared` | Removes the shared profile. Either variant's script does it |
+
+`--shared` is for [switching automatically](#switch-automatically-optional).
+
 To install only one variant, run only its script. Running a script again updates the profile; it never adds a second copy.
 
 Files to use:
@@ -38,15 +51,15 @@ Files to use:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). In a terminal, where prompts and file listings show icons, use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads) instead, the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
-The install script already sets **BlexMono Nerd Font Mono** at size 12 in both profiles. To change the size, or if the font was not installed when you ran the script:
+The install script already sets **FiraCode Nerd Font Mono** at size 12 in both profiles. To change the size, or if the font was not installed when you ran the script:
 
 1. Open **Edit** > **Preferences**. On builds without a menu bar, click the menu button in the top-right corner and pick **Preferences**.
 2. In the sidebar, under **Profiles**, select **Inglenook Day** or **Inglenook Night**.
 3. Open the **Text** tab.
 4. Tick **Custom font** and click the button next to it.
-5. Search for `BlexMono Nerd Font Mono`, pick it, set the size, and click **Select**.
+5. Search for `FiraCode Nerd Font Mono`, pick it, set the size, and click **Select**.
 
 ## Check that it worked
 
@@ -148,7 +161,7 @@ You can also remove a profile by hand: **Edit** > **Preferences**, select it, cl
 
 - **`dconf: command not found`**: install the `dconf-cli` package (Debian, Ubuntu, Mint) or `dconf` (Fedora), then run the script again.
 - **`No such schema "org.gnome.Terminal.ProfilesList"`**: GNOME Terminal is not installed, or you are running the script over SSH or in a different user session. Run it inside GNOME Terminal on the desktop.
-- **The colors look right but the text is still the old font**: BlexMono Nerd Font is not installed. Install it, then reopen the window. See [Set the font](#set-the-font).
+- **The colors look right but the text is still the old font**: FiraCode Nerd Font is not installed. Install it, then reopen the window. See [Set the font](#set-the-font).
 - **The uninstall script says it is your only profile**: GNOME Terminal needs at least one profile. Create another one in **Edit** > **Preferences** (the **+** next to **Profiles**), then run the script again.
 
 ## Known limits

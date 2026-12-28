@@ -41,12 +41,12 @@ Files to use:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [Ubuntu Sans](https://github.com/canonical/Ubuntu-Sans-fonts) for app text. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 KiCad has no setting for the font of its menus and panels: they use your system font. Text on a schematic or a board is drawn in the KiCad font unless you pick another font for that text item:
 
 1. Double-click a text item, label, or field.
-2. In the **Font** list, pick **IBM Plex Mono**.
+2. In the **Font** list, pick **Ubuntu Sans**.
 3. Click **OK**.
 
 The font is saved in the schematic or board, so it is a choice for each design, not part of the theme.

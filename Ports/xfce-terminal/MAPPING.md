@@ -43,4 +43,4 @@ Every color key the app knows is written, even the ones at their default. Pickin
 - Xfce Terminal needs no login or license (GPL-2.0, [license](https://gitlab.xfce.org/apps/xfce4-terminal/-/blob/master/COPYING)).
 - `screenshot.json` shoots the terminal scene in the Ubuntu package at the snapshot date in `build/photograph/pins.json`.
 - **apply** runs Install steps 1 and 2. Steps 3 to 6, picking the preset, are stood in for by `build/photograph/scenes/terminal/xfce-terminal/preset.sh`, which writes the file's color keys to the Xfconf channel the way the Presets menu does: not tested by hand.
-- **stage** sets the font (BlexMono Nerd Font Mono 12, as the README's font steps) and turns off the cursor blink, so two grabs can match. No color changes.
+- **stage** sets the font (FiraCode Nerd Font Mono 12, as the README's font steps) and turns off the cursor blink, so two grabs can match. No color changes.

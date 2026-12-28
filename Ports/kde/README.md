@@ -51,9 +51,9 @@ Files to use:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [Ubuntu Sans](https://github.com/canonical/Ubuntu-Sans-fonts) for the desktop and its apps, and its fixed-width version, [Ubuntu Sans Mono](https://github.com/canonical/Ubuntu-Sans-Mono-fonts), as the desktop's fixed-width font. If they are not installed yet, follow [Font](../../README.md#font) in the main README.
 
-Kdenlive has no font setting of its own: it uses your desktop's interface font. On KDE Plasma, set it in **System Settings** > **Text & Fonts** > **Fonts**, and pick **IBM Plex Mono** for **Fixed width**.
+Kdenlive has no font setting of its own: it uses your desktop's interface font. On KDE Plasma, set it in **System Settings** > **Text & Fonts** > **Fonts**, pick **Ubuntu Sans** for **General**, and **Ubuntu Sans Mono** for **Fixed width**.
 
 ## Check that it worked
 

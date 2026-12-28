@@ -72,13 +72,13 @@ Files to use:
 
 ## Set the font
 
-theme.park does not change fonts, and neither does this port. Each app keeps its own. To use IBM Plex Mono where an app shows code or logs, add a line to your Stylus style, after the pasted theme:
+theme.park does not change fonts, and neither does this port. Each app keeps its own. To use FiraCode Nerd Font Mono where an app shows code or logs, add a line to your Stylus style, after the pasted theme:
 
 ```css
-code, pre, kbd { font-family: "IBM Plex Mono", monospace; }
+code, pre, kbd { font-family: "FiraCode Nerd Font Mono", monospace; }
 ```
 
-IBM Plex Mono needs to be installed on the computer you browse from. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+FiraCode Nerd Font Mono needs to be installed on the computer you browse from. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 ## Check that it worked
 

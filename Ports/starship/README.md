@@ -70,12 +70,12 @@ Files to use:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). Where the app shows icons, use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads) instead, the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 Starship draws in your terminal's font, and the prompt's segment edges and icons need a Nerd Font.
 
 1. Open your terminal's font setting (Windows Terminal: **Settings**, your profile, **Appearance**, **Font face**; GNOME Terminal: **Preferences**, your profile, **Custom font**).
-2. Pick **BlexMono Nerd Font Mono**.
+2. Pick **FiraCode Nerd Font Mono**.
 
 ## Check that it worked
 
@@ -102,7 +102,7 @@ If you only copied the palette into your own file, delete the `palette = ` line 
 
 - **The prompt did not change**: run `echo $STARSHIP_CONFIG` (PowerShell: `$env:STARSHIP_CONFIG`). It should end in `.config/inglenook/starship.toml`. If it shows another file, something later in your profile sets it again: move the source line to the end.
 - **Starship logs `Could not find color palette`**: the `[palettes.inglenook-...]` table is missing, or its name differs from the `palette = ` line.
-- **Boxes or question marks instead of the segment edges and icons**: set your terminal font to BlexMono Nerd Font Mono.
+- **Boxes or question marks instead of the segment edges and icons**: set your terminal font to FiraCode Nerd Font Mono.
 - **The colors look wrong or too bright**: your terminal may not show 24-bit color. On Windows, use Windows Terminal rather than the old console window.
 - **The prompt is hard to read in Day**: the terminal is still on a dark scheme. Switch the terminal to Inglenook Day too.
 

@@ -114,7 +114,7 @@ The README is first and foremost a step-by-step install guide. Write it for some
 - Say what the reader should see when a step worked.
 - Include how to switch variants and how to uninstall.
 - For a shell file, the install is: save the file to `~/.config/inglenook/`, add one line to the profile that sources it (`source ~/.config/inglenook/<tool>.sh` in `~/.zshrc` or `~/.bashrc`, `. ~/.config/inglenook/<tool>.ps1` in `$PROFILE`, after the tool or plugin loads), open a new shell. For an environment variable, also show the value for readers who set variables another way. A Zsh-only port says Bash is not supported, and why, under **Known limits**. The README template has this block with its headings; keep them.
-- Fill in **Set the font**: where this app sets its font, pointing to IBM Plex Mono, or BlexMono Nerd Font Mono where the app shows icons (ADR 0006). If the app cannot change its font, say so.
+- Fill in **Set the font**: where this app sets its font, pointing to FiraCode Nerd Font Mono for a terminal or code, or Ubuntu Sans for app text (ADR 0018). If the app cannot change its font, say so.
 - **Known limits** says what the reader will notice, in the app's own terms. A 16 or 256 color app says its colors are approximate. The reasons go in `MAPPING.md`.
 - **Sources** lists the official docs, and a credit for any reused files. Nothing else.
 - Keep out role names, placeholders, contrast numbers, palette versions, ADR links, build commands, research notes, TODOs, and notes to an agent.

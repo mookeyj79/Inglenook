@@ -84,7 +84,7 @@ cat > "$cfg/basic/scenes/Inglenook.json" <<EOF
       "settings": { "file": "$picture" } },
     { "id": "text_ft2_source", "versioned_id": "text_ft2_source_v2", "name": "Caption", "uuid": "$(uuid 5)",
       "settings": { "text": "A quiet evening by the fire",
-        "font": { "face": "BlexMono Nerd Font Mono", "style": "Regular", "size": 64, "flags": 0 } } },
+        "font": { "face": "Ubuntu Sans", "style": "Regular", "size": 64, "flags": 0 } } },
     { "id": "ffmpeg_source", "versioned_id": "ffmpeg_source", "name": "Music", "uuid": "$(uuid 6)",
       "settings": { "is_local_file": true, "local_file": "", "looping": false } }
   ],

@@ -74,13 +74,13 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  font: 16px/1.5 "IBM Plex Sans", sans-serif;
+  font: 16px/1.5 "Ubuntu Sans", sans-serif;
   color: var(--ink);
   background: var(--page);
 }
 ::selection { background: var(--link-wash); color: var(--ink); }
 a { color: var(--link); }
-code, pre { font-family: "IBM Plex Mono", monospace; }
+code, pre { font-family: "Fira Code", monospace; }
 
 /* Header: recessed chrome, plain text, the current page on the hover fill. */
 header {
@@ -163,14 +163,14 @@ aside h2 { font-size: 14px; font-weight: 600; color: var(--ink-dim); margin: 0 0
 .checks { list-style: none; margin: 0 0 12px; padding: 0; }
 .checks li { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
 .dot { width: 10px; height: 10px; border-radius: 50%; }
-.state { margin-left: auto; font-family: "IBM Plex Mono", monospace; font-size: 14px; }
+.state { margin-left: auto; font-family: "Fira Code", monospace; font-size: 14px; }
 .dot.success { background: var(--success); } .state.success { color: var(--success); }
 .dot.error { background: var(--error); }     .state.error { color: var(--error); }
 .dot.warning { background: var(--warning); } .state.warning { color: var(--warning); }
 .dot.info { background: var(--info); }       .state.info { color: var(--info); }
 .aside-note { color: var(--ink-faint); font-size: 14px; }
 button {
-  font: 600 15px/1 "IBM Plex Sans", sans-serif;
+  font: 600 15px/1 "Ubuntu Sans", sans-serif;
   padding: 9px 16px;
   color: var(--on-link);
   background: var(--link);

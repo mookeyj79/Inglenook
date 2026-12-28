@@ -56,7 +56,7 @@ Installed this way, Windows Terminal follows your Windows light or dark setting:
     ```json
     "colorScheme": { "dark": "Inglenook Night", "light": "Inglenook Day" },
     "intenseTextStyle": "bold",
-    "font": { "face": "BlexMono Nerd Font Mono" }
+    "font": { "face": "FiraCode Nerd Font Mono" }
     ```
 
     `intenseTextStyle` keeps bold text in the normal text color instead of a lighter gray.
@@ -71,13 +71,13 @@ Files to use:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). A terminal shows icons in prompts and file lists, so use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads), the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 Step 13 already sets it. To set it from the settings screen instead:
 
 1. Press **Ctrl+,**, then click **Defaults** under **Profiles** in the left menu.
 2. Click **Appearance**, then **Font face**.
-3. Pick **BlexMono Nerd Font Mono**, then click **Save**.
+3. Pick **FiraCode Nerd Font Mono**, then click **Save**.
 
 ## Check that it worked
 

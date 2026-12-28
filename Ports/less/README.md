@@ -53,7 +53,7 @@ Files to use:
 
 ## Set the font
 
-less uses the terminal's font. Set [IBM Plex Mono](https://github.com/IBM/plex) in your terminal, as its Inglenook guide shows. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+less uses the terminal's font. Set [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in your terminal, as its Inglenook guide shows. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 ## Check that it worked
 

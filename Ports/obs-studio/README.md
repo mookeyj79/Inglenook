@@ -39,7 +39,7 @@ Files to use:
 
 OBS Studio has no setting for the font of its own window, so it keeps its default font. **Font Size** under **Settings** > **Appearance** changes only the size.
 
-To use IBM Plex Mono on screen in your stream, pick it in a Text source: double-click the source, click **Select Font**, and choose **IBM Plex Mono**. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+To use Ubuntu Sans on screen in your stream, pick it in a Text source: double-click the source, click **Select Font**, and choose **Ubuntu Sans**. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 ## Check that it worked
 
