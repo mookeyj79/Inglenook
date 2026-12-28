@@ -113,6 +113,7 @@ The README is first and foremost a step-by-step install guide. Write it for some
 - Use real paths, real menu names, and real setting names, taken from the docs you read in step 3. Windows first.
 - Say what the reader should see when a step worked.
 - Include how to switch variants and how to uninstall.
+- On Linux, if one command can switch the app, add the optional **Switch automatically** section with its Light and Dark commands, and list the port in the Cinnamon guide. What the command has to do is in ADR 0019.
 - For a shell file, the install is: save the file to `~/.config/inglenook/`, add one line to the profile that sources it (`source ~/.config/inglenook/<tool>.sh` in `~/.zshrc` or `~/.bashrc`, `. ~/.config/inglenook/<tool>.ps1` in `$PROFILE`, after the tool or plugin loads), open a new shell. For an environment variable, also show the value for readers who set variables another way. A Zsh-only port says Bash is not supported, and why, under **Known limits**. The README template has this block with its headings; keep them.
 - Fill in **Set the font**: where this app sets its font, pointing to FiraCode Nerd Font Mono for a terminal or code, or Ubuntu Sans for app text (ADR 0018). If the app cannot change its font, say so.
 - **Known limits** says what the reader will notice, in the app's own terms. A 16 or 256 color app says its colors are approximate. The reasons go in `MAPPING.md`.

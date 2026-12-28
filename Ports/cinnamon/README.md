@@ -98,7 +98,13 @@ The **Light mode** tab when you are done, here with the Inglenook folders and mo
 
 At each switch, the applet replaces the applications, desktop, icon and mouse pointer themes with the ones it saved. To keep a change you make in **Themes**, click **Detect from the system** again for that mode.
 
-The applet can also run commands: turn on **Launch custom commands** on the **Light mode** and **Dark mode** tabs, and add them under **Custom commands**. [Inglenook for GNOME Terminal](../gnome-terminal/README.md#switch-automatically-optional) has a pair that switches its open tabs. They run when the applet switches modes, not when you change the theme in **System Settings**.
+### Switch your apps too
+
+The applet can also run commands at each switch, so apps that do not follow the desktop by themselves can change with it. Turn on **Launch custom commands** on the **Light mode** and **Dark mode** tabs, and add one command for each app under **Custom commands**. These guides have the commands to paste:
+
+- [Inglenook for GNOME Terminal](../gnome-terminal/README.md#switch-automatically-optional): every open tab changes at once.
+
+You can add commands of your own the same way. They run when the applet switches modes, not when you change the theme in **System Settings**.
 
 ## Uninstall
 
