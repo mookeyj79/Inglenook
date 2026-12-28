@@ -48,13 +48,39 @@ The wallpaper is a sunlit cabin (Day) or a fireplace (Night). In **Settings** > 
 1. Open **Settings** > **Personalization** > **Themes**.
 2. Click **Inglenook Day** or **Inglenook Night**.
 
-You can also double-click the other `.theme` file in `%LOCALAPPDATA%\Microsoft\Windows\Themes\Inglenook`. Windows does not switch themes on a schedule by itself.
+You can also double-click the other `.theme` file in `%LOCALAPPDATA%\Microsoft\Windows\Themes\Inglenook`. To have Windows switch by itself, see [Switch automatically](#switch-automatically-optional).
+
+## Switch automatically (optional)
+
+**Not tested yet.** These steps come from the app's own documentation and source.
+
+Windows has no schedule for its themes. [Auto Dark Mode](https://github.com/AutoDarkMode/Windows-Auto-Night-Mode) is a free app by other authors that switches at sunrise and sunset, or at times you choose.
+
+1. Copy both theme files and both wallpapers, as in [Install](#install).
+2. If you use PowerToys, turn off its **Light Switch**. The two get in each other's way.
+3. Open a terminal and install Auto Dark Mode:
+
+   ```powershell
+   winget install autodarkmode
+   ```
+
+4. Open **Auto Dark Mode** and go to **Personalization**.
+5. Under **Let Windows manage my theme**, open **Select a theme**. Pick **Inglenook Day** as the light theme and **Inglenook Night** as the dark theme.
+6. Turn on **Automatically switch themes**, and choose **From sunset to sunrise** or **Custom time**.
+
+### Switch your apps too
+
+Some apps follow Windows once their own guide is set up, such as [Windows Terminal](../windows-terminal/README.md), [VS Code](../vscode/README.md) and [Notepad++](../notepad-plus-plus/README.md). They need nothing more.
+
+For an app that does not, Auto Dark Mode can run a command at each switch. Open **Scripts**, turn on **Enable custom scripts**, and click **Open script configuration**. Its [custom scripts guide](https://github.com/AutoDarkMode/Windows-Auto-Night-Mode/wiki/How-to-add-custom-scripts) shows the format. No Inglenook port has a command for Windows yet.
 
 ## Make it see-through (optional)
 
 The theme is solid. Windows has its own **Transparency effects** switch in **Settings** > **Personalization** > **Colors**, which blurs the taskbar and Start. It is up to you.
 
 ## Uninstall
+
+If you set up automatic switching, turn it off in Auto Dark Mode or uninstall the app first, or it puts the theme back.
 
 1. Open **Settings** > **Personalization** > **Themes**.
 2. Click **Windows (light)** or **Windows (dark)** to go back to a Windows theme.
@@ -77,5 +103,6 @@ The theme is solid. Windows has its own **Transparency effects** switch in **Set
 
 ## Sources
 
+- [Auto Dark Mode](https://github.com/AutoDarkMode/Windows-Auto-Night-Mode) and its [custom scripts guide](https://github.com/AutoDarkMode/Windows-Auto-Night-Mode/wiki/How-to-add-custom-scripts)
 - [Theme File Format](https://learn.microsoft.com/windows/win32/controls/themesfileformat-overview)
 - [Personalize your Colors in Windows](https://support.microsoft.com/windows/change-colors-in-windows-d26ef4d6-819a-581c-1581-493cfcc005fe)
