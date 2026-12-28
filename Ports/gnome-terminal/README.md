@@ -67,7 +67,40 @@ To change the default for new windows:
 
 Or from the command line, run the variant's script again with `--default`.
 
-GNOME Terminal cannot switch profiles when the system switches between light and dark. The window frame and tab bar follow your desktop theme. To match them to the variant, open **Edit** > **Preferences** > **General** and set **Theme variant** to **Light** for Day or **Dark** for Night.
+GNOME Terminal cannot follow the system's light or dark setting by itself. To have it switch with your desktop, see [Switch automatically](#switch-automatically-optional). The window frame and tab bar follow your desktop theme. To match them to the variant, open **Edit** > **Preferences** > **General** and set **Theme variant** to **Light** for Day or **Dark** for Night.
+
+## Switch automatically (optional)
+
+A desktop tool that runs a command when it switches between light and dark can switch GNOME Terminal too. The command changes the colors of one shared profile, named `Inglenook`, so every open tab that uses it changes at once.
+
+1. In the repo folder, copy both scripts to a place that stays put:
+
+   ```sh
+   mkdir -p ~/.local/share/inglenook/gnome-terminal
+   cp Ports/gnome-terminal/dist/day/install.sh ~/.local/share/inglenook/gnome-terminal/day.sh
+   cp Ports/gnome-terminal/dist/night/install.sh ~/.local/share/inglenook/gnome-terminal/night.sh
+   ```
+
+2. Add the shared profile and make it the default. Use `day.sh` instead to start with Day:
+
+   ```sh
+   bash ~/.local/share/inglenook/gnome-terminal/night.sh --shared --default
+   ```
+
+3. Close the window and open a new one, so it uses the shared profile. Tabs on another profile, `Inglenook Day` and `Inglenook Night` included, do not switch.
+4. Give your desktop's switcher one command for each mode:
+
+   | Mode | Command |
+   |---|---|
+   | Light | `bash ~/.local/share/inglenook/gnome-terminal/day.sh --shared` |
+   | Dark | `bash ~/.local/share/inglenook/gnome-terminal/night.sh --shared` |
+
+   On Cinnamon, the **Automatic dark/light themes** applet can run them: see [Switch automatically](../cinnamon/README.md#switch-automatically-optional) in the Cinnamon guide. Other desktops are not tested.
+5. If you changed **Theme variant** in **Preferences** > **General**, set it back to **Default**, so the window frame follows your desktop theme.
+
+Switching changes only the colors. A font or size you set in the shared profile stays.
+
+After you download a newer version of this repo, copy the scripts again.
 
 ## Make it see-through (optional)
 
@@ -91,6 +124,13 @@ Upstream GNOME and Debian builds do not have this setting.
    If the profile was the default, the script makes your first other profile the default before removing it. Each script prints a line such as `Inglenook Night is removed.`
 3. Close the window and open a new one.
 
+If you set up automatic switching, remove the two commands from your desktop's switcher first, or the next switch adds the profile again. Then remove the shared profile and the copied scripts:
+
+```sh
+bash Ports/gnome-terminal/dist/night/uninstall.sh --shared
+rm -r ~/.local/share/inglenook/gnome-terminal
+```
+
 You can also remove a profile by hand: **Edit** > **Preferences**, select it, click the arrow next to its name, and pick **Delete...**.
 
 ## Troubleshooting
@@ -103,7 +143,7 @@ You can also remove a profile by hand: **Edit** > **Preferences**, select it, cl
 ## Known limits
 
 - **The window frame and tab bar** follow your desktop theme, not the profile. Use **Theme variant** in **Preferences** > **General** to pick its light or dark version.
-- **No automatic light and dark switching.** A profile has one set of colors, so switching variants means switching profiles.
+- **No light and dark switching of its own.** A profile has one set of colors. A desktop tool can switch them for you: see [Switch automatically](#switch-automatically-optional).
 - **Bold text keeps its color.** **Show bold text in bright colors** is off, so bold text is bold, not brighter.
 
 ## Sources
