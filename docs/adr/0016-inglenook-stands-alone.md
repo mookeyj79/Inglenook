@@ -15,3 +15,9 @@ ADR 0012 already said the user applies the theme, but its reasons and consequenc
 - A mapping choice is justified on its own terms, never by matching another project's files.
 - File names and layout under `dist/` are free to change with the port. Nothing outside this repo is promised a path.
 - An automatic sunrise and sunset switch is not part of the theme.
+
+## Amended: a guide may connect a port to the desktop's own switcher
+
+A port's guide may show, as an optional section, how to have a switcher the desktop already offers change the port, such as a Cinnamon applet that runs a command at sunset. The port's own script may take an option for it, as GNOME Terminal's `--shared` does.
+
+The user installs and sets up the switcher. Inglenook still ships no schedule, no background watcher and no light and dark detection, and every port still works in full without the section.

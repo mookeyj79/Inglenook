@@ -71,7 +71,32 @@ The panel turns a soft green-gray in Day, or a dark walnut brown in Night. Open 
 
 The change shows at once in the desktop and in most open apps. Reopen an app that keeps its old colors. Each variant is its own theme, so switching means picking the other one.
 
+## Switch automatically (optional)
+
+Cinnamon has no schedule for light and dark. **Automatic dark/light themes** is an applet by another author that switches at sunrise and sunset, or when you click it.
+
+1. Copy both variants into `.themes`, as in [Install](#install).
+2. The applet needs `make` and `g++`. On Linux Mint, install them from a terminal:
+
+   ```sh
+   sudo apt install make g++
+   ```
+
+3. Open **System Settings** > **Applets** > **Download**, search for `Automatic dark/light themes`, and install it.
+4. On the **Manage** tab, select it and click **+** to add it to the panel.
+5. In **System Settings** > **Themes**, pick **Inglenook Day** under **Applications** and **Desktop**. If you use the Inglenook folders and mouse cursors, pick their Day versions too.
+6. Right-click the applet and choose **Configure**. In its light mode settings, click **Detect from the system**.
+7. Pick **Inglenook Night** in **Themes** the same way, then click **Detect from the system** in the applet's dark mode settings.
+8. In the applet's main settings, check the location and turn on **Automatically switch modes**.
+
+At each switch, the applet replaces the applications, desktop, icon and mouse pointer themes with the ones it saved. To keep a change you make in **Themes**, click **Detect from the system** again for that mode.
+
+The applet can also run commands: turn on **Launch custom commands** for each mode and add them to the list. [Inglenook for GNOME Terminal](../gnome-terminal/README.md#switch-automatically-optional) has a pair that switches its open tabs. They run when the applet switches modes, not when you change the theme in **System Settings**.
+
 ## Uninstall
+
+If you set up automatic switching, remove the applet from the panel first, or it puts the theme back.
+
 
 1. Open **System Settings** > **Themes**, and pick **Mint-Y** (or your previous theme) under both **Applications** and **Desktop**.
 2. Delete `Inglenook Day` and `Inglenook Night` from `~/.themes`.
@@ -91,6 +116,7 @@ The change shows at once in the desktop and in most open apps. Reopen an app tha
 
 ## Sources
 
+- [Automatic dark/light themes](https://cinnamon-spices.linuxmint.com/applets/view/397), the applet's page, and [its source](https://github.com/linuxmint/cinnamon-spices-applets/tree/master/auto-dark-light%40gihaume)
 - [Cinnamon wiki: Theming](https://github.com/linuxmint/cinnamon/wiki/Theming)
 - [Cinnamon wiki: Theming, CSS reference](https://github.com/linuxmint/cinnamon/wiki/Theming,-CSS-reference)
 - [Cinnamon source: where desktop themes are looked up](https://github.com/linuxmint/cinnamon/blob/6.6.9/js/ui/themeManager.js)
