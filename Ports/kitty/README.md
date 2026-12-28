@@ -60,12 +60,12 @@ These files win over any colors in `kitty.conf`, so you can leave out the `inclu
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). In a terminal, where prompts and file listings show icons, use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads) instead, the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 Add these lines to `~/.config/kitty/kitty.conf`, and set the size you like:
 
 ```
-font_family BlexMono Nerd Font Mono
+font_family FiraCode Nerd Font Mono
 font_size   12
 ```
 
@@ -94,7 +94,7 @@ The theme is solid. Kitty has its own transparency setting: add `background_opac
 
 - **Nothing changed**: Kitty reads `kitty.conf` from top to bottom, and a color line after the `include` line wins. Put the `include` line last.
 - **The light and dark files do nothing**: they need Kitty 0.38 or later. Check `kitty --version`, or use the `include` line instead.
-- **Icons show as boxes**: BlexMono Nerd Font is not installed. See [Set the font](#set-the-font).
+- **Icons show as boxes**: FiraCode Nerd Font is not installed. See [Set the font](#set-the-font).
 
 ## Known limits
 

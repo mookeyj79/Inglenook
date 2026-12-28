@@ -119,33 +119,33 @@ For a diff, put removed lines on `-error-wash` and added lines on `-success-wash
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex) for code. Visitors may not have it installed, so your site serves it.
+Inglenook uses [Fira Code](https://github.com/tonsky/FiraCode) for code. Visitors may not have it installed, so your site serves it.
 
 1. Pick one way to load it:
    - From Google Fonts: add this to your `<head>`, before your own stylesheet:
 
      ```html
-     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap">
+     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap">
      ```
 
-   - From your own site: download `IBMPlexMono-Regular.woff2`, `IBMPlexMono-Italic.woff2`, and `IBMPlexMono-SemiBold.woff2` from the [@ibm/plex-mono package](https://www.npmjs.com/package/@ibm/plex-mono) (`fonts/complete/woff2/`), put them in your site's `fonts/` folder, and add one `@font-face` rule each:
+   - From your own site: download `fira-code-latin-400-normal.woff2` and `fira-code-latin-600-normal.woff2` from the [@fontsource/fira-code package](https://www.npmjs.com/package/@fontsource/fira-code) (`files/`), put them in your site's `fonts/` folder, and add one `@font-face` rule each:
 
      ```css
      @font-face {
-       font-family: "IBM Plex Mono";
+       font-family: "Fira Code";
        font-style: normal;
        font-weight: 400;
        font-display: swap;
-       src: url("/fonts/IBMPlexMono-Regular.woff2") format("woff2");
+       src: url("/fonts/fira-code-latin-400-normal.woff2") format("woff2");
      }
      ```
 
-     The font is under the SIL Open Font License, which lets you serve it.
+     The font is under the SIL Open Font License, which lets you serve it. It has no italics, so the browser slants comments itself.
 
 2. Set it on code:
 
    ```css
-   code, pre, kbd { font-family: "IBM Plex Mono", monospace; }
+   code, pre, kbd { font-family: "Fira Code", monospace; }
    ```
 
 ## Check that it worked
@@ -184,4 +184,4 @@ Both variants are loaded at once, so switching is your site's choice:
 - [MDN: @font-face](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face)
 - [Pygments: builtin tokens and their class names](https://pygments.org/docs/tokens/)
 - [Hugo: syntax highlighting](https://gohugo.io/content-management/syntax-highlighting/)
-- [Google Fonts: IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono)
+- [Google Fonts: Fira Code](https://fonts.google.com/specimen/Fira+Code)

@@ -37,7 +37,7 @@
   --rawblock-edit-panel-bd: {{deep}};
   --blur-text-color: {{faint}};
   --focus-ring-color: {{accent}};
-  --monospace: "IBM Plex Mono", "BlexMono Nerd Font Mono", monospace;
+  --monospace: "FiraCode Nerd Font Mono", "Fira Code", monospace;
 }
 
 /* --- Window and writing area -------------------------------------------- */

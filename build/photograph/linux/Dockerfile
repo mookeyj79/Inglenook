@@ -24,11 +24,11 @@ RUN rm -f /etc/apt/sources.list.d/official-source-repositories.list \
          dbus-x11 dconf-cli dconf-service libglib2.0-bin adwaita-icon-theme gnome-themes-extra \
          procps curl unzip fontconfig faketime git ${MINT_PACKAGES}
 
-# BlexMono Nerd Font (IBM Plex Mono with icons), checked against its pinned hash.
+# FiraCode Nerd Font (Fira Code with icons), checked against its pinned hash.
 RUN mkdir -p /usr/share/fonts/nerd \
     && curl -fsSL -o /tmp/f.zip "${FONT_URL}" \
     && echo "${FONT_SHA256}  /tmp/f.zip" | sha256sum -c - \
-    && unzip -q /tmp/f.zip 'BlexMonoNerdFontMono-*.ttf' -d /usr/share/fonts/nerd \
+    && unzip -q /tmp/f.zip 'FiraCodeNerdFontMono-*.ttf' -d /usr/share/fonts/nerd \
     && rm /tmp/f.zip && fc-cache -f
 
 # resvg, which renders the build's .png.svg templates, checked against its pinned hash.

@@ -30,7 +30,7 @@
 # Global properties
 title-text: ""
 desktop-color: "#1b1917"
-terminal-font: "IBM Plex Mono Regular 20"
+terminal-font: "FiraCode Nerd Font Mono Regular 20"
 terminal-left: "0"
 terminal-top: "0"
 terminal-width: "100%"
@@ -43,7 +43,7 @@ terminal-border: "0"
   top = 30%
   width = 640
   height = 45%
-  item_font = "IBM Plex Mono Regular 20"
+  item_font = "FiraCode Nerd Font Mono Regular 20"
   item_color = "#d1c9bc"
   selected_item_color = "#d1c9bc"
   icon_width = 0
@@ -68,7 +68,7 @@ terminal-border: "0"
   align = "center"
   id = "__timeout__"
   text = "Booting in %d seconds"
-  font = "IBM Plex Mono Regular 20"
+  font = "FiraCode Nerd Font Mono Regular 20"
   color = "#b1aa9e"
 }
 
@@ -79,6 +79,6 @@ terminal-border: "0"
   width = 100%
   align = "center"
   text = "@KEYMAP_MIDDLE@"
-  font = "IBM Plex Mono Regular 20"
+  font = "FiraCode Nerd Font Mono Regular 20"
   color = "#8f887f"
 }

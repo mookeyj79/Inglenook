@@ -51,12 +51,12 @@ Files to use:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). Where the app shows icons, use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads) instead, the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 eza draws in your terminal's font, and its icons (`--icons`) need a Nerd Font.
 
 1. Open your terminal's font setting (Windows Terminal: **Settings**, your profile, **Appearance**, **Font face**; GNOME Terminal: **Preferences**, your profile, **Custom font**).
-2. Pick **BlexMono Nerd Font Mono**.
+2. Pick **FiraCode Nerd Font Mono**.
 
 ## Check that it worked
 
@@ -79,7 +79,7 @@ eza cannot follow the system's light or dark setting by itself.
 
 - **eza ignores the theme**: check `eza --version` is 0.19.2 or newer, the file is named `theme.yml`, and it sits in the folder for your system (or in `EZA_CONFIG_DIR`, if you set it).
 - **Folders or links keep other colors**: `LS_COLORS` and `EZA_COLORS` override `theme.yml`. Use this port's `eza.sh`, or remove the line that sets them.
-- **Icons show as boxes**: set your terminal font to BlexMono Nerd Font Mono.
+- **Icons show as boxes**: set your terminal font to FiraCode Nerd Font Mono.
 
 ## Known limits
 

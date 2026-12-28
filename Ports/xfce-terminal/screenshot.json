@@ -11,7 +11,7 @@
   ],
   "stage": [
     "xfconf-query -c xfce4-terminal -p /font-use-system -n -t bool -s false",
-    "xfconf-query -c xfce4-terminal -p /font-name -n -t string -s 'BlexMono Nerd Font Mono 12'",
+    "xfconf-query -c xfce4-terminal -p /font-name -n -t string -s 'FiraCode Nerd Font Mono 12'",
     "xfconf-query -c xfce4-terminal -p /misc-cursor-blinks -n -t bool -s false"
   ],
   "launch": [

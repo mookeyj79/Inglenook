@@ -37,7 +37,7 @@ Files to use:
 
 ## Set the font
 
-Windows has no setting for the font of its own menus and windows, so the theme cannot set it. Set IBM Plex Mono in each app instead, as each port's guide describes.
+Windows has no setting for the font of its own menus and windows, so the theme cannot set it. Set the font in each app instead, as each port's guide describes.
 
 ## Check that it worked
 

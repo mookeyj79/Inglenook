@@ -33,7 +33,7 @@ This port is a GIMP theme: the window around your image, the docks and their tab
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex) where an app lets you pick a font. GIMP has no setting for its interface font: it uses your system's. **Font Scaling** on the same Theme page changes only the size.
+Inglenook uses [Ubuntu Sans](https://github.com/canonical/Ubuntu-Sans-fonts) for app text. GIMP has no setting for its interface font: it uses your system's. **Font Scaling** on the same Theme page changes only the size.
 
 ## Check that it worked
 

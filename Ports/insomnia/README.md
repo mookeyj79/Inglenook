@@ -32,10 +32,10 @@ Files to use:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 1. Go to **Preferences** > **General**, and scroll to **Font**.
-2. Set **Text editor font** to **IBM Plex Mono**.
+2. Set **Text editor font** to **FiraCode Nerd Font Mono**.
 
 ## Check that it worked
 

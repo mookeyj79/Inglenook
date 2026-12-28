@@ -28,11 +28,11 @@ Files to use:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). Where the app shows icons, use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads) instead, the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 1. In the project window, choose **Edit** > **Theme** > **Configure**.
 2. Open the **Fonts** tab and double-click `font.monospaced`.
-3. Pick **IBM Plex Mono**, a size such as **14**, and click **OK**. The listing, the decompiler and the byte viewer all use this font.
+3. Pick **FiraCode Nerd Font Mono**, a size such as **14**, and click **OK**. The listing, the decompiler and the byte viewer all use this font.
 4. Click **Save** and keep the theme's name, so the font is saved into Inglenook Day.
 5. Switch to Inglenook Night and do the same, since each theme keeps its own font.
 
@@ -55,7 +55,7 @@ Ghidra does not follow the light or dark setting of your system.
 ## Troubleshooting
 
 - **Some colors stay the same after importing**: colors you changed yourself in **Edit** > **Tool Options**, under **Listing Display** or **Decompiler** > **Display**, win over any theme. Click **Restore Defaults** on those pages.
-- **The listing font looks like a plain sans-serif**: IBM Plex Mono is not installed, or Ghidra was open while you installed it. Install the font, restart Ghidra, and set it again.
+- **The listing font looks like a plain sans-serif**: FiraCode Nerd Font Mono is not installed, or Ghidra was open while you installed it. Install the font, restart Ghidra, and set it again.
 - **Import says the file is not a theme**: the file name must end in `.theme`. Some browsers add `.txt` when saving.
 
 ## Known limits

@@ -49,11 +49,12 @@ Files to use:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [Ubuntu Sans](https://github.com/canonical/Ubuntu-Sans-fonts) for the desktop and its apps, and its fixed-width version, [Ubuntu Sans Mono](https://github.com/canonical/Ubuntu-Sans-Mono-fonts), as the desktop's fixed-width font. If they are not installed yet, follow [Font](../../README.md#font) in the main README.
 
 1. In **Qt5 Settings**, open the **Fonts** tab.
-2. Click the **...** button next to **Fixed width**, pick **IBM Plex Mono**, and click **OK**. Then click **Apply**.
-3. Do the same in **Qt6 Settings**.
+2. Click the **...** button next to **General**, pick **Ubuntu Sans**, and click **OK**.
+3. Do the same next to **Fixed width** with **Ubuntu Sans Mono**. Then click **Apply**.
+4. Do the same in **Qt6 Settings**.
 
 ## Check that it worked
 

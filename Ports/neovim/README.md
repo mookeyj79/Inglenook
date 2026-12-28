@@ -40,10 +40,10 @@ If you only want one variant, copy only its file in step 4. Neovim then always s
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). Neovim shows icons in many plugins, so use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads), the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
-1. In a terminal, Neovim uses the terminal's font: set **BlexMono Nerd Font Mono** in your terminal's settings. For GNOME Terminal, see [Inglenook for GNOME Terminal](../gnome-terminal/README.md).
-2. In a Neovim GUI such as Neovide, add `vim.o.guifont = 'BlexMono Nerd Font Mono:h11'` to `init.lua`.
+1. In a terminal, Neovim uses the terminal's font: set **FiraCode Nerd Font Mono** in your terminal's settings. For GNOME Terminal, see [Inglenook for GNOME Terminal](../gnome-terminal/README.md).
+2. In a Neovim GUI such as Neovide, add `vim.o.guifont = 'FiraCode Nerd Font Mono:h11'` to `init.lua`.
 
 ## Check that it worked
 

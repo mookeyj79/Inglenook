@@ -38,11 +38,11 @@ Files to use:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). In a terminal, where prompts and file listings show icons, use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads) instead, the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 1. Open **Edit** > **Preferences** and the **Appearance** tab.
 2. Untick **Use system font**.
-3. Click the font button next to it, search for `BlexMono Nerd Font Mono`, pick it, set the size, and click **Select**.
+3. Click the font button next to it, search for `FiraCode Nerd Font Mono`, pick it, set the size, and click **Select**.
 
 ## Check that it worked
 
@@ -70,7 +70,7 @@ The theme is solid. Xfce Terminal has its own transparency setting:
 ## Troubleshooting
 
 - **Inglenook is not in the Presets list**: check that the file name ends in `.theme` and that it is in `~/.local/share/xfce4/terminal/colorschemes/`, then close and reopen **Preferences**.
-- **The colors look right but the font is wrong**: BlexMono Nerd Font is not installed, or **Use system font** is still ticked. See [Set the font](#set-the-font).
+- **The colors look right but the font is wrong**: FiraCode Nerd Font is not installed, or **Use system font** is still ticked. See [Set the font](#set-the-font).
 
 ## Known limits
 

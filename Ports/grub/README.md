@@ -62,23 +62,23 @@ Files to use:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). GRUB cannot read normal font files, so you convert the font once with `grub-mkfont`. The theme asks for IBM Plex Mono Regular at size 20.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. GRUB cannot read normal font files, so you convert the font once with `grub-mkfont`. The theme asks for FiraCode Nerd Font Mono Regular at size 20.
 
-1. Download `ibm-plex-mono.zip` from the [IBM Plex Mono release](https://github.com/IBM/plex/releases?q=plex-mono) and unzip it.
+1. Download [FiraCode.zip](https://github.com/ryanoasis/nerd-fonts/releases/latest/download/FiraCode.zip) from the Nerd Fonts release and unzip it into a folder named `FiraCode`.
 2. Convert the regular weight into the theme folder:
 
    ```
-   sudo grub-mkfont -s 20 -o /boot/grub/themes/inglenook-night/ibm-plex-mono-regular-20.pf2 ibm-plex-mono/fonts/complete/ttf/IBMPlexMono-Regular.ttf
+   sudo grub-mkfont -s 20 -o /boot/grub/themes/inglenook-night/firacode-nerd-font-mono-20.pf2 FiraCode/FiraCodeNerdFontMono-Regular.ttf
    ```
 
    It may print many lines starting with `WARNING: unsupported font feature`. They are harmless.
 3. Run `sudo update-grub` again. GRUB loads every `.pf2` file in the theme folder.
 
-Keep the size at 20: the theme names the font by its size, and a different size is not picked up. On a very large screen you can make the menu bigger by changing `20` in both the command and every `IBM Plex Mono Regular 20` in `theme.txt`.
+Keep the size at 20: the theme names the font by its size, and a different size is not picked up. On a very large screen you can make the menu bigger by changing `20` in both the command and every `FiraCode Nerd Font Mono Regular 20` in `theme.txt`.
 
 ## Check that it worked
 
-When the computer starts, the boot menu has a plain background in the theme's colors, the entries are in IBM Plex Mono, and the selected entry sits on a soft amber band.
+When the computer starts, the boot menu has a plain background in the theme's colors, the entries are in FiraCode, and the selected entry sits on a soft amber band.
 
 ## Switch between Day and Night
 
@@ -114,4 +114,4 @@ GRUB shows one theme and cannot follow a light or dark setting.
 - [GRUB manual: Simple configuration (`GRUB_THEME`, `GRUB_TERMINAL_OUTPUT`)](https://www.gnu.org/software/grub/manual/grub/html_node/Simple-configuration.html)
 - [grub-mkfont manual page](https://manpages.debian.org/trixie/grub-common/grub-mkfont.1.en.html)
 - Layout adapted from [Catppuccin for GRUB](https://github.com/catppuccin/grub) ([MIT License](https://github.com/catppuccin/grub/blob/main/LICENSE), Copyright (c) 2021 Catppuccin). Its license notice is at the top of `theme.txt`.
-- [IBM Plex Mono](https://github.com/IBM/plex), SIL Open Font License 1.1
+- [FiraCode Nerd Font](https://github.com/ryanoasis/nerd-fonts/tree/master/patched-fonts/FiraCode), SIL Open Font License 1.1

@@ -31,11 +31,11 @@ The same two settings are also on the **Accessibility** page in the sidebar.
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [Ubuntu Sans](https://github.com/canonical/Ubuntu-Sans-fonts) for app text. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 1. Click **Accessibility** in the sidebar.
-2. Set **Content font family** to **IBM Plex Mono**.
-3. Set **Actions font family** to **IBM Plex Mono**.
+2. Set **Content font family** to **Ubuntu Sans**.
+3. Set **Actions font family** to **Ubuntu Sans**.
 
 ## Check that it worked
 

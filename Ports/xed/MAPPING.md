@@ -60,7 +60,7 @@ The schemes keep the ids `inglenook-day` and `inglenook-night`, the same as the 
 ## Screenshot recipe
 
 - xed is free software (GPL-2.0) and needs no login or license.
-- `screenshot.json` installs xed from Linux Mint's own repo, which has no snapshots, so the recipe pins the exact version: `3.8.9+zena` (checked with `apt-cache policy xed` in the base image). It also installs Ubuntu's `fonts-ibm-plex`, pinned by the snapshot date.
+- `screenshot.json` installs xed from Linux Mint's own repo, which has no snapshots, so the recipe pins the exact version: `3.8.9+zena` (checked with `apt-cache policy xed` in the base image).
 - **apply** copies both schemes to `~/.local/share/xed/styles/` (Install steps 1 to 3), then sets `scheme` and `prefer-dark-theme` in `org.x.editor.preferences.editor` with gsettings. That stands in for Install steps 5 to 8 in Preferences: not tested by hand.
-- **stage** runs the editor scene's shared `repo.sh`, then `build/photograph/scenes/editor/xed/stage.sh`: IBM Plex Mono 12, line numbers, current line, bracket matching, search highlighting, a right margin at column 72, the overview map, no side or bottom panel, and a fixed window size. No color changes.
+- **stage** runs the editor scene's shared `repo.sh`, then `build/photograph/scenes/editor/xed/stage.sh`: FiraCode Nerd Font Mono 12, line numbers, current line, bracket matching, search highlighting, a right margin at column 72, the overview map, no side or bottom panel, and a fixed window size. No color changes.
 - **launch** runs `build/photograph/scenes/editor/xed/launch.sh`: it opens the shared `Contrast.psm1` and types "Hex" into the search bar, so every match is highlighted and the first one is selected.

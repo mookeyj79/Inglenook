@@ -174,7 +174,7 @@ A port ships only when it has real screenshots of both variants, passes the chec
 
 ## Font
 
-IBM Plex Mono, set in every app that allows it. Where an app shows icons (prompts, file trees, status lines), BlexMono Nerd Font, which is IBM Plex Mono with icons added. See [ADR 0006](docs/adr/0006-ibm-plex-mono.md).
+FiraCode Nerd Font Mono in terminals, terminal apps and wherever an app shows code. Ubuntu Sans for the desktop, menus and app text, with Ubuntu Sans Mono as the desktop's fixed-width font. See [ADR 0018](docs/adr/0018-firacode-and-ubuntu-sans.md).
 
 ## Wallpapers
 
@@ -237,7 +237,7 @@ Every palette change rebuilds every port. CI fails if any committed output does 
 - **Two layers.** Named colors, with roles on top. See [ADR 0003](docs/adr/0003-named-colors-with-roles-on-top.md).
 - **Accent.** Firelight, and only firelight. See [ADR 0004](docs/adr/0004-one-accent-firelight.md).
 - **Bright terminal colors.** Same hue, slightly stronger. See [ADR 0005](docs/adr/0005-bright-ansi-same-hue-slightly-stronger.md).
-- **Font.** IBM Plex Mono. See [ADR 0006](docs/adr/0006-ibm-plex-mono.md).
+- **Fonts.** FiraCode for terminals and code, Ubuntu Sans for the rest. See [ADR 0018](docs/adr/0018-firacode-and-ubuntu-sans.md).
 - **Wallpapers.** Found images, chosen by taste. See [ADR 0007](docs/adr/0007-wallpapers-are-found-images-chosen-by-taste.md). Paintings count, and palette-made art does not. See [ADR 0017](docs/adr/0017-wallpapers-include-paintings.md).
 - **Port icons.** Single-color, colored by the page. See [ADR 0008](docs/adr/0008-port-icons-are-single-color.md).
 - **Search matches.** A steel wash for every match, firelight for the one at the cursor. See [ADR 0009](docs/adr/0009-matches-are-steel-the-current-match-is-firelight.md).

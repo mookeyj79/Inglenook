@@ -426,7 +426,7 @@ function Get-BaseBuildArgs {
     .DESCRIPTION
         base: the image by digest. ubuntu_snapshot: the Ubuntu package date
         (YYYYMMDDTHHMMSSZ), set per Ubuntu source line. mint_packages: package to
-        exact version, for packages from Mint's own repo. font: the BlexMono Nerd
+        exact version, for packages from Mint's own repo. font: the FiraCode Nerd
         Font zip's https URL and sha256. chromium: the exact version of Mint's
         chromium package, the browser of the web scene and the preview shots,
         installed in the last layer so the layers below it stay cached. resvg: the

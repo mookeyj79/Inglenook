@@ -33,11 +33,11 @@ Files to use:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 1. Open the menu (**≡**) and select **Settings**.
 2. Under **General**, go to **Fonts & Colors** and click **Advanced...**.
-3. Set **Monospace** to **IBM Plex Mono** and click **OK**. Plain-text messages are shown in it.
+3. Set **Monospace** to **FiraCode Nerd Font Mono** and click **OK**. Plain-text messages are shown in it.
 
 Thunderbird's menus and lists use your system font, which a theme cannot change.
 

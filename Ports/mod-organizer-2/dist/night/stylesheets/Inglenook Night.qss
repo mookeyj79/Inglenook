@@ -5,7 +5,7 @@
 QWidget {
   background-color: #171412;
   color: #d1c9bc;
-  font-family: "IBM Plex Mono";
+  font-family: "Ubuntu Sans";
   selection-background-color: #463624;
   selection-color: #d1c9bc;
 }

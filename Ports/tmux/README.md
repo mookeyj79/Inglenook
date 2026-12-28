@@ -42,7 +42,7 @@ Files to use:
 
 ## Set the font
 
-tmux uses the terminal's font. Set IBM Plex Mono in your terminal, as its Inglenook guide shows. If your status line shows icons, use BlexMono Nerd Font Mono instead.
+tmux uses the terminal's font. Set FiraCode Nerd Font Mono in your terminal, as its Inglenook guide shows.
 
 ## Check that it worked
 

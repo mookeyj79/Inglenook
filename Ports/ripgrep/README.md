@@ -40,7 +40,7 @@ Files to use:
 
 ## Set the font
 
-ripgrep prints in your terminal's font, so set the font in the terminal. Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex); if it is not installed yet, follow [Font](../../README.md#font) in the main README.
+ripgrep prints in your terminal's font, so set the font in the terminal. Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads); if it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 ## Check that it worked
 

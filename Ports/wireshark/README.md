@@ -45,11 +45,11 @@ The theme belongs to Wireshark as a whole; the profile holds the coloring rules.
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 1. With an Inglenook profile active, open **Edit** > **Preferences** (on macOS, **Wireshark** > **Preferences**).
 2. Select **Appearance** > **Fonts**.
-3. Pick **IBM Plex Mono** in the list of families and click **OK**.
+3. Pick **FiraCode Nerd Font Mono** in the list of families and click **OK**.
 
 Wireshark keeps the font in the profile, so set it once in each Inglenook profile.
 
@@ -87,7 +87,7 @@ Wireshark 4 has no themes. The profile carries the colors there: its `preference
 2. Click **Profile** at the right end of the status bar and pick **Inglenook Day** or **Inglenook Night**.
 3. Use Inglenook Night with your system in dark mode, and Inglenook Day in light mode, so the rest of the window matches.
 
-To set the font on Wireshark 4, open **Edit** > **Preferences** > **Appearance** > **Font and Colors**, click **Main window font**, pick **IBM Plex Mono**, and click **OK** twice. To switch variants, pick the other profile. To uninstall, pick **Default** and delete the two profile folders.
+To set the font on Wireshark 4, open **Edit** > **Preferences** > **Appearance** > **Font and Colors**, click **Main window font**, pick **FiraCode Nerd Font Mono**, and click **OK** twice. To switch variants, pick the other profile. To uninstall, pick **Default** and delete the two profile folders.
 
 On Wireshark 4 the menus, panes, packet details, and bytes view follow your system theme, including the blue (or other) selection in the packet details and bytes view.
 

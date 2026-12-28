@@ -7,7 +7,7 @@
 ## Before you start
 
 - Typora 1.0 or later, on Windows, macOS, or Linux
-- IBM Plex Mono installed, for code (see [Set the font](#set-the-font))
+- FiraCode Nerd Font Mono installed, for code (see [Set the font](#set-the-font))
 
 ## Install
 
@@ -27,14 +27,14 @@ Files to use:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
-The theme sets IBM Plex Mono for inline code, code blocks, and source code mode. Typora has no font setting of its own, so there is nothing to change: once the font is installed, restart Typora and code uses it.
+The theme sets FiraCode Nerd Font Mono for inline code, code blocks, and source code mode. Typora has no font setting of its own, so there is nothing to change: once the font is installed, restart Typora and code uses it.
 
-Body text keeps Typora's own default font. To use another one, such as IBM Plex Mono for everything:
+Body text keeps Typora's own default font. To use another one, such as Ubuntu Sans:
 
 1. In the theme folder (step 3 of Install), create a file named `inglenook-day.user.css`, and another named `inglenook-night.user.css`.
-2. Put this line in each: `#write { font-family: "IBM Plex Mono", monospace; }`
+2. Put this line in each: `#write { font-family: "Ubuntu Sans", sans-serif; }`
 3. Restart Typora.
 
 Typora loads a `<theme>.user.css` file after its theme, so your font survives updates to the theme file.
@@ -63,7 +63,7 @@ On macOS and Windows, Typora can follow the system's light and dark setting with
 ## Troubleshooting
 
 - **The theme is not in the Themes menu**: check that the files sit directly in the theme folder, not in a subfolder, and that their names are all lowercase. Then restart Typora.
-- **Code is not in IBM Plex Mono**: the font is not installed, or Typora was open while you installed it. Install it and restart Typora.
+- **Code is not in FiraCode Nerd Font Mono**: the font is not installed, or Typora was open while you installed it. Install it and restart Typora.
 
 ## Known limits
 

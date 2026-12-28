@@ -47,9 +47,9 @@ Files to use:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). Where the app shows icons, use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads) instead, the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
-Claude Code cannot set a font. It uses your terminal's font, so set **BlexMono Nerd Font Mono** in the terminal. The [GNOME Terminal](../gnome-terminal/README.md) port already does this.
+Claude Code cannot set a font. It uses your terminal's font, so set **FiraCode Nerd Font Mono** in the terminal. The [GNOME Terminal](../gnome-terminal/README.md) port already does this.
 
 ## Check that it worked
 

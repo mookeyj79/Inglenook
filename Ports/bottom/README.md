@@ -34,12 +34,12 @@ Files to use:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). Where the app shows icons, use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads) instead, the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 bottom draws in your terminal's font.
 
 1. Open your terminal's font setting (Windows Terminal: **Settings**, your profile, **Appearance**, **Font face**; GNOME Terminal: **Preferences**, your profile, **Custom font**).
-2. Pick **IBM Plex Mono**.
+2. Pick **FiraCode Nerd Font Mono**.
 
 ## Check that it worked
 
@@ -62,7 +62,7 @@ bottom cannot follow the system's light or dark setting by itself.
 
 - **bottom stops with an error about the config file**: the file has two sections with the same name. Make sure there is only one of each `[styles.` section.
 - **The background stays your terminal's color**: your bottom is older than 0.15. Update it, or keep your terminal's background.
-- **Graphs show boxes or gaps**: your font lacks the braille characters bottom draws graphs with. Use IBM Plex Mono or another font that has them.
+- **Graphs show boxes or gaps**: your font lacks the braille characters bottom draws graphs with. Use FiraCode Nerd Font Mono or another font that has them.
 
 ## Known limits
 

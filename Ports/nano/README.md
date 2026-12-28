@@ -29,7 +29,7 @@ Files to use:
 
 ## Set the font
 
-nano uses the terminal's font. Set IBM Plex Mono in your terminal, as its Inglenook guide shows.
+nano uses the terminal's font. Set FiraCode Nerd Font Mono in your terminal, as its Inglenook guide shows.
 
 ## Check that it worked
 

@@ -37,9 +37,9 @@ Keep each `.qss` file next to its folder: the check marks are in the folder.
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). Where the app shows icons, use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads) instead, the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [Ubuntu Sans](https://github.com/canonical/Ubuntu-Sans-fonts) for app text. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
-Mod Organizer 2 has no font setting, so the theme sets **IBM Plex Mono** itself. Install the font and restart Mod Organizer 2. Without it, Mod Organizer 2 uses its usual font.
+Mod Organizer 2 has no font setting, so the theme sets **Ubuntu Sans** itself. Install the font and restart Mod Organizer 2. Without it, Mod Organizer 2 uses its usual font.
 
 ## Check that it worked
 

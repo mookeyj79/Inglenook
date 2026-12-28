@@ -3,7 +3,7 @@
   "platform": "linux",
   "version": "32.2.0-0obsproject1~noble",
   "install": [
-    "curl -fsSL -o /tmp/obs.deb \"https://launchpad.net/~obsproject/+archive/ubuntu/obs-studio/+files/obs-studio_${INGLENOOK_VERSION}_amd64.deb\" && echo '629de31a94385c82037fd4932a1678210a2cedfb65fd1c0cb36f308acf99f53f  /tmp/obs.deb' | sha256sum -c - && apt-get install -y --no-install-recommends /tmp/obs.deb libgl1-mesa-dri && rm /tmp/obs.deb"
+    "curl -fsSL -o /tmp/obs.deb \"https://launchpad.net/~obsproject/+archive/ubuntu/obs-studio/+files/obs-studio_${INGLENOOK_VERSION}_amd64.deb\" && echo '629de31a94385c82037fd4932a1678210a2cedfb65fd1c0cb36f308acf99f53f  /tmp/obs.deb' | sha256sum -c - && apt-get install -y --no-install-recommends /tmp/obs.deb libgl1-mesa-dri fonts-ubuntu && rm /tmp/obs.deb"
   ],
   "apply": [
     "mkdir -p \"$HOME/.config/obs-studio/themes\" && cp \"$INGLENOOK_PORT\"/dist/day/*.ovt \"$INGLENOOK_PORT\"/dist/night/*.ovt \"$HOME/.config/obs-studio/themes/\"",

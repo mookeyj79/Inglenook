@@ -4,7 +4,7 @@
   "version": "2026.9",
   "install": [
     "curl -fsSL -o /tmp/halloy.tar.gz \"https://github.com/squidowl/halloy/releases/download/$INGLENOOK_VERSION/halloy-$INGLENOOK_VERSION-x86_64-linux.tar.gz\" && echo '28e61165110adb566d7143419954227ec07f9e0295ee675e17f59dea97faadad  /tmp/halloy.tar.gz' | sha256sum -c - && tar -xzf /tmp/halloy.tar.gz -C /usr/local ./bin/halloy && chmod 755 /usr/local/bin/halloy && rm /tmp/halloy.tar.gz",
-    "apt-get install -y --no-install-recommends python3 fonts-ibm-plex libvulkan1 mesa-vulkan-drivers libegl1 libgl1-mesa-dri libxkbcommon-x11-0 libasound2t64"
+    "apt-get install -y --no-install-recommends python3 libvulkan1 mesa-vulkan-drivers libegl1 libgl1-mesa-dri libxkbcommon-x11-0 libasound2t64"
   ],
   "apply": [
     "mkdir -p ~/.config/halloy/themes",

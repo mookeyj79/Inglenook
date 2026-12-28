@@ -8,5 +8,5 @@ case "$INGLENOOK_VARIANT" in day) profile='Inglenook Day' ;; *) profile='Ingleno
 export QT_QPA_PLATFORMTHEME=gtk3
 exec wireshark -C "$profile" -r ~/wireshark-scene/hearth.pcap -g 14 -Y 'frame.len > 0' \
   -o tcp.check_checksum:TRUE \
-  -o 'gui.qt.font_name:BlexMono Nerd Font Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1' \
+  -o 'gui.qt.font_name:FiraCode Nerd Font Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1' \
   >/tmp/wireshark.log 2>&1

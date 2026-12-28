@@ -55,14 +55,14 @@ Each person keeps the same color every time. The colors are made for one variant
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). Where the app shows icons, use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads) instead, the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 1. Open `config.toml`.
 2. Add a `[font]` section at the end, or find the one already there, and set `family`:
 
    ```toml
    [font]
-   family = "IBM Plex Mono"
+   family = "FiraCode Nerd Font Mono"
    ```
 
 3. Restart Halloy. Font changes need a restart; **Reload config** is not enough.
@@ -95,7 +95,7 @@ Reload config after each change.
 - **Halloy still shows its default colors**: the `theme =` line must be above every `[section]` line in `config.toml`. Below a section, Halloy reads it as part of that section.
 - **Halloy says the config is invalid after adding the nickname colors**: `config.toml` has `[buffer.nickname]` twice. Keep one, with the `color =` line in it.
 - **Nicknames are bright and every one is a different hue**: the `color` line under `[buffer.nickname]` is missing or says `"unique"`. Set it to `"solid"` or to the palette line.
-- **The font did not change**: restart Halloy, and check that the name is exactly `IBM Plex Mono`.
+- **The font did not change**: restart Halloy, and check that the name is exactly `FiraCode Nerd Font Mono`.
 
 ## Known limits
 

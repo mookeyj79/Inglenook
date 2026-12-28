@@ -63,4 +63,4 @@ One template, `template/{{variant.slug}}.xml`, builds one GtkSourceView 4 style 
 - Meld is free software (GPL-2.0) and needs no login or license.
 - `screenshot.json` installs Ubuntu noble's `meld` package. The version `3.22.2-1` is the noble universe package in the pinned snapshot (checked with `apt-cache policy meld` in the base image).
 - **apply** copies both schemes to `~/.local/share/gtksourceview-4/styles/` (Install steps 1 to 3), then sets `style-scheme` and `prefer-dark-theme` with gsettings. That stands in for Install steps 5 to 8 in Preferences: not tested by hand.
-- **stage** runs `build/photograph/scenes/app/meld/stage.sh`: it copies two versions of `hearth.py` (one insert, one delete, two changes) and sets syntax highlighting, line numbers, IBM Plex Mono 11, a fixed window size and no overview map. No color changes.
+- **stage** runs `build/photograph/scenes/app/meld/stage.sh`: it copies two versions of `hearth.py` (one insert, one delete, two changes) and sets syntax highlighting, line numbers, FiraCode Nerd Font Mono 11, a fixed window size and no overview map. No color changes.

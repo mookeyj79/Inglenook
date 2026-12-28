@@ -36,10 +36,10 @@ Files to use:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). Where the app shows icons, use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads) instead, the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 1. Open **Extras** > **Settings** and select **Font**.
-2. Open **Hex Editor Font**, click **Font** and pick **IBM Plex Mono** from the list, or browse to its `.ttf` file. Set **Font Size** to taste, such as 12 pt.
+2. Open **Hex Editor Font**, click **Font** and pick **FiraCode Nerd Font Mono** from the list, or browse to its `.ttf` file. Set **Font Size** to taste, such as 12 pt.
 3. Open **Code Editor Font** and pick the same font. This is the pattern editor's font.
 4. Leave **General UI Font** as it is: ImHex's own font carries the icons in its menus and toolbar.
 
@@ -62,7 +62,7 @@ ImHex can follow the system's light or dark setting only with its own **Native**
 ## Troubleshooting
 
 - **Inglenook is not in the Color theme list**: ImHex was not restarted after copying the files, or they are in a folder ImHex does not read. Check **Help** > **About** > **Directories** and restart.
-- **The hex editor font is not IBM Plex Mono**: the font is set per area. Follow **Set the font** above for both the hex editor and the code editor.
+- **The hex editor font is not FiraCode Nerd Font Mono**: the font is set per area. Follow **Set the font** above for both the hex editor and the code editor.
 
 ## Known limits
 

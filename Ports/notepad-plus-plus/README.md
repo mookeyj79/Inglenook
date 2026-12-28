@@ -39,7 +39,7 @@ Files to use:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). The themes already set it, so once it is installed there is nothing to do. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. The themes already set it, so once it is installed there is nothing to do. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 To use another font, or another size:
 
@@ -71,7 +71,7 @@ In Dark Mode, Notepad++ draws its menu bar, toolbar, and panels in its own dark 
 
 - **Inglenook is missing from Select theme**: check that the files are in the folder from step 2, then restart Notepad++. If you use the portable version, they go in the `themes` folder next to `notepad++.exe`.
 - **The theme changes when you switch modes**: that is how Notepad++ works. Set the theme for each mode (steps 5 to 8).
-- **Text shows in another font**: IBM Plex Mono is not installed. Install it, or pick another font (see Set the font).
+- **Text shows in another font**: FiraCode Nerd Font Mono is not installed. Install it, or pick another font (see Set the font).
 - **A language you use has no syntax colors**: the themes color the common languages. Others show in the plain text color until you set them in **Style Configurator**.
 
 ## Known limits

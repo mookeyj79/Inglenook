@@ -37,9 +37,9 @@ Files to use:
 
 ## Set the font
 
-Inglenook uses [IBM Plex Mono](https://github.com/IBM/plex). Where the app shows icons, use [BlexMono Nerd Font](https://www.nerdfonts.com/font-downloads) instead, the same font with icons added. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
+Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
-bat prints into your terminal, so it uses the terminal's font. Set **IBM Plex Mono** in your terminal's settings.
+bat prints into your terminal, so it uses the terminal's font. Set **FiraCode Nerd Font Mono** in your terminal's settings.
 
 ## Check that it worked
 
