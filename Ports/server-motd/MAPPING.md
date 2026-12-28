@@ -33,6 +33,6 @@ For maintainers. The install guide is [README.md](README.md).
 ## Screenshot recipe
 
 - server-motd needs no login or license (MIT, [LICENSE](https://github.com/mookeyj79/Server-MOTD/blob/master/LICENSE)).
-- The recipe installs server-motd from Git at the PR #53 head commit, with its dependencies from the role's hash-pinned lockfile, until the first release with `[colors]` is out. Move the pin to that release then.
+- The recipe installs server-motd from Git at the PR #53 head commit, with its dependencies from the role's hash-pinned lockfile, until the first release with `[colors]` is out. The lockfile also installs the released server-motd, which has the same version number, so the Git install is forced: without that, pip keeps the release, which has no `--colors`. Move the pin to that release then.
 - The scene uses `--colors`, not a paste into `config.toml`: the Photographer's user cannot write `/etc/server-motd/`. Both read the same table. The paste path is not tested by hand.
 - Every row is fixed: `updates` reads a staged update-notifier summary with no reboot file (warn, crit, ok), `logins` finds no sessions in the container (info), and a Sonarr module points at a closed local port (unavailable, `Connection refused`). Live modules (uptime, load, memory, disks, ips) are left out, since the container's values change between takes. `--width 66` keeps one column, so the unavailable reason is cut with an ellipsis, as server-motd does on a narrow terminal.
