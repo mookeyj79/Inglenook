@@ -60,7 +60,8 @@
                      order, a Contents list that matches them (guides.ps1
                      writes it), and, under Switch automatically, a part for
                      each of its systems that opens with the label its
-                     port.json "switching" says.
+                     port.json "switching" says. CONTRIBUTING.md describes the
+                     same sections and labels.
 
     Outside CI, a clone with no pre-commit hook turned on (core.hooksPath
     .githooks, or prek install) gets a warning.
@@ -411,6 +412,7 @@ Invoke-Section 'Paths' {
 # --- 15. Guides -----------------------------------------------------------------
 
 Invoke-Section 'Guides' {
+    foreach ($e in Get-GuideDocProblem -Text ([System.IO.File]::ReadAllText((Join-Path $RepoRoot 'CONTRIBUTING.md')))) { Add-Failure "Guides: CONTRIBUTING.md $e." }
     foreach ($port in $catalog.Ports | Where-Object { $_.Listed -and $_.HasReadme }) {
         $switching = if ($port.Meta -is [System.Collections.IDictionary]) { $port.Meta['switching'] } else { $null }
         $text = [System.IO.File]::ReadAllText((Join-Path $port.Dir 'README.md'))

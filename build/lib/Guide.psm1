@@ -14,6 +14,22 @@ $Sections = @($ContentsTitle, 'Before you start', 'Install', 'Set the font', 'Ch
 # An app's own extra sections go here, and nowhere else.
 $ExtrasAfter = $SwitchTitle
 
+function Get-GuideDocProblem {
+    <#
+    .SYNOPSIS
+        Where the layout described in CONTRIBUTING.md, under 'Install guide
+        layout', differs from the rules here. Empty when it matches.
+    #>
+    param([Parameter(Mandatory)][AllowEmptyString()][string]$Text)
+    $part = [regex]::Match($Text, '(?ms)^## Install guide layout\s*$.*?(?=^## |\z)').Value
+    $listed = @([regex]::Matches($part, '(?m)^\| \*\*(.+?)\*\* \|') | ForEach-Object { $_.Groups[1].Value })
+    if (($listed -join '|') -cne ($Sections -join '|')) { "lists the guide sections as '$($listed -join ', ')' under Install guide layout. They are: $($Sections -join ', ')" }
+    $known = Get-SwitchLabels
+    $want = @($known.Keys | ForEach-Object { "$_ = $($known[$_])" })
+    $labels = @([regex]::Matches($part, '(?m)^\| `(\w+)` \| \*\*(.+?)\*\* \|') | ForEach-Object { "$($_.Groups[1].Value) = $($_.Groups[2].Value)" })
+    if (($labels -join '|') -cne ($want -join '|')) { "lists the switching labels as '$($labels -join ', ')' under Install guide layout. They are: $($want -join ', ')" }
+}
+
 function Get-GuideHeading {
     # Every heading outside code blocks: @{ Level; Text; Line }, Line from 0.
     param([Parameter(Mandatory)][AllowEmptyString()][AllowEmptyCollection()][string[]]$Lines)
@@ -130,4 +146,4 @@ function Get-GuideProblem {
     return $problems
 }
 
-Export-ModuleMember -Function Get-GuideHeading, ConvertTo-HeadingId, Update-GuideContents, Get-GuideProblem
+Export-ModuleMember -Function Get-GuideHeading, ConvertTo-HeadingId, Update-GuideContents, Get-GuideProblem, Get-GuideDocProblem

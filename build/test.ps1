@@ -859,6 +859,14 @@ Test 'Guide: a missing, repeated, misplaced or out of order section is a problem
     & $has ($g.Replace('## Uninstall', '## TMP').Replace('## Troubleshooting', '## Uninstall').Replace('## TMP', '## Troubleshooting')) "*out of order*" 'order'
 }
 
+Test 'Guide: the layout CONTRIBUTING.md describes matches the rules' {
+    $doc = [System.IO.File]::ReadAllText((Join-Path (Split-Path -Parent $PSScriptRoot) 'CONTRIBUTING.md'))
+    Assert-Equal @() @(Get-GuideDocProblem -Text $doc) 'as committed'
+    Assert-True ((@(Get-GuideDocProblem -Text ($doc -replace '(?m)^\| \*\*Uninstall\*\*.*\n', '')) -join ' ') -like '*lists the guide sections*') 'a section missing'
+    Assert-True ((@(Get-GuideDocProblem -Text $doc.Replace('**Follows your terminal.**', '**Same as the terminal.**')) -join ' ') -like '*lists the switching labels*') 'a label changed'
+    Assert-Equal 2 @(Get-GuideDocProblem -Text '').Count 'no such section'
+}
+
 Test 'Guide: Switch automatically agrees with port.json' {
     $has = { param($Switch, $Like, $What) $p = @(Get-GuideProblem -Text (New-TestGuide $Switch) -Switching $GuideSwitching) -join ' '; Assert-True ($p -like $Like) "$What`: $p" }
     & $has "### Windows and macOS`n`n**Coming soon...**" '*says nothing about Linux*' 'a system left out'

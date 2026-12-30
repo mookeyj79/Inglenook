@@ -137,7 +137,7 @@ The quickest way is [Claude Code](https://claude.com/claude-code): open the repo
    pwsh build/check.ps1
    ```
 
-6. **Write the README** from [`port-readme-template.md`](.claude/skills/new-port/port-readme-template.md). Fill in every section, including **Set the font**, and keep their order. A section of the app's own goes right after **Switch automatically**; a second way to install is a `###` under **Install**. Then run `pwsh build/guides.ps1` to write the **Contents** list. Put the color mapping, trade-offs, and research in `MAPPING.md` from [`port-mapping-template.md`](.claude/skills/new-port/port-mapping-template.md).
+6. **Write the README** from [`port-readme-template.md`](.claude/skills/new-port/port-readme-template.md). Fill in every section, in the order [Install guide layout](#install-guide-layout) gives. Then run `pwsh build/guides.ps1` to write the **Contents** list. Put the color mapping, trade-offs, and research in `MAPPING.md` from [`port-mapping-template.md`](.claude/skills/new-port/port-mapping-template.md).
 7. **Write the screenshot recipe.** Screenshots come from the Photographer, which installs the app in a throwaway desktop, applies the port, stages a fixed scene, and shoots Day and Night. Your part is `Ports/<app_name>/screenshot.json`, the recipe. Every port needs one, and `check.ps1` fails without it. A Linux recipe looks like this:
 
    ```json
@@ -202,6 +202,39 @@ The quickest way is [Claude Code](https://claude.com/claude-code): open the repo
    ```
 
    The script writes `Ports/<app_name>/icon.svg` and prints an `"icon"` credit to paste into `port.json`.
+
+## Install guide layout
+
+Every port's `README.md` is its install guide, and every guide has these sections, in this order. A reader who has used one can find their way in all of them. The title, the **Tier**, **Variants** and **Tested with** lines, the two screenshots, and a sentence or two about the app come first.
+
+| Section | What goes in it |
+|---|---|
+| **Contents** | Links to the main sections. `pwsh build/guides.ps1` writes it; never edit it by hand |
+| **Before you start** | The app version needed, and anything to install or turn on first |
+| **Install** | Numbered steps, one action each. Another way to install is a `###` here, not a section of its own |
+| **Set the font** | Where the app sets its font, or a line saying it cannot |
+| **Check that it worked** | What the reader should see |
+| **Switch between Day and Night** | How to switch by hand |
+| **Switch automatically** | How the app switches on each system it runs on (below) |
+| **Uninstall** | How to remove the theme and get the default back |
+| **Troubleshooting** | A symptom in bold, then the fix |
+| **Known limits** | What the reader will notice that the theme cannot change |
+| **Sources** | The app's official docs, and credit for any reused files |
+
+A section only this app needs, such as **Make it see-through (optional)**, goes right after **Switch automatically**.
+
+**Switch automatically** has a `###` part for each platform in `port.json`. Platforms that work the same share one, such as `### Windows, macOS and Linux`. Each part opens with the label for that platform's `switching` value:
+
+| `switching` | Label | Use it when |
+|---|---|---|
+| `system` | **Follows the system by itself.** | The app follows the light or dark setting. Give any steps to turn that on |
+| `terminal` | **Follows your terminal.** | The app takes its colors or its variant from the terminal |
+| `applet` | **Switches with the Cinnamon applet.** | The applet sets this theme itself, with no command |
+| `command` | **Switches with a command.** | One command switches it. Give the command, and say what to reopen |
+| `never` | **Cannot switch automatically.** | It cannot be done safely. Say why |
+| `soon` | **Coming soon...** | Nobody has looked into it or tested it yet. Write nothing more |
+
+[ADR 0019](docs/adr/0019-the-cinnamon-applet-is-the-main-automatic-switch.md) has the reasons, and what a command must do. `check.ps1` fails when a guide strays from this layout, and when these two tables do not match the rules it checks. [`Ports/fzf/README.md`](Ports/fzf/README.md) is a short example, and the [template](.claude/skills/new-port/port-readme-template.md) is the place to start.
 
 ## Change the palette
 
