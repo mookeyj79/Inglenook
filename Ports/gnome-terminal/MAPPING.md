@@ -27,7 +27,7 @@ Each variant has a fixed profile UUID, kept in `values.json`, so running the scr
 ## Gaps and trade-offs
 
 - Tier 1: every color slot a profile has is set. The rest of the window (frame, tab bar, scrollbar, menus) is drawn by the GTK theme, not the profile. The README's **Theme variant** step picks its light or dark version.
-- No light and dark switching of its own: a profile has one set of colors. The README connects `--shared` to a desktop's own switcher (ADR 0016). Making the other variant the default profile was turned down for this, because only new windows would change.
+- No light and dark switching of its own: a profile has one set of colors. `day.sh` and `night.sh` are `install.sh` under the names the Cinnamon guide's command runs; under those names `--shared` is on (ADR 0019). Making the other variant the default profile was turned down for this, because only new windows would change.
 - Named colors with no ANSI slot (clay, oxblood, ivy, dusk, rosewood) appear only when a program prints them in 24-bit color. Firelight appears as the cursor.
 - **Colors the screenshots cannot show:** the selection wash and its text (the scene selects nothing), on_accent (the cursor sits on an empty cell), `ansi.black` and `ansi.white` and the bright slots other than bright black (the scene prints none of them).
 
@@ -48,4 +48,5 @@ Each variant has a fixed profile UUID, kept in `values.json`, so running the scr
 - **stage** turns off the cursor blink on the default profile, so two grabs can match. No color changes.
 - The install and uninstall scripts were also run in the base image on a fresh account: install, a second install (no duplicate entry), `--default`, and uninstall handing the default back to the stock profile.
 - `--shared` was run against a separate settings store: first run, switching both ways with a changed name, font and transparency (all kept), `--default`, and uninstall. The owner also ran it from the Automatic dark/light themes applet on a Cinnamon desktop, where open tabs switched.
+- `day.sh` and `night.sh` were run through the Cinnamon guide's command in a Mint 22.3 container, with a window open: it changed each time, and a changed font stayed.
 - The window frame in the shots is the Photographer's, from `GTK_THEME`, not the README's **Theme variant** step, which is not tested by hand.

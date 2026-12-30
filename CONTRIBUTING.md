@@ -232,7 +232,7 @@ A section only this app needs, such as **Make it see-through (optional)**, goes 
 | `system` | **Follows the system by itself.** | The app follows the light or dark setting. Give any steps to turn that on |
 | `terminal` | **Follows your terminal.** | The app takes its colors or its variant from the terminal |
 | `applet` | **Switches with the Cinnamon applet.** | The applet sets this theme itself, with no command |
-| `command` | **Switches with a command.** | One command switches it. Give the command, and say what to reopen |
+| `command` | **Switches with a command.** | A script can switch it. Ship `day.sh` and `night.sh`, have the reader copy them, and say what to reopen |
 | `never` | **Cannot switch automatically.** | It cannot be done safely. Say why |
 | `soon` | **Coming soon...** | Nobody has looked into it or tested it yet. Write nothing more |
 

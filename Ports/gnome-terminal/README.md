@@ -101,45 +101,30 @@ The window frame and tab bar follow your desktop theme. To match them to the var
 
 ### Linux
 
-**Switches with a command.** A desktop tool that runs a command when it switches between light and dark can switch GNOME Terminal too. The command changes the colors of one shared profile, named `Inglenook`, so every open tab that uses it changes at once.
+**Switches with a command.** The Cinnamon applet runs it for you. It changes the colors of one shared profile, named `Inglenook`, so every open tab that uses that profile changes at once.
 
-1. In the repo folder, copy both scripts to a place that stays put:
+1. In the repo folder, copy the two scripts to a place that stays put:
 
    ```sh
    mkdir -p ~/.local/share/inglenook/gnome-terminal
-   cp Ports/gnome-terminal/dist/day/install.sh ~/.local/share/inglenook/gnome-terminal/day.sh
-   cp Ports/gnome-terminal/dist/night/install.sh ~/.local/share/inglenook/gnome-terminal/night.sh
+   cp Ports/gnome-terminal/dist/day/day.sh Ports/gnome-terminal/dist/night/night.sh ~/.local/share/inglenook/gnome-terminal/
    ```
 
 2. Add the shared profile and make it the default. Use `day.sh` instead to start with Day:
 
    ```sh
-   bash ~/.local/share/inglenook/gnome-terminal/night.sh --shared --default
+   bash ~/.local/share/inglenook/gnome-terminal/night.sh --default
    ```
 
 3. Close the window and open a new one, so it uses the shared profile. Tabs on another profile, `Inglenook Day` and `Inglenook Night` included, do not switch.
-4. Give your desktop's switcher one command for each mode:
-
-   | Mode | Command |
-   |---|---|
-   | Light | `bash ~/.local/share/inglenook/gnome-terminal/day.sh --shared` |
-   | Dark | `bash ~/.local/share/inglenook/gnome-terminal/night.sh --shared` |
-
-   On Cinnamon, the **Automatic dark/light themes** applet can run them. [Switch automatically](../cinnamon/README.md#switch-automatically) in the Cinnamon guide sets it up and shows a finished tab. Then:
-
-   1. Right-click the applet, choose **Configure**, and open the **Light mode** tab.
-   2. Turn on **Launch custom commands**.
-   3. Under **Custom commands**, click **+**. Type a name, such as `GNOME Terminal`, paste the Light command into **Command**, and click **OK**. Leave **Active** on and **Expiry** at 10.
-
-      ![The applet's Add new entry window, with a name and the command filled in](screenshots/applet-add-command.png)
-
-   4. Click **Test commands launch**. Open tabs on the shared profile turn to Day.
-   5. Do the same on the **Dark mode** tab with the Dark command.
-
-   Other desktops are not tested.
+4. Set up the applet once, for all your apps: see [Switch your apps too](../cinnamon/README.md#switch-your-apps-too) in the Cinnamon guide. If you have done that for another app, there is nothing more to do.
 5. If you changed **Theme variant** in **Preferences** > **General**, set it back to **Default**, so the window frame follows your desktop theme.
 
 Switching changes only the colors. A font or size you set in the shared profile stays.
+
+If you gave the applet a **GNOME Terminal** command of its own before, copy the scripts again as in step 1, and remove that command from both tabs.
+
+On another desktop, a tool that can run a command at each switch can run `bash ~/.local/share/inglenook/gnome-terminal/day.sh` and `night.sh`. That is not tested.
 
 After you download a newer version of this repo, copy the scripts again.
 
@@ -165,11 +150,11 @@ Upstream GNOME and Debian builds do not have this setting.
    If the profile was the default, the script makes your first other profile the default before removing it. Each script prints a line such as `Inglenook Night is removed.`
 3. Close the window and open a new one.
 
-If you set up automatic switching, remove the two commands from your desktop's switcher first, or the next switch adds the profile again. Then remove the shared profile and the copied scripts:
+If you set up automatic switching, remove the copied scripts first, or the next switch adds the profile again. Then remove the shared profile:
 
 ```sh
-bash Ports/gnome-terminal/dist/night/uninstall.sh --shared
 rm -r ~/.local/share/inglenook/gnome-terminal
+bash Ports/gnome-terminal/dist/night/uninstall.sh --shared
 ```
 
 You can also remove a profile by hand: **Edit** > **Preferences**, select it, click the arrow next to its name, and pick **Delete...**.

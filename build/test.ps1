@@ -940,6 +940,17 @@ Test 'Guide: the Contributed by line comes from port.json' {
     Assert-True ((Get-GuideProblem -Text (New-TestGuide) -Switching $GuideSwitching -Contributors @('lee')) -like "*no '**Tested with:**'*") 'no header'
 }
 
+Test 'Guide: the list of ports that switch comes from every port.json' {
+    $ports = @{ Folder = 'zed-x'; Name = 'Zed X'; Switching = @{ linux = 'command' } }, @{ Folder = 'app'; Name = 'App'; Switching = @{ linux = 'command'; windows = 'soon' } },
+        @{ Folder = 'self'; Name = 'Self'; Switching = @{ linux = 'system' } }, @{ Folder = 'late'; Name = 'Late'; Switching = @{ linux = 'soon' } }, @{ Folder = 'win'; Name = 'Win'; Switching = @{ windows = 'system' } }
+    $t = "before`n`n<!-- ports: written by build/guides.ps1 -->`nold`n<!-- /ports -->`n`nafter`n"
+    $r = Update-GuidePortList $t $ports
+    Assert-True ($r -like '*to copy:*- `[App`](../app/README.md#switch-automatically)*- `[Zed X`]*by themselves*- `[Self`]*<!-- /ports -->*after*') "sorted, in two lists: $r"
+    Assert-True (-not ($r -match 'old|Late|Win')) 'nothing else'
+    Assert-Equal $r (Update-GuidePortList $r $ports) 'a second run changes nothing'
+    Assert-Equal "no list`n" (Update-GuidePortList "no list`n" $ports) 'a guide without markers is left alone'
+}
+
 Test 'Guide: a missing, repeated, misplaced or out of order section is a problem' {
     $g = New-TestGuide
     $has = { param($Text, $Like, $What) $p = @(Get-GuideProblem -Text $Text -Switching $GuideSwitching) -join ' '; Assert-True ($p -like $Like) "$What`: $p" }

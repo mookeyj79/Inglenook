@@ -6,10 +6,14 @@
 #   --shared   put the {{variant.name}} colors in the shared {{meta.name}} profile instead.
 #              Open tabs that use it change at once. Its font is set only the first time.
 #   --default  also make the profile the default
+#
+# {{variant.key}}.sh is this same script under the name a desktop's switcher runs. It needs no
+# option: under that name, --shared is on.
 set -euo pipefail
 
 default=false
 shared=false
+case "${0##*/}" in {{variant.key}}.sh) shared=true ;; esac
 for arg in "$@"; do
   case "$arg" in
     --default) default=true ;;

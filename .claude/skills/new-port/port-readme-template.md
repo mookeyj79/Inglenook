@@ -82,7 +82,7 @@ Files to use:
 
 ### Linux
 
-**<Follows the system by itself. | Follows your terminal. | Switches with the Cinnamon applet. | Switches with a command. | Cannot switch automatically. | Coming soon...>** <The steps, or why it cannot. For a command: have the reader copy the script to ~/.local/share/inglenook/<app_name>/, give the Light and Dark commands, say what to reopen, and link to ../cinnamon/README.md#switch-automatically for the applet. Nothing more after "Coming soon...".>
+**<Follows the system by itself. | Follows your terminal. | Switches with the Cinnamon applet. | Switches with a command. | Cannot switch automatically. | Coming soon...>** <The steps, or why it cannot. For a command: have the reader copy day.sh and night.sh to ~/.local/share/inglenook/<app_name>/, say what to reopen, and link to ../cinnamon/README.md#switch-your-apps-too for the applet. Nothing more after "Coming soon...".>
 
 ## Make it see-through (optional)
 

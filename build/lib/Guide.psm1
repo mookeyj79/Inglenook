@@ -87,6 +87,27 @@ function Update-GuideContributors {
     return $header.Replace($Text, { param($m) $m.Groups['tested'].Value + '\' + $m.Groups['nl'].Value + $line + $m.Groups['nl'].Value }, 1)
 }
 
+$PortListStart = '<!-- ports: written by build/guides.ps1 -->'
+$PortListEnd = '<!-- /ports -->'
+
+function Update-GuidePortList {
+    <#
+    .SYNOPSIS
+        A guide with its list of the ports that switch on Linux made from every
+        port.json: those with a command, then those that follow the desktop
+        by themselves. Only a guide with the list's markers has one (Cinnamon's).
+    .PARAMETER Ports
+        @{ Folder; Name; Switching } for every listed port.
+    #>
+    param([Parameter(Mandatory)][string]$Text, [object[]]$Ports)
+    $start = $Text.IndexOf($PortListStart); $end = $Text.IndexOf($PortListEnd)
+    if ($start -lt 0 -or $end -lt $start) { return $Text }
+    $nl = if ($Text -match "`r`n") { "`r`n" } else { "`n" }
+    $links = { param([string]$Value) @($Ports | Where-Object { $_.Switching -is [System.Collections.IDictionary] -and $_.Switching['linux'] -eq $Value } | Sort-Object { $_.Name } | ForEach-Object { "- [$($_.Name)](../$($_.Folder)/README.md#$(ConvertTo-HeadingId $SwitchTitle))" }) }
+    $lines = @($PortListStart, '', 'These have scripts to copy:', '') + (& $links 'command') + @('', 'These follow the desktop by themselves, once you have done the steps in their guides:', '') + (& $links 'system') + @('', '')
+    return $Text.Substring(0, $start) + ($lines -join $nl) + $Text.Substring($end)
+}
+
 function Get-SwitchPart {
     # The parts of Switch automatically, one per '###' heading:
     # @{ Title; Systems; First }. A heading names one system or several:
@@ -167,4 +188,4 @@ function Get-GuideProblem {
     return $problems
 }
 
-Export-ModuleMember -Function Get-GuideHeading, ConvertTo-HeadingId, Update-GuideContents, Update-GuideContributors, Get-GuideProblem, Get-GuideDocProblem
+Export-ModuleMember -Function Get-GuideHeading, ConvertTo-HeadingId, Update-GuideContents, Update-GuideContributors, Update-GuidePortList, Get-GuideProblem, Get-GuideDocProblem
