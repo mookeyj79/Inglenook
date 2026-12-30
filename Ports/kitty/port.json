@@ -1,7 +1,0 @@
-{
-  "name": "Kitty",
-  "category": "terminal",
-  "tier": 1,
-  "platforms": ["linux", "macos"],
-  "switching": { "linux": "system", "macos": "system" }
-}
