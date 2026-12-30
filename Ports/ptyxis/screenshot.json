@@ -1,0 +1,5 @@
+{
+  "kind": "terminal",
+  "platform": "linux",
+  "manual": "Ptyxis is packaged from Ubuntu 25.04 on and starts its shell through a systemd user session; the Photographer's base image is Linux Mint 22.3 and runs no systemd."
+}

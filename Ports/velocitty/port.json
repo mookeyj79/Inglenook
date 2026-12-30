@@ -1,0 +1,15 @@
+{
+  "name": "Velocitty",
+  "category": "terminal",
+  "tier": 1,
+  "platforms": [
+    "linux"
+  ],
+  "switching": {
+    "linux": "system"
+  },
+  "contributors": [
+    "mookeyj79"
+  ],
+  "screenshots": "pending"
+}
