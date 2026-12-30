@@ -20,7 +20,7 @@ Inglenook installs nothing on its own. Each port ships its files for both varian
 
 ## Status
 
-Inglenook is ported to terminals, shells and prompts, command-line tools, code editors, writing apps, desktop apps, web apps, and operating systems, on Windows, macOS, Linux, and the web. The [ports page](https://mookeyj79.github.io/Inglenook/ports/) lists every port and the ones still planned.
+Inglenook is ported to terminals, shells and prompts, command-line tools, code editors, writing apps, desktop apps, web apps, and operating systems, on Windows, macOS, Linux, and the web. The [ports page](https://mookeyj79.github.io/Inglenook/ports/) lists every port.
 
 | Inglenook Day | Inglenook Night |
 |---|---|
@@ -70,7 +70,7 @@ Fira Code and the Ubuntu fonts are free to use and share.
 
 ## Wallpapers
 
-Optional wallpapers that go with each variant are in [`wallpapers/`](wallpapers/), each marked Day or Night, with its author and license. The screenshots and the preview use Cabin Seating in Day and Mission Fireplace in Night. The theme looks complete without them.
+Optional wallpapers that go with each variant are in [`wallpapers/`](wallpapers/), each marked Day, Night, or both, with its author and license. The screenshots and the preview use Cabin Seating in Day and Mission Fireplace in Night. The theme looks complete without them.
 
 ## How it works
 
@@ -97,7 +97,7 @@ pwsh build/test.ps1                      # test the build scripts
 pwsh build/site.ps1                      # assemble the preview site into _site/
 ```
 
-To run the tests and checks before every commit, turn on the hook once in a new clone:
+To run the checks before each commit, and the tests when it changes `build/`, turn on the hook once in a new clone:
 
 ```sh
 git config core.hooksPath .githooks
@@ -111,4 +111,4 @@ Ports, fixes, and wallpaper suggestions are welcome. Read [CONTRIBUTING.md](CONT
 
 ## License
 
-[MIT](LICENSE), except for third-party assets, which keep their own licenses: [Linux Folders](Ports/linux-folders/) and [Linux Cursors](Ports/linux-cursors/) are recolored from Mint-Y icons and Bibata Cursor and stay under the [GPL 3.0](Ports/linux-cursors/LICENSE), wallpapers are listed per image in [`wallpapers/README.md`](wallpapers/README.md), and the app and category icons are credited on the [ports page](https://mookeyj79.github.io/Inglenook/ports/).
+[MIT](LICENSE), except for third-party assets, which keep their own licenses: [Linux Folders](Ports/linux-folders/) and [Linux Cursors](Ports/linux-cursors/) are recolored from Mint-Y icons and Bibata Cursor and stay under the [GPL 3.0](Ports/linux-cursors/LICENSE), the desktop stylesheet in [Cinnamon](Ports/cinnamon/) is based on Mint-Y and stays under the GPL 3.0 or later, wallpapers are listed per image in [`wallpapers/README.md`](wallpapers/README.md), and the app and category icons are credited on the [ports page](https://mookeyj79.github.io/Inglenook/ports/).

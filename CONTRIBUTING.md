@@ -236,7 +236,9 @@ A section only this app needs, such as **Make it see-through (optional)**, goes 
 | `never` | **Cannot switch automatically.** | It cannot be done safely. Say why |
 | `soon` | **Coming soon...** | Nobody has looked into it or tested it yet. Write nothing more |
 
-[ADR 0019](docs/adr/0019-the-cinnamon-applet-is-the-main-automatic-switch.md) has the reasons, and what a command must do. ### How to write it
+[ADR 0019](docs/adr/0019-the-cinnamon-applet-is-the-main-automatic-switch.md) has the reasons, and what a command must do.
+
+### How to write it
 
 - Write for someone who has never themed this app.
 - One action per step. Use the real menu, setting and file names, as the app's official docs or the app itself show them.
