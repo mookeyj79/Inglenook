@@ -108,23 +108,56 @@ The change shows at once in the desktop and in most open apps. Reopen an app tha
 7. Pick **Inglenook Night** in **Themes** the same way, then click **Detect from the system** on the applet's **Dark mode** tab.
 8. On the **Settings** tab, check the location and turn on **Automatically switch modes**.
 
-The **Light mode** tab when you are done, here with the Inglenook folders and mouse cursors, and a command for GNOME Terminal:
+The **Light mode** tab when you are done, here with the Inglenook folders and mouse cursors:
 
-![The applet's Light mode tab, with Inglenook Day in all four theme boxes and one custom command](screenshots/applet-light-mode.png)
+![The applet's Light mode tab, with Inglenook Day in all four theme boxes](screenshots/applet-light-mode.png)
 
 At each switch, the applet replaces the applications, desktop, icon and mouse pointer themes with the ones it saved. To keep a change you make in **Themes**, click **Detect from the system** again for that mode.
 
 #### Switch your apps too
 
-The applet can also run commands at each switch, so apps that do not follow the desktop by themselves can change with it. Turn on **Launch custom commands** on the **Light mode** and **Dark mode** tabs, and add one command for each app under **Custom commands**. These guides have the commands to paste:
+The applet can also run a command at each switch. One command changes every app you have set up, so you only do this once:
 
-- [Inglenook for GNOME Terminal](../gnome-terminal/README.md#switch-automatically): every open tab changes at once.
+1. Set up at least one app from the first list below. Its guide has you copy two small scripts into `~/.local/share/inglenook/`.
+2. Right-click the applet, choose **Configure**, and open the **Light mode** tab.
+3. Turn on **Launch custom commands**.
+4. Under **Custom commands**, click **+**. Type `Inglenook` as the name, set **Expiry** to 60, and paste this into **Command**:
 
-You can add commands of your own the same way. They run when the applet switches modes, not when you change the theme in **System Settings**.
+   ```sh
+   e=0; for f in ~/.local/share/inglenook/*/day.sh; do [ -e "$f" ] || continue; timeout 10 bash "$f" >/dev/null || { echo "Failed: $f" >&2; e=1; }; done; exit $e
+   ```
+
+5. Click **OK**, then **Test commands launch**. The apps you set up turn to Day.
+6. Do the same on the **Dark mode** tab, with this command:
+
+   ```sh
+   e=0; for f in ~/.local/share/inglenook/*/night.sh; do [ -e "$f" ] || continue; timeout 10 bash "$f" >/dev/null || { echo "Failed: $f" >&2; e=1; }; done; exit $e
+   ```
+
+To add another app later, only copy its scripts. To stop switching one, delete its folder from `~/.local/share/inglenook/`. If a script fails, the others still run, and a notification says which one failed and why.
+
+<!-- ports: written by build/guides.ps1 -->
+
+These have scripts to copy:
+
+- [GNOME Terminal](../gnome-terminal/README.md#switch-automatically)
+- [Xfce Terminal](../xfce-terminal/README.md#switch-automatically)
+
+These follow the desktop by themselves, once you have done the steps in their guides:
+
+- [BetterDiscord](../betterdiscord/README.md#switch-automatically)
+- [GIMP](../gimp/README.md#switch-automatically)
+- [Halloy](../halloy/README.md#switch-automatically)
+- [Insomnia](../insomnia/README.md#switch-automatically)
+- [Telegram Desktop](../telegram/README.md#switch-automatically)
+
+<!-- /ports -->
+
+The command runs when the applet switches modes, not when you change the theme in **System Settings**.
 
 ## Uninstall
 
-If you set up automatic switching, remove the applet from the panel first, or it puts the theme back.
+If you set up automatic switching, remove the applet from the panel first, or it puts the theme back. Its command goes with it.
 
 1. Open **System Settings** > **Themes**, and pick **Mint-Y** (or your previous theme) under both **Applications** and **Desktop**.
 2. Delete `Inglenook Day` and `Inglenook Night` from `~/.themes`.

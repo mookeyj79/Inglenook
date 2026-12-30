@@ -6,10 +6,14 @@
 #   --shared   put the Inglenook Day colors in the shared Inglenook profile instead.
 #              Open tabs that use it change at once. Its font is set only the first time.
 #   --default  also make the profile the default
+#
+# day.sh is this same script under the name a desktop's switcher runs. It needs no
+# option: under that name, --shared is on.
 set -euo pipefail
 
 default=false
 shared=false
+case "${0##*/}" in day.sh) shared=true ;; esac
 for arg in "$@"; do
   case "$arg" in
     --default) default=true ;;

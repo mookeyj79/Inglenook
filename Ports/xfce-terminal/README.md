@@ -74,7 +74,19 @@ The window frame, menu bar, and tabs follow your desktop theme.
 
 ### Linux
 
-**Coming soon...**
+**Switches with a command.** The Cinnamon applet runs it for you, and every open window changes at once. This needs Xfce Terminal 1.1 or later.
+
+1. In the repo folder, copy the two scripts to a place that stays put:
+
+   ```sh
+   mkdir -p ~/.local/share/inglenook/xfce-terminal
+   cp Ports/xfce-terminal/dist/day/day.sh Ports/xfce-terminal/dist/night/night.sh ~/.local/share/inglenook/xfce-terminal/
+   ```
+
+2. Try one: `bash ~/.local/share/inglenook/xfce-terminal/day.sh` turns Xfce Terminal to Day.
+3. Set up the applet once, for all your apps: see [Switch your apps too](../cinnamon/README.md#switch-your-apps-too) in the Cinnamon guide. If you have done that for another app, there is nothing more to do.
+
+Switching changes only the colors. Your font and other settings stay. On another desktop, a tool that can run a command at each switch can run the same scripts. That is not tested.
 
 ## Make it see-through (optional)
 
@@ -84,6 +96,8 @@ The theme is solid. Xfce Terminal has its own transparency setting:
 2. Under **Background**, pick **Transparent Background** and move the **Opacity** slider.
 
 ## Uninstall
+
+If you set up automatic switching, delete the folder `~/.local/share/inglenook/xfce-terminal/` first, or the next switch puts the colors back.
 
 1. Open **Edit** > **Preferences** > **Colors** and pick another preset, such as **Tango**, in **Presets**.
 2. Delete `inglenook-day.theme` and `inglenook-night.theme` from `~/.local/share/xfce4/terminal/colorschemes/`.

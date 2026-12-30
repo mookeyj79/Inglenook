@@ -418,12 +418,14 @@ Invoke-Section 'Paths' {
 # --- 15. Guides -----------------------------------------------------------------
 
 Invoke-Section 'Guides' {
+    $switchers = @($catalog.Ports | Where-Object { $_.Listed -and $_.Meta -is [System.Collections.IDictionary] } | ForEach-Object { @{ Folder = $_.Name; Name = $_.Meta['name']; Switching = $_.Meta['switching'] } })
     foreach ($e in Get-GuideDocProblem -Text ([System.IO.File]::ReadAllText((Join-Path $RepoRoot 'CONTRIBUTING.md')))) { Add-Failure "Guides: CONTRIBUTING.md $e." }
     foreach ($port in $catalog.Ports | Where-Object { $_.Listed -and $_.HasReadme }) {
         $switching = if ($port.Meta -is [System.Collections.IDictionary]) { $port.Meta['switching'] } else { $null }
         $people = if ($port.Meta -is [System.Collections.IDictionary]) { @($port.Meta['contributors']) } else { @() }
         $text = [System.IO.File]::ReadAllText((Join-Path $port.Dir 'README.md'))
         foreach ($e in Get-GuideProblem -Text $text -Switching $switching -Contributors $people) { Add-Failure "Guides: Ports/$($port.Name)/README.md $e." }
+        if ((Update-GuidePortList $text $switchers) -cne $text) { Add-Failure "Guides: Ports/$($port.Name)/README.md has a list of ports that switch which does not match their port.json. Run: pwsh build/guides.ps1." }
     }
 }
 

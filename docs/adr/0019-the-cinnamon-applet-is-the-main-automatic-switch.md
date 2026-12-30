@@ -6,12 +6,14 @@ A watcher of our own on Cinnamon's light and dark setting was turned down. It wo
 
 ## What a port's command has to do
 
-The first port to do this is GNOME Terminal (`install.sh --shared`). From the applet's source:
+A port's command is a pair of scripts, `day.sh` and `night.sh`, built from its template `{{variant.key}}.sh`. The user copies them to `~/.local/share/inglenook/<app_name>/`. The applet has one entry per mode, a loop that runs every port's script for that mode, so a new port needs no change to the applet. An entry per port was turned down: twenty ports would be forty entries to add by hand. A script of ours that does the looping was too: it would be one more thing to install.
 
-- It runs in `sh`, from the home folder, one command after another. Each is stopped after its **Expiry**, 10 seconds unless changed.
+GNOME Terminal and Xfce Terminal were the first. From the applet's source:
+
+- It runs in `sh`, from the home folder, one command after another. Each is stopped after its **Expiry**, 10 seconds unless changed. The loop gives each script 10 seconds of its own, and the guide sets **Expiry** to 60 for all of them together.
 - It has to be safe to run again, and change only colors, so a font or size the user picked stays.
 - It should change what is already open, where the app can do that. Where it can't, the guide says what to reopen.
-- When it fails, it exits with an error and says why on stderr: the applet shows that in a notification.
+- It takes no options. When it fails, it exits with an error and says why on stderr: the loop adds the script's name and goes on, and the applet shows it all in a notification.
 - It runs when the applet switches, on schedule or by a click. A change made in **System Settings** does not run it.
 - It must not name the repo folder, which the user may move. The guide has them copy the script to `~/.local/share/inglenook/<app_name>/`.
 
@@ -24,12 +26,12 @@ The first port to do this is GNOME Terminal (`install.sh --shared`). From the ap
   | `system` | Follows the system by itself. | The app follows the light or dark setting, once set up |
   | `terminal` | Follows your terminal. | The app takes its colors or its variant from the terminal |
   | `applet` | Switches with the Cinnamon applet. | The applet sets this theme itself, with no command |
-  | `command` | Switches with a command. | One command switches it. The part gives the Light and Dark commands and links to the Cinnamon guide, the one place that explains how to set the applet up |
+  | `command` | Switches with a command. | One command switches it. The part has the reader copy the scripts and links to the Cinnamon guide, the one place that explains how to set the applet up |
   | `never` | Cannot switch automatically. | It cannot be done safely. The part says why |
   | `soon` | Coming soon... | Nobody has looked into it or tested it yet |
 
 - A port gets a command only when it is safe while the app is open, even if the change shows after a restart. A command never closes or restarts an app.
-- The Cinnamon guide lists the ports that have commands.
+- The Cinnamon guide lists the ports that have scripts. `guides.ps1` writes the list from every `port.json`.
 - The applet is only for Cinnamon. Another desktop's switcher that can run a command can use the same ones, but none has been tested, and the guides say so.
 - On Windows, Auto Dark Mode is the likely counterpart: it switches `.theme` files and runs a command per mode. The Windows guide says "Coming soon..." and the steps wait in its `MAPPING.md` until they have been tried.
 - The applet is somebody else's. If it goes away, the commands still work from anything else that can run them.

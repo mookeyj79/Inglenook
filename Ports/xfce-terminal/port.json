@@ -3,6 +3,6 @@
   "category": "terminal",
   "tier": 1,
   "platforms": ["linux"],
-  "switching": { "linux": "soon" },
+  "switching": { "linux": "command" },
   "contributors": ["mookeyj79"]
 }
