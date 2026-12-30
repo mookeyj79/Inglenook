@@ -1,0 +1,38 @@
+# Inglenook Day, the light half of the Inglenook palette for Velocitty.
+# Generated from https://github.com/mookeyj79/Inglenook (Ports/velocitty). Do not edit by hand.
+# The Day file and the Night file, one after the other, make the palette.
+[Palette]
+Name=Inglenook
+
+[Light]
+Foreground=#2d373f
+Background=#f1f3ee
+Titlebar=#e9ebe5
+Color1=#2d373f
+Color2=#a04037
+Color3=#407135
+Color4=#706416
+Color5=#326893
+Color6=#844b80
+Color7=#017272
+Color8=#cfd2cb
+Color9=#657178
+Color10=#942a23
+Color11=#2d6420
+Color12=#615602
+Color13=#195a88
+Color14=#783a73
+Color15=#056262
+Color16=#f9fbf8
+Admin=#706416
+Remote=#326893
+Blue=#326893
+Turquoise=#5e5a9a
+Teal=#017272
+Green=#407135
+Red=#a04037
+Purple=#844b80
+Pink=#905560
+Orange=#915023
+Yellow=#706416
+

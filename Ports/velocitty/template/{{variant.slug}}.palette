@@ -1,0 +1,38 @@
+# {{variant.name}}, the {{variant.mode}} half of the {{meta.name}} palette for Velocitty.
+# Generated from {{meta.repository}} (Ports/velocitty). Do not edit by hand.
+# The Day file and the Night file, one after the other, make the palette.
+[Palette]
+Name={{meta.name}}
+
+[{{port.section}}]
+Foreground={{text}}
+Background={{base}}
+Titlebar={{deep}}
+Color1={{ansi.black}}
+Color2={{ansi.red}}
+Color3={{ansi.green}}
+Color4={{ansi.yellow}}
+Color5={{ansi.blue}}
+Color6={{ansi.magenta}}
+Color7={{ansi.cyan}}
+Color8={{ansi.white}}
+Color9={{ansi.bright_black}}
+Color10={{ansi.bright_red}}
+Color11={{ansi.bright_green}}
+Color12={{ansi.bright_yellow}}
+Color13={{ansi.bright_blue}}
+Color14={{ansi.bright_magenta}}
+Color15={{ansi.bright_cyan}}
+Color16={{ansi.bright_white}}
+Admin={{warning}}
+Remote={{info}}
+Blue={{steel}}
+Turquoise={{dusk}}
+Teal={{pine}}
+Green={{moss}}
+Red={{ember}}
+Purple={{heather}}
+Pink={{rosewood}}
+Orange={{clay}}
+Yellow={{brass}}
+

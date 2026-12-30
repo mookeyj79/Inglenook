@@ -149,7 +149,9 @@ These follow the desktop by themselves, once you have done the steps in their gu
 - [GIMP](../gimp/README.md#switch-automatically)
 - [Halloy](../halloy/README.md#switch-automatically)
 - [Insomnia](../insomnia/README.md#switch-automatically)
+- [Ptyxis](../ptyxis/README.md#switch-automatically)
 - [Telegram Desktop](../telegram/README.md#switch-automatically)
+- [Velocitty](../velocitty/README.md#switch-automatically)
 
 <!-- /ports -->
 

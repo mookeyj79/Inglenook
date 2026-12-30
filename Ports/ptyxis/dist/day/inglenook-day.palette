@@ -1,0 +1,36 @@
+# Inglenook Day, the light half of the Inglenook palette for Ptyxis.
+# Generated from https://github.com/mookeyj79/Inglenook (Ports/ptyxis). Do not edit by hand.
+# The Day file and the Night file, one after the other, make the palette.
+[Palette]
+Name=Inglenook
+
+[Light]
+Foreground=#2d373f
+Background=#f1f3ee
+CursorForeground=#f9fbf8
+CursorBackground=#9b5a00
+TitlebarForeground=#2d373f
+TitlebarBackground=#e9ebe5
+Color0=#2d373f
+Color1=#a04037
+Color2=#407135
+Color3=#706416
+Color4=#326893
+Color5=#844b80
+Color6=#017272
+Color7=#cfd2cb
+Color8=#657178
+Color9=#942a23
+Color10=#2d6420
+Color11=#615602
+Color12=#195a88
+Color13=#783a73
+Color14=#056262
+Color15=#f9fbf8
+BellForeground=#2d373f
+BellBackground=#d2dddf
+SuperuserForeground=#2d373f
+SuperuserBackground=#dcdccb
+RemoteForeground=#2d373f
+RemoteBackground=#d2dddf
+
