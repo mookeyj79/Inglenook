@@ -1,9 +1,9 @@
 {
   "kind": "desktop",
   "platform": "linux",
-  "version": "6.6.9+zena",
+  "version": "6.8.7+mint27",
   "install": [
-    "apt-get install -y --no-install-recommends cinnamon=$INGLENOOK_VERSION cinnamon-common=$INGLENOOK_VERSION nemo=6.6.3+zena"
+    "apt-get install -y --no-install-recommends cinnamon=$INGLENOOK_VERSION cinnamon-common=$INGLENOOK_VERSION nemo=6.8.7+mint27"
   ],
   "apply": [
     "mkdir -p ~/.themes",

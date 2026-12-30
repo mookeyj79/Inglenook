@@ -1,7 +1,7 @@
 {
   "kind": "app",
   "platform": "linux",
-  "version": "6.6.3+zena",
+  "version": "6.8.7+mint27",
   "install": [
     "apt-get install -y --no-install-recommends nemo=$INGLENOOK_VERSION mint-y-icons librsvg2-common xdg-user-dirs"
   ],

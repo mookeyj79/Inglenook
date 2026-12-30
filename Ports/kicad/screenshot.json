@@ -1,7 +1,7 @@
 {
   "kind": "app",
   "platform": "linux",
-  "version": "7.0.11+dfsg-1build4",
+  "version": "9.0.8+dfsg-1",
   "install": [
     "apt-get install -y --no-install-recommends kicad=$INGLENOOK_VERSION kicad-demos=$INGLENOOK_VERSION python3"
   ],

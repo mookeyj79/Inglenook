@@ -1,7 +1,7 @@
 {
   "kind": "app",
   "platform": "linux",
-  "version": "12.1.0-2build2",
+  "version": "13.3.0+git20251204-1",
   "install": [
     "apt-get install -y --no-install-recommends flameshot=$INGLENOOK_VERSION"
   ],

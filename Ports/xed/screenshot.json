@@ -1,7 +1,7 @@
 {
   "kind": "editor",
   "platform": "linux",
-  "version": "3.8.9+zena",
+  "version": "3.9.5+mint27",
   "install": [
     "apt-get install -y --no-install-recommends xed=$INGLENOOK_VERSION xed-common=$INGLENOOK_VERSION"
   ],
