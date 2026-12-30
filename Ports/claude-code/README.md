@@ -2,7 +2,8 @@
 
 **Tier:** 2 Partial\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Claude Code 2.1.326 on Linux Mint 22.3, in GNOME Terminal 3.52.0
+**Tested with:** Claude Code 2.1.326 on Linux Mint 22.3, in GNOME Terminal 3.52.0\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|

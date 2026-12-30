@@ -7,5 +7,6 @@
     "macos",
     "linux"
   ],
-  "switching": { "windows": "soon", "macos": "soon", "linux": "soon" }
+  "switching": { "windows": "soon", "macos": "soon", "linux": "soon" },
+  "contributors": ["mookeyj79"]
 }

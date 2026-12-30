@@ -73,6 +73,20 @@ function Update-GuideContents {
     return (@($before) + $block + @($after)) -join $nl
 }
 
+function Update-GuideContributors {
+    <#
+    .SYNOPSIS
+        A guide with its 'Contributed by' line made from the port.json
+        'contributors', under the Tested with line. Returns the text unchanged
+        when the line is right, or when there is no Tested with line.
+    #>
+    param([Parameter(Mandatory)][string]$Text, [string[]]$Contributors)
+    if (-not $Contributors) { return $Text }
+    $line = '**Contributed by:** ' + (@($Contributors | ForEach-Object { "[$_](https://github.com/$_)" }) -join ', ')
+    $header = [regex]'(?m)^(?<tested>\*\*Tested with:\*\*[^\r\n]*?)\\?(?<nl>\r?\n)(?:\*\*Contributed by:\*\*[^\r\n]*(?:\r?\n))?'
+    return $header.Replace($Text, { param($m) $m.Groups['tested'].Value + '\' + $m.Groups['nl'].Value + $line + $m.Groups['nl'].Value }, 1)
+}
+
 function Get-SwitchPart {
     # The parts of Switch automatically, one per '###' heading:
     # @{ Title; Systems; First }. A heading names one system or several:
@@ -100,8 +114,10 @@ function Get-GuideProblem {
         What is wrong with the layout of a port's guide. Empty when it is fine.
     .PARAMETER Switching
         The port.json 'switching' object: system to label id.
+    .PARAMETER Contributors
+        The port.json 'contributors': GitHub user names.
     #>
-    param([Parameter(Mandatory)][string]$Text, $Switching)
+    param([Parameter(Mandatory)][string]$Text, $Switching, [string[]]$Contributors)
     $lines = $Text -split "`r?`n"
     $titles = @(Get-GuideHeading $lines | Where-Object Level -eq 2 | ForEach-Object Text)
 
@@ -127,6 +143,11 @@ function Get-GuideProblem {
 
     if ((Update-GuideContents $Text) -cne $Text) { $problems += "has a Contents list that does not match its sections. Run: pwsh build/guides.ps1" }
 
+    if ($Contributors) {
+        if ($Text -notmatch '(?m)^\*\*Tested with:\*\*') { $problems += "has no '**Tested with:**' line under the title" }
+        elseif ((Update-GuideContributors $Text $Contributors) -cne $Text) { $problems += "has a 'Contributed by' line that does not match port.json. Run: pwsh build/guides.ps1" }
+    }
+
     if ($Switching -isnot [System.Collections.IDictionary]) { return $problems }
     $labels = Get-SwitchLabels
     $names = Get-PlatformNames
@@ -146,4 +167,4 @@ function Get-GuideProblem {
     return $problems
 }
 
-Export-ModuleMember -Function Get-GuideHeading, ConvertTo-HeadingId, Update-GuideContents, Get-GuideProblem, Get-GuideDocProblem
+Export-ModuleMember -Function Get-GuideHeading, ConvertTo-HeadingId, Update-GuideContents, Update-GuideContributors, Get-GuideProblem, Get-GuideDocProblem

@@ -2,7 +2,8 @@
 
 **Tier:** 3 Minimal\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Not tested yet
+**Tested with:** Not tested yet\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|

@@ -8,5 +8,6 @@
     "linux"
   ],
   "switching": { "windows": "system", "macos": "system", "linux": "system" },
+  "contributors": ["mookeyj79"],
   "screenshots": "pending"
 }

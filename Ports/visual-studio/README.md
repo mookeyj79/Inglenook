@@ -2,7 +2,8 @@
 
 **Tier:** 2 Partial\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Not tested yet
+**Tested with:** Not tested yet\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 This is the Windows IDE, Visual Studio 2022 or 2026. For Visual Studio Code, see [Inglenook for Visual Studio Code](../vscode/README.md).
 

@@ -2,7 +2,8 @@
 
 **Tier:** 3 Minimal\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Not tested yet
+**Tested with:** Not tested yet\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 This port is a Windows theme file. It sets three things that Windows itself lets a theme set: the accent color, light or dark mode, and the wallpaper. Windows draws everything else (the taskbar, Start, Settings, File Explorer) in its own light and dark grays. See [Known limits](#known-limits).
 

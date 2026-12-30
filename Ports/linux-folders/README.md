@@ -2,7 +2,8 @@
 
 **Tier:** 2 Partial\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Nemo 6.6.3 and Mint-Y icons on Linux Mint 22.3
+**Tested with:** Nemo 6.6.3 and Mint-Y icons on Linux Mint 22.3\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|

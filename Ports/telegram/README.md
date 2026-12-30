@@ -2,7 +2,8 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Not tested yet
+**Tested with:** Not tested yet\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 Each variant is one theme file that Telegram Desktop opens as a whole: the colors and a patterned chat wallpaper. There is nothing to unzip or build.
 

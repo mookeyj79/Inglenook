@@ -8,6 +8,7 @@
     "linux"
   ],
   "switching": { "windows": "system", "macos": "system", "linux": "system" },
+  "contributors": ["mookeyj79"],
   "icon": {
     "kind": "brand",
     "set": "Simple Icons 16.37.0",

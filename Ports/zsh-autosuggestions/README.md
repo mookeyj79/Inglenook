@@ -2,7 +2,8 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** zsh-autosuggestions at commit 85919cd on Linux Mint 22.3, in GNOME Terminal 3.52.0
+**Tested with:** zsh-autosuggestions at commit 85919cd on Linux Mint 22.3, in GNOME Terminal 3.52.0\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|

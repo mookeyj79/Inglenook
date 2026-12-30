@@ -2,7 +2,8 @@
 
 **Tier:** 3 Minimal\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Not tested yet
+**Tested with:** Not tested yet\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 Slack's custom themes are four colors pasted as one line. Each variant is a file holding that line.
 

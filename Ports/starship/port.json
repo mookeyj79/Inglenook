@@ -8,6 +8,7 @@
     "linux"
   ],
   "switching": { "windows": "soon", "macos": "soon", "linux": "soon" },
+  "contributors": ["mookeyj79"],
   "icon": {
     "kind": "brand",
     "set": "Simple Icons 16.37.0",

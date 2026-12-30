@@ -2,7 +2,8 @@
 
 **Tier:** 2 Partial\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Not tested yet
+**Tested with:** Not tested yet\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 Each variant is a BetterDiscord theme: one `.theme.css` file you drop into BetterDiscord's themes folder.
 

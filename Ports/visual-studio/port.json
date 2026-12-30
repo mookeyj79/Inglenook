@@ -6,6 +6,7 @@
     "windows"
   ],
   "switching": { "windows": "soon" },
+  "contributors": ["mookeyj79"],
   "icon": {
     "kind": "glyph",
     "set": "Lucide 1.72.0",

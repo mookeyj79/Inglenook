@@ -153,9 +153,10 @@ Then follow the one path that fits:
 
 ## 10. Finish
 
-- Write `Ports/<app_name>/port.json` so the port shows on the ports page: `name`, `category` (an id from `Ports/ports.json`), `tier` (1 to 3), `platforms` (`windows`, `macos`, `linux`, `web`), and `switching` (the label id for each platform, from ADR 0019). Leave its `planned` entry in `Ports/ports.json` alone: the built port wins, and the lead clears the list once after the merges, so parallel port PRs do not conflict. If no category fits, ask the user before adding one.
+- Write `Ports/<app_name>/port.json` so the port shows on the ports page: `name`, `category` (an id from `Ports/ports.json`), `tier` (1 to 3), `platforms` (`windows`, `macos`, `linux`, `web`), and `switching` (the label id for each platform, from ADR 0019), and `contributors` (the GitHub username of whoever is making the port; ask the user if it is not them). Leave its `planned` entry in `Ports/ports.json` alone: the built port wins, and the lead clears the list once after the merges, so parallel port PRs do not conflict. If no category fits, ask the user before adding one.
 - Give the card an icon with the `port-icon` skill (`/port-icon <app_name>`). If no icon fits, the card keeps its category's icon.
-- Commit on a branch named `port/<app_name>`.
+- Go through "Keep personal information out" in CONTRIBUTING.md: read every changed file, and look at every image at full size. `check.ps1` cannot see what is in a picture.
+- Commit on a branch named `port/<app_name>`, with the install guide and both screenshots in the same pull request.
 - Show the user both screenshots and ask for approval. The port is not done without it.
 - Report back in a few lines: tier, what is covered, what is not, which screenshot path the port took, and what the user needs to do.
 

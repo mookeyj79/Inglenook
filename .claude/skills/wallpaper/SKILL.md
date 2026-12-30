@@ -73,7 +73,9 @@ pwsh build/wallpaper.ps1 -Add "File:<title>.jpg" -Name <short-name> -Variant <da
 pwsh build/wallpaper.ps1 -Add "File:<one>.jpg|File:<two>.jpg" -Name <one-name>,<two-name> -Variant day,night
 ```
 
-Add every picked image in one run: titles separated by `|`, one name each, and one mark for all or one each, separated by commas. `-Variant` is required; the script shows the suggestion beside it. For each image it saves the original byte for byte to `wallpapers/<short-name>.jpg` (from the cache `-Check` filled), writes the 640 px thumbnail, and prints a credit section with the mark.
+The script replaces each image's hidden data with its credit. After correcting an author, source or license in `wallpapers/README.md`, run `pwsh build/wallpaper.ps1 -Scrub` so the files match.
+
+Add every picked image in one run: titles separated by `|`, one name each, and one mark for all or one each, separated by commas. `-Variant` is required; the script shows the suggestion beside it. For each image it saves the original, its picture untouched, to `wallpapers/<short-name>.jpg` (from the cache `-Check` filled), writes the 640 px thumbnail, and prints a credit section with the mark.
 
 A painting that is not on Commons comes from the museum's own download instead (ADR 0017). Give the image URL (or a downloaded copy) and the museum's page for it, which must say public domain:
 

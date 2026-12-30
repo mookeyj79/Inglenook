@@ -6,5 +6,6 @@
     "linux"
   ],
   "switching": { "linux": "never" },
+  "contributors": ["mookeyj79"],
   "screenshots": "pending"
 }

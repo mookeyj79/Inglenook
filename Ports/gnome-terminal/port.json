@@ -4,6 +4,7 @@
   "tier": 1,
   "platforms": ["linux"],
   "switching": { "linux": "command" },
+  "contributors": ["mookeyj79"],
   "icon": {
     "kind": "brand",
     "set": "Simple Icons 16.37.0",

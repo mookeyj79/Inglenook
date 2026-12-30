@@ -2,7 +2,8 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Meld 3.22.2 on Linux Mint 22.3
+**Tested with:** Meld 3.22.2 on Linux Mint 22.3\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|

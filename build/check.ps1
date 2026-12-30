@@ -60,14 +60,20 @@
                      order, a Contents list that matches them (guides.ps1
                      writes it), and, under Switch automatically, a part for
                      each of its systems that opens with the label its
-                     port.json "switching" says. CONTRIBUTING.md describes the
+                     port.json "switching" says. Its Contributed by line
+                     matches port.json "contributors". CONTRIBUTING.md describes the
                      same sections and labels.
+   16. Privacy       No home folder path with a user name, email address, key
+                     or token, or image metadata in Ports/, the screenshot
+                     scenes, wallpapers/ or assets/. A wallpaper keeps its
+                     credit (wallpaper.ps1 -Scrub). It cannot see what is in a picture. Add
+                     "inglenook-ignore" to a line to skip it.
 
     Outside CI, a clone with no pre-commit hook turned on (core.hooksPath
     .githooks, or prek install) gets a warning.
 
     The rules live in build/lib/: Palette.psm1, Placeholders.psm1,
-    Shell.psm1, Build.psm1, Catalog.psm1, Guide.psm1, Wallpaper.psm1, and the scene
+    Shell.psm1, Build.psm1, Catalog.psm1, Guide.psm1, Privacy.psm1, Wallpaper.psm1, and the scene
     folder rules in Photographer.psm1. This script runs them and reports.
 
 .EXAMPLE
@@ -79,7 +85,7 @@ param()
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-foreach ($m in 'Palette', 'Placeholders', 'Shell', 'Build', 'Catalog', 'Guide', 'Wallpaper', 'Photographer') {
+foreach ($m in 'Palette', 'Placeholders', 'Shell', 'Build', 'Catalog', 'Guide', 'Privacy', 'Wallpaper', 'Photographer') {
     Import-Module (Join-Path $PSScriptRoot 'lib' "$m.psm1") -Force
 }
 
@@ -415,8 +421,19 @@ Invoke-Section 'Guides' {
     foreach ($e in Get-GuideDocProblem -Text ([System.IO.File]::ReadAllText((Join-Path $RepoRoot 'CONTRIBUTING.md')))) { Add-Failure "Guides: CONTRIBUTING.md $e." }
     foreach ($port in $catalog.Ports | Where-Object { $_.Listed -and $_.HasReadme }) {
         $switching = if ($port.Meta -is [System.Collections.IDictionary]) { $port.Meta['switching'] } else { $null }
+        $people = if ($port.Meta -is [System.Collections.IDictionary]) { @($port.Meta['contributors']) } else { @() }
         $text = [System.IO.File]::ReadAllText((Join-Path $port.Dir 'README.md'))
-        foreach ($e in Get-GuideProblem -Text $text -Switching $switching) { Add-Failure "Guides: Ports/$($port.Name)/README.md $e." }
+        foreach ($e in Get-GuideProblem -Text $text -Switching $switching -Contributors $people) { Add-Failure "Guides: Ports/$($port.Name)/README.md $e." }
+    }
+}
+
+# --- 16. Privacy ----------------------------------------------------------------
+
+Invoke-Section 'Privacy' {
+    foreach ($dir in $PortsRoot, (Join-Path $PSScriptRoot 'photograph' 'scenes'), (Join-Path $RepoRoot 'wallpapers'), (Join-Path $RepoRoot 'assets')) {
+        foreach ($file in Get-ChildItem -Path $dir -Recurse -File -Force) {
+            foreach ($e in Get-PrivacyProblem -Path $file.FullName) { Add-Failure "Privacy: $(Get-RepoPath $file.FullName) $e." }
+        }
     }
 }
 

@@ -1,11 +1,14 @@
 #requires -Version 7.0
 <#
 .SYNOPSIS
-    Writes the Contents list of every port's guide from its sections.
+    Writes the parts of every port's guide that come from elsewhere: the
+    Contents list, from its sections, and the Contributed by line, from the
+    "contributors" in its port.json.
 
 .DESCRIPTION
     Run it after adding, renaming, or moving a '##' section in a port's
-    README.md. It changes nothing else. check.ps1 fails when a list is stale.
+    README.md, or changing its contributors. It changes nothing else.
+    check.ps1 fails when either part is stale.
 
 .PARAMETER Port
     Only this port's guide.
@@ -32,10 +35,10 @@ $changed = 0
 foreach ($p in $guides) {
     $path = Join-Path $p.Dir 'README.md'
     $old = [System.IO.File]::ReadAllText($path)
-    $new = Update-GuideContents $old
+    $new = Update-GuideContributors (Update-GuideContents $old) @($p.Meta['contributors'])
     if ($new -ceq $old) { continue }
     [System.IO.File]::WriteAllText($path, $new, [System.Text.UTF8Encoding]::new($false))
-    Write-Host "Ports/$($p.Name)/README.md: Contents updated"
+    Write-Host "Ports/$($p.Name)/README.md: updated"
     $changed++
 }
 Write-Host "$changed of $($guides.Count) guide(s) changed."

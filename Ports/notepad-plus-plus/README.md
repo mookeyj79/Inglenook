@@ -2,7 +2,8 @@
 
 **Tier:** 2 Partial\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Notepad++ 8.9.9.1 on Windows Server 2025
+**Tested with:** Notepad++ 8.9.9.1 on Windows Server 2025\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|

@@ -3,5 +3,6 @@
   "category": "system",
   "tier": 2,
   "platforms": ["linux"],
-  "switching": { "linux": "applet" }
+  "switching": { "linux": "applet" },
+  "contributors": ["mookeyj79"]
 }

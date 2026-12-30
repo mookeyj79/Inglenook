@@ -2,7 +2,8 @@
 
 **Tier:** 2 Partial\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** theme.park at commit edfecad with File Browser 2.63.23 on Linux Mint 22.3, in Chromium 158
+**Tested with:** theme.park at commit edfecad with File Browser 2.63.23 on Linux Mint 22.3, in Chromium 158\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|

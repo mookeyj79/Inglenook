@@ -74,7 +74,7 @@ function Get-JsonFileProblem {
 
 function Test-PortMeta($Meta, [string]$Where, [bool]$Planned, $Categories, $Errors) {
     if ($Meta -isnot [System.Collections.IDictionary]) { $Errors.Add("$Where must be a JSON object."); return }
-    $known = @('name', 'category', 'tier', 'platforms', 'monogram') + $(if ($Planned) { 'folder' } else { 'icon', 'screenshots', 'switching' })
+    $known = @('name', 'category', 'tier', 'platforms', 'monogram') + $(if ($Planned) { 'folder' } else { 'icon', 'screenshots', 'switching', 'contributors' })
     foreach ($k in $Meta.Keys) { if ($k -notin $known) { $Errors.Add("$Where has an unknown field '$k'.") } }
     if (-not ($Meta['name'] -is [string] -and $Meta['name'].Trim())) { $Errors.Add("$Where needs a 'name'.") }
     if (-not ($Meta['category'] -is [string] -and $Categories.Contains($Meta['category']))) {
@@ -94,6 +94,15 @@ function Test-PortMeta($Meta, [string]$Where, [bool]$Planned, $Categories, $Erro
         foreach ($p in $plat) { if (-not $Platforms.Contains([string]$p)) { $Errors.Add("$Where has platform '$p'. Use: $($Platforms.Keys -join ', ').") } }
     }
     if (-not $Planned) {
+        # GitHub user names, never an email or a real name: the line is public.
+        $people = $Meta['contributors']
+        if (-not ($people -is [System.Collections.IList] -and $people.Count -gt 0)) { $Errors.Add("$Where needs 'contributors', a list of the GitHub user names of who made the port.") }
+        else {
+            foreach ($p in $people) {
+                if ($p -isnot [string] -or $p -notmatch '^[A-Za-z0-9](?:-?[A-Za-z0-9]){0,38}$') { $Errors.Add("$Where has a contributor that is not a GitHub user name. Write only the user name: no @, link, email or real name.") }
+            }
+            if (@($people | Select-Object -Unique).Count -ne $people.Count) { $Errors.Add("$Where names a contributor twice.") }
+        }
         $sw = $Meta['switching']
         if ($sw -isnot [System.Collections.IDictionary]) {
             $Errors.Add("$Where needs 'switching', an object of platform to one of: $($SwitchLabels.Keys -join ', ').")

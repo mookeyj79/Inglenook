@@ -2,7 +2,8 @@
 
 **Tier:** <1 Full | 2 Partial | 3 Minimal>\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** <App> <version> on <OS>, or "Not tested yet"
+**Tested with:** <App> <version> on <OS>, or "Not tested yet"\
+**Contributed by:** <written by `pwsh build/guides.ps1` from port.json>
 
 | Day | Night |
 |---|---|

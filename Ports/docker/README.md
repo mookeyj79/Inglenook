@@ -2,7 +2,8 @@
 
 **Tier:** 3 Minimal\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Docker 29.10.1 (buildx 0.39.1) on Linux
+**Tested with:** Docker 29.10.1 (buildx 0.39.1) on Linux\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|

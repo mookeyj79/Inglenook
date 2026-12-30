@@ -7,5 +7,6 @@
     "macos",
     "linux"
   ],
-  "switching": { "windows": "terminal", "macos": "terminal", "linux": "terminal" }
+  "switching": { "windows": "terminal", "macos": "terminal", "linux": "terminal" },
+  "contributors": ["mookeyj79"]
 }
