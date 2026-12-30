@@ -2,13 +2,27 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** OBS Studio 32.2.0 on Linux Mint 22.3
+**Tested with:** OBS Studio 32.2.0 on Linux Mint 22.3\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
 Each variant is one style file for Yami, the theme OBS Studio ships with: `dist/day/inglenook-day.ovt` is **Inglenook Day** and `dist/night/inglenook-night.ovt` is **Inglenook Night**. Install both, then pick one in OBS.
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -50,7 +64,11 @@ Inglenook Day is a soft, faintly green off-white; Inglenook Night is a warm, dar
 1. Open **File** > **Settings** > **Appearance**.
 2. Change **Style** to the other variant and click **OK**.
 
-OBS Studio does not follow the light or dark setting of your system.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

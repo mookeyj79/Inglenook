@@ -2,7 +2,8 @@
 
 **Tier:** 2 Partial\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** qBittorrent 5.3.1 on Linux Mint 22.3
+**Tested with:** qBittorrent 5.3.1 on Linux Mint 22.3\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|
@@ -11,6 +12,19 @@
 Each variant is a qBittorrent theme folder: `dist/day/` is **Inglenook Day** and `dist/night/` is **Inglenook Night**. qBittorrent loads a theme folder when you point it at the `config.json` inside it; keep `stylesheet.qss` next to it.
 
 This is for the qBittorrent desktop app. The Web UI is not covered.
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -51,7 +65,11 @@ Inglenook Day is a soft, faintly green off-white; Inglenook Night is a warm, dar
 2. Next to **Use custom UI Theme**, pick the `config.json` of the other variant.
 3. Click **OK** and restart qBittorrent.
 
-qBittorrent cannot switch themes on its own when your system changes between light and dark.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

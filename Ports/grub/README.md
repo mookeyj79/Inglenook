@@ -2,9 +2,23 @@
 
 **Tier:** 2 Partial\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Not tested yet
+**Tested with:** Not tested yet\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 Themes the GRUB boot menu: the background, the menu entries, the selected entry, the scroll bar, the countdown, and the key help line.
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -82,11 +96,15 @@ When the computer starts, the boot menu has a plain background in the theme's co
 
 ## Switch between Day and Night
 
-GRUB shows one theme and cannot follow a light or dark setting.
-
 1. Install the other variant's folder (steps 3 to 5 of Install, with `day` in place of `night`).
 2. Change `GRUB_THEME` in `/etc/default/grub` to the other folder's `theme.txt`.
 3. Run `sudo update-grub` and restart.
+
+## Switch automatically
+
+### Linux
+
+**Cannot switch automatically.** GRUB runs before your desktop starts, and changing its theme needs administrator rights and a restart.
 
 ## Uninstall
 

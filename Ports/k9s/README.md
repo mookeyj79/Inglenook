@@ -2,7 +2,23 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Not tested yet
+**Tested with:** Not tested yet\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Use a skin per cluster (optional)](#use-a-skin-per-cluster-optional)
+- [Make it see-through (optional)](#make-it-see-through-optional)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -53,7 +69,11 @@ The background turns the theme's soft neutral, the selected row has a warm amber
 2. Change `skin:` in `config.yaml` to `inglenook-day` or `inglenook-night`.
 3. Restart K9s.
 
-K9s cannot follow the system's light or dark setting by itself.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Use a skin per cluster (optional)
 

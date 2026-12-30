@@ -2,11 +2,25 @@
 
 **Tier:** 2 Partial\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** GNU Screen 4.9.1 on Linux Mint 22.3, in GNOME Terminal 3.52.0
+**Tested with:** GNU Screen 4.9.1 on Linux Mint 22.3, in GNOME Terminal 3.52.0\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -49,7 +63,11 @@ Screen uses the terminal's font. Set FiraCode Nerd Font Mono in your terminal, a
 2. Switch your terminal to the same variant.
 3. In each running session, press `Ctrl+A` then `:` and type `source ~/.screenrc`, or start a new session.
 
-Screen cannot follow the system's light or dark setting.
+## Switch automatically
+
+### macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

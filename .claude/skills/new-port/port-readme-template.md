@@ -2,11 +2,16 @@
 
 **Tier:** <1 Full | 2 Partial | 3 Minimal>\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** <App> <version> on <OS>, or "Not tested yet"
+**Tested with:** <App> <version> on <OS>, or "Not tested yet"\
+**Contributed by:** <written by `pwsh build/guides.ps1` from port.json>
 
 | Day | Night |
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
+
+## Contents
+
+<Written by `pwsh build/guides.ps1`.>
 
 ## Before you start
 
@@ -71,11 +76,13 @@ Files to use:
 
 1. <Steps to switch.>
 
-<Say whether the app can follow the OS light/dark setting, and how to turn that on.>
+## Switch automatically
 
-## Switch automatically (optional)
+<One part for each platform in port.json. Name several in one heading when they work the same, as in "### Windows, macOS and Linux". Each opens with the label for its "switching" value (ADR 0019).>
 
-<Only on Linux, and only if one command can switch the app (ADR 0019). Delete this section otherwise. Have the reader copy the script to ~/.local/share/inglenook/<app_name>/, give the Light and Dark commands, and link to ../cinnamon/README.md#switch-automatically-optional for the applet.>
+### Linux
+
+**<Follows the system by itself. | Follows your terminal. | Switches with the Cinnamon applet. | Switches with a command. | Cannot switch automatically. | Coming soon...>** <The steps, or why it cannot. For a command: have the reader copy the script to ~/.local/share/inglenook/<app_name>/, give the Light and Dark commands, say what to reopen, and link to ../cinnamon/README.md#switch-automatically for the applet. Nothing more after "Coming soon...".>
 
 ## Make it see-through (optional)
 

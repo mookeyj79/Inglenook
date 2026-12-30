@@ -2,13 +2,27 @@
 
 **Tier:** 2 Partial\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Notepad++ 8.9.9.1 on Windows Server 2025
+**Tested with:** Notepad++ 8.9.9.1 on Windows Server 2025\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
 The port is two Style Configurator themes. They color the editor: the text and its syntax colors, the margins, the selection, search highlights, and the tabs. Notepad++ keeps one theme for Light Mode and one for Dark Mode, so you can set Day for one and Night for the other.
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -57,9 +71,16 @@ Open a `.ps1` or `.py` file. In Light Mode the page is a soft, faintly green off
 
 Open **Settings** > **Preferences** > **Dark Mode** and pick **Light mode** for Day or **Dark mode** for Night. Notepad++ switches to the theme you set for that mode.
 
-To follow Windows instead, pick **Follow Windows**. Notepad++ then uses Day while Windows is in light mode and Night while it is in dark mode.
-
 In Dark Mode, Notepad++ draws its menu bar, toolbar, and panels in its own dark tone, set under **Settings** > **Preferences** > **Dark Mode**. **Black** sits closest to Inglenook Night.
+
+## Switch automatically
+
+### Windows
+
+**Follows the system by itself.**
+
+1. Open **Settings** > **Preferences** > **Dark Mode**.
+2. Pick **Follow Windows**.
 
 ## Uninstall
 

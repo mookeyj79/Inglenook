@@ -30,7 +30,8 @@ Ports/preview/              the preview site: landing page with live demos, port
   template/guides/guide.html the ports page's per-port pages: site.ps1 fills this one shell with each
                             port's README.md and publishes it at /Ports/<app_name>/
 Ports/<app_name>/
-  port.json                 name, category, tier, platforms, icon credit (feeds the ports page)
+  port.json                 name, category, tier, platforms, how it switches on each (switching), contributors
+                            (GitHub usernames), icon credit (feeds the ports page and the guide)
   icon.svg                  optional single-color card icon (ADR 0008)
   values.json               optional per-variant app values that are not colors ({{port.<key>}})
   site.json                 what the Pages site publishes (only the preview has one)
@@ -50,6 +51,8 @@ build/lib/                  the rules, as modules the scripts share:
   Build.psm1                renders a port into dist/ and compares a build with dist/
   Catalog.psm1              finds ports, validates port.json, ports.json, icons, site.json,
                             screenshot.json, shots.json
+  Guide.psm1                the install guides: section order, Contents list, contributors, switching labels (ADR 0019)
+  Privacy.psm1              personal information in text and image metadata; the wallpaper scrub that keeps the credit
   Wallpaper.psm1            wallpaper rules: grades, variant marks and pairs, license
   Photographer.psm1         screenshot rules: step order, step scripts, backdrop, crop, README table,
                             pins, fingerprint, take verdict, why line
@@ -57,10 +60,12 @@ build/lib/                  the rules, as modules the scripts share:
   ScreenshotRun.psm1        screenshot workflow: what a run shoots, what it delivers, what the PR says
 build/build.ps1             palette + templates = dist
 build/check.ps1             runs the rules: palette, gamut, contrast, structure, port list, raw color,
-                            placeholders, drift, leftovers, file format, wallpapers, em dashes
+                            placeholders, drift, leftovers, file format, wallpapers, em dashes, install guides,
+                            personal information
 build/test.ps1              tests the build/lib modules on small fixtures
 build/contrast.ps1          every contrast measurement, and trying values before they go in
 build/roles.ps1             which palette names each port uses
+build/guides.ps1            writes the Contents list and Contributed by line of every install guide
 build/site.ps1              assembles the GitHub Pages site, the port list, and the install guides into _site/
 build/icon.ps1              finds and fetches a port's card icon
 build/wallpaper.ps1         finds, checks, and adds wallpapers from Wikimedia Commons or a museum's download
@@ -88,8 +93,9 @@ build/screenshots.ps1       the screenshot workflow's steps that are not a shot 
 5. **Roles keep their meaning.** Ember is failure, moss is success, brass is a warning, firelight is "you are here", per PHILOSOPHY.md. Do not reassign a role because it looks nicer.
 6. **Solid surfaces only.** The theme never sets transparency. A README may point to the app's own setting as an optional extra.
 7. **Do not guess an app's theme format.** Look it up in the app's official docs and link the source in the port README.
-8. **Every port gets its own folder and its own README.** The folder is `Ports/<app_name>/`. The README is a step-by-step install guide. A `port.json` lists it on the ports page; never list ports by hand in the root README.
+8. **Every port gets its own folder and its own README.** The folder is `Ports/<app_name>/`. The README is a step-by-step install guide, laid out as in "Install guide layout" in CONTRIBUTING.md. A `port.json` lists it on the ports page; never list ports by hand in the root README.
 9. **A port ships only with passing checks, the owner's approval, and real screenshots of both variants.** The one exception is a port whose shots can only be taken by hand: it may ship with `"screenshots": "pending"` in its port.json until they are taken (ADR 0011).
+10. **No personal information in a port or a screenshot.** No real names, home folder paths, addresses, accounts, keys, or image metadata. `check.ps1` reads text and metadata only, so look at every new image at full size. The list is "Keep personal information out" in CONTRIBUTING.md.
 
 ## When asked for a new theme or port
 
@@ -117,6 +123,7 @@ pwsh build/check.ps1                     # run all checks (CI runs this too)
 pwsh build/test.ps1                      # test the build modules and entry scripts (CI runs this too)
 pwsh build/contrast.ps1                  # every contrast measurement (-Table, -Palette <file>, -Set day.colors.moss.l=0.48)
 pwsh build/roles.ps1                     # which palette names each port uses (-Role <name> for one)
+pwsh build/guides.ps1                    # rewrite the guides' Contents lists, after changing a section
 pwsh build/site.ps1                      # assemble the Pages site into _site/
 pwsh build/icon.ps1 -Search <words>      # find a card icon (see the port-icon skill)
 pwsh build/wallpaper.ps1 -Search <words> # find a wallpaper (see the wallpaper skill)

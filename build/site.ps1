@@ -48,6 +48,7 @@ $ErrorActionPreference = 'Stop'
 
 Import-Module (Join-Path $PSScriptRoot 'lib' 'Palette.psm1') -Force
 Import-Module (Join-Path $PSScriptRoot 'lib' 'Catalog.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot 'lib' 'Guide.psm1') -Force
 
 $RepoRoot  = Split-Path -Parent $PSScriptRoot
 $PortsRoot = Join-Path $RepoRoot 'Ports'
@@ -131,7 +132,7 @@ function ConvertTo-GuideHtml($Port) {
     $html = [regex]::Replace($html, '<h(?<n>[1-6]) id="[^"]*">(?<text>.*?)</h\k<n>>', {
         param($m)
         $text = [System.Net.WebUtility]::HtmlDecode(($m.Groups['text'].Value -replace '<[^>]+>', ''))
-        $id = ($text.ToLowerInvariant() -replace '[^\p{L}\p{Nd}\p{Mn}\p{Pc} -]', '') -replace ' ', '-'
+        $id = ConvertTo-HeadingId $text
         if ($seen.ContainsKey($id)) { $seen[$id]++; $id = "$id-$($seen[$id])" } else { $seen[$id] = 0 }
         "<h$($m.Groups['n'].Value) id=`"$id`">$($m.Groups['text'].Value)</h$($m.Groups['n'].Value)>"
     })

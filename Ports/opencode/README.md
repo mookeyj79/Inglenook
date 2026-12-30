@@ -2,11 +2,25 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** OpenCode 2.4.6 on Linux Mint 22.3, in GNOME Terminal 3.52.0
+**Tested with:** OpenCode 2.4.6 on Linux Mint 22.3, in GNOME Terminal 3.52.0\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -55,6 +69,12 @@ The background turns the theme's soft neutral, the prompt sits on a slightly lif
 2. Press `Ctrl+P`, choose **Open settings**, open **Theme**, and pick the other one. Or change `theme.name` in `cli.json`.
 
 Each file holds one variant, so OpenCode's **system** mode does not switch between them by itself.
+
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

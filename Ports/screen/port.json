@@ -5,5 +5,7 @@
   "platforms": [
     "macos",
     "linux"
-  ]
+  ],
+  "switching": { "macos": "soon", "linux": "soon" },
+  "contributors": ["mookeyj79"]
 }

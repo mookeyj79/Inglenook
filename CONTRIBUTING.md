@@ -8,7 +8,7 @@ Thanks for helping. Inglenook only works if every port looks like it belongs in 
 - **Fix a port** that looks wrong, is out of date, or has unclear install steps.
 - **Suggest a wallpaper.** See [Add a wallpaper](#add-a-wallpaper).
 - **Propose a palette change.** See [Change the palette](#change-the-palette).
-- **Report a problem** in [GitHub Issues](https://github.com/mookeyj79/Inglenook/issues). Include the app, its version, the variant, and a screenshot.
+- **Report a problem** in [GitHub Issues](https://github.com/mookeyj79/Inglenook/issues). Include the app, its version, the variant, and a screenshot with [nothing personal in it](#keep-personal-information-out).
 
 ## Rules every port follows
 
@@ -20,7 +20,8 @@ Thanks for helping. Inglenook only works if every port looks like it belongs in 
 6. **Solid surfaces only.** The theme never sets transparency.
 7. **Do not guess an app's theme format.** Follow the app's official docs and link them in the port README.
 8. **Every port gets its own folder and its own README**, written as a step-by-step install guide.
-9. **Real screenshots of both variants**, and the owner's approval, before a port ships. A port whose screenshots can only be taken by hand may ship before they are taken, if the owner agrees ([ADR 0011](docs/adr/0011-hand-shot-ports-may-ship-before-their-shots.md)).
+9. **The install guide and real screenshots of both variants are in the pull request**, and the owner approves it, before a port ships. See [Install guide layout](#install-guide-layout) and [Screenshots](#screenshots). A port whose screenshots can only be taken by hand may ship before they are taken, if the owner agrees ([ADR 0011](docs/adr/0011-hand-shot-ports-may-ship-before-their-shots.md)).
+10. **No personal information, anywhere.** Not in a guide, a file, a screenshot, or an image's metadata. See [Keep personal information out](#keep-personal-information-out).
 
 Studying how Catppuccin, Nord, Dracula, and other themes ported to the same app is expected. Borrow their method, never their colors or names, and credit them if you reuse more than the basic structure.
 
@@ -30,7 +31,7 @@ Studying how Catppuccin, Nord, Dracula, and other themes ported to the same app 
 palette/palette.json          every color as OKLCH, for both variants, and the roles
 Ports/<app_name>/README.md    install guide, for the person installing the theme
 Ports/<app_name>/MAPPING.md   color mapping and research, for maintainers
-Ports/<app_name>/port.json    name, category, tier, and platforms for the ports page
+Ports/<app_name>/port.json    name, category, tier, platforms, switching, and contributors
 Ports/<app_name>/template/    theme files with palette placeholders
 Ports/<app_name>/dist/        generated themes, ready to use
 Ports/<app_name>/screenshot.json  the recipe the Photographer shoots the port with
@@ -52,6 +53,7 @@ pwsh build/check.ps1                     # every check CI runs
 pwsh build/test.ps1                      # test the build modules and entry scripts
 pwsh build/contrast.ps1                  # every contrast measurement, passing or not
 pwsh build/roles.ps1                     # which palette names each port's templates use
+pwsh build/guides.ps1                    # write the Contents list of every install guide
 pwsh build/site.ps1                      # assemble the Pages site into _site/
 pwsh build/photograph.ps1 -Port <app>    # take a Linux port's screenshots in Docker
 pwsh build/photograph.ps1                # retake every stale Linux port (-All: every Linux port)
@@ -136,7 +138,7 @@ The quickest way is [Claude Code](https://claude.com/claude-code): open the repo
    pwsh build/check.ps1
    ```
 
-6. **Write the README** from [`port-readme-template.md`](.claude/skills/new-port/port-readme-template.md). Fill in every section, including **Set the font**. Put the color mapping, trade-offs, and research in `MAPPING.md` from [`port-mapping-template.md`](.claude/skills/new-port/port-mapping-template.md).
+6. **Write the README** from [`port-readme-template.md`](.claude/skills/new-port/port-readme-template.md). Fill in every section, in the order [Install guide layout](#install-guide-layout) gives. Then run `pwsh build/guides.ps1` to write the **Contents** list. Put the color mapping, trade-offs, and research in `MAPPING.md` from [`port-mapping-template.md`](.claude/skills/new-port/port-mapping-template.md).
 7. **Write the screenshot recipe.** Screenshots come from the Photographer, which installs the app in a throwaway desktop, applies the port, stages a fixed scene, and shoots Day and Night. Your part is `Ports/<app_name>/screenshot.json`, the recipe. Every port needs one, and `check.ps1` fails without it. A Linux recipe looks like this:
 
    ```json
@@ -186,11 +188,13 @@ The quickest way is [Claude Code](https://claude.com/claude-code): open the repo
      "name": "Windows Terminal",
      "category": "terminal",
      "tier": 1,
-     "platforms": ["windows"]
+     "platforms": ["windows"],
+     "switching": { "windows": "system" },
+     "contributors": ["your-github-username"]
    }
    ```
 
-   `category` is one of the ids in [`Ports/ports.json`](Ports/ports.json). `platforms` takes `windows`, `macos`, `linux`, and `web`. An optional `monogram` (1 to 3 characters) replaces the initials the card shows while its icon loads. A port with a manual recipe whose shots are not taken yet adds `"screenshots": "pending"`, and its card says "Screenshots coming"; remove it when the shots go in. Leave `planned` in `Ports/ports.json` alone: the built port wins over its entry, and `check.ps1` warns until someone removes it. When several ports are built at once, the person merging them clears the list in one commit after the merges. `check.ps1` enforces all of this.
+   `category` is one of the ids in [`Ports/ports.json`](Ports/ports.json). `platforms` takes `windows`, `macos`, `linux`, and `web`. `switching` says how the port changes between Day and Night on each platform: `system`, `terminal`, `applet`, `command`, `never`, or `soon` ([ADR 0019](docs/adr/0019-the-cinnamon-applet-is-the-main-automatic-switch.md) says what each means). The README's **Switch automatically** section opens each platform's part with the matching label. `contributors` lists who made the port, by GitHub username only; see [Contributors](#contributors). An optional `monogram` (1 to 3 characters) replaces the initials the card shows while its icon loads. A port with a manual recipe whose shots are not taken yet adds `"screenshots": "pending"`, and its card says "Screenshots coming"; remove it when the shots go in. Leave `planned` in `Ports/ports.json` alone: the built port wins over its entry, and `check.ps1` warns until someone removes it. When several ports are built at once, the person merging them clears the list in one commit after the merges. `check.ps1` enforces all of this.
 9. **Add a card icon** (optional). Icons are single-color SVGs that take their color from the page ([ADR 0008](docs/adr/0008-port-icons-are-single-color.md)):
 
    ```sh
@@ -200,6 +204,101 @@ The quickest way is [Claude Code](https://claude.com/claude-code): open the repo
    ```
 
    The script writes `Ports/<app_name>/icon.svg` and prints an `"icon"` credit to paste into `port.json`.
+
+## Install guide layout
+
+Every port's `README.md` is its install guide, and every guide has these sections, in this order. A reader who has used one can find their way in all of them. The title, the **Tier**, **Variants**, **Tested with** and **Contributed by** lines, the two screenshots, and a sentence or two about the app come first.
+
+| Section | What goes in it |
+|---|---|
+| **Contents** | Links to the main sections. `pwsh build/guides.ps1` writes it; never edit it by hand |
+| **Before you start** | The app version needed, and anything to install or turn on first |
+| **Install** | Numbered steps, one action each. Another way to install is a `###` here, not a section of its own |
+| **Set the font** | Where the app sets its font, or a line saying it cannot |
+| **Check that it worked** | What the reader should see |
+| **Switch between Day and Night** | How to switch by hand |
+| **Switch automatically** | How the app switches on each system it runs on (below) |
+| **Uninstall** | How to remove the theme and get the default back |
+| **Troubleshooting** | A symptom in bold, then the fix |
+| **Known limits** | What the reader will notice that the theme cannot change |
+| **Sources** | The app's official docs, and credit for any reused files |
+
+A section only this app needs, such as **Make it see-through (optional)**, goes right after **Switch automatically**.
+
+**Switch automatically** has a `###` part for each platform in `port.json`. Platforms that work the same share one, such as `### Windows, macOS and Linux`. Each part opens with the label for that platform's `switching` value:
+
+| `switching` | Label | Use it when |
+|---|---|---|
+| `system` | **Follows the system by itself.** | The app follows the light or dark setting. Give any steps to turn that on |
+| `terminal` | **Follows your terminal.** | The app takes its colors or its variant from the terminal |
+| `applet` | **Switches with the Cinnamon applet.** | The applet sets this theme itself, with no command |
+| `command` | **Switches with a command.** | One command switches it. Give the command, and say what to reopen |
+| `never` | **Cannot switch automatically.** | It cannot be done safely. Say why |
+| `soon` | **Coming soon...** | Nobody has looked into it or tested it yet. Write nothing more |
+
+[ADR 0019](docs/adr/0019-the-cinnamon-applet-is-the-main-automatic-switch.md) has the reasons, and what a command must do. ### How to write it
+
+- Write for someone who has never themed this app.
+- One action per step. Use the real menu, setting and file names, as the app's official docs or the app itself show them.
+- Follow your own steps on a clean install before you submit. Whatever you did not try, say so in `MAPPING.md`.
+- Say what the reader should see when a step worked, and how to undo it all.
+- Give paths that work for anyone: `~/.config/...` or `%APPDATA%\...`, never your own home folder.
+- Leave out color measurements, role names, palette versions and research. Those go in `MAPPING.md`.
+- Follow [Writing style](#writing-style).
+
+`check.ps1` fails when a guide strays from this layout, and when these two tables do not match the rules it checks. [`Ports/fzf/README.md`](Ports/fzf/README.md) is a short example, and the [template](.claude/skills/new-port/port-readme-template.md) is the place to start.
+
+## Contributors
+
+Every port names the people who made it, so a question or a problem with it can go to someone who knows the app. List them in `contributors` in `port.json`, then run `pwsh build/guides.ps1`: it writes the **Contributed by** line at the top of the guide.
+
+- Use GitHub usernames only: no real names, emails, or other links. The list is public.
+- Only add someone who has agreed to be listed. If you make a real change to someone's port, add yourself after them.
+- Being listed means issues about the port may be assigned to you or mention you. If you can no longer help with it, open a pull request that takes your name off. The owner looks after a port with nobody else on it.
+
+**To report a problem with a port**, open an [issue](https://github.com/mookeyj79/Inglenook/issues) with the port's name in the title, and mention the first person on its **Contributed by** line.
+
+## Screenshots
+
+Every port needs `screenshots/day.png` and `screenshots/night.png`, committed in the same pull request as the port. The standard, so every port looks like part of one set:
+
+- **The real app**, with the port applied by the steps in its install guide. Never a mock-up, a drawing, or an edited image.
+- **Both variants**, showing the same thing: the same content, window size and position. Only the colors differ.
+- **The staged scene** for its kind, from `build/photograph/scenes/<kind>/`, never your own files, chats or desktop.
+- **The variant's wallpaper** behind it: Cabin Seating in Day, Mission Fireplace in Night.
+- **The recommended font**, solid surfaces, and no transparency.
+- **PNG at full size**, not scaled or saved as a JPEG first.
+
+The Photographer does all of this for you: `pwsh build/photograph.ps1 -Port <app_name>`. Use it wherever it can shoot the app. Step 7 of [Add a port](#add-a-port) has the details, and what to do without Docker or on Windows. When a shot can only be taken by hand:
+
+1. Use a new user account or a virtual machine, so nothing of yours is on screen.
+2. Set up the scene and wallpaper the command above names.
+3. Shoot both variants.
+4. Remove the metadata: `mogrify -strip day.png night.png` (ImageMagick).
+5. Save them in `screenshots/` and run the command again. It stamps them, so do this after step 4.
+6. Look at both images at full size, against the list below.
+
+## Keep personal information out
+
+Everything in a pull request is public at once, and stays in the history even if a later commit removes it. **You are responsible for checking your own work before you push.** A pull request with personal information in it is closed, not fixed in place.
+
+Before you push, make sure none of this is in any file or image, yours or anyone else's:
+
+- Real names, user names, computer names, and home folder paths such as `/home/<name>` or `C:\Users\<name>`
+- Email addresses, phone numbers, street addresses, and locations
+- Accounts, avatars, contacts, chats, messages, and notifications
+- Passwords, keys, tokens, and license numbers
+- IP addresses, server and network names, and private links
+- Open tabs, bookmarks, history, recent files, and file names of your own
+- Image metadata: the author, the device, the date, and the place. A wallpaper keeps its author, copyright notice, license and source: that is its attribution
+
+If something needs a name or an address, make one up: `you` for a user, and `example.com` for a site or an email.
+
+`check.ps1` looks for home folder paths, email addresses, keys, and image metadata in ports, scenes, wallpapers and `assets/`. **It cannot see what is in a picture**, so look at every image at full size yourself.
+
+Set Git to use your GitHub noreply address, so your commits do not publish your email: turn on **Keep my email addresses private** in GitHub's **Settings** > **Emails**, then run `git config user.email` with the address shown there.
+
+If something slips through, do not only delete it in a new commit. Change any password or key at once, then tell the owner, without repeating the information in a public issue.
 
 ## Change the palette
 
@@ -223,6 +322,7 @@ Wallpapers come from [Wikimedia Commons](https://commons.wikimedia.org/), where 
 ```sh
 pwsh build/wallpaper.ps1 -Search "cabin window plants"                    # grade Commons candidates from previews
 pwsh build/wallpaper.ps1 -Search "library fireplace" -Variant night       # only images that suit Night
+pwsh build/wallpaper.ps1 -Scrub                                          # reduce every wallpaper's hidden data to its credit
 pwsh build/wallpaper.ps1 -Check "File:One.jpg|File:Two.jpg"              # grade originals, print their credits
 pwsh build/wallpaper.ps1 -Add "File:Example.jpg" -Name example -Variant night  # save it, its thumbnail, and its credit
 pwsh build/wallpaper.ps1 -Add "<image url>" -Source "<museum page>" -Name example -Variant day  # a painting from a museum's own download
@@ -236,7 +336,7 @@ Wallpapers are chosen by taste: calm and cozy, with warm color that sits well wi
 
 Lightness, saturation, and detail are grades. They rank search results and suggest a variant from lightness: `day` at L* 60 or above, `night` at 40 or below, `both` in between.
 
-`-Add` needs `-Variant day`, `night`, or `both`. It saves the original unmodified as `wallpapers/<name>.jpg`, a 640 px thumbnail in `wallpapers/thumbs/`, and prints the credit section for [`wallpapers/README.md`](wallpapers/README.md). A pair (one Day and one Night image of the same kind of scene) is one section with a subsection per image, listed before single images. `check.ps1` confirms every image has a thumbnail, a credit, and a variant mark, and every pair has one Day and one Night image.
+`-Add` needs `-Variant day`, `night`, or `both`. It saves the original as `wallpapers/<name>.jpg`, with its picture untouched and its hidden data (camera, serial numbers, dates, places, contact details) replaced by its credit, a 640 px thumbnail in `wallpapers/thumbs/`, and prints the credit section for [`wallpapers/README.md`](wallpapers/README.md). A pair (one Day and one Night image of the same kind of scene) is one section with a subsection per image, listed before single images. `check.ps1` confirms every image has a thumbnail, a credit, and a variant mark, and every pair has one Day and one Night image.
 
 The preview site shows a web copy, not the original: `-Web` writes a 2400 px copy to `wallpapers/web/`, and the preview's `values.json` names it. `check.ps1` confirms every web copy has its original and that a page shows it only in a variant its original is marked for.
 
@@ -245,7 +345,8 @@ The preview site shows a web copy, not the original: `-Web` writes a 2400 px cop
 - Branch names: `port/<app_name>` for ports, `palette/<change>` for palette changes, `build/<change>` for tooling and docs. Never commit to `main` directly.
 - Run `pwsh build/build.ps1` and `pwsh build/check.ps1` before every commit that touches `palette/` or `Ports/`. CI runs the same checks on every pull request. To run them automatically before each commit, turn on the repo's hook once per clone: `git config core.hooksPath .githooks`, or `prek install`, which runs the same checks from `.pre-commit-config.yaml`. `check.ps1` warns while neither is on.
 - Changing the build itself: the rules live in `build/lib/`, and the scripts in `build/` only run them. Run `pwsh build/test.ps1` too, and add a test there for a new rule.
-- Show both variants in the pull request.
+- A port's pull request holds the whole port: templates, `dist/`, `port.json`, `MAPPING.md`, the install guide, and both screenshots. One without its guide or screenshots is not merged, unless the owner has agreed to wait for shots that can only be taken by hand.
+- Show both variants in the description, and go through its checklist. The last item, [no personal information](#keep-personal-information-out), is the one to take most care over.
 
 ## Writing style
 

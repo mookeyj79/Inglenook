@@ -19,7 +19,7 @@
     -Check grades images from their full Commons originals (or local files)
     instead of a preview, and prints each one's credit: author, date,
     source, and license.
-    -Add copies Commons files into wallpapers/, unmodified, writes the 640 px
+    -Add copies Commons files into wallpapers/, scrubbed, writes the 640 px
     thumbnails, and prints the credit section for wallpapers/README.md, with
     the variant mark given. It refuses an image that fails a gate.
 
@@ -38,6 +38,15 @@
     say it is public domain. The license gate is that record, read by you;
     the format gate still runs. The credit names the museum as the source,
     and Author, Date, and Subject are left for you to fill in from it.
+
+    Every image written is scrubbed: what the file says about itself is
+    replaced by its credit (author, copyright notice, license, source).
+    Camera data, serial numbers, dates, places, contact details and editing
+    history go. The picture itself is not touched.
+
+    -Scrub does the same to the wallpapers, thumbnails and web copies already
+    in wallpapers/, with the credits in wallpapers/README.md. Run it after
+    correcting a credit there.
 
     -Web writes wallpapers/web/<name>.jpg, a 2400 px copy of a wallpaper for
     the preview site, so its page stays light.
@@ -104,6 +113,9 @@
 
 .EXAMPLE
     pwsh build/wallpaper.ps1 -Web cabin-seating
+
+.EXAMPLE
+    pwsh build/wallpaper.ps1 -Scrub
 #>
 [CmdletBinding(DefaultParameterSetName = 'Search')]
 param(
@@ -134,13 +146,17 @@ param(
     [string[]]$Source,
 
     [Parameter(Mandatory, ParameterSetName = 'Web')]
-    [string]$Web
+    [string]$Web,
+
+    [Parameter(Mandatory, ParameterSetName = 'Scrub')]
+    [switch]$Scrub
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 Import-Module (Join-Path $PSScriptRoot 'lib' 'Wallpaper.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot 'lib' 'Privacy.psm1') -Force
 
 $RepoRoot      = Split-Path -Parent $PSScriptRoot
 $WallpaperDir  = Join-Path $RepoRoot 'wallpapers'
@@ -450,6 +466,58 @@ function Write-Credit($Candidate) {
     foreach ($k in $credit.Keys) { Write-Host ('  {0,-11} {1}' -f $k, $credit[$k]) }
 }
 
+# --- Scrub --------------------------------------------------------------------
+
+function Read-EmbeddedCredit([string]$Path) {
+    # The authors and copyright notices an image came with, and its orientation.
+    # They are attribution, so they stay (a license can require it).
+    Import-ImageSharp
+    $meta = [SixLabors.ImageSharp.Image]::Identify($Path).Metadata
+    $credit = @{ Author = @(); Notice = @(); Orientation = 1 }
+    if ($meta.ExifProfile) {
+        foreach ($v in $meta.ExifProfile.Values) {
+            switch ([string]$v.Tag) {
+                'Artist' { $credit.Author += [string]$v.GetValue() }
+                'Copyright' { $credit.Notice += [string]$v.GetValue() }
+                'Orientation' { $credit.Orientation = [int]$v.GetValue() }
+            }
+        }
+    }
+    if ($meta.IptcProfile) {
+        foreach ($v in $meta.IptcProfile.Values) {
+            switch ([string]$v.Tag) { 'Byline' { $credit.Author += $v.Value } 'Credit' { $credit.Author += $v.Value } 'CopyrightNotice' { $credit.Notice += $v.Value } }
+        }
+    }
+    if ($meta.XmpProfile) {
+        $x = Get-XmpCredit ([System.Text.Encoding]::UTF8.GetString($meta.XmpProfile.ToByteArray()))
+        $credit.Author += $x.Author; $credit.Notice += $x.Notice
+    }
+    return $credit
+}
+
+function Set-WallpaperCredit([string[]]$Paths, $Credit, $Embedded) {
+    # Scrubs a wallpaper and its copies. The recorded credit comes first, then
+    # what the file came with. A copy is upright already only if its original is.
+    foreach ($p in $Paths) {
+        Set-ImageCredit -Path $p -Author (@($Credit.Author) + $Embedded.Author) -Notice $Embedded.Notice -License $Credit.License `
+            -LicenseUrl $Credit.LicenseUrl -Source $Credit.Source -Orientation $Embedded.Orientation
+    }
+}
+
+if ($PSCmdlet.ParameterSetName -eq 'Scrub') {
+    $changed = 0
+    $credits = Read-WallpaperCredit -Path $WallpaperDir
+    foreach ($n in $credits.Keys) {
+        $original = Join-Path $WallpaperDir $n
+        if (-not (Test-Path -LiteralPath $original)) { continue }
+        $paths = @($original, (Join-Path $WallpaperDir 'thumbs' $n), (Join-Path $WallpaperDir 'web' $n)) | Where-Object { Test-Path -LiteralPath $_ }
+        $did = @(Set-WallpaperCredit $paths $credits[$n] (Read-EmbeddedCredit $original) | Where-Object { $_ }).Count
+        if ($did) { Write-Host "wallpapers/$n`: $did file(s) scrubbed"; $changed += $did }
+    }
+    Write-Host "$changed file(s) changed."
+    return
+}
+
 # --- Search -------------------------------------------------------------------
 
 if ($PSCmdlet.ParameterSetName -eq 'Search') {
@@ -565,6 +633,9 @@ if ($PSCmdlet.ParameterSetName -eq 'Web') {
         $enc.Quality = 80
         [SixLabors.ImageSharp.ImageExtensions]::Save($small, $out, $enc)
         $small.Dispose()
+        $credit = (Read-WallpaperCredit -Path $WallpaperDir)["$Web.jpg"]
+        if (-not $credit) { Remove-Item -LiteralPath $out; throw "wallpapers/README.md does not credit $Web.jpg." }
+        $null = Set-WallpaperCredit @($out) $credit (Read-EmbeddedCredit $source)
     }
     finally { $img.Dispose() }
     Write-Host "Wrote wallpapers/web/$Web.jpg ($([math]::Round((Get-Item $out).Length / 1KB)) KB)."
@@ -607,7 +678,8 @@ for ($i = 0; $i -lt $adds.Count; $i++) {
     $agree = if ($fit.Variant -eq $mark) { 'agrees' } else { 'differs, your call stands' }
     Write-Host "Marked $mark; lightness suggests $($fit.Variant) ($agree)."
 
-    # The original goes in byte for byte. Only the thumbnail is re-encoded.
+    # The original's picture goes in byte for byte, with its metadata reduced
+    # to the credit. Only the thumbnail is re-encoded.
     # Both files or neither.
     try {
         New-Item -ItemType Directory -Path (Split-Path $thumb) -Force | Out-Null
@@ -617,6 +689,7 @@ for ($i = 0; $i -lt $adds.Count; $i++) {
         [SixLabors.ImageSharp.ImageExtensions]::Save($small, $thumb, $enc)
         $small.Dispose()
         Copy-Item -LiteralPath $cached -Destination $target
+        $null = Set-WallpaperCredit @($target, $thumb) @{ Author = $c.Author; License = $c.License; LicenseUrl = $c.LicenseUrl; Source = $c.Page } (Read-EmbeddedCredit $cached)
     }
     catch {
         Remove-Item -LiteralPath $thumb, $target -ErrorAction SilentlyContinue
@@ -631,7 +704,7 @@ if ($sections.Count) {
     Write-Host ''
     Write-Host 'Add each section to wallpapers/README.md, after the last section. For a pair, make'
     Write-Host 'it a ### subsection of the pair section instead. Rewrite the Subject in one plain'
-    if ($sources) { Write-Host "line, and fill in the title, author, and date from the museum's page:" }
+    if ($sources) { Write-Host "line, fill in the title, author, and date from the museum's page, then run -Scrub:" }
     else { Write-Host 'line, and check the author and license against the Commons page:' }
     foreach ($s in $sections) { Write-Host ''; Write-Host $s }
 }

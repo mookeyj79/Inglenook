@@ -12,7 +12,7 @@ Every image is a found photo or a public domain painting, with a license that al
 
 | | |
 |---|---|
-| File | [`cabin-seating.jpg`](cabin-seating.jpg), 6016 × 4016, unmodified original |
+| File | [`cabin-seating.jpg`](cabin-seating.jpg), 6016 × 4016, original picture, hidden data reduced to its credit |
 | Variant | Day |
 | Subject | A sofa and wooden table in a log cabin, with sunlight through the window |
 | Author | [Shixart1985](https://commons.wikimedia.org/wiki/User:Shixart1985) |
@@ -26,7 +26,7 @@ Every image is a found photo or a public domain painting, with a license that al
 
 | | |
 |---|---|
-| File | [`orchid-parlour.jpg`](orchid-parlour.jpg), 6000 × 4000, unmodified original |
+| File | [`orchid-parlour.jpg`](orchid-parlour.jpg), 6000 × 4000, original picture, hidden data reduced to its credit |
 | Variant | Day |
 | Subject | An orchid on the windowsill of a farmhouse parlour facing west, Norway |
 | Author | [Øyvind Holmstad](https://commons.wikimedia.org/wiki/User:%C3%98yvind_Holmstad) |
@@ -40,7 +40,7 @@ Every image is a found photo or a public domain painting, with a license that al
 
 | | |
 |---|---|
-| File | [`syon-conservatory.jpg`](syon-conservatory.jpg), 5472 × 3648, unmodified original |
+| File | [`syon-conservatory.jpg`](syon-conservatory.jpg), 5472 × 3648, original picture, hidden data reduced to its credit |
 | Variant | Day |
 | Subject | Palms and ferns under the glass dome of the Great Conservatory at Syon House, London |
 | Author | [Daderot](https://commons.wikimedia.org/wiki/User:Daderot) |
@@ -54,7 +54,7 @@ Every image is a found photo or a public domain painting, with a license that al
 
 | | |
 |---|---|
-| File | [`porch-coffee.jpg`](porch-coffee.jpg), 3872 × 2592, unmodified original |
+| File | [`porch-coffee.jpg`](porch-coffee.jpg), 3872 × 2592, original picture, hidden data reduced to its credit |
 | Variant | Day |
 | Subject | Two chairs and coffee on a cabin porch at Twin Lakes State Park, Virginia |
 | Author | [vastateparksstaff](https://www.flickr.com/people/37922399@N05) |
@@ -68,7 +68,7 @@ Every image is a found photo or a public domain painting, with a license that al
 
 | | |
 |---|---|
-| File | [`cabin-porch-view.jpg`](cabin-porch-view.jpg), 4032 × 3024, unmodified original |
+| File | [`cabin-porch-view.jpg`](cabin-porch-view.jpg), 4032 × 3024, original picture, hidden data reduced to its credit |
 | Variant | Day |
 | Subject | The view from a cabin porch into the woods at James River State Park, Virginia |
 | Author | vastateparksstaff |
@@ -82,7 +82,7 @@ Every image is a found photo or a public domain painting, with a license that al
 
 | | |
 |---|---|
-| File | [`mission-fireplace.jpg`](mission-fireplace.jpg), 6905 × 4603, unmodified original |
+| File | [`mission-fireplace.jpg`](mission-fireplace.jpg), 6905 × 4603, original picture, hidden data reduced to its credit |
 | Variant | Night |
 | Subject | A fireplace in the dining room of the old mission house at The Elms, Tauranga, New Zealand |
 | Author | [Richard N Horne](https://commons.wikimedia.org/wiki/User:Richard_N_Horne) |
@@ -96,7 +96,7 @@ Every image is a found photo or a public domain painting, with a license that al
 
 | | |
 |---|---|
-| File | [`de-haar-library.jpg`](de-haar-library.jpg), 3976 × 2652, unmodified original |
+| File | [`de-haar-library.jpg`](de-haar-library.jpg), 3976 × 2652, original picture, hidden data reduced to its credit |
 | Variant | Night |
 | Subject | The carved library fireplace at Castle De Haar, Netherlands |
 | Author | [Txllxt TxllxT](https://commons.wikimedia.org/wiki/User:Txllxt_TxllxT) |
@@ -110,7 +110,7 @@ Every image is a found photo or a public domain painting, with a license that al
 
 | | |
 |---|---|
-| File | [`long-room.jpg`](long-room.jpg), 9000 × 6796, unmodified original |
+| File | [`long-room.jpg`](long-room.jpg), 9000 × 6796, original picture, hidden data reduced to its credit |
 | Variant | Night |
 | Subject | The Long Room of the Old Library at Trinity College Dublin |
 | Author | [Diliff](https://commons.wikimedia.org/wiki/User:Diliff) |
@@ -124,7 +124,7 @@ Every image is a found photo or a public domain painting, with a license that al
 
 | | |
 |---|---|
-| File | [`coal-fire.jpg`](coal-fire.jpg), 4917 × 3410, unmodified original |
+| File | [`coal-fire.jpg`](coal-fire.jpg), 4917 × 3410, original picture, hidden data reduced to its credit |
 | Variant | Night |
 | Subject | A coal fire in a house fireplace in Derbyshire, England |
 | Author | [Kmtextor](https://commons.wikimedia.org/wiki/User:Kmtextor) |
@@ -138,7 +138,7 @@ Every image is a found photo or a public domain painting, with a license that al
 
 | | |
 |---|---|
-| File | [`abbotsford-study.jpg`](abbotsford-study.jpg), 8687 × 5791, unmodified original |
+| File | [`abbotsford-study.jpg`](abbotsford-study.jpg), 8687 × 5791, original picture, hidden data reduced to its credit |
 | Variant | Night |
 | Subject | Sir Walter Scott's study at Abbotsford House, Melrose, Scotland |
 | Author | [Michael D Beckwith](https://commons.wikimedia.org/wiki/User:Mdbeckwith) |
@@ -152,7 +152,7 @@ Every image is a found photo or a public domain painting, with a license that al
 
 | | |
 |---|---|
-| File | [`candlelight.jpg`](candlelight.jpg), 5184 × 3456, unmodified original |
+| File | [`candlelight.jpg`](candlelight.jpg), 5184 × 3456, original picture, hidden data reduced to its credit |
 | Variant | Night |
 | Subject | Tea lights on an iron candle stand in Santa Maria del Fiore, Florence |
 | Author | [Rolland Anthony](https://www.flickr.com/people/30148915@N06) |
@@ -166,7 +166,7 @@ Every image is a found photo or a public domain painting, with a license that al
 
 | | |
 |---|---|
-| File | [`alpine-scene.jpg`](alpine-scene.jpg), 2725 × 2250, unmodified original |
+| File | [`alpine-scene.jpg`](alpine-scene.jpg), 2725 × 2250, original picture, hidden data reduced to its credit |
 | Variant | Night |
 | Subject | A timber chalet under snowy peaks, with autumn trees beside it |
 | Author | [Gustave Courbet](https://en.wikipedia.org/wiki/Gustave_Courbet), 1819 to 1877 |
@@ -180,7 +180,7 @@ Every image is a found photo or a public domain painting, with a license that al
 
 | | |
 |---|---|
-| File | [`old-mill.jpg`](old-mill.jpg), 3000 × 2057, unmodified original |
+| File | [`old-mill.jpg`](old-mill.jpg), 3000 × 2057, original picture, hidden data reduced to its credit |
 | Variant | Night |
 | Subject | A red mill by a stream under tall oaks, in summer |
 | Author | [George Inness](https://en.wikipedia.org/wiki/George_Inness), 1825 to 1894 |
@@ -194,7 +194,7 @@ Every image is a found photo or a public domain painting, with a license that al
 
 | | |
 |---|---|
-| File | [`roadside-cottage.jpg`](roadside-cottage.jpg), 2923 × 2250, unmodified original |
+| File | [`roadside-cottage.jpg`](roadside-cottage.jpg), 2923 × 2250, original picture, hidden data reduced to its credit |
 | Variant | Night |
 | Subject | A cottage under a great oak at dusk, with storm clouds coming in |
 | Author | [Jules Dupré](https://en.wikipedia.org/wiki/Jules_Dupr%C3%A9), 1811 to 1889 |
@@ -208,7 +208,7 @@ Every image is a found photo or a public domain painting, with a license that al
 
 | | |
 |---|---|
-| File | [`hillside-house.jpg`](hillside-house.jpg), 2829 × 2250, unmodified original |
+| File | [`hillside-house.jpg`](hillside-house.jpg), 2829 × 2250, original picture, hidden data reduced to its credit |
 | Variant | Night |
 | Subject | A small house on a green hillside under grey cloud |
 | Author | [Jean-Charles Cazin](https://en.wikipedia.org/wiki/Jean-Charles_Cazin), 1841 to 1901 |
@@ -222,7 +222,7 @@ Every image is a found photo or a public domain painting, with a license that al
 
 | | |
 |---|---|
-| File | [`summer-shower.jpg`](summer-shower.jpg), 2965 × 2250, unmodified original |
+| File | [`summer-shower.jpg`](summer-shower.jpg), 2965 × 2250, original picture, hidden data reduced to its credit |
 | Variant | Both |
 | Subject | A green meadow with a faint rainbow after rain |
 | Author | [George Inness](https://en.wikipedia.org/wiki/George_Inness), 1825 to 1894 |
@@ -236,7 +236,7 @@ Every image is a found photo or a public domain painting, with a license that al
 
 | | |
 |---|---|
-| File | [`catskill-mountains.jpg`](catskill-mountains.jpg), 3000 × 1993, unmodified original |
+| File | [`catskill-mountains.jpg`](catskill-mountains.jpg), 3000 × 1993, original picture, hidden data reduced to its credit |
 | Variant | Both |
 | Subject | Light breaking over a valley, with a farm and trees in front |
 | Author | [George Inness](https://en.wikipedia.org/wiki/George_Inness), 1825 to 1894 |
@@ -250,7 +250,7 @@ Every image is a found photo or a public domain painting, with a license that al
 
 | | |
 |---|---|
-| File | [`cotopaxi.jpg`](cotopaxi.jpg), 3000 × 2008, unmodified original |
+| File | [`cotopaxi.jpg`](cotopaxi.jpg), 3000 × 2008, original picture, hidden data reduced to its credit |
 | Variant | Night |
 | Subject | A volcano over a jungle valley and waterfall in Ecuador |
 | Author | [Frederic Edwin Church](https://en.wikipedia.org/wiki/Frederic_Edwin_Church), 1826 to 1900 |
@@ -264,7 +264,7 @@ Every image is a found photo or a public domain painting, with a license that al
 
 | | |
 |---|---|
-| File | [`icebound.jpg`](icebound.jpg), 3000 × 2510, unmodified original |
+| File | [`icebound.jpg`](icebound.jpg), 3000 × 2510, original picture, hidden data reduced to its credit |
 | Variant | Day |
 | Subject | A frozen stream in snow, with a few autumn leaves |
 | Author | [John Henry Twachtman](https://en.wikipedia.org/wiki/John_Henry_Twachtman), 1853 to 1902 |
@@ -278,7 +278,7 @@ Every image is a found photo or a public domain painting, with a license that al
 
 | | |
 |---|---|
-| File | [`creuse-river.jpg`](creuse-river.jpg), 3000 × 2111, unmodified original |
+| File | [`creuse-river.jpg`](creuse-river.jpg), 3000 × 2111, original picture, hidden data reduced to its credit |
 | Variant | Both |
 | Subject | A river in sunlight below steep purple and green hills |
 | Author | [Claude Monet](https://en.wikipedia.org/wiki/Claude_Monet), 1840 to 1926 |
@@ -292,7 +292,7 @@ Every image is a found photo or a public domain painting, with a license that al
 
 | | |
 |---|---|
-| File | [`niagara-distant.jpg`](niagara-distant.jpg), 3000 × 2324, unmodified original |
+| File | [`niagara-distant.jpg`](niagara-distant.jpg), 3000 × 2324, original picture, hidden data reduced to its credit |
 | Variant | Night |
 | Subject | The falls under a stormy sky, seen from a ledge in autumn woods |
 | Author | [Thomas Cole](https://en.wikipedia.org/wiki/Thomas_Cole), 1801 to 1848 |

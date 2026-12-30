@@ -2,7 +2,8 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Starship 1.27.0 on Linux Mint 22.3, in GNOME Terminal 3.52.0
+**Tested with:** Starship 1.27.0 on Linux Mint 22.3, in GNOME Terminal 3.52.0\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|
@@ -14,6 +15,19 @@ Each variant has three files:
 
 - `starship.toml` is the prompt.
 - `starship.sh` (Bash and Zsh) or `starship.ps1` (PowerShell) points Starship at it, by setting `STARSHIP_CONFIG` to `~/.config/inglenook/starship.toml`.
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -88,7 +102,13 @@ Starship draws in your terminal's font, and the prompt's segment edges and icons
 1. Save the other variant's `starship.toml` over `~/.config/inglenook/starship.toml`.
 2. Open a new terminal tab.
 
-Switch your terminal's color scheme at the same time, so the prompt matches the background behind it. Starship cannot follow the system's light or dark setting by itself.
+Switch your terminal's color scheme at the same time, so the prompt matches the background behind it.
+
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

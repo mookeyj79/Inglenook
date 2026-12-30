@@ -20,7 +20,7 @@ param()
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-foreach ($m in 'Palette', 'Placeholders', 'Shell', 'Build', 'Catalog', 'Wallpaper', 'Png', 'Photographer', 'ScreenshotRun') {
+foreach ($m in 'Palette', 'Placeholders', 'Shell', 'Build', 'Catalog', 'Guide', 'Privacy', 'Wallpaper', 'Png', 'Photographer', 'ScreenshotRun') {
     Import-Module (Join-Path $PSScriptRoot 'lib' "$m.psm1") -Force
 }
 
@@ -782,7 +782,7 @@ function New-TestPorts([hashtable]$Index, [hashtable]$Ports) {
     }
     return $root
 }
-$GoodMeta = @{ name = 'Good'; category = 'editor'; tier = 2; platforms = @('linux', 'web') }
+$GoodMeta = @{ name = 'Good'; category = 'editor'; tier = 2; platforms = @('linux', 'web'); switching = @{ linux = 'system'; web = 'soon' }; contributors = @('jane-d') }
 
 Test 'Catalog: a hand-kept JSON file parses and ends with a newline' {
     $dir = Join-Path $Tmp ('json-' + [guid]::NewGuid().ToString('N'))
@@ -807,6 +807,164 @@ Test 'Catalog: a valid catalog' {
     Assert-Equal 'Partial' $data.tiers['2'] 'tier names'
     Assert-Equal 'Web' $data.platforms['web'] 'platform names'
     Assert-Equal 'later' $data.planned[0].folder 'planned'
+    Assert-Equal @('linux') @($data.ports[0].autoSwitch) 'systems that switch, without the coming ones'
+}
+
+Test 'Catalog: switching covers exactly the platforms, with known values' {
+    $errorsFor = {
+        param($Switching)
+        $meta = $GoodMeta.Clone()
+        if ($null -eq $Switching) { $meta.Remove('switching') } else { $meta['switching'] = $Switching }
+        (Get-PortCatalog -PortsRoot (New-TestPorts @{ categories = @{ editor = 'Editors' }; planned = @() } @{ good = $meta })).Errors -join ' '
+    }
+    Assert-True ((& $errorsFor $null) -like "*needs 'switching'*") 'missing'
+    Assert-True ((& $errorsFor @{ linux = 'system' }) -like "*no 'switching' value for 'web'*") 'a platform left out'
+    Assert-True ((& $errorsFor @{ linux = 'system'; web = 'soon'; macos = 'soon' }) -like "*'macos', which is not in its platforms*") 'a platform too many'
+    Assert-True ((& $errorsFor @{ linux = 'magic'; web = 'soon' }) -like "*set to 'magic'*") 'an unknown value'
+}
+
+Test 'Catalog: contributors are GitHub user names' {
+    $errorsFor = {
+        param($People)
+        $meta = $GoodMeta.Clone(); $meta['contributors'] = $People
+        (Get-PortCatalog -PortsRoot (New-TestPorts @{ categories = @{ editor = 'Editors' }; planned = @() } @{ good = $meta })).Errors -join ' '
+    }
+    Assert-Equal '' (& $errorsFor @('jane-d', 'x')) 'two people'
+    Assert-True ((& $errorsFor @()) -like "*needs 'contributors'*") 'nobody'
+    foreach ($bad in '@jane', 'Jane Doe', ('jane' + '@' + 'example.com'), 'https://github.com/jane') {
+        $e = & $errorsFor @($bad)
+        Assert-True ($e -like '*not a GitHub user name*' -and $e -notlike "*$bad*") "$bad`: $e"
+    }
+    Assert-True ((& $errorsFor @('jane', 'jane')) -like '*twice*') 'twice'
+}
+
+# --- Privacy ------------------------------------------------------------------
+
+# The samples are put together from pieces, so no scanner takes them for real ones.
+Test 'Privacy: finds home folders, addresses and keys, and never repeats them' {
+    $scan = { param([string]$Text) $p = Join-Path $Tmp ([guid]::NewGuid().ToString('N') + '.txt'); [System.IO.File]::WriteAllText($p, $Text); @(Get-PrivacyProblem -Path $p) }
+    foreach ($bad in '/home/janedoe/.config', '/Users/janedoe/x', 'C:\Users\janedoe\x', 'C:\\Users\\janedoe\\x') {
+        $r = @(& $scan "ok`n$bad`n")
+        Assert-True ($r.Count -eq 1 -and $r[0] -like 'line 2 has a home folder path*' -and $r[0] -notlike '*janedoe*') "$bad`: $r"
+    }
+    $r = @(& $scan ('mail jane.doe' + '@' + 'mailbox.org now'))
+    Assert-True ($r.Count -eq 1 -and $r[0] -like 'line 1 has an email address*' -and $r[0] -notlike '*jane*') "email: $r"
+    foreach ($key in ('ghp' + '_' + 'a' * 36), ('-----BEGIN OPENSSH ' + 'PRIVATE KEY-----'), ('AKIA' + 'A' * 16)) { Assert-True ((& $scan $key) -like '*looks like a key*') 'key' }
+    foreach ($fine in '~/.config/app', '/home/you/x', '/home/<name>/x', 'C:\Users\you\x', '%USERPROFILE%\x', '$HOME/x', 'https://example.org/home/page/x', 'fern@cabin.example', 'a@example.com', 'inglenook-day@somebody.github.io',
+                      'noreply@github.com', '1+a@users.noreply.github.com', 'git@github.com:a/b.git', 'Bad TCP@tcp.analysis.flags', 'auto-dark-light@gihaume', 'icon@2x.png', '/home/janedoe inglenook-ignore') {
+        Assert-Equal @() @(& $scan $fine) $fine
+    }
+}
+
+Test 'Privacy: finds metadata in images, but not the shot stamp' {
+    $dir = Join-Path $Tmp ('meta-' + [guid]::NewGuid().ToString('N')); New-Item -ItemType Directory -Path $dir | Out-Null
+    $chunk = { param([string]$Type, [string]$Text) $d = [System.Text.Encoding]::Latin1.GetBytes($Text); [byte[]](@(0, 0, 0, $d.Length) + [System.Text.Encoding]::ASCII.GetBytes($Type) + $d + @(0, 0, 0, 0)) }
+    $png = { param([string]$Name, [byte[]]$Middle) $p = Join-Path $dir $Name; [System.IO.File]::WriteAllBytes($p, [byte[]](@(137, 80, 78, 71, 13, 10, 26, 10) + $Middle + (& $chunk 'IEND' ''))); $p }
+    Assert-Equal @() @(Get-PrivacyProblem -Path (& $png 'stamp.png' (& $chunk 'tEXt' "inglenook`0{}"))) 'the stamp'
+    Assert-True ((Get-PrivacyProblem -Path (& $png 'author.png' (& $chunk 'tEXt' "Author`0Jane"))) -like "*tEXt 'Author'*") 'text'
+    Assert-True ((Get-PrivacyProblem -Path (& $png 'exif.png' (& $chunk 'eXIf' 'MM'))) -like '*eXIf*') 'EXIF in a PNG'
+    $jpg = Join-Path $dir 'a.jpg'
+    [System.IO.File]::WriteAllBytes($jpg, [byte[]](0xFF, 0xD8, 0xFF, 0xE0, 0, 4, 0, 0, 0xFF, 0xE1, 0, 4, 0, 0, 0xFF, 0xDA, 0, 2))
+    Assert-True ((Get-PrivacyProblem -Path $jpg) -like '*EXIF or XMP*') 'EXIF in a JPEG'
+    [System.IO.File]::WriteAllBytes($jpg, [byte[]](0xFF, 0xD8, 0xFF, 0xE0, 0, 4, 0, 0, 0xFF, 0xDA, 0, 2))
+    Assert-Equal @() @(Get-PrivacyProblem -Path $jpg) 'a clean JPEG'
+}
+
+Test 'Privacy: a scrub keeps the picture and the credit, and nothing else' {
+    $jpg = Join-Path $Tmp ([guid]::NewGuid().ToString('N') + '.jpg')
+    $latin = [System.Text.Encoding]::Latin1
+    $seg = { param([int]$Marker, [string]$Text) $d = $latin.GetBytes($Text); $n = $d.Length + 2; [byte[]](@(0xFF, $Marker, ($n -shr 8), ($n -band 255)) + $d) }
+    $jfif = & $seg 0xE0 "JFIF`0xxxxxxxxx"; $icc = & $seg 0xE2 "ICC_PROFILE`0color"; $adobe = & $seg 0xEE "Adobe`0ddddddd"; $table = & $seg 0xDB 'table'
+    $picture = [byte[]](@(0xFF, 0xDA, 0, 2) + (1..50) + @(0xFF, 0xD9))
+    $exif = & $seg 0xE1 ("Exif`0`0" + ('SERIAL-123 ' * 9)); $iptc = & $seg 0xED 'Photoshop 3.0 SECRET-CITY'; $note = & $seg 0xFE 'SECRET-NOTE'
+    [System.IO.File]::WriteAllBytes($jpg, [byte[]](@(0xFF, 0xD8) + $jfif + $exif + $iptc + $icc + $adobe + $note + $table + $picture))
+    $set = @{ Path = $jpg; Author = @('Ann & Co', 'Ann & Co', ('Bo <bo' + '@' + 'mailbox.org>')); Notice = @('(c) Ann'); License = 'CC BY 2.0'; LicenseUrl = 'https://example.org/by'; Source = 'https://example.org/file' }
+    Assert-True (Set-ImageCredit @set) 'changed'
+    $all = $latin.GetString([System.IO.File]::ReadAllBytes($jpg))
+    foreach ($gone in 'SERIAL', 'SECRET', 'mailbox') { Assert-True (-not $all.Contains($gone)) "$gone is still there" }
+    foreach ($kept in '<rdf:li>Ann &amp; Co</rdf:li><rdf:li>Bo</rdf:li>', '(c) Ann', 'CC BY 2.0', 'https://example.org/by', 'https://example.org/file') { Assert-True $all.Contains($kept) "$kept is missing" }
+    Assert-True ($all.StartsWith($latin.GetString([byte[]](@(0xFF, 0xD8) + $jfif))) -and $all.EndsWith($latin.GetString([byte[]]($icc + $adobe + $table + $picture)))) 'the picture and its color data, byte for byte'
+    Assert-Equal @() @(Get-PrivacyProblem -Path $jpg) 'and the check is happy'
+    Assert-True (-not (Set-ImageCredit @set)) 'a second scrub changes nothing'
+    $x = Get-XmpCredit $all
+    Assert-Equal @('Ann & Co', 'Bo') $x.Author 'authors read back'
+    Assert-Equal @('(c) Ann') $x.Notice 'notices read back'
+    Assert-True (Set-ImageCredit @set -Orientation 6) 'an orientation is written'
+    Assert-Equal @() @(Get-PrivacyProblem -Path $jpg) 'and is not private'
+}
+
+Test 'Wallpaper: a credit is read from the README' {
+    $dir = Join-Path $Tmp ([guid]::NewGuid().ToString('N')); New-Item -ItemType Directory -Path $dir | Out-Null
+    Set-Content (Join-Path $dir 'README.md') "# W`n`n## A`n`n| File | [``a.jpg``](a.jpg), 1 |`n| Author | [Ann](https://example.org/ann), 1819 to 1877 |`n| Source | [Commons](https://example.org/File:A_(1).jpg) |`n| License | Public domain |`n"
+    $c = (Read-WallpaperCredit -Path $dir)['a.jpg']
+    Assert-Equal 'Ann | https://example.org/File:A_(1).jpg | Public domain | ' "$($c.Author) | $($c.Source) | $($c.License) | $($c.LicenseUrl)" 'credit'
+}
+
+# --- Guide --------------------------------------------------------------------
+
+function New-TestGuide([string]$Switch = "### Windows and macOS`n`n**Coming soon...**`n`n### Linux`n`n**Follows your terminal.** Always.", [string]$Extra = '') {
+    $s = @('# App', '', '## Before you start', '', '## Install', '', '```sh', '## not a heading', '```', '', '### Another way', '', '## Set the font', '',
+        '## Check that it worked', '', '## Switch between Day and Night', '', '## Switch automatically', '', $Switch, '') + $(if ($Extra) { $Extra, '' }) +
+        @('## Uninstall', '', '## Troubleshooting', '', '## Known limits', '', '## Sources', '')
+    return Update-GuideContents ($s -join "`n")
+}
+$GuideSwitching = @{ windows = 'soon'; macos = 'soon'; linux = 'terminal' }
+
+Test 'Guide: a good guide has no problems, with or without a section of its own' {
+    Assert-Equal @() @(Get-GuideProblem -Text (New-TestGuide) -Switching $GuideSwitching) 'plain'
+    Assert-Equal @() @(Get-GuideProblem -Text (New-TestGuide -Extra '## Make it see-through (optional)') -Switching $GuideSwitching) 'with an extra'
+}
+
+Test 'Guide: Contents lists the main sections, skips code, and is stable' {
+    $g = New-TestGuide -Extra '## Make it see-through (optional)'
+    Assert-True ($g -like '*# App*## Contents*- `[Before you start`](#before-you-start)*## Before you start*') 'above the first section'
+    Assert-True ($g.Contains('- [Make it see-through (optional)](#make-it-see-through-optional)')) 'the link is as GitHub makes it'
+    Assert-True (-not $g.Contains('- [not a heading]') -and -not $g.Contains('- [Another way]')) 'no code, no subheadings'
+    Assert-Equal $g (Update-GuideContents $g) 'a second run changes nothing'
+    Assert-Equal ($g -replace "`n", "`r`n") (Update-GuideContents ($g -replace "`n", "`r`n")) 'CRLF is kept'
+    $renamed = $g.Replace('## Make it see-through (optional)', '## Glass')
+    Assert-True ((Get-GuideProblem -Text $renamed -Switching $GuideSwitching) -like '*Contents list that does not match*') 'a stale list is a problem'
+    Assert-Equal @() @(Get-GuideProblem -Text (Update-GuideContents $renamed) -Switching $GuideSwitching) 'and guides.ps1 fixes it'
+}
+
+Test 'Guide: the Contributed by line comes from port.json' {
+    $g = (New-TestGuide).Replace("# App`n", "# App`n`n**Tier:** 1 Full\`n**Tested with:** App 1`n")
+    $one = Update-GuideContributors $g @('jane-d')
+    Assert-True ($one.Contains("**Tested with:** App 1\`n**Contributed by:** [jane-d](https://github.com/jane-d)`n`n")) "added: $one"
+    Assert-Equal $one (Update-GuideContributors $one @('jane-d')) 'a second run changes nothing'
+    $two = Update-GuideContributors $one @('jane-d', 'lee')
+    Assert-True ($two.Contains('[jane-d](https://github.com/jane-d), [lee](https://github.com/lee)') -and $two.Split('Contributed by').Count -eq 2) 'changed, not repeated'
+    Assert-Equal ($one -replace "`n", "`r`n") (Update-GuideContributors ($g -replace "`n", "`r`n") @('jane-d')) 'CRLF is kept'
+    Assert-Equal @() @(Get-GuideProblem -Text $one -Switching $GuideSwitching -Contributors @('jane-d')) 'right'
+    Assert-True ((Get-GuideProblem -Text $one -Switching $GuideSwitching -Contributors @('lee')) -like "*'Contributed by' line*") 'stale'
+    Assert-True ((Get-GuideProblem -Text (New-TestGuide) -Switching $GuideSwitching -Contributors @('lee')) -like "*no '**Tested with:**'*") 'no header'
+}
+
+Test 'Guide: a missing, repeated, misplaced or out of order section is a problem' {
+    $g = New-TestGuide
+    $has = { param($Text, $Like, $What) $p = @(Get-GuideProblem -Text $Text -Switching $GuideSwitching) -join ' '; Assert-True ($p -like $Like) "$What`: $p" }
+    & $has ($g -replace '(?m)^## Set the font\n', '') "*no '## Set the font'*" 'missing'
+    & $has ($g + "`n## Sources`n") "*'## Sources' 2 times*" 'repeated'
+    & $has ($g.Replace("## Set the font`n", "## Follow along`n`n## Set the font`n")) "*'## Follow along' in the wrong place*" 'misplaced'
+    & $has ($g.Replace('## Uninstall', '## TMP').Replace('## Troubleshooting', '## Uninstall').Replace('## TMP', '## Troubleshooting')) "*out of order*" 'order'
+}
+
+Test 'Guide: the layout CONTRIBUTING.md describes matches the rules' {
+    $doc = [System.IO.File]::ReadAllText((Join-Path (Split-Path -Parent $PSScriptRoot) 'CONTRIBUTING.md'))
+    Assert-Equal @() @(Get-GuideDocProblem -Text $doc) 'as committed'
+    Assert-True ((@(Get-GuideDocProblem -Text ($doc -replace '(?m)^\| \*\*Uninstall\*\*.*\n', '')) -join ' ') -like '*lists the guide sections*') 'a section missing'
+    Assert-True ((@(Get-GuideDocProblem -Text $doc.Replace('**Follows your terminal.**', '**Same as the terminal.**')) -join ' ') -like '*lists the switching labels*') 'a label changed'
+    Assert-Equal 2 @(Get-GuideDocProblem -Text '').Count 'no such section'
+}
+
+Test 'Guide: Switch automatically agrees with port.json' {
+    $has = { param($Switch, $Like, $What) $p = @(Get-GuideProblem -Text (New-TestGuide $Switch) -Switching $GuideSwitching) -join ' '; Assert-True ($p -like $Like) "$What`: $p" }
+    & $has "### Windows and macOS`n`n**Coming soon...**" '*says nothing about Linux*' 'a system left out'
+    & $has "### Windows, macOS and Linux`n`n**Coming soon...**" "*'**Follows your terminal.**'*for linux*" 'the wrong label'
+    & $has "### Windows, macOS and Linux`n`nSome day." "*'**Coming soon...**'*for windows*" 'no label'
+    & $has "### Windows and macOS`n`n**Coming soon...**`n`n### Linux`n`n**Follows your terminal.**`n`n### Web`n`n**Coming soon...**" "*'web' is not a system*" 'a system the port does not have'
+    & $has "### Windows and macOS`n`n**Coming soon...**`n`n### Linux`n`n**Follows your terminal.**`n`n### Linux`n`n**Follows your terminal.**" '*covers Linux twice*' 'twice'
+    & $has "### Windows and macOS`n`n**Coming soon...**`n`n### Mint`n`n**Follows your terminal.**" "*'Mint' is not a system*" 'an unknown name'
 }
 
 Test 'Catalog: reports bad port.json, unlisted, and planned entries' {
@@ -1029,7 +1187,7 @@ Test 'Catalog: a port the Photographer shoots ships with every image' {
 }
 
 Test 'Catalog: a port with pending screenshots ships without them' {
-    $pending = [ordered]@{ name = 'Paid'; category = 'editor'; tier = 1; platforms = @('linux'); screenshots = 'pending' }
+    $pending = [ordered]@{ name = 'Paid'; category = 'editor'; tier = 1; platforms = @('linux'); switching = @{ linux = 'soon' }; contributors = @('jane-d'); screenshots = 'pending' }
     $root = New-TestPorts @{ categories = @{ editor = 'Editors' }; unlisted = @(); planned = @() } @{ paid = $pending }
     Set-Recipe $root 'paid' ([ordered]@{ kind = 'document'; platform = 'linux'; manual = 'Needs a license.' })
     New-Item -ItemType Directory -Path (Join-Path $root 'paid' 'dist' 'day') -Force | Out-Null
@@ -2223,7 +2381,7 @@ Test 'Wallpaper: credit and README section of a Commons file' {
     Assert-Equal 'Unknown' $credit['Date'] 'no date'
     $s = New-WallpaperSection -Candidate $c -Name 'reading-room' -Variant 'night'
     foreach ($want in '## Reading Room', '[![Reading Room](thumbs/reading-room.jpg)](reading-room.jpg)', '| Variant | Night |', '| License | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |',
-        ('| File | [{0}reading-room.jpg{0}](reading-room.jpg), 4000 {1} 3000, unmodified original |' -f [char]96, [char]0xD7)) {
+        ('| File | [{0}reading-room.jpg{0}](reading-room.jpg), 4000 {1} 3000, original picture, hidden data reduced to its credit |' -f [char]96, [char]0xD7)) {
         Assert-True $s.Contains($want) "no '$want' in:`n$s"
     }
 }
@@ -2422,6 +2580,11 @@ Test 'Entry: contrast.ps1 -Set tries a value and fails it' {
     Assert-True ($r.Text -match '(?m)^day +text +base +\d+\.\d\d +7\.0 +FAIL$') "no failing line in:`n$($r.Text)"
     $r = Invoke-Script 'contrast.ps1' @('-Set', 'day.neutrals.nope.l=0.5')
     Assert-Equal 2 $r.Exit "unknown path exit code, output:`n$($r.Text)"
+}
+
+Test 'Entry: guides.ps1 refuses an unknown port' {
+    $r = Invoke-Script 'guides.ps1' @('-Port', 'no-such-port')
+    Assert-Equal 1 $r.Exit "exit code, output:`n$($r.Text)"
 }
 
 Test 'Entry: roles.ps1 reports names and refuses unknown ones' {

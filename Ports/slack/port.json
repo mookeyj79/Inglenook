@@ -8,6 +8,8 @@
     "linux",
     "web"
   ],
+  "switching": { "windows": "never", "macos": "never", "linux": "never", "web": "never" },
+  "contributors": ["mookeyj79"],
   "icon": {
     "kind": "glyph",
     "set": "Lucide 1.72.0",

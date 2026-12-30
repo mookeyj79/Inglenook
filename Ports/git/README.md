@@ -2,11 +2,25 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Git 2.43.0 on Linux Mint 22.3
+**Tested with:** Git 2.43.0 on Linux Mint 22.3\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -45,7 +59,13 @@ Run `git status` in any repository. The current branch name is orange and bold, 
 
 1. Save the other variant's `gitconfig` over `~/.config/inglenook/gitconfig`.
 
-Git has no light and dark mode, so it cannot follow the OS setting. The next Git command uses the new colors.
+The next Git command uses the new colors.
+
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

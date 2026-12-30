@@ -2,13 +2,28 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Xfce Terminal 1.1.3 on Linux Mint 22.3
+**Tested with:** Xfce Terminal 1.1.3 on Linux Mint 22.3\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
 Xfce Terminal is the default terminal in Xfce desktops such as Xubuntu and Linux Mint Xfce. Each variant is a color preset file. Once the file is in place, it shows in the terminal's **Presets** list as **Inglenook Day** or **Inglenook Night**.
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Make it see-through (optional)](#make-it-see-through-optional)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -53,7 +68,13 @@ Run `ls --color` in a folder with some files: folders show in a muted blue, and 
 1. Open **Edit** > **Preferences** > **Colors**.
 2. Pick the other variant in **Presets**.
 
-Xfce Terminal cannot switch presets when the system switches between light and dark. The window frame, menu bar, and tabs follow your desktop theme.
+The window frame, menu bar, and tabs follow your desktop theme.
+
+## Switch automatically
+
+### Linux
+
+**Coming soon...**
 
 ## Make it see-through (optional)
 
@@ -75,7 +96,6 @@ The theme is solid. Xfce Terminal has its own transparency setting:
 ## Known limits
 
 - **The window frame, menu bar, tabs, and scrollbar** follow your desktop theme, not the preset.
-- **No automatic light and dark switching.** Switching variants means picking the other preset.
 - **Bold text keeps its color.** The preset turns off **Show bold text in bright colors**, so bold text is bold, not brighter.
 
 ## Sources

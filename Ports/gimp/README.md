@@ -2,13 +2,27 @@
 
 **Tier:** 2 Partial\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Not tested yet
+**Tested with:** Not tested yet\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
 This port is a GIMP theme: the window around your image, the docks and their tabs, the toolbox, tool options, menus, dialogs and the area around the canvas. It does not change your images.
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -44,7 +58,16 @@ The docks and menus turn the warm neutral of the variant, the area around your i
 1. Choose **Edit > Preferences**, then **Interface > Theme**.
 2. Pick **Light Colors** for Day or **Dark Colors** for Night.
 
-To follow the system's light or dark setting instead, pick **System Colors**. GIMP then switches between Day and Night by itself, on Windows, macOS, and Linux desktops that tell apps about dark mode.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Follows the system by itself.**
+
+1. Choose **Edit > Preferences**, then **Interface > Theme**.
+2. Pick **System Colors**.
+
+On Linux, this needs a desktop that tells apps about dark mode.
 
 ## Uninstall
 

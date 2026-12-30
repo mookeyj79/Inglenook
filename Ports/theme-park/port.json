@@ -4,5 +4,7 @@
   "tier": 2,
   "platforms": [
     "web"
-  ]
+  ],
+  "switching": { "web": "never" },
+  "contributors": ["mookeyj79"]
 }

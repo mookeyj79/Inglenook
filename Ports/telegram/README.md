@@ -2,9 +2,23 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Not tested yet
+**Tested with:** Not tested yet\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 Each variant is one theme file that Telegram Desktop opens as a whole: the colors and a patterned chat wallpaper. There is nothing to unzip or build.
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -46,7 +60,16 @@ The chat list turns a soft neutral, the chat background shows a faint deep-red d
 
 1. Open the main menu and click **Night Mode**.
 
-To follow your system's light or dark setting, open **Settings** > **Chat Settings** and set **Auto-night mode** to **System**. Telegram then switches on its own, and the **Night Mode** switch is turned off while it does.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Follows the system by itself.**
+
+1. Open **Settings** > **Chat Settings**.
+2. Set **Auto-night mode** to **System**.
+
+The **Night Mode** switch in the main menu is turned off while this is on.
 
 ## Uninstall
 

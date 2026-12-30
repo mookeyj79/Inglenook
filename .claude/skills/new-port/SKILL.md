@@ -113,7 +113,8 @@ The README is first and foremost a step-by-step install guide. Write it for some
 - Use real paths, real menu names, and real setting names, taken from the docs you read in step 3. Windows first.
 - Say what the reader should see when a step worked.
 - Include how to switch variants and how to uninstall.
-- On Linux, if one command can switch the app, add the optional **Switch automatically** section with its Light and Dark commands, and list the port in the Cinnamon guide. What the command has to do is in ADR 0019.
+- Keep the template's sections and their order. A section of the app's own goes right after **Switch automatically**; a second way to install is a `###` under **Install**. When the sections are done, run `pwsh build/guides.ps1` to write the **Contents** list.
+- Fill in **Switch automatically** for every platform, each part opening with its label from ADR 0019. If one command can switch the app on Linux, give its Light and Dark commands and list the port in the Cinnamon guide; the ADR says what the command has to do. If the app cannot switch, say why. **Coming soon...** is for a platform nobody has looked into or tested yet.
 - For a shell file, the install is: save the file to `~/.config/inglenook/`, add one line to the profile that sources it (`source ~/.config/inglenook/<tool>.sh` in `~/.zshrc` or `~/.bashrc`, `. ~/.config/inglenook/<tool>.ps1` in `$PROFILE`, after the tool or plugin loads), open a new shell. For an environment variable, also show the value for readers who set variables another way. A Zsh-only port says Bash is not supported, and why, under **Known limits**. The README template has this block with its headings; keep them.
 - Fill in **Set the font**: where this app sets its font, pointing to FiraCode Nerd Font Mono for a terminal or code, or Ubuntu Sans for app text (ADR 0018). If the app cannot change its font, say so.
 - **Known limits** says what the reader will notice, in the app's own terms. A 16 or 256 color app says its colors are approximate. The reasons go in `MAPPING.md`.
@@ -152,9 +153,10 @@ Then follow the one path that fits:
 
 ## 10. Finish
 
-- Write `Ports/<app_name>/port.json` so the port shows on the ports page: `name`, `category` (an id from `Ports/ports.json`), `tier` (1 to 3), and `platforms` (`windows`, `macos`, `linux`, `web`). Leave its `planned` entry in `Ports/ports.json` alone: the built port wins, and the lead clears the list once after the merges, so parallel port PRs do not conflict. If no category fits, ask the user before adding one.
+- Write `Ports/<app_name>/port.json` so the port shows on the ports page: `name`, `category` (an id from `Ports/ports.json`), `tier` (1 to 3), `platforms` (`windows`, `macos`, `linux`, `web`), and `switching` (the label id for each platform, from ADR 0019), and `contributors` (the GitHub username of whoever is making the port; ask the user if it is not them). Leave its `planned` entry in `Ports/ports.json` alone: the built port wins, and the lead clears the list once after the merges, so parallel port PRs do not conflict. If no category fits, ask the user before adding one.
 - Give the card an icon with the `port-icon` skill (`/port-icon <app_name>`). If no icon fits, the card keeps its category's icon.
-- Commit on a branch named `port/<app_name>`.
+- Go through "Keep personal information out" in CONTRIBUTING.md: read every changed file, and look at every image at full size. `check.ps1` cannot see what is in a picture.
+- Commit on a branch named `port/<app_name>`, with the install guide and both screenshots in the same pull request.
 - Show the user both screenshots and ask for approval. The port is not done without it.
 - Report back in a few lines: tier, what is covered, what is not, which screenshot path the port took, and what the user needs to do.
 

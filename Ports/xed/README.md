@@ -2,13 +2,27 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** xed 3.8.9 on Linux Mint 22.3
+**Tested with:** xed 3.8.9 on Linux Mint 22.3\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
 This port is a color scheme for xed, the Text Editor in Linux Mint: the text, syntax highlighting, line numbers, the current line, matching brackets, search matches and the overview map.
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -44,7 +58,11 @@ Open a source file. The background matches the variant, keywords and strings tak
 1. In **Edit** > **Preferences**, on the **Theme** tab, choose the other scheme under **Style scheme**.
 2. Turn **Use dark theme variant (if available)** on for Night or off for Day.
 
-xed does not switch on its own when the system changes between light and dark.
+## Switch automatically
+
+### Linux
+
+**Coming soon...**
 
 ## Uninstall
 

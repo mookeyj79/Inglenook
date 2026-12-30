@@ -2,11 +2,26 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** btop 1.3.0 on Linux Mint 22.3, in GNOME Terminal 3.52.0
+**Tested with:** btop 1.3.0 on Linux Mint 22.3, in GNOME Terminal 3.52.0\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Make it see-through (optional)](#make-it-see-through-optional)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -52,7 +67,11 @@ The background turns the theme's soft neutral, the CPU graph is a muted blue, an
 1. Save both theme files in the themes folder.
 2. In **Options**, change **Color theme**, or change `color_theme` in `btop.conf`.
 
-btop cannot follow the system's light or dark setting by itself.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Make it see-through (optional)
 

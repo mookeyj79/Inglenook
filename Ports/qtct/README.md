@@ -2,11 +2,25 @@
 
 **Tier:** 2 Partial\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Not tested yet
+**Tested with:** Not tested yet\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -66,7 +80,11 @@ The preview on the **Appearance** tab of either settings window turns soft and s
 2. Do the same in **Qt6 Settings**.
 3. Close and reopen your Qt apps.
 
-The colors do not follow a light or dark setting on their own: each variant is its own color scheme.
+## Switch automatically
+
+### Linux
+
+**Coming soon...**
 
 ## Uninstall
 

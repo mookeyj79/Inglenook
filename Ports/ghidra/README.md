@@ -2,11 +2,25 @@
 
 **Tier:** 2 Partial\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Ghidra 12.2 on Linux Mint 22.3
+**Tested with:** Ghidra 12.2 on Linux Mint 22.3\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -45,7 +59,11 @@ Open a program in the CodeBrowser. Inglenook Day is a soft, faintly green off-wh
 1. In the project window, choose **Edit** > **Theme** > **Change...**.
 2. Pick **Inglenook Day** or **Inglenook Night** and click **OK**.
 
-Ghidra does not follow the light or dark setting of your system.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

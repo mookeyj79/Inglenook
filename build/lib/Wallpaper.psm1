@@ -94,7 +94,7 @@ function New-WallpaperSection {
         "## $title", '',
         "[![$title](thumbs/$Name.jpg)]($Name.jpg)", '',
         '| | |', '|---|---|',
-        "| File | [``$Name.jpg``]($Name.jpg), $($Candidate.Width) $([char]0xD7) $($Candidate.Height), unmodified original |",
+        "| File | [``$Name.jpg``]($Name.jpg), $($Candidate.Width) $([char]0xD7) $($Candidate.Height), original picture, hidden data reduced to its credit |",
         "| Variant | $($text.ToTitleCase($Variant)) |",
         "| Subject | $($Candidate.Description) |"
     )
@@ -202,6 +202,29 @@ function Select-WallpaperCandidate {
 function Get-SectionFile([string]$Text) { $m = [regex]::Match($Text, '\[`([^`]+\.jpg)`\]'); if ($m.Success) { $m.Groups[1].Value } }
 function Get-SectionMark([string]$Text) { $m = [regex]::Match($Text, '(?mi)^\| Variant \| (day|night|both) \|'); if ($m.Success) { $m.Groups[1].Value.ToLowerInvariant() } }
 
+function Read-WallpaperCredit {
+    # Each image's credit from wallpapers/README.md, by file name:
+    # @{ Author; License; LicenseUrl; Source }, without the Markdown.
+    param([Parameter(Mandatory)][string]$Path)
+    $out = [ordered]@{}
+    foreach ($s in [regex]::Split([System.IO.File]::ReadAllText((Join-Path $Path 'README.md')), '(?m)^(?=##+ )')) {
+        $file = Get-SectionFile $s
+        if (-not $file) { continue }
+        $row = { param($k) [regex]::Match($s, "(?m)^\| $k \| (.*?) \|\s*$").Groups[1].Value }
+        # A link's address can hold brackets, as in 'Candlelight_(11622436113).jpg'.
+        $link = { param($t) [regex]::Match($t, '^\[(?<text>[^\]]*)\]\((?<url>(?:[^()\s]|\([^()\s]*\))*)\)(?<after>.*)$') }
+        $license = & $link (& $row 'License')
+        $source = & $link (& $row 'Source')
+        $author = & $link (& $row 'Author')
+        $out[$file] = @{
+            Author = $(if ($author.Success) { $author.Groups['text'].Value } else { & $row 'Author' })
+            License = $(if ($license.Success) { $license.Groups['text'].Value } else { & $row 'License' })
+            LicenseUrl = $license.Groups['url'].Value; Source = $source.Groups['url'].Value
+        }
+    }
+    return $out
+}
+
 function Test-WallpaperUse {
     <#
     .SYNOPSIS
@@ -285,4 +308,4 @@ function Test-WallpaperFolder {
     return $problems
 }
 
-Export-ModuleMember -Function Get-WallpaperCredit, New-WallpaperSection, Get-WallpaperRetryDelay, Test-WallpaperFolder, Test-WallpaperUse, Get-WallpaperRules, Get-WallpaperVariant, Select-WallpaperCandidate, Test-WallpaperLicense, Test-WallpaperFormat, Measure-WallpaperFit
+Export-ModuleMember -Function Read-WallpaperCredit, Get-WallpaperCredit, New-WallpaperSection, Get-WallpaperRetryDelay, Test-WallpaperFolder, Test-WallpaperUse, Get-WallpaperRules, Get-WallpaperVariant, Select-WallpaperCandidate, Test-WallpaperLicense, Test-WallpaperFormat, Measure-WallpaperFit

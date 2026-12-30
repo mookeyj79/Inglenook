@@ -2,11 +2,25 @@
 
 **Tier:** 2 Partial\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** GTK 3.24.41 and Marco 1.26.2 on Linux Mint 22.3
+**Tested with:** GTK 3.24.41 and Marco 1.26.2 on Linux Mint 22.3\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -56,7 +70,13 @@ Open any app with a settings window. Buttons and boxes are soft and solid, a che
 1. Pick the other variant in the same place as in step 3 of the install, for both the controls and the window border.
 2. If you use the libadwaita file, copy the other variant's `gtk.css` over it.
 
-The theme does not follow a light or dark setting on its own: each variant is its own theme.
+## Switch automatically
+
+### Linux
+
+**Switches with the Cinnamon applet.** The applet is for the Cinnamon desktop. It switches the **Applications** theme, which is this theme, between Day and Night. [Switch automatically](../cinnamon/README.md#switch-automatically) in the Cinnamon guide sets it up.
+
+It does not change the libadwaita file. Other desktops are not tested.
 
 ## Uninstall
 

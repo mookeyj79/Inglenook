@@ -17,8 +17,19 @@ The first port to do this is GNOME Terminal (`install.sh --shared`). From the ap
 
 ## Consequences
 
-- A port's guide gets an optional **Switch automatically** section when one command can switch the app. It gives the Light and Dark commands and links to the Cinnamon guide, the one place that explains how to set the applet up.
+- Every port's guide has a **Switch automatically** section, with a part for each system the app runs on. Each part opens with one label, recorded in the `switching` field of the port's `port.json`:
+
+  | `switching` | Label | When |
+  |---|---|---|
+  | `system` | Follows the system by itself. | The app follows the light or dark setting, once set up |
+  | `terminal` | Follows your terminal. | The app takes its colors or its variant from the terminal |
+  | `applet` | Switches with the Cinnamon applet. | The applet sets this theme itself, with no command |
+  | `command` | Switches with a command. | One command switches it. The part gives the Light and Dark commands and links to the Cinnamon guide, the one place that explains how to set the applet up |
+  | `never` | Cannot switch automatically. | It cannot be done safely. The part says why |
+  | `soon` | Coming soon... | Nobody has looked into it or tested it yet |
+
+- A port gets a command only when it is safe while the app is open, even if the change shows after a restart. A command never closes or restarts an app.
 - The Cinnamon guide lists the ports that have commands.
 - The applet is only for Cinnamon. Another desktop's switcher that can run a command can use the same ones, but none has been tested, and the guides say so.
-- On Windows, Auto Dark Mode is the likely counterpart: it switches `.theme` files and runs a command per mode. The Windows guide describes it, marked untested until it has been tried.
+- On Windows, Auto Dark Mode is the likely counterpart: it switches `.theme` files and runs a command per mode. The Windows guide says "Coming soon..." and the steps wait in its `MAPPING.md` until they have been tried.
 - The applet is somebody else's. If it goes away, the commands still work from anything else that can run them.

@@ -7,5 +7,7 @@
     "macos",
     "linux"
   ],
+  "switching": { "windows": "system", "macos": "system", "linux": "soon" },
+  "contributors": ["mookeyj79"],
   "screenshots": "pending"
 }

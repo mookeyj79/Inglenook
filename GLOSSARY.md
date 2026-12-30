@@ -60,6 +60,18 @@ _Avoid_: Theme (for a single app), plugin
 The file a port ships for a tool that takes its colors from the shell, named after the tool: `<tool>.sh` for bash and zsh, `<tool>.zsh` for Zsh only, `<tool>.ps1` for PowerShell. The user sources it from their profile. Built from a `<tool>.env` when the tool takes environment variables.
 _Avoid_: Theme file, snippet
 
+**Install guide**:
+A port's README: how to install, switch and remove it by hand. Every one has the same sections in the same order.
+_Avoid_: Port doc, manual
+
+**Switching label**:
+The words that open each system's part of an install guide's Switch automatically section, and say how the port changes between Day and Night there: by itself, with the terminal, with the Cinnamon applet, with a command, not at all, or coming soon.
+_Avoid_: Auto mode, status
+
+**Contributor**:
+Someone who made or maintains a port and agreed to be named on it, by GitHub username. Questions about the port go to them first.
+_Avoid_: Author, maintainer
+
 **Tier**:
 The grade a port declares for how much of the palette the app allows: Full, Partial, or Minimal.
 

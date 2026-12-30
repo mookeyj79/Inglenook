@@ -2,11 +2,25 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** zsh-syntax-highlighting 0.8.0 on Linux Mint 22.3, in GNOME Terminal 3.52.0
+**Tested with:** zsh-syntax-highlighting 0.8.0 on Linux Mint 22.3, in GNOME Terminal 3.52.0\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -45,7 +59,11 @@ Type `echo "hello" --help` and do not press Enter. `echo` turns blue, `"hello"` 
 1. Save the other variant's file over `~/.config/inglenook/zsh-syntax-highlighting.zsh`.
 2. Open a new terminal.
 
-zsh-syntax-highlighting has no light or dark setting of its own, so it cannot follow the OS setting.
+## Switch automatically
+
+### macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

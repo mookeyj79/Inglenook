@@ -29,12 +29,38 @@ Not set:
 
 ## Research
 
-- [Auto Dark Mode](https://github.com/AutoDarkMode/Windows-Auto-Night-Mode) (GPL-3.0, 11.1.1.1 checked), for the README's **Switch automatically** section. **Not tested:** nobody has run it with these themes. From its source: the theme picker lists every `.theme` file under `%LOCALAPPDATA%\Microsoft\Windows\Themes`, subfolders included (`ThemeCollectionHandler.cs`), so the `Inglenook` folder needs no change, and the app warns that PowerToys Light Switch conflicts with it. From its wiki: `scripts.yaml` runs one command per app with `ArgsLight` and `ArgsDark`, and stops it after 10 seconds unless `TimeoutMillis` says otherwise.
+- [Auto Dark Mode](https://github.com/AutoDarkMode/Windows-Auto-Night-Mode) (GPL-3.0, 11.1.1.1 checked), for the steps under [Switching automatically](#switching-automatically). **Not tested:** nobody has run it with these themes. From its source: the theme picker lists every `.theme` file under `%LOCALAPPDATA%\Microsoft\Windows\Themes`, subfolders included (`ThemeCollectionHandler.cs`), so the `Inglenook` folder needs no change, and the app warns that PowerToys Light Switch conflicts with it. From its wiki: `scripts.yaml` runs one command per app with `ArgsLight` and `ArgsDark`, and stops it after 10 seconds unless `TimeoutMillis` says otherwise.
 - PowerToys Light Switch was left out: its [documentation](https://learn.microsoft.com/windows/powertoys/light-switch) lists neither `.theme` files nor running a command.
 - Catppuccin has no port for Windows 10 or 11. Its closest is [catppuccin/windows9x](https://github.com/catppuccin/windows9x) (MIT): registry entries for the classic Windows 95 and 98 appearance, which it warns not to apply on any other Windows. It confirms the classic color slots are the wrong tool for modern Windows. [catppuccin/windows-files](https://github.com/catppuccin/windows-files) is for the Files app, not Windows. Nord, Dracula, Rosé Pine, and Gruvbox have no Windows OS port either (only Windows Terminal and app ports).
 - Community themes for Windows 11 that recolor the taskbar and Explorer (Rectify11 and the uxtheme-patching `.msstyles` themes) all patch system files.
 - [Atlas-OS/Atlas](https://github.com/Atlas-OS/Atlas) (GPL-3.0) ships plain `.theme` files for Windows 11 (`package/Executables/Themes/`), confirming the `[VisualStyles]` keys Windows writes when it saves a theme: `AutoColorization`, `ColorizationColor`, `SystemMode`, `AppMode`, `VisualStyleVersion`. Only the key names were taken, no file.
 - [Theme File Format](https://learn.microsoft.com/windows/win32/controls/themesfileformat-overview): required sections (`[Control Panel\Desktop]`, `[VisualStyles]`, `[MasterThemeSelector]`), `ColorizationColor` as ARGB, `WallpaperStyle=10` (fill and crop), and where user themes live (`%LOCALAPPDATA%\Microsoft\Windows\Themes`).
+
+## Switching automatically
+
+The README says "Coming soon..." until someone has run these steps on Windows. Then they go back under **Switch automatically**, with a line in **Uninstall**: turn it off in Auto Dark Mode or uninstall the app first, or it puts the theme back.
+
+**Not tested yet.** These steps come from the app's own documentation and source.
+
+Windows has no schedule for its themes. [Auto Dark Mode](https://github.com/AutoDarkMode/Windows-Auto-Night-Mode) is a free app by other authors that switches at sunrise and sunset, or at times you choose.
+
+1. Copy both theme files and both wallpapers, as in [Install](README.md#install).
+2. If you use PowerToys, turn off its **Light Switch**. The two get in each other's way.
+3. Open a terminal and install Auto Dark Mode:
+
+   ```powershell
+   winget install autodarkmode
+   ```
+
+4. Open **Auto Dark Mode** and go to **Personalization**.
+5. Under **Let Windows manage my theme**, open **Select a theme**. Pick **Inglenook Day** as the light theme and **Inglenook Night** as the dark theme.
+6. Turn on **Automatically switch themes**, and choose **From sunset to sunrise** or **Custom time**.
+
+### Switching apps too
+
+Some apps follow Windows once their own guide is set up, such as [Windows Terminal](../windows-terminal/README.md), [VS Code](../vscode/README.md) and [Notepad++](../notepad-plus-plus/README.md). They need nothing more.
+
+For an app that does not, Auto Dark Mode can run a command at each switch. Open **Scripts**, turn on **Enable custom scripts**, and click **Open script configuration**. Its [custom scripts guide](https://github.com/AutoDarkMode/Windows-Auto-Night-Mode/wiki/How-to-add-custom-scripts) shows the format. No Inglenook port has a command for Windows yet.
 
 ## Screenshot recipe
 

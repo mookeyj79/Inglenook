@@ -2,13 +2,27 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** PowerShell 7.6.10 on Linux Mint 22.3, in GNOME Terminal 3.52.0
+**Tested with:** PowerShell 7.6.10 on Linux Mint 22.3, in GNOME Terminal 3.52.0\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
 Colors the output PowerShell formats itself through `$PSStyle`: errors, warnings, verbose and debug messages, table headers and list labels, progress bars, and file and folder names from `Get-ChildItem`. The colors of the command line as you type come from PSReadLine, which has its own port.
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -47,7 +61,11 @@ Run `Get-ChildItem`. The column headers are blue, folder names are blue and bold
 1. Replace `~/.config/inglenook/psstyle.ps1` with the file from the other variant.
 2. Open a new PowerShell window.
 
-PowerShell cannot follow the system light or dark setting.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

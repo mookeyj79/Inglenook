@@ -2,13 +2,27 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** zsh-history-substring-search at commit 400e58a on Linux Mint 22.3, in GNOME Terminal 3.52.0
+**Tested with:** zsh-history-substring-search at commit 400e58a on Linux Mint 22.3, in GNOME Terminal 3.52.0\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
 [zsh-history-substring-search](https://github.com/zsh-users/zsh-history-substring-search) highlights the part of a found command that matches what you typed, and what you typed when nothing matches. This port sets both highlights.
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -47,7 +61,11 @@ The plugin draws in your terminal, so it uses the terminal's font. Set [FiraCode
 1. Replace `~/.config/inglenook/zsh-history-substring-search.zsh` with the file from the other variant.
 2. Open a new terminal.
 
-The plugin cannot follow the system light or dark setting.
+## Switch automatically
+
+### macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

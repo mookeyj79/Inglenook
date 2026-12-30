@@ -2,7 +2,8 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Chromium 158 on Linux Mint 22.3
+**Tested with:** Chromium 158 on Linux Mint 22.3\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|
@@ -11,6 +12,19 @@
 This port is two CSS files of custom properties, one per variant, for a website you build. It does not style a page by itself: your own CSS reads the properties with `var()`.
 
 Every property name starts with the variant, such as `--inglenook-day-base` and `--inglenook-night-base`. That way you can load both files at once and switch between them on your site.
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -36,7 +50,7 @@ Files to use:
 - Inglenook Day: `dist/day/inglenook-day.css`
 - Inglenook Night: `dist/night/inglenook-night.css`
 
-## Use the properties
+### Use the properties
 
 Each file sets these on `:root`. Swap `day` for `night` in the names for the other variant.
 
@@ -82,7 +96,7 @@ a { color: var(--link); }
 ::selection { background: var(--link-wash); color: var(--ink); }
 ```
 
-## Color your code
+### Color your code
 
 The `syntax` properties hold the colors for code, so every site colors it the same way:
 
@@ -156,8 +170,14 @@ Open your browser's developer tools and select `<html>`. Its computed styles lis
 
 Both variants are loaded at once, so switching is your site's choice:
 
-1. To follow the visitor's OS setting, put the Night set inside `@media (prefers-color-scheme: dark)`, as in [Use the properties](#use-the-properties).
+1. To follow the visitor's system, see [Switch automatically](#switch-automatically).
 2. To add your own switch, put the Night set under a selector such as `:root[data-theme="night"]`, and set that attribute on `<html>` from your toggle.
+
+## Switch automatically
+
+### Web
+
+**Follows the system by itself.** Your page follows the visitor's system when the Night set is inside `@media (prefers-color-scheme: dark)`, as in [Use the properties](#use-the-properties).
 
 ## Uninstall
 

@@ -2,7 +2,8 @@
 
 **Tier:** 2 Partial\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Not tested yet
+**Tested with:** Not tested yet\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|
@@ -11,6 +12,19 @@
 Each variant is a DBeaver preferences archive: `dist/day/inglenook-day.zip` is **Inglenook Day** and `dist/night/inglenook-night.zip` is **Inglenook Night**. It colors the SQL editor and the result grid, and switches DBeaver to its own Light theme for Day or Dark theme for Night.
 
 This is for DBeaver Community. Keep the archive as it is: DBeaver imports the ZIP file, not the files inside it.
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -51,7 +65,11 @@ Inglenook Day is a soft, faintly green off-white; Inglenook Night is a warm, dar
 1. Import the other variant's ZIP file, as in Install.
 2. Set the font again.
 
-DBeaver cannot switch on its own when your system changes between light and dark.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

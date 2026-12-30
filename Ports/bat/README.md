@@ -2,11 +2,25 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** bat 0.26.1 on Linux Mint 22.3
+**Tested with:** bat 0.26.1 on Linux Mint 22.3\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -48,7 +62,7 @@ bat prints into your terminal, so it uses the terminal's font. Set **FiraCode Ne
 
 ## Switch between Day and Night
 
-bat picks Day or Night by asking the terminal for its background color, every time it runs. Switch your terminal to Inglenook Day or Night, and bat follows.
+Switch your terminal to Inglenook Day or Night, and bat follows.
 
 To always use one variant, put one line in the config file instead of the two from the install steps:
 
@@ -57,6 +71,12 @@ To always use one variant, put one line in the config file instead of the two fr
 ```
 
 You can also set it for one shell with the `BAT_THEME` environment variable, such as `export BAT_THEME="Inglenook Day"` or `$env:BAT_THEME = 'Inglenook Day'`. bat 0.24 and older only take this way.
+
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Follows your terminal.** bat asks the terminal for its background color every time it runs, and picks Day or Night to match. When your terminal switches, so does bat.
 
 ## Uninstall
 

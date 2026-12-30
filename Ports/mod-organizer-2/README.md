@@ -2,7 +2,21 @@
 
 **Tier:** 2 Partial\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Not tested yet
+**Tested with:** Not tested yet\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -51,7 +65,11 @@ The window turns soft green-gray in Day or warm dark brown in Night. The selecte
 2. In **Style**, pick the other variant and click **OK**.
 3. Set the mod list colors again from the other variant's `mod-list-colors.txt`, as in the install steps.
 
-Mod Organizer 2 does not follow the Windows light or dark setting.
+## Switch automatically
+
+### Windows
+
+**Coming soon...**
 
 ## Uninstall
 

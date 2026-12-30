@@ -2,13 +2,27 @@
 
 **Tier:** 3 Minimal\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Docker 29.10.1 (buildx 0.39.1) on Linux
+**Tested with:** Docker 29.10.1 (buildx 0.39.1) on Linux\
+**Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
 This themes the step list that `docker build` (and `docker buildx build`, `docker compose build`) draws while it builds: finished steps, canceled steps, and the step that failed.
+
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
 
 ## Before you start
 
@@ -64,7 +78,11 @@ Run `docker build .` in a folder with a `Dockerfile`. Each step turns green when
 1. Switch your terminal to the other variant. The Docker file is the same for both, so nothing else changes.
 2. To keep the files matching, save the other variant's file over `~/.config/inglenook/docker.sh` (or `docker.ps1`).
 
-Docker has no light or dark setting of its own. The colors follow whatever your terminal does.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Follows your terminal.** The Docker file uses your terminal's own colors, so the build output changes as soon as your terminal does.
 
 ## Uninstall
 
