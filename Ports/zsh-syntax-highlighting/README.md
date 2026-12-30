@@ -8,6 +8,19 @@
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) 0.7.1 or newer, installed and loaded in `~/.zshrc`. Its [install guide](https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/INSTALL.md) covers packages, Homebrew, Oh My Zsh and plugin managers.
@@ -45,7 +58,11 @@ Type `echo "hello" --help` and do not press Enter. `echo` turns blue, `"hello"` 
 1. Save the other variant's file over `~/.config/inglenook/zsh-syntax-highlighting.zsh`.
 2. Open a new terminal.
 
-zsh-syntax-highlighting has no light or dark setting of its own, so it cannot follow the OS setting.
+## Switch automatically
+
+### macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

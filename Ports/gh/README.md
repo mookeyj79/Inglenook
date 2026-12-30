@@ -10,6 +10,19 @@
 
 This colors the Markdown that `gh` shows in the terminal: READMEs in `gh repo view`, and the text of issues, pull requests, comments and releases in `gh issue view`, `gh pr view` and `gh release view`.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - GitHub CLI (`gh`). Check with `gh --version`.
@@ -67,7 +80,11 @@ Run `gh repo view cli/cli`. Headings are a soft purple, link text is amber, and 
 1. Replace `~/.config/inglenook/gh-markdown.json` with the file from the other variant. The shell file is the same for both.
 2. Run the gh command again. No new terminal is needed.
 
-gh cannot follow the system light or dark setting while `GLAMOUR_STYLE` is set.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

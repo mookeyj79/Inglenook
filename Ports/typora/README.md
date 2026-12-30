@@ -4,6 +4,19 @@
 **Variants:** Inglenook Day, Inglenook Night\
 **Tested with:** Not tested yet
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - Typora 1.0 or later, on Windows, macOS, or Linux
@@ -48,10 +61,18 @@ The page is a soft off-white in Day or a warm dark brown in Night. Links and the
 1. Open the **Themes** menu.
 2. Pick **Inglenook Day** or **Inglenook Night**.
 
-On macOS and Windows, Typora can follow the system's light and dark setting with a theme for each:
+## Switch automatically
+
+### Windows and macOS
+
+**Follows the system by itself.**
 
 1. Open preferences and go to **Appearance**.
 2. Set the theme for light mode to **Inglenook Day** and the theme for dark mode to **Inglenook Night**.
+
+### Linux
+
+**Coming soon...**
 
 ## Uninstall
 

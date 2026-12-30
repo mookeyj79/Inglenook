@@ -10,6 +10,20 @@
 
 GNOME Terminal is the default terminal in Linux Mint Cinnamon, Ubuntu, Fedora Workstation, and other GNOME-based systems. It keeps its colors in **profiles**, which live in your settings database (dconf), not in a file. Each variant here is a small script that adds one profile: `Inglenook Day` or `Inglenook Night`. Your existing profiles are not touched.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Make it see-through (optional)](#make-it-see-through-optional)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - GNOME Terminal 3.8 or later. Any version from the last decade works. Check it in **Help** > **About**.
@@ -40,7 +54,7 @@ The scripts take these options:
 | `uninstall.sh` | none | Removes the variant's own profile |
 | `uninstall.sh` | `--shared` | Removes the shared profile. Either variant's script does it |
 
-`--shared` is for [switching automatically](#switch-automatically-optional).
+`--shared` is for [switching automatically](#switch-automatically).
 
 To install only one variant, run only its script. Running a script again updates the profile; it never adds a second copy.
 
@@ -80,11 +94,13 @@ To change the default for new windows:
 
 Or from the command line, run the variant's script again with `--default`.
 
-GNOME Terminal cannot follow the system's light or dark setting by itself. To have it switch with your desktop, see [Switch automatically](#switch-automatically-optional). The window frame and tab bar follow your desktop theme. To match them to the variant, open **Edit** > **Preferences** > **General** and set **Theme variant** to **Light** for Day or **Dark** for Night.
+The window frame and tab bar follow your desktop theme. To match them to the variant, open **Edit** > **Preferences** > **General** and set **Theme variant** to **Light** for Day or **Dark** for Night.
 
-## Switch automatically (optional)
+## Switch automatically
 
-A desktop tool that runs a command when it switches between light and dark can switch GNOME Terminal too. The command changes the colors of one shared profile, named `Inglenook`, so every open tab that uses it changes at once.
+### Linux
+
+**Switches with a command.** A desktop tool that runs a command when it switches between light and dark can switch GNOME Terminal too. The command changes the colors of one shared profile, named `Inglenook`, so every open tab that uses it changes at once.
 
 1. In the repo folder, copy both scripts to a place that stays put:
 
@@ -108,7 +124,7 @@ A desktop tool that runs a command when it switches between light and dark can s
    | Light | `bash ~/.local/share/inglenook/gnome-terminal/day.sh --shared` |
    | Dark | `bash ~/.local/share/inglenook/gnome-terminal/night.sh --shared` |
 
-   On Cinnamon, the **Automatic dark/light themes** applet can run them. [Switch automatically](../cinnamon/README.md#switch-automatically-optional) in the Cinnamon guide sets it up and shows a finished tab. Then:
+   On Cinnamon, the **Automatic dark/light themes** applet can run them. [Switch automatically](../cinnamon/README.md#switch-automatically) in the Cinnamon guide sets it up and shows a finished tab. Then:
 
    1. Right-click the applet, choose **Configure**, and open the **Light mode** tab.
    2. Turn on **Launch custom commands**.
@@ -167,7 +183,7 @@ You can also remove a profile by hand: **Edit** > **Preferences**, select it, cl
 ## Known limits
 
 - **The window frame and tab bar** follow your desktop theme, not the profile. Use **Theme variant** in **Preferences** > **General** to pick its light or dark version.
-- **No light and dark switching of its own.** A profile has one set of colors. A desktop tool can switch them for you: see [Switch automatically](#switch-automatically-optional).
+- **No light and dark switching of its own.** A profile has one set of colors. A desktop tool can switch them for you: see [Switch automatically](#switch-automatically).
 - **Bold text keeps its color.** **Show bold text in bright colors** is off, so bold text is bold, not brighter.
 
 ## Sources

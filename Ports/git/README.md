@@ -8,6 +8,19 @@
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - Git 2.12 or newer, in a terminal that shows 24-bit color (Windows Terminal, GNOME Terminal, iTerm2, and most others do).
@@ -45,7 +58,13 @@ Run `git status` in any repository. The current branch name is orange and bold, 
 
 1. Save the other variant's `gitconfig` over `~/.config/inglenook/gitconfig`.
 
-Git has no light and dark mode, so it cannot follow the OS setting. The next Git command uses the new colors.
+The next Git command uses the new colors.
+
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

@@ -15,6 +15,20 @@ The port has two parts:
 
 Installed this way, Windows Terminal follows your Windows light or dark setting: Day in light mode, Night in dark mode.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Make it see-through (optional)](#make-it-see-through-optional)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - Windows Terminal 1.16 or later. Check it in **Settings** > **About**.
@@ -85,13 +99,19 @@ Open a new tab. In light mode the background is a soft, faintly green off-white;
 
 ## Switch between Day and Night
 
-Windows Terminal follows Windows. Change the mode in Windows **Settings** > **Personalization** > **Colors** > **Choose your mode**.
+Windows Terminal follows Windows, as described in [Switch automatically](#switch-automatically).
 
 To keep one variant whatever Windows uses:
 
 1. Open `settings.json` (steps 7 and 8).
 2. Set `"theme"` and, in `"profiles"` > `"defaults"`, `"colorScheme"` to the same name, for example `"Inglenook Night"`.
 3. Save.
+
+## Switch automatically
+
+### Windows
+
+**Follows the system by itself.** With both variants set up as in [Install](#install), Windows Terminal changes when Windows does. Set the mode in Windows **Settings** > **Personalization** > **Colors** > **Choose your mode**.
 
 ## Make it see-through (optional)
 

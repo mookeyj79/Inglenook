@@ -30,7 +30,7 @@ Studying how Catppuccin, Nord, Dracula, and other themes ported to the same app 
 palette/palette.json          every color as OKLCH, for both variants, and the roles
 Ports/<app_name>/README.md    install guide, for the person installing the theme
 Ports/<app_name>/MAPPING.md   color mapping and research, for maintainers
-Ports/<app_name>/port.json    name, category, tier, and platforms for the ports page
+Ports/<app_name>/port.json    name, category, tier, platforms, and switching for the ports page
 Ports/<app_name>/template/    theme files with palette placeholders
 Ports/<app_name>/dist/        generated themes, ready to use
 Ports/<app_name>/screenshot.json  the recipe the Photographer shoots the port with
@@ -52,6 +52,7 @@ pwsh build/check.ps1                     # every check CI runs
 pwsh build/test.ps1                      # test the build modules and entry scripts
 pwsh build/contrast.ps1                  # every contrast measurement, passing or not
 pwsh build/roles.ps1                     # which palette names each port's templates use
+pwsh build/guides.ps1                    # write the Contents list of every install guide
 pwsh build/site.ps1                      # assemble the Pages site into _site/
 pwsh build/photograph.ps1 -Port <app>    # take a Linux port's screenshots in Docker
 pwsh build/photograph.ps1                # retake every stale Linux port (-All: every Linux port)
@@ -136,7 +137,7 @@ The quickest way is [Claude Code](https://claude.com/claude-code): open the repo
    pwsh build/check.ps1
    ```
 
-6. **Write the README** from [`port-readme-template.md`](.claude/skills/new-port/port-readme-template.md). Fill in every section, including **Set the font**. Put the color mapping, trade-offs, and research in `MAPPING.md` from [`port-mapping-template.md`](.claude/skills/new-port/port-mapping-template.md).
+6. **Write the README** from [`port-readme-template.md`](.claude/skills/new-port/port-readme-template.md). Fill in every section, including **Set the font**, and keep their order. A section of the app's own goes right after **Switch automatically**; a second way to install is a `###` under **Install**. Then run `pwsh build/guides.ps1` to write the **Contents** list. Put the color mapping, trade-offs, and research in `MAPPING.md` from [`port-mapping-template.md`](.claude/skills/new-port/port-mapping-template.md).
 7. **Write the screenshot recipe.** Screenshots come from the Photographer, which installs the app in a throwaway desktop, applies the port, stages a fixed scene, and shoots Day and Night. Your part is `Ports/<app_name>/screenshot.json`, the recipe. Every port needs one, and `check.ps1` fails without it. A Linux recipe looks like this:
 
    ```json
@@ -186,11 +187,12 @@ The quickest way is [Claude Code](https://claude.com/claude-code): open the repo
      "name": "Windows Terminal",
      "category": "terminal",
      "tier": 1,
-     "platforms": ["windows"]
+     "platforms": ["windows"],
+     "switching": { "windows": "system" }
    }
    ```
 
-   `category` is one of the ids in [`Ports/ports.json`](Ports/ports.json). `platforms` takes `windows`, `macos`, `linux`, and `web`. An optional `monogram` (1 to 3 characters) replaces the initials the card shows while its icon loads. A port with a manual recipe whose shots are not taken yet adds `"screenshots": "pending"`, and its card says "Screenshots coming"; remove it when the shots go in. Leave `planned` in `Ports/ports.json` alone: the built port wins over its entry, and `check.ps1` warns until someone removes it. When several ports are built at once, the person merging them clears the list in one commit after the merges. `check.ps1` enforces all of this.
+   `category` is one of the ids in [`Ports/ports.json`](Ports/ports.json). `platforms` takes `windows`, `macos`, `linux`, and `web`. `switching` says how the port changes between Day and Night on each platform: `system`, `terminal`, `applet`, `command`, `never`, or `soon` ([ADR 0019](docs/adr/0019-the-cinnamon-applet-is-the-main-automatic-switch.md) says what each means). The README's **Switch automatically** section opens each platform's part with the matching label. An optional `monogram` (1 to 3 characters) replaces the initials the card shows while its icon loads. A port with a manual recipe whose shots are not taken yet adds `"screenshots": "pending"`, and its card says "Screenshots coming"; remove it when the shots go in. Leave `planned` in `Ports/ports.json` alone: the built port wins over its entry, and `check.ps1` warns until someone removes it. When several ports are built at once, the person merging them clears the list in one commit after the merges. `check.ps1` enforces all of this.
 9. **Add a card icon** (optional). Icons are single-color SVGs that take their color from the page ([ADR 0008](docs/adr/0008-port-icons-are-single-color.md)):
 
    ```sh

@@ -12,6 +12,19 @@ The port is a pair of Claude Code custom themes, one file per variant. It covers
 
 Claude Code draws on your terminal's background. Pair this port with an Inglenook terminal port, such as [GNOME Terminal](../gnome-terminal/README.md), on the same variant. The diff and message backgrounds are made for the Inglenook background, so they look right only on an Inglenook terminal.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - Claude Code with custom themes. Run `/theme` in Claude Code: if the list ends with **New custom theme…**, you are set. If not, run `claude update` first.
@@ -62,7 +75,13 @@ Claude Code cannot set a font. It uses your terminal's font, so set **FiraCode N
 2. In Claude Code, run `/theme`.
 3. Pick **Inglenook Day** or **Inglenook Night** and press **Enter**.
 
-Claude Code cannot follow your OS light or dark setting with a custom theme. Its **auto** option switches only between the built-in themes.
+Claude Code's **auto** option switches only between the built-in themes.
+
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

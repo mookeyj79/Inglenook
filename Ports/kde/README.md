@@ -10,12 +10,27 @@
 
 Each variant is a KDE color scheme: `dist/day/inglenook-day.colors` is **Inglenook Day** and `dist/night/inglenook-night.colors` is **Inglenook Night**. KDE apps pick a color scheme from their own menu, on any desktop, so this works in Kdenlive on Cinnamon or Windows as well as on KDE Plasma. Okular, K3b, Krita and other KDE apps read the same files.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - Kdenlive, or another KDE app with a **Color Scheme** menu under **Settings**.
 - Nothing to install.
 
-## Install in Kdenlive
+## Install
+
+### Kdenlive
 
 1. Download or clone this repo.
 2. Open the color scheme folder, and make it if it is missing:
@@ -28,7 +43,7 @@ Each variant is a KDE color scheme: `dist/day/inglenook-day.colors` is **Ingleno
 
 Kdenlive remembers the pick. The window recolors right away.
 
-## Install in other KDE apps
+### Other KDE apps
 
 Okular, K3b and other KDE apps read the same folder (step 2 above, `~/.local/share/color-schemes/` on Linux). An app from Flathub reads its own: `~/.var/app/<app id>/data/color-schemes/`, such as `org.kde.okular`.
 
@@ -36,7 +51,7 @@ Okular, K3b and other KDE apps read the same folder (step 2 above, `~/.local/sha
 2. Restart the app.
 3. Open **Settings** > **Color Scheme** (in some apps **Settings** > **Window Color Scheme**) and pick **Inglenook Day** or **Inglenook Night**.
 
-## Install on KDE Plasma
+### KDE Plasma
 
 On Plasma, the scheme can color every KDE app at once.
 
@@ -64,7 +79,13 @@ Inglenook Day is a soft, faintly green off-white; Inglenook Night is a warm, dar
 1. Open **Settings** > **Color Scheme**.
 2. Pick the other variant.
 
-KDE apps cannot switch on their own when your system changes between light and dark. Picking **Default** in the menu follows the desktop again.
+Picking **Default** in the menu follows the desktop again.
+
+## Switch automatically
+
+### Windows and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

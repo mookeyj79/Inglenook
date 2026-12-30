@@ -6,6 +6,19 @@
 
 Slack's custom themes are four colors pasted as one line. Each variant is a file holding that line.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - The current Slack design, in the desktop app on Windows, macOS, or Linux. Theme settings are made from the desktop app, and the theme then shows in the browser too.
@@ -48,7 +61,11 @@ The sidebar and window frame take the theme's warm, quiet background, and the ch
 2. Change **Color Mode** to **Light** or **Dark** to match the variant.
 3. Under **Custom theme**, click **Import theme** and paste the other variant's line, then click **Apply** and **Save changes**.
 
-Slack's **System** color mode follows your OS, but a custom theme does not switch with it. Pick the color mode that matches the variant you pasted.
+## Switch automatically
+
+### Windows, macOS, Linux and Web
+
+**Cannot switch automatically.** You paste the theme into Slack by hand, and a custom theme does not change with Slack's **System** color mode.
 
 ## Uninstall
 

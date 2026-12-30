@@ -8,6 +8,19 @@
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - bottom (`btm`) 0.15 or newer. Older versions from 0.10 take the colors but not the background, which then stays your terminal's.
@@ -51,7 +64,11 @@ The background turns the theme's soft neutral, the borders are quiet lines, and 
 2. Paste the other theme file in their place and save.
 3. Restart `btm`.
 
-bottom cannot follow the system's light or dark setting by itself.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

@@ -10,6 +10,20 @@
 
 Kitty is a fast, GPU-drawn terminal for Linux and macOS. Each variant is a Kitty theme file: `dist/day/inglenook-day.conf` is **Inglenook Day** and `dist/night/inglenook-night.conf` is **Inglenook Night**. It colors the text, the cursor, selections, links, the tab bar and window borders, and all sixteen terminal colors.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Make it see-through (optional)](#make-it-see-through-optional)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - Kitty 0.23 or later. Check it with `kitty --version`.
@@ -47,17 +61,6 @@ Files to use:
 
 With both files in `~/.config/kitty/themes/` (steps 1 and 2), run `kitten themes`, type `Inglenook`, and press **Enter** on **Inglenook Day** or **Inglenook Night**, then **M** to modify `kitty.conf`. Kitty adds the theme to its config for you.
 
-## Follow light and dark mode (Kitty 0.38 or later)
-
-Kitty can switch between Day and Night when your system does:
-
-1. Copy `dist/day/inglenook-day.conf` to `~/.config/kitty/light-theme.auto.conf`.
-2. Copy `dist/night/inglenook-night.conf` to `~/.config/kitty/dark-theme.auto.conf`.
-3. Copy `dist/day/inglenook-day.conf` to `~/.config/kitty/no-preference-theme.auto.conf` as well. Some desktops, GNOME among them, report "no preference" until dark mode is turned on.
-4. Restart Kitty.
-
-These files win over any colors in `kitty.conf`, so you can leave out the `include` line from the install above.
-
 ## Set the font
 
 Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
@@ -78,7 +81,18 @@ Run `ls --color` in a folder with some files: folders show in a muted blue, and 
 1. In `~/.config/kitty/kitty.conf`, change `inglenook-day.conf` to `inglenook-night.conf` on the `include` line, or the other way round.
 2. Press **Ctrl+Shift+F5** to reload.
 
-With the light and dark mode files above, Kitty switches on its own.
+## Switch automatically
+
+### Linux and macOS
+
+**Follows the system by itself.** This needs Kitty 0.38 or later.
+
+1. Copy `dist/day/inglenook-day.conf` to `~/.config/kitty/light-theme.auto.conf`.
+2. Copy `dist/night/inglenook-night.conf` to `~/.config/kitty/dark-theme.auto.conf`.
+3. Copy `dist/day/inglenook-day.conf` to `~/.config/kitty/no-preference-theme.auto.conf` as well. Some desktops, GNOME among them, report "no preference" until dark mode is turned on.
+4. Restart Kitty.
+
+These files win over any colors in `kitty.conf`, so you can leave out the `include` line from [Install](#install).
 
 ## Make it see-through (optional)
 

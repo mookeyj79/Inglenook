@@ -8,6 +8,19 @@
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - ripgrep, in a terminal that shows 24-bit color (Windows Terminal, GNOME Terminal, iTerm2, and most others).
@@ -52,7 +65,11 @@ Run `rg --column moss` in a folder with text files. File names are blue-green, l
 
 1. Replace `~/.config/inglenook/ripgreprc` with the other variant's file.
 
-ripgrep has no light and dark setting and cannot follow the OS.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

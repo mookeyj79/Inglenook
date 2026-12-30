@@ -10,6 +10,19 @@
 
 Mouse cursors for Linux desktops, recolored from Bibata Modern: rounded, dark in Day and light in Night, each with an outline that keeps it clear on any window. Marks on a cursor use the theme's usual colors, such as green for copy and red for not allowed.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - A Linux desktop: Cinnamon, MATE, Xfce, GNOME or KDE Plasma.
@@ -50,7 +63,13 @@ Move the mouse. The arrow is rounded, dark with a pale outline in Day, or pale w
 
 1. Pick the other variant in the same place as in step 5 of the install.
 
-Each variant is its own cursor theme, so it does not follow a light or dark setting on its own. Apps that are already open may keep the old cursors until you reopen them.
+Apps that are already open may keep the old cursors until you reopen them.
+
+## Switch automatically
+
+### Linux
+
+**Switches with the Cinnamon applet.** The applet is for the Cinnamon desktop. It switches the mouse cursors along with the desktop's themes. [Switch automatically](../cinnamon/README.md#switch-automatically) in the Cinnamon guide sets it up. Other desktops are not tested.
 
 ## Uninstall
 

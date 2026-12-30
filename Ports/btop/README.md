@@ -8,6 +8,20 @@
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Make it see-through (optional)](#make-it-see-through-optional)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - btop++ on Linux or macOS, or btop4win on Windows.
@@ -52,7 +66,11 @@ The background turns the theme's soft neutral, the CPU graph is a muted blue, an
 1. Save both theme files in the themes folder.
 2. In **Options**, change **Color theme**, or change `color_theme` in `btop.conf`.
 
-btop cannot follow the system's light or dark setting by itself.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Make it see-through (optional)
 

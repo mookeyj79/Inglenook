@@ -10,6 +10,19 @@
 
 This port is a color scheme for Meld's file comparison: the text, the line numbers, syntax highlighting, and the colored blocks that mark inserted, changed and conflicting lines.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - Meld 3.20 or newer (it uses GtkSourceView 4).
@@ -45,7 +58,11 @@ Compare two files. The background matches the variant, inserted lines sit on a s
 1. In **Preferences**, on the **Editor** tab, choose the other scheme under **Syntax highlighting color scheme:**.
 2. Turn **Prefer dark theme** on for Night or off for Day.
 
-Meld does not switch on its own when the system changes between light and dark.
+## Switch automatically
+
+### Windows and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

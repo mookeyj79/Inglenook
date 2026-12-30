@@ -13,6 +13,19 @@ Each variant has two parts: `dist/day/` is **Inglenook Day** and `dist/night/` i
 - A theme, `inglenook-day.jsonc` or `inglenook-night.jsonc`: the colors of the window, the lists, the packet details, the selected, marked, and ignored packets, Follow Stream, the filter entry, expert information, and graphs.
 - A configuration profile, the folder itself: `colorfilters` holds the coloring rules for the packet list, Wireshark's own rules, in the same order and with the same filters, in Inglenook colors. `preferences` holds the colors of **View** > **Colorize Conversation**.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - Wireshark 5.0 or later. Check it in **Help** > **About Wireshark**. For Wireshark 4, see [Wireshark 4](#wireshark-4).
@@ -43,6 +56,18 @@ Files to use:
 
 The theme belongs to Wireshark as a whole; the profile holds the coloring rules. Pick both, in the same variant.
 
+### Wireshark 4
+
+Wireshark 4 has no themes. The profile carries the colors there: its `preferences` file sets the selected, marked, and ignored packets, Follow Stream, the filter entry, and **View** > **Colorize Conversation**. The rest of the window follows your system theme.
+
+1. Do steps 1 to 6 of **Install**. On Wireshark 4, **Help** > **About Wireshark** > **Folders** has no **Personal Themes** folder; skip the theme files.
+2. Click **Profile** at the right end of the status bar and pick **Inglenook Day** or **Inglenook Night**.
+3. Use Inglenook Night with your system in dark mode, and Inglenook Day in light mode, so the rest of the window matches.
+
+To set the font on Wireshark 4, open **Edit** > **Preferences** > **Appearance** > **Font and Colors**, click **Main window font**, pick **FiraCode Nerd Font Mono**, and click **OK** twice. To switch variants, pick the other profile. To uninstall, pick **Default** and delete the two profile folders.
+
+On Wireshark 4 the menus, panes, packet details, and bytes view follow your system theme, including the blue (or other) selection in the packet details and bytes view.
+
 ## Set the font
 
 Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
@@ -63,7 +88,11 @@ The status bar says **Profile: Inglenook Day** or **Profile: Inglenook Night**. 
 2. Set **Theme** and **Appearance mode** to the other variant, as in step 10 of **Install**, and click **OK**.
 3. Click **Profile** in the status bar and pick the other Inglenook profile.
 
-Each Inglenook theme has one variant, so it does not follow your system's light or dark mode.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 
@@ -78,18 +107,6 @@ Each Inglenook theme has one variant, so it does not follow your system's light 
 - **The profiles are not in the list**: the folders must be directly inside `profiles`, each holding `colorfilters` and `preferences`, not a `day` or `night` folder of its own.
 - **The rows are not colored**: turn on **View** > **Colorize Packet List**.
 - **Wireshark has no rule for a protocol I use**: add it in **View** > **Coloring Rules**. Wireshark saves your change into the active profile only.
-
-## Wireshark 4
-
-Wireshark 4 has no themes. The profile carries the colors there: its `preferences` file sets the selected, marked, and ignored packets, Follow Stream, the filter entry, and **View** > **Colorize Conversation**. The rest of the window follows your system theme.
-
-1. Do steps 1 to 6 of **Install**. On Wireshark 4, **Help** > **About Wireshark** > **Folders** has no **Personal Themes** folder; skip the theme files.
-2. Click **Profile** at the right end of the status bar and pick **Inglenook Day** or **Inglenook Night**.
-3. Use Inglenook Night with your system in dark mode, and Inglenook Day in light mode, so the rest of the window matches.
-
-To set the font on Wireshark 4, open **Edit** > **Preferences** > **Appearance** > **Font and Colors**, click **Main window font**, pick **FiraCode Nerd Font Mono**, and click **OK** twice. To switch variants, pick the other profile. To uninstall, pick **Default** and delete the two profile folders.
-
-On Wireshark 4 the menus, panes, packet details, and bytes view follow your system theme, including the blue (or other) selection in the packet details and bytes view.
 
 ## Known limits
 

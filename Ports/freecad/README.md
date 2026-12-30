@@ -10,6 +10,19 @@
 
 Each variant is a FreeCAD theme (a preference pack): `dist/day/inglenook-day/` is **Inglenook Day** and `dist/night/inglenook-night/` is **Inglenook Night**. A theme colors FreeCAD's windows, panels and dialogs through FreeCAD's own stylesheet, and sets the colors of the 3D view, the Sketcher, the Report view, the Python console and the macro editor.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - FreeCAD 1.1 or later. Check it in **Help** > **About FreeCAD**.
@@ -57,7 +70,11 @@ In Inglenook Night the panels turn a warm dark brown and the 3D view behind your
 2. Set **Theme** to the other variant.
 3. Click **OK**.
 
-FreeCAD does not switch themes when the system switches between light and dark.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

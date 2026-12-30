@@ -8,6 +8,19 @@
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - Ghidra 11.0 or later. Themes came in Ghidra 10.3; the steps below follow the menus of 11 and 12.
@@ -45,7 +58,11 @@ Open a program in the CodeBrowser. Inglenook Day is a soft, faintly green off-wh
 1. In the project window, choose **Edit** > **Theme** > **Change...**.
 2. Pick **Inglenook Day** or **Inglenook Night** and click **OK**.
 
-Ghidra does not follow the light or dark setting of your system.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

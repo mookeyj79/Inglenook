@@ -7,5 +7,6 @@
     "macos",
     "linux"
   ],
+  "switching": { "windows": "system", "macos": "system", "linux": "soon" },
   "screenshots": "pending"
 }

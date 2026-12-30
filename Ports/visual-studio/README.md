@@ -8,6 +8,19 @@ This is the Windows IDE, Visual Studio 2022 or 2026. For Visual Studio Code, see
 
 Each variant is its own small Visual Studio extension, shipped as source: `dist/day/` is **Inglenook Day** and `dist/night/` is **Inglenook Night**. You build each one into a `.vsix` file once, then install it. The theme colors the whole IDE: menus, tool windows, tabs, the status bar, dialogs, and the code editor.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - Visual Studio 2022 (17.0 or later) or Visual Studio 2026, Community, Professional, or Enterprise.
@@ -56,6 +69,12 @@ The title bar, menus, and tool windows turn to the theme's warm neutrals, and in
 
 1. Choose **Tools** > **Theme**.
 2. Pick **Inglenook Day** or **Inglenook Night**.
+
+## Switch automatically
+
+### Windows
+
+**Coming soon...**
 
 ## Uninstall
 

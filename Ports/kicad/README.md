@@ -10,6 +10,19 @@
 
 KiCad keeps its color themes as JSON files in a `colors` folder inside its settings folder. Each variant here is one theme file. A theme colors the drawing canvas of the Schematic and Symbol Editors, the PCB and Footprint Editors, and the Gerber Viewer: the background, grid, wires, symbols, every board layer, and the error and warning markers.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - KiCad 7.0 or later. Check it in **Help** > **About KiCad**.
@@ -61,7 +74,11 @@ In Inglenook Night the PCB Editor canvas turns a warm dark brown, with front cop
 2. For each of **PCB Editor**, **Footprint Editor**, **Schematic Editor**, and **Gerber Viewer**, open its **Colors** page and pick **Inglenook Day** or **Inglenook Night**.
 3. Click **OK**.
 
-KiCad does not switch themes when the system switches between light and dark.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

@@ -8,6 +8,7 @@
     "linux",
     "web"
   ],
+  "switching": { "windows": "never", "macos": "never", "linux": "never", "web": "never" },
   "icon": {
     "kind": "glyph",
     "set": "Lucide 1.72.0",

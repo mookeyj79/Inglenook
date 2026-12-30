@@ -56,12 +56,17 @@
                      < > : " | ? * or control character, and no file or
                      folder name that ends in a space or a dot. In a file
                      name, write {{variant.slug}}, not {{variant.name|slug}}.
+   15. Guides        Every listed port's README.md has the standard sections in
+                     order, a Contents list that matches them (guides.ps1
+                     writes it), and, under Switch automatically, a part for
+                     each of its systems that opens with the label its
+                     port.json "switching" says.
 
     Outside CI, a clone with no pre-commit hook turned on (core.hooksPath
     .githooks, or prek install) gets a warning.
 
     The rules live in build/lib/: Palette.psm1, Placeholders.psm1,
-    Shell.psm1, Build.psm1, Catalog.psm1, Wallpaper.psm1, and the scene
+    Shell.psm1, Build.psm1, Catalog.psm1, Guide.psm1, Wallpaper.psm1, and the scene
     folder rules in Photographer.psm1. This script runs them and reports.
 
 .EXAMPLE
@@ -73,7 +78,7 @@ param()
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-foreach ($m in 'Palette', 'Placeholders', 'Shell', 'Build', 'Catalog', 'Wallpaper', 'Photographer') {
+foreach ($m in 'Palette', 'Placeholders', 'Shell', 'Build', 'Catalog', 'Guide', 'Wallpaper', 'Photographer') {
     Import-Module (Join-Path $PSScriptRoot 'lib' "$m.psm1") -Force
 }
 
@@ -401,6 +406,16 @@ Invoke-Section 'Paths' {
             Where-Object { $_ -notmatch '^(\.git|_site|prototypes|\.claude/worktrees)/' })
     }
     foreach ($e in Find-WindowsPathError -Path $paths) { Add-Failure "Paths: $e" }
+}
+
+# --- 15. Guides -----------------------------------------------------------------
+
+Invoke-Section 'Guides' {
+    foreach ($port in $catalog.Ports | Where-Object { $_.Listed -and $_.HasReadme }) {
+        $switching = if ($port.Meta -is [System.Collections.IDictionary]) { $port.Meta['switching'] } else { $null }
+        $text = [System.IO.File]::ReadAllText((Join-Path $port.Dir 'README.md'))
+        foreach ($e in Get-GuideProblem -Text $text -Switching $switching) { Add-Failure "Guides: Ports/$($port.Name)/README.md $e." }
+    }
 }
 
 # --- Hook ---------------------------------------------------------------------

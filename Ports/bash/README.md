@@ -13,6 +13,19 @@ The theme colors two parts of Bash itself, through Readline, the line editor Bas
 - Where you type commands: selected text, text you just pasted, and the match while you search your history with Ctrl+R.
 - The completion list you see when you press Tab twice: files, folders, links and programs in their own colors, and the part every entry shares in a quieter color.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - Bash 5.2 or newer. Check with `bash --version`. On macOS the built-in Bash is 3.2: install a newer one, for example with Homebrew (`brew install bash`). Git for Windows ships a new enough Bash.
@@ -66,7 +79,11 @@ Bash uses your terminal's font. Set it there, for example in GNOME Terminal unde
 1. Save the other variant's two files over the ones in `~/.config/inglenook/`.
 2. Open a new terminal. Readline reads its settings only when Bash starts.
 
-Bash has no light or dark setting of its own, so it cannot follow the OS setting.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

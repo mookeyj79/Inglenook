@@ -12,6 +12,19 @@ Each variant is a DBeaver preferences archive: `dist/day/inglenook-day.zip` is *
 
 This is for DBeaver Community. Keep the archive as it is: DBeaver imports the ZIP file, not the files inside it.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - DBeaver Community 23.3 or later, which has **File** > **Import** > **DBeaver** > **Preferences**. It installs from [dbeaver.io](https://dbeaver.io/download/), from Flathub (`io.dbeaver.DBeaverCommunity`), or with `winget install DBeaver.DBeaver.Community`.
@@ -51,7 +64,11 @@ Inglenook Day is a soft, faintly green off-white; Inglenook Night is a warm, dar
 1. Import the other variant's ZIP file, as in Install.
 2. Set the font again.
 
-DBeaver cannot switch on its own when your system changes between light and dark.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

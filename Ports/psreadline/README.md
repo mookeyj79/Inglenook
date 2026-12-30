@@ -10,6 +10,19 @@
 
 PSReadLine is the command line editor in PowerShell. It colors what you type as you type it, and draws the suggestion list.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - PowerShell 7, or Windows PowerShell 5.1. Both come with PSReadLine. Check with `(Get-Module PSReadLine).Version`: 2.0 or later colors the command line, 2.2 or later also the suggestion list.
@@ -49,7 +62,11 @@ Type `Get-Content -Raw ./notes.txt # read it` without pressing Enter. The comman
 1. Replace `~/.config/inglenook/psreadline.ps1` with the file from the other variant.
 2. Open a new PowerShell window.
 
-PSReadLine cannot follow the system light or dark setting.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

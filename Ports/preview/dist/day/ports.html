@@ -280,6 +280,10 @@ footer p + p { margin-top: 4px; }
     c.appendChild(tags);
 
     if (p.platforms.length) c.appendChild(el("p", "plat", platformText(p)));
+    if (p.autoSwitch && p.autoSwitch.length) {
+      const everywhere = p.autoSwitch.length === p.platforms.length;
+      c.appendChild(el("p", "plat", "Switches automatically" + (everywhere ? "" : ": " + platformText({ platforms: p.autoSwitch }))));
+    }
 
     if (!p.planned) {
       const links = el("div", "links");

@@ -8,6 +8,19 @@
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - eza 0.19.2 or newer (`eza --version`). Older versions ignore `theme.yml`.
@@ -67,7 +80,11 @@ Run `eza -l --git --icons` in a Git repository. Folders are bold blue, sizes are
 1. Save the other variant's `theme.yml` over the one in eza's config folder.
 2. If you use `LS_COLORS`, save the other variant's `eza.sh` or `eza.ps1` over the one in `~/.config/inglenook/` and open a new shell.
 
-eza cannot follow the system's light or dark setting by itself.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

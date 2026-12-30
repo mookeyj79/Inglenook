@@ -10,6 +10,19 @@
 
 Cinnamon is the desktop of Linux Mint. Its **desktop theme** draws the panel, the menu, applets and their popups, the calendar, notifications, on-screen displays (volume, workspace switch), Alt-Tab, the run dialog, and tooltips. Its **applications theme** draws the inside of your apps and the borders of every window. Each variant is one theme folder with both: `Inglenook Day` or `Inglenook Night`.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - Cinnamon 6.4 or later (Linux Mint 22.1 or later). Check it in **System Settings** > **System Info**.
@@ -74,9 +87,11 @@ The panel turns a soft green-gray in Day, or a dark walnut brown in Night. Open 
 
 The change shows at once in the desktop and in most open apps. Reopen an app that keeps its old colors. Each variant is its own theme, so switching means picking the other one.
 
-## Switch automatically (optional)
+## Switch automatically
 
-Cinnamon has no schedule for light and dark. **Automatic dark/light themes** is an applet by another author that switches at sunrise and sunset, or when you click it.
+### Linux
+
+**Switches with the Cinnamon applet.** Cinnamon has no schedule for light and dark. **Automatic dark/light themes** is an applet by another author that switches at sunrise and sunset, or when you click it.
 
 1. Copy both variants into `.themes`, as in [Install](#install).
 2. The applet needs `make` and `g++`. On Linux Mint, install them from a terminal:
@@ -98,11 +113,11 @@ The **Light mode** tab when you are done, here with the Inglenook folders and mo
 
 At each switch, the applet replaces the applications, desktop, icon and mouse pointer themes with the ones it saved. To keep a change you make in **Themes**, click **Detect from the system** again for that mode.
 
-### Switch your apps too
+#### Switch your apps too
 
 The applet can also run commands at each switch, so apps that do not follow the desktop by themselves can change with it. Turn on **Launch custom commands** on the **Light mode** and **Dark mode** tabs, and add one command for each app under **Custom commands**. These guides have the commands to paste:
 
-- [Inglenook for GNOME Terminal](../gnome-terminal/README.md#switch-automatically-optional): every open tab changes at once.
+- [Inglenook for GNOME Terminal](../gnome-terminal/README.md#switch-automatically): every open tab changes at once.
 
 You can add commands of your own the same way. They run when the applet switches modes, not when you change the theme in **System Settings**.
 

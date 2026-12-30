@@ -6,6 +6,19 @@
 
 Each variant is a BetterDiscord theme: one `.theme.css` file you drop into BetterDiscord's themes folder.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - The Discord desktop app, on Windows, macOS, or Linux, with [BetterDiscord](https://betterdiscord.app) installed. BetterDiscord does not run in the browser or on mobile.
@@ -44,7 +57,16 @@ The server list, channel list and chat take the theme's warm, quiet colors, link
 Install both files once. Each one only colors its own appearance: Inglenook Day colors **Light**, and Inglenook Night colors **Dark**.
 
 1. Turn both themes on under **BetterDiscord** > **Themes**.
-2. Switch between **Light** and **Dark** under **App Settings** > **Appearance**. Discord's **Sync with computer** setting follows your OS light or dark setting.
+2. Switch between **Light** and **Dark** under **App Settings** > **Appearance**.
+
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Follows the system by itself.**
+
+1. Turn both themes on under **BetterDiscord** > **Themes**.
+2. Under **App Settings** > **Appearance**, pick **Sync with computer**.
 
 ## Uninstall
 

@@ -8,6 +8,19 @@
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - less 581 or later. Run `less --version` to check. On Windows, less comes with Git for Windows.
@@ -66,7 +79,11 @@ less uses the terminal's font. Set [FiraCode Nerd Font](https://www.nerdfonts.co
 2. Switch your terminal to the same variant.
 3. Open a new terminal.
 
-less cannot follow the system's light or dark setting.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

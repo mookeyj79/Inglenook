@@ -10,6 +10,19 @@
 
 Each variant is a Thunderbird theme add-on, a single `.xpi` file you install from the Add-ons Manager.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - Thunderbird 128 or later, on Windows, macOS, or Linux.
@@ -50,7 +63,13 @@ The tab bar, toolbar, folder list and message list take the theme's warm, quiet 
 1. Open **Add-ons and Themes** and click **Themes**.
 2. Click **Enable** next to the other variant.
 
-Thunderbird keeps one theme at a time and does not switch it with your OS light or dark setting. Install both variants once, then switch here.
+Thunderbird keeps one theme at a time. Install both variants once, then switch here.
+
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

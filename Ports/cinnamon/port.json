@@ -2,5 +2,6 @@
   "name": "Cinnamon",
   "category": "system",
   "tier": 1,
-  "platforms": ["linux"]
+  "platforms": ["linux"],
+  "switching": { "linux": "applet" }
 }

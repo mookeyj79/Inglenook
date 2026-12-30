@@ -5,6 +5,7 @@
   "platforms": [
     "windows"
   ],
+  "switching": { "windows": "soon" },
   "icon": {
     "kind": "glyph",
     "set": "Lucide 1.72.0",

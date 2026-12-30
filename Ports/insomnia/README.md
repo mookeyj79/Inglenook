@@ -8,6 +8,19 @@
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - Insomnia 13 or later. No account is needed: the theme works in the local Scratch Pad too.
@@ -45,7 +58,15 @@ The sidebar sits a shade deeper than the request and response panes, the **Send*
 
 1. Go to **Preferences** > **Themes** and click the other variant.
 
-Insomnia can follow your system's light and dark setting: in **Preferences** > **Themes**, check **Use OS color scheme**, then hover over **Inglenook Day** and click the sun, and hover over **Inglenook Night** and click the moon.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Follows the system by itself.**
+
+1. Go to **Preferences** > **Themes** and check **Use OS color scheme**.
+2. Hover over **Inglenook Day** and click the sun.
+3. Hover over **Inglenook Night** and click the moon.
 
 ## Uninstall
 

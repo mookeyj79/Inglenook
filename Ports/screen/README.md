@@ -8,6 +8,19 @@
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - GNU Screen 4. Run `screen --version` to check. Screen 5 spells colors differently, so this theme does not work there yet.
@@ -49,7 +62,11 @@ Screen uses the terminal's font. Set FiraCode Nerd Font Mono in your terminal, a
 2. Switch your terminal to the same variant.
 3. In each running session, press `Ctrl+A` then `:` and type `source ~/.screenrc`, or start a new session.
 
-Screen cannot follow the system's light or dark setting.
+## Switch automatically
+
+### macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

@@ -6,5 +6,6 @@
     "windows",
     "macos",
     "linux"
-  ]
+  ],
+  "switching": { "windows": "terminal", "macos": "terminal", "linux": "terminal" }
 }

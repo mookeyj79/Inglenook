@@ -8,6 +8,19 @@
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - hexyl 0.17 or newer. Check with `hexyl --version`. Debian and Ubuntu ship an older hexyl that ignores these colors: get 0.17 from the [release page](https://github.com/sharkdp/hexyl/releases), or with `cargo install hexyl`, Homebrew, or Scoop.
@@ -65,7 +78,11 @@ Run `hexyl --print-color-table`. Each kind of byte shows in its own color: null 
 1. Save the other variant's file over `~/.config/inglenook/hexyl.sh` (or `hexyl.ps1`).
 2. Open a new terminal.
 
-hexyl has no light or dark setting of its own, so it cannot follow the OS setting.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

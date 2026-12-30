@@ -8,6 +8,19 @@
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - Zsh 5.7 or newer, with [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) installed and loading from `~/.zshrc`. Check with `zsh --version`, and look for the gray suggestion after the cursor as you type.
@@ -51,7 +64,11 @@ Type the first letters of a command you ran before. The rest of it shows after t
 1. Save the other variant's file over `~/.config/inglenook/zsh-autosuggestions.zsh`.
 2. Open a new terminal.
 
-zsh-autosuggestions has no light or dark setting of its own, so it cannot follow the OS setting.
+## Switch automatically
+
+### macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

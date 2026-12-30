@@ -8,6 +8,19 @@
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - carapace (carapace-bin) set up in your shell, following [its setup guide](https://carapace-sh.github.io/carapace-bin/setup.html). Pressing Tab after a command already shows carapace's completions.
@@ -51,7 +64,11 @@ Type `carapace --style carapace.` and press Tab (in Zsh, Ctrl+D also lists). Eac
 1. Save the other variant's `styles.json` over the one in carapace's config folder.
 2. Open a new shell.
 
-carapace cannot follow the system's light or dark setting by itself.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

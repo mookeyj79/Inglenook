@@ -4,5 +4,6 @@
   "tier": 2,
   "platforms": [
     "web"
-  ]
+  ],
+  "switching": { "web": "never" }
 }

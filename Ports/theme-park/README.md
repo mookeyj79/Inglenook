@@ -10,6 +10,19 @@
 
 [theme.park](https://theme-park.dev) restyles self-hosted web apps such as Sonarr, Radarr, Plex, Jellyfin, Pi-hole and File Browser. Each app gets a base stylesheet from theme.park, and a small theme file sets its colors. This port is that theme file, one for each variant. It works with every app theme.park supports.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - An app that theme.park supports. The list is on the [theme.park themes page](https://docs.theme-park.dev/themes/).
@@ -89,7 +102,11 @@ Reload the app. Its background turns warm walnut (Night) or soft green-gray (Day
 1. Stylus: replace the pasted theme with the other file's contents, or keep two styles and turn one off.
 2. Self-hosted: change `inglenook-night` to `inglenook-day` in `TP_THEME`, the `sub_filter` line, or the `@import`, then reload the app (recreate the container for the Docker mod).
 
-theme.park cannot follow the OS light or dark setting.
+## Switch automatically
+
+### Web
+
+**Cannot switch automatically.** theme.park loads the one theme you gave it, whatever mode your system is in.
 
 ## Uninstall
 

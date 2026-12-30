@@ -13,6 +13,19 @@ The theme colors two parts of Zsh itself:
 - The line editor, where you type commands: selected text, matches while you search your history, pasted text, the slash Zsh adds after a folder name, and special characters such as `^[`.
 - The completion list you see when you press Tab: files, folders, links and programs in their own colors, and the entry you are on in a selection menu.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - Zsh 5.7 or newer. Check with `zsh --version`.
@@ -55,7 +68,11 @@ Zsh uses your terminal's font. Set it there, for example in GNOME Terminal under
 1. Save the other variant's file over `~/.config/inglenook/zsh.zsh`.
 2. Open a new terminal, or run `source ~/.config/inglenook/zsh.zsh` in the one you have.
 
-Zsh has no light or dark setting of its own, so it cannot follow the OS setting.
+## Switch automatically
+
+### macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

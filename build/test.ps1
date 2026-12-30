@@ -20,7 +20,7 @@ param()
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-foreach ($m in 'Palette', 'Placeholders', 'Shell', 'Build', 'Catalog', 'Wallpaper', 'Png', 'Photographer', 'ScreenshotRun') {
+foreach ($m in 'Palette', 'Placeholders', 'Shell', 'Build', 'Catalog', 'Guide', 'Wallpaper', 'Png', 'Photographer', 'ScreenshotRun') {
     Import-Module (Join-Path $PSScriptRoot 'lib' "$m.psm1") -Force
 }
 
@@ -782,7 +782,7 @@ function New-TestPorts([hashtable]$Index, [hashtable]$Ports) {
     }
     return $root
 }
-$GoodMeta = @{ name = 'Good'; category = 'editor'; tier = 2; platforms = @('linux', 'web') }
+$GoodMeta = @{ name = 'Good'; category = 'editor'; tier = 2; platforms = @('linux', 'web'); switching = @{ linux = 'system'; web = 'soon' } }
 
 Test 'Catalog: a hand-kept JSON file parses and ends with a newline' {
     $dir = Join-Path $Tmp ('json-' + [guid]::NewGuid().ToString('N'))
@@ -807,6 +807,66 @@ Test 'Catalog: a valid catalog' {
     Assert-Equal 'Partial' $data.tiers['2'] 'tier names'
     Assert-Equal 'Web' $data.platforms['web'] 'platform names'
     Assert-Equal 'later' $data.planned[0].folder 'planned'
+    Assert-Equal @('linux') @($data.ports[0].autoSwitch) 'systems that switch, without the coming ones'
+}
+
+Test 'Catalog: switching covers exactly the platforms, with known values' {
+    $errorsFor = {
+        param($Switching)
+        $meta = $GoodMeta.Clone()
+        if ($null -eq $Switching) { $meta.Remove('switching') } else { $meta['switching'] = $Switching }
+        (Get-PortCatalog -PortsRoot (New-TestPorts @{ categories = @{ editor = 'Editors' }; planned = @() } @{ good = $meta })).Errors -join ' '
+    }
+    Assert-True ((& $errorsFor $null) -like "*needs 'switching'*") 'missing'
+    Assert-True ((& $errorsFor @{ linux = 'system' }) -like "*no 'switching' value for 'web'*") 'a platform left out'
+    Assert-True ((& $errorsFor @{ linux = 'system'; web = 'soon'; macos = 'soon' }) -like "*'macos', which is not in its platforms*") 'a platform too many'
+    Assert-True ((& $errorsFor @{ linux = 'magic'; web = 'soon' }) -like "*set to 'magic'*") 'an unknown value'
+}
+
+# --- Guide --------------------------------------------------------------------
+
+function New-TestGuide([string]$Switch = "### Windows and macOS`n`n**Coming soon...**`n`n### Linux`n`n**Follows your terminal.** Always.", [string]$Extra = '') {
+    $s = @('# App', '', '## Before you start', '', '## Install', '', '```sh', '## not a heading', '```', '', '### Another way', '', '## Set the font', '',
+        '## Check that it worked', '', '## Switch between Day and Night', '', '## Switch automatically', '', $Switch, '') + $(if ($Extra) { $Extra, '' }) +
+        @('## Uninstall', '', '## Troubleshooting', '', '## Known limits', '', '## Sources', '')
+    return Update-GuideContents ($s -join "`n")
+}
+$GuideSwitching = @{ windows = 'soon'; macos = 'soon'; linux = 'terminal' }
+
+Test 'Guide: a good guide has no problems, with or without a section of its own' {
+    Assert-Equal @() @(Get-GuideProblem -Text (New-TestGuide) -Switching $GuideSwitching) 'plain'
+    Assert-Equal @() @(Get-GuideProblem -Text (New-TestGuide -Extra '## Make it see-through (optional)') -Switching $GuideSwitching) 'with an extra'
+}
+
+Test 'Guide: Contents lists the main sections, skips code, and is stable' {
+    $g = New-TestGuide -Extra '## Make it see-through (optional)'
+    Assert-True ($g -like '*# App*## Contents*- `[Before you start`](#before-you-start)*## Before you start*') 'above the first section'
+    Assert-True ($g.Contains('- [Make it see-through (optional)](#make-it-see-through-optional)')) 'the link is as GitHub makes it'
+    Assert-True (-not $g.Contains('- [not a heading]') -and -not $g.Contains('- [Another way]')) 'no code, no subheadings'
+    Assert-Equal $g (Update-GuideContents $g) 'a second run changes nothing'
+    Assert-Equal ($g -replace "`n", "`r`n") (Update-GuideContents ($g -replace "`n", "`r`n")) 'CRLF is kept'
+    $renamed = $g.Replace('## Make it see-through (optional)', '## Glass')
+    Assert-True ((Get-GuideProblem -Text $renamed -Switching $GuideSwitching) -like '*Contents list that does not match*') 'a stale list is a problem'
+    Assert-Equal @() @(Get-GuideProblem -Text (Update-GuideContents $renamed) -Switching $GuideSwitching) 'and guides.ps1 fixes it'
+}
+
+Test 'Guide: a missing, repeated, misplaced or out of order section is a problem' {
+    $g = New-TestGuide
+    $has = { param($Text, $Like, $What) $p = @(Get-GuideProblem -Text $Text -Switching $GuideSwitching) -join ' '; Assert-True ($p -like $Like) "$What`: $p" }
+    & $has ($g -replace '(?m)^## Set the font\n', '') "*no '## Set the font'*" 'missing'
+    & $has ($g + "`n## Sources`n") "*'## Sources' 2 times*" 'repeated'
+    & $has ($g.Replace("## Set the font`n", "## Follow along`n`n## Set the font`n")) "*'## Follow along' in the wrong place*" 'misplaced'
+    & $has ($g.Replace('## Uninstall', '## TMP').Replace('## Troubleshooting', '## Uninstall').Replace('## TMP', '## Troubleshooting')) "*out of order*" 'order'
+}
+
+Test 'Guide: Switch automatically agrees with port.json' {
+    $has = { param($Switch, $Like, $What) $p = @(Get-GuideProblem -Text (New-TestGuide $Switch) -Switching $GuideSwitching) -join ' '; Assert-True ($p -like $Like) "$What`: $p" }
+    & $has "### Windows and macOS`n`n**Coming soon...**" '*says nothing about Linux*' 'a system left out'
+    & $has "### Windows, macOS and Linux`n`n**Coming soon...**" "*'**Follows your terminal.**'*for linux*" 'the wrong label'
+    & $has "### Windows, macOS and Linux`n`nSome day." "*'**Coming soon...**'*for windows*" 'no label'
+    & $has "### Windows and macOS`n`n**Coming soon...**`n`n### Linux`n`n**Follows your terminal.**`n`n### Web`n`n**Coming soon...**" "*'web' is not a system*" 'a system the port does not have'
+    & $has "### Windows and macOS`n`n**Coming soon...**`n`n### Linux`n`n**Follows your terminal.**`n`n### Linux`n`n**Follows your terminal.**" '*covers Linux twice*' 'twice'
+    & $has "### Windows and macOS`n`n**Coming soon...**`n`n### Mint`n`n**Follows your terminal.**" "*'Mint' is not a system*" 'an unknown name'
 }
 
 Test 'Catalog: reports bad port.json, unlisted, and planned entries' {
@@ -1029,7 +1089,7 @@ Test 'Catalog: a port the Photographer shoots ships with every image' {
 }
 
 Test 'Catalog: a port with pending screenshots ships without them' {
-    $pending = [ordered]@{ name = 'Paid'; category = 'editor'; tier = 1; platforms = @('linux'); screenshots = 'pending' }
+    $pending = [ordered]@{ name = 'Paid'; category = 'editor'; tier = 1; platforms = @('linux'); switching = @{ linux = 'soon' }; screenshots = 'pending' }
     $root = New-TestPorts @{ categories = @{ editor = 'Editors' }; unlisted = @(); planned = @() } @{ paid = $pending }
     Set-Recipe $root 'paid' ([ordered]@{ kind = 'document'; platform = 'linux'; manual = 'Needs a license.' })
     New-Item -ItemType Directory -Path (Join-Path $root 'paid' 'dist' 'day') -Force | Out-Null
@@ -2422,6 +2482,11 @@ Test 'Entry: contrast.ps1 -Set tries a value and fails it' {
     Assert-True ($r.Text -match '(?m)^day +text +base +\d+\.\d\d +7\.0 +FAIL$') "no failing line in:`n$($r.Text)"
     $r = Invoke-Script 'contrast.ps1' @('-Set', 'day.neutrals.nope.l=0.5')
     Assert-Equal 2 $r.Exit "unknown path exit code, output:`n$($r.Text)"
+}
+
+Test 'Entry: guides.ps1 refuses an unknown port' {
+    $r = Invoke-Script 'guides.ps1' @('-Port', 'no-such-port')
+    Assert-Equal 1 $r.Exit "exit code, output:`n$($r.Text)"
 }
 
 Test 'Entry: roles.ps1 reports names and refuses unknown ones' {

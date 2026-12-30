@@ -9,6 +9,21 @@ Set-StrictMode -Version Latest
 $Tiers = [ordered]@{ '1' = 'Full'; '2' = 'Partial'; '3' = 'Minimal' }
 $Platforms = [ordered]@{ windows = 'Windows'; macos = 'macOS'; linux = 'Linux'; web = 'Web' }
 
+# How a port switches between Day and Night on one system: the 'switching'
+# values of port.json, and the label its guide opens that system's part with.
+$SwitchLabels = [ordered]@{
+    system   = 'Follows the system by itself.'
+    terminal = 'Follows your terminal.'
+    applet   = 'Switches with the Cinnamon applet.'
+    command  = 'Switches with a command.'
+    never    = 'Cannot switch automatically.'
+    soon     = 'Coming soon...'
+}
+$SwitchOff = @('never', 'soon')
+
+function Get-PlatformNames { return $Platforms }
+function Get-SwitchLabels { return $SwitchLabels }
+
 # Icons: single-color shapes that take their color from the page.
 $IconShapes = @('path', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'rect', 'g')
 $IconShapeAttrs = @('d', 'cx', 'cy', 'r', 'rx', 'ry', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'points', 'width', 'height',
@@ -59,7 +74,7 @@ function Get-JsonFileProblem {
 
 function Test-PortMeta($Meta, [string]$Where, [bool]$Planned, $Categories, $Errors) {
     if ($Meta -isnot [System.Collections.IDictionary]) { $Errors.Add("$Where must be a JSON object."); return }
-    $known = @('name', 'category', 'tier', 'platforms', 'monogram') + $(if ($Planned) { 'folder' } else { 'icon', 'screenshots' })
+    $known = @('name', 'category', 'tier', 'platforms', 'monogram') + $(if ($Planned) { 'folder' } else { 'icon', 'screenshots', 'switching' })
     foreach ($k in $Meta.Keys) { if ($k -notin $known) { $Errors.Add("$Where has an unknown field '$k'.") } }
     if (-not ($Meta['name'] -is [string] -and $Meta['name'].Trim())) { $Errors.Add("$Where needs a 'name'.") }
     if (-not ($Meta['category'] -is [string] -and $Categories.Contains($Meta['category']))) {
@@ -77,6 +92,19 @@ function Test-PortMeta($Meta, [string]$Where, [bool]$Planned, $Categories, $Erro
     }
     else {
         foreach ($p in $plat) { if (-not $Platforms.Contains([string]$p)) { $Errors.Add("$Where has platform '$p'. Use: $($Platforms.Keys -join ', ').") } }
+    }
+    if (-not $Planned) {
+        $sw = $Meta['switching']
+        if ($sw -isnot [System.Collections.IDictionary]) {
+            $Errors.Add("$Where needs 'switching', an object of platform to one of: $($SwitchLabels.Keys -join ', ').")
+        }
+        else {
+            foreach ($p in $plat) { if (-not $sw.Contains([string]$p)) { $Errors.Add("$Where has no 'switching' value for '$p'.") } }
+            foreach ($p in $sw.Keys) {
+                if ($p -notin $plat) { $Errors.Add("$Where has a 'switching' value for '$p', which is not in its platforms.") }
+                if (-not $SwitchLabels.Contains([string]$sw[$p])) { $Errors.Add("$Where has 'switching' set to '$($sw[$p])' for '$p'. Use: $($SwitchLabels.Keys -join ', ').") }
+            }
+        }
     }
     if ($Meta.Contains('screenshots') -and $Meta['screenshots'] -ne 'pending') {
         $Errors.Add("$Where has 'screenshots' set to '$($Meta['screenshots'])'. Its one value is 'pending', for a port whose hand-taken shots are not taken yet.")
@@ -512,6 +540,8 @@ function ConvertTo-PortsData {
         } else { $null }
         $c['variants'] = @($p.Variants)
         $c['shotsPending'] = Test-ShotsPending $p.Meta
+        # The systems where the port switches between Day and Night by itself or with a tool.
+        $c['autoSwitch'] = @($p.Meta['platforms'] | Where-Object { $p.Meta['switching'][$_] -notin $SwitchOff })
         $c
     })
     $categoryIcons = [ordered]@{}
@@ -530,4 +560,4 @@ function ConvertTo-PortsData {
     }
 }
 
-Export-ModuleMember -Function Get-JsonFileProblem, Get-PortCatalog, ConvertTo-PortsData, Get-IconRules, Read-JsonFile, Get-ShotProblems
+Export-ModuleMember -Function Get-JsonFileProblem, Get-PortCatalog, ConvertTo-PortsData, Get-IconRules, Read-JsonFile, Get-ShotProblems, Get-PlatformNames, Get-SwitchLabels

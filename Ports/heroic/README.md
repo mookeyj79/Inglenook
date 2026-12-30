@@ -8,6 +8,19 @@
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - Heroic Games Launcher 2.22 or later, on Windows, macOS, or Linux.
@@ -46,7 +59,11 @@ The background turns soft green-gray in Day or warm brown in Night, and the page
 1. Click **Settings**, then **General** (or **Accessibility**).
 2. Open **Select Theme** and pick the other Inglenook file.
 
-Heroic does not follow the OS light or dark setting, so you switch by hand.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

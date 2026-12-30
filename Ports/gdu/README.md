@@ -10,6 +10,19 @@
 
 gdu is a fast disk usage analyzer for the terminal. It reads its colors from the `style:` section of its config file, `gdu.yaml`. Each variant here is a `gdu.yaml` with only that section in it.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - gdu 5.37 or newer. Check with `gdu --version`. Versions 5.30 to 5.36 take every color but the marked rows'.
@@ -46,7 +59,11 @@ The bars at the top and bottom are a quiet panel color instead of bright blue. S
 
 1. Replace the `style:` section of your `gdu.yaml` with the other variant's.
 
-gdu cannot follow the system's light or dark setting.
+## Switch automatically
+
+### Windows, macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 
@@ -61,7 +78,6 @@ gdu cannot follow the system's light or dark setting.
 
 - **The disk list (`gdu -d`)** draws device names and sizes in gdu's own blue and yellow, which no setting changes.
 - **Dialogs** (confirm delete, help, scan progress) and the size bars use the terminal's own colors. In an Inglenook terminal they match.
-- **No automatic light and dark switching.**
 
 ## Sources
 

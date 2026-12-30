@@ -8,6 +8,19 @@
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - tmux 3.4 or later. Run `tmux -V` to check.
@@ -56,7 +69,11 @@ tmux uses the terminal's font. Set FiraCode Nerd Font Mono in your terminal, as 
 2. Switch your terminal to the same variant.
 3. Quit every tmux session (`tmux kill-server`) and start tmux again.
 
-tmux cannot follow the system's light or dark setting with this theme.
+## Switch automatically
+
+### macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

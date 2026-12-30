@@ -6,5 +6,6 @@
     "windows",
     "macos",
     "linux"
-  ]
+  ],
+  "switching": { "windows": "soon", "macos": "soon", "linux": "soon" }
 }

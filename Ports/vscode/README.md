@@ -10,6 +10,19 @@
 
 Each variant is its own small VS Code extension: `dist/day/` is **Inglenook Day** and `dist/night/` is **Inglenook Night**. Install both, then pick one or let VS Code follow your system's light or dark setting.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - VS Code 1.80 or later. Check it in **Help** > **About**.
@@ -90,7 +103,11 @@ Inglenook Day is a soft, faintly green off-white; Inglenook Night is a warm, dar
 
 To switch by hand, press **Ctrl+K**, then **Ctrl+T**, and pick the other variant.
 
-VS Code can follow the light or dark setting of Windows and macOS:
+## Switch automatically
+
+### Windows and macOS
+
+**Follows the system by itself.**
 
 1. Open your user `settings.json` (step 1 of [Set the font](#set-the-font)).
 2. Add:
@@ -102,6 +119,10 @@ VS Code can follow the light or dark setting of Windows and macOS:
    ```
 
 3. Save. VS Code now switches when you change Windows **Settings** > **Personalization** > **Colors** > **Choose your mode**, or macOS **System Settings** > **Appearance**.
+
+### Linux
+
+**Coming soon...**
 
 ## Uninstall
 

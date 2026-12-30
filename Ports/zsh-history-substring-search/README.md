@@ -10,6 +10,19 @@
 
 [zsh-history-substring-search](https://github.com/zsh-users/zsh-history-substring-search) highlights the part of a found command that matches what you typed, and what you typed when nothing matches. This port sets both highlights.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - Zsh 5.7 or later. Check with `zsh --version`.
@@ -47,7 +60,11 @@ The plugin draws in your terminal, so it uses the terminal's font. Set [FiraCode
 1. Replace `~/.config/inglenook/zsh-history-substring-search.zsh` with the file from the other variant.
 2. Open a new terminal.
 
-The plugin cannot follow the system light or dark setting.
+## Switch automatically
+
+### macOS and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

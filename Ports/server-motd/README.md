@@ -8,6 +8,19 @@
 |---|---|
 | ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - The first server-motd release with `[colors]` (`server-motd --help` lists `--colors`).
@@ -74,7 +87,11 @@ Log in again, or run `server-motd`. The host name at the top is a warm amber, la
 
 1. Replace the `[colors]` table in `config.toml`, or the file in `~/.config/inglenook/`, with the other variant's.
 
-server-motd cannot follow the system's light or dark setting.
+## Switch automatically
+
+### Windows and Linux
+
+**Coming soon...**
 
 ## Uninstall
 

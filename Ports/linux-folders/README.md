@@ -10,6 +10,19 @@
 
 Recolored folder icons for Linux desktops: plain folders, the ones with a mark (Documents, Downloads, Music, Pictures and so on), the desktop, network places, and the trash. Every other icon, such as your app icons, stays as it is in Mint-Y, the icon theme of Linux Mint.
 
+## Contents
+
+- [Before you start](#before-you-start)
+- [Install](#install)
+- [Set the font](#set-the-font)
+- [Check that it worked](#check-that-it-worked)
+- [Switch between Day and Night](#switch-between-day-and-night)
+- [Switch automatically](#switch-automatically)
+- [Uninstall](#uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
+- [Sources](#sources)
+
 ## Before you start
 
 - **Linux Mint**: nothing to install.
@@ -48,7 +61,11 @@ Open your home folder in the file manager. The folders are ivy green, with a sma
 
 1. Pick the other variant in the same place as in step 5 of the install.
 
-Each variant is its own icon theme, so it does not follow a light or dark setting on its own.
+## Switch automatically
+
+### Linux
+
+**Switches with the Cinnamon applet.** The applet is for the Cinnamon desktop. It switches the folder icons along with the desktop's themes. [Switch automatically](../cinnamon/README.md#switch-automatically) in the Cinnamon guide sets it up. Other desktops are not tested.
 
 ## Uninstall
 

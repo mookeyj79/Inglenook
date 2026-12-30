@@ -3,6 +3,7 @@
   "category": "system",
   "tier": 2,
   "platforms": ["windows", "linux"],
+  "switching": { "windows": "soon", "linux": "soon" },
   "icon": {
     "kind": "brand",
     "set": "Simple Icons 16.37.0",

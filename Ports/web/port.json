@@ -4,5 +4,6 @@
   "tier": 1,
   "platforms": [
     "web"
-  ]
+  ],
+  "switching": { "web": "system" }
 }

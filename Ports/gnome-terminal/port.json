@@ -3,6 +3,7 @@
   "category": "terminal",
   "tier": 1,
   "platforms": ["linux"],
+  "switching": { "linux": "command" },
   "icon": {
     "kind": "brand",
     "set": "Simple Icons 16.37.0",
