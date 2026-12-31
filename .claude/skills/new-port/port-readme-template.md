@@ -20,32 +20,85 @@
 
 ## Install
 
-1. <One action. Real path or menu name.>
-2. <Next action.>
-3. <...>
+<Every step a command can do has its command, with a sentence on what it does. When the commands differ by system, give each system its own full list under a `###` heading. Choices in the app's own menus stay as words.>
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create the app's themes folder, if it is not there yet:
+
+   ```sh
+   mkdir -p ~/.config/<app>/themes
+   ```
+
+3. Copy both variants into it:
+
+   ```sh
+   cp Ports/<app_name>/dist/day/<file> Ports/<app_name>/dist/night/<file> ~/.config/<app>/themes/
+   ```
+
+4. <Pick it in the app. Real menu names.>
 
 <For a shell file, use the block below in place of the numbered steps, with these headings. Drop the shell a tool does not run in (say why under **Known limits**), and drop the last heading when the file is code, not a variable.>
 
 ### Zsh or Bash (Linux, macOS, WSL)
 
-1. Create the folder `~/.config/inglenook/`.
-2. Save [`dist/day/<tool>.sh`](dist/day/<tool>.sh) or [`dist/night/<tool>.sh`](dist/night/<tool>.sh) there as `<tool>.sh`.
-3. Add this line to the end of `~/.zshrc` (Zsh) or `~/.bashrc` (Bash), <after what it must follow>:
+1. Get the theme files:
 
    ```sh
-   source ~/.config/inglenook/<tool>.sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Copy the file for your variant into `~/.config/inglenook/`. For Day:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/<tool>/dist/day/<tool>.sh ~/.config/inglenook/<tool>.sh
+   ```
+
+   For Night:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/<tool>/dist/night/<tool>.sh ~/.config/inglenook/<tool>.sh
+   ```
+
+3. Load it from your shell's startup file. For Zsh, use `~/.zshrc`; for Bash, `~/.bashrc`. <Say what the line must follow, if anything. If its place matters, have the reader paste the line there instead of using this command.>
+
+   ```sh
+   grep -qxF 'source ~/.config/inglenook/<tool>.sh' ~/.zshrc || echo 'source ~/.config/inglenook/<tool>.sh' >> ~/.zshrc
    ```
 
 4. Open a new terminal.
 
 ### PowerShell (Windows, macOS, Linux)
 
-1. Create the folder `~/.config/inglenook/` (on Windows, `%USERPROFILE%\.config\inglenook\`).
-2. Save [`dist/day/<tool>.ps1`](dist/day/<tool>.ps1) or [`dist/night/<tool>.ps1`](dist/night/<tool>.ps1) there as `<tool>.ps1`.
-3. Run `notepad $PROFILE` (or open `$PROFILE` in any editor) and add this line to the end:
+1. Get the theme files:
 
    ```powershell
-   . ~/.config/inglenook/<tool>.ps1
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Copy the file for your variant into `~/.config/inglenook/`. For Day:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.config/inglenook
+   Copy-Item Ports/<tool>/dist/day/<tool>.ps1 ~/.config/inglenook/<tool>.ps1
+   ```
+
+   For Night, the same with `dist/night/` <write it out in full>.
+
+3. Load it from your PowerShell profile. This creates the profile if you have none, and adds the line once:
+
+   ```powershell
+   if (-not (Test-Path $PROFILE)) { New-Item -ItemType File -Force $PROFILE }
+   if (-not (Select-String -Path $PROFILE -SimpleMatch 'inglenook/<tool>.ps1' -Quiet)) { Add-Content $PROFILE '. ~/.config/inglenook/<tool>.ps1' }
    ```
 
 4. Open a new PowerShell window.
