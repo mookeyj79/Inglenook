@@ -9,7 +9,9 @@
     gates:
 
         Format    a landscape JPEG at least 1920 px wide
-        License   allows redistribution (CC0, public domain, CC BY, CC BY-SA)
+        License   allows redistribution: CC0, public domain, CC BY, CC BY-SA,
+                  or, with limits (ADR 0020), CC BY-NC, CC BY-NC-SA or the
+                  artist's written permission
 
     Lightness, saturation, and detail are grades. They rank search results
     and suggest a variant from lightness: day at L* 60 or above, night at 40
@@ -32,12 +34,13 @@
     across parallel runs. If Commons still says it is busy (429 or 503), the
     script prints how long to wait and exits 3: wait that long, then run the
     same command again. Retrying sooner extends the block.
-    -Add -Source takes a museum's own download instead of a Commons title,
-    for a public domain painting that is not on Commons (ADR 0017): the
-    image's URL or a local copy, and the museum's record of it, which must
-    say it is public domain. The license gate is that record, read by you;
-    the format gate still runs. The credit names the museum as the source,
-    and Author, Date, and Subject are left for you to fill in from it.
+    -Add -Source takes an image that is not on Commons: its URL or a local
+    copy, and the page of the museum (ADR 0017) or artist (ADR 0020) that
+    states its license. -License names that license as you read it there,
+    such as "CC BY-NC 4.0"; without it, the page must say public domain.
+    "Used with permission" needs wallpapers/permissions/<name>.md first. The
+    format gate still runs. The credit names the site as the source, and
+    Author, Date, and Subject are left for you to fill in from the page.
 
     Every image written is scrubbed: what the file says about itself is
     replaced by its credit (author, copyright notice, license, source).
@@ -112,6 +115,9 @@
     pwsh build/wallpaper.ps1 -Add "https://www.artic.edu/iiif/2/<image_id>/full/3000,/0/default.jpg" -Source "https://www.artic.edu/artworks/81546" -Name creuse-river -Variant both
 
 .EXAMPLE
+    pwsh build/wallpaper.ps1 -Add room.jpg -Source "https://example.org/room" -License "CC BY-NC 4.0" -Name lamplit-room -Variant night
+
+.EXAMPLE
     pwsh build/wallpaper.ps1 -Web cabin-seating
 
 .EXAMPLE
@@ -144,6 +150,9 @@ param(
 
     [Parameter(ParameterSetName = 'Add')]
     [string[]]$Source,
+
+    [Parameter(ParameterSetName = 'Add')]
+    [string[]]$License,
 
     [Parameter(Mandatory, ParameterSetName = 'Web')]
     [string]$Web,
@@ -431,14 +440,14 @@ function Save-Original($Candidate) {
     return Save-Url $Candidate.Url (Get-CachePath ('full-' + (Get-SafeFileName $Candidate.Title)))
 }
 
-function Get-MuseumCandidates([string[]]$Items, [string[]]$Pages) {
-    # Each museum download's candidate, or the reason there is none, as a
+function Get-SourceCandidates([string[]]$Items, [string[]]$Pages, [string[]]$Licenses) {
+    # The candidate of each image from a museum's or artist's page, or the reason there is none, as a
     # hashtable by item. An item is an image URL (downloaded once, cached)
-    # or a local file. The museum record is the license: you read it.
+    # or a local file. The page states the license: you read it.
     $out = @{}
     for ($i = 0; $i -lt $Items.Count; $i++) {
         $item = $Items[$i]; $page = $Pages[$i]
-        if ($page -notmatch '^https://[^/\s]+/\S*$') { throw "-Source '$page' is not an https URL of the museum's page." }
+        if ($page -notmatch '^https://[^/\s]+/\S*$') { throw "-Source '$page' is not an https URL of the museum's or artist's page." }
         if (Test-Path -LiteralPath $item -PathType Leaf) { $path = (Resolve-Path -LiteralPath $item).Path }
         elseif ($item -match '^https://') {
             $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($item))).Substring(0, 16)
@@ -453,7 +462,7 @@ function Get-MuseumCandidates([string[]]$Items, [string[]]$Pages) {
             Title = $item; Path = $path; Width = $img.Width; Height = $img.Height
             Mime = $(if ($head[0] -eq 0xFF -and $head[1] -eq 0xD8 -and $head[2] -eq 0xFF) { 'image/jpeg' } else { 'not image/jpeg' })
             Url = $item; ThumbUrl = $null; Page = $page; SourceName = ([uri]$page).Host -replace '^www\.', ''
-            License = 'Public domain'; LicenseUrl = ''; Author = ''; AuthorUrl = $null; Date = ''; Description = ''
+            License = $Licenses[$i]; LicenseUrl = Get-WallpaperLicenseUrl $Licenses[$i]; Author = ''; AuthorUrl = $null; Date = ''; Description = ''
         }
         $img.Dispose()
     }
@@ -655,8 +664,18 @@ foreach ($n in $names) {
 if (@($names | Sort-Object -Unique).Count -ne $names.Count) { throw '-Name has the same name twice.' }
 
 $sources = @(Split-List $Source '\|')
-if ($sources -and $sources.Count -ne $adds.Count) { throw "-Add has $($adds.Count) file(s) and -Source $($sources.Count) page(s). Give one museum page per file." }
-$found = if ($sources) { Get-MuseumCandidates $adds $sources } else { Get-Candidates $adds }
+if ($sources -and $sources.Count -ne $adds.Count) { throw "-Add has $($adds.Count) file(s) and -Source $($sources.Count) page(s). Give one page per file." }
+$licenses = @(Split-List $License '\|')
+if ($licenses -and -not $sources) { throw '-License goes with -Source. Commons states the license of its own files.' }
+if (-not $licenses) { $licenses = @('Public domain') }
+if ($licenses.Count -notin 1, $adds.Count) { throw "-License needs one license for every file, or one per file ($($adds.Count))." }
+if ($licenses.Count -eq 1) { $licenses = @($licenses[0]) * $adds.Count }
+for ($i = 0; $i -lt $adds.Count; $i++) {
+    if ($licenses[$i] -eq 'Used with permission' -and -not (Test-Path -LiteralPath (Join-Path $WallpaperDir 'permissions' "$($names[$i]).md") -PathType Leaf)) {
+        throw "Record the artist's permission in wallpapers/permissions/$($names[$i]).md first. CONTRIBUTING.md says what goes in it."
+    }
+}
+$found = if ($sources) { Get-SourceCandidates $adds $sources $licenses } else { Get-Candidates $adds }
 $failed = 0
 $sections = [System.Collections.Generic.List[string]]::new()
 for ($i = 0; $i -lt $adds.Count; $i++) {
@@ -704,7 +723,7 @@ if ($sections.Count) {
     Write-Host ''
     Write-Host 'Add each section to wallpapers/README.md, after the last section. For a pair, make'
     Write-Host 'it a ### subsection of the pair section instead. Rewrite the Subject in one plain'
-    if ($sources) { Write-Host "line, fill in the title, author, and date from the museum's page, then run -Scrub:" }
+    if ($sources) { Write-Host "line, fill in the title, author, and date from its page, then run -Scrub:" }
     else { Write-Host 'line, and check the author and license against the Commons page:' }
     foreach ($s in $sections) { Write-Host ''; Write-Host $s }
 }

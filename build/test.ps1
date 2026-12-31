@@ -2340,7 +2340,7 @@ function New-Pixels([int]$Count, [byte[]]$Rgb) {
 
 Test 'Wallpaper: licenses' {
     foreach ($ok in 'CC0', 'CC0 1.0', 'Public domain', 'CC BY 4.0', 'CC BY-SA 3.0') { Assert-True (Test-WallpaperLicense $ok) "$ok should pass" }
-    foreach ($no in 'CC BY-NC 4.0', 'CC BY-ND 2.0', 'CC BY-NC-SA 4.0', 'GFDL', '', 'Copyrighted') { Assert-True (-not (Test-WallpaperLicense $no)) "'$no' should fail" }
+    foreach ($no in 'CC BY-ND 2.0', 'GFDL', '', 'Copyrighted') { Assert-True (-not (Test-WallpaperLicense $no)) "'$no' should fail" }
 }
 
 Test 'Wallpaper: format needs a wide landscape image' {
@@ -2415,6 +2415,49 @@ Test 'Wallpaper: a museum download is credited to its museum page' {
     $credit = Get-WallpaperCredit -Candidate $c
     Assert-Equal '[example.org](https://example.org/artworks/1)' $credit['Source'] 'source names the museum'
     Assert-Equal 'Public domain' $credit['License'] 'unlinked license'
+}
+
+Test 'Wallpaper: which licenses pass, and which are restricted' {
+    foreach ($ok in 'CC0', 'CC0 1.0, public domain dedication', 'Public domain', 'CC BY 2.0', 'CC BY-SA 4.0') {
+        Assert-True (Test-WallpaperLicense $ok) "$ok passes"
+        Assert-True (-not (Get-WallpaperReuse $ok)) "$ok is open"
+    }
+    foreach ($limited in 'CC BY-NC 4.0', 'CC BY-NC-SA 3.0', 'Used with permission') {
+        Assert-True (Test-WallpaperLicense $limited) "$limited passes"
+        Assert-True ([bool](Get-WallpaperReuse $limited)) "$limited is restricted"
+    }
+    foreach ($no in '', 'CC BY-ND 4.0', 'CC BY-NC-ND 4.0', 'Free for personal use', 'Pixabay License') { Assert-True (-not (Test-WallpaperLicense $no)) "'$no' is refused" }
+    Assert-Equal 'https://creativecommons.org/licenses/by-nc-sa/4.0' (Get-WallpaperLicenseUrl 'CC BY-NC-SA 4.0') 'the deed'
+    Assert-Equal '' (Get-WallpaperLicenseUrl 'Used with permission') 'no deed'
+}
+
+Test 'Wallpaper: a restricted wallpaper says so, records its permission, and stays off pages' {
+    $dir = Join-Path $Tmp ('wp-' + [guid]::NewGuid().ToString('N'))
+    foreach ($sub in 'thumbs', 'permissions') { New-Item -ItemType Directory -Path (Join-Path $dir $sub) -Force | Out-Null }
+    $sections = foreach ($i in @('lamp', 'CC BY-NC 4.0'), @('loft', 'Used with permission'), @('nook', 'Free for personal use')) {
+        Set-Content (Join-Path $dir "$($i[0]).jpg") 'x'; Set-Content (Join-Path $dir 'thumbs' "$($i[0]).jpg") 'x'
+        New-WallpaperSection -Name $i[0] -Variant 'night' -Candidate ([pscustomobject]@{ Width = 3000; Height = 2000; Page = 'https://example.org/a'; SourceName = 'example.org'
+            License = $i[1]; LicenseUrl = (Get-WallpaperLicenseUrl $i[1]); Author = 'A'; AuthorUrl = $null; Date = ''; Description = 'A room' })
+    }
+    $readme = Join-Path $dir 'README.md'
+    Set-Content $readme ("# Wallpapers`n`n" + ($sections -join "`n`n"))
+    Set-Content (Join-Path $dir 'permissions' 'gone.md') 'x'
+    $all = @(Test-WallpaperFolder -Path $dir)
+    foreach ($want in "nook.jpg license 'Free for personal use'", 'no permissions/loft.md', 'permissions/gone.md has no wallpaper') { Assert-True (($all -join "`n") -like "*$want*") "expected '$want' in:`n$($all -join "`n")" }
+    Assert-Equal 3 $all.Count "problems:`n$($all -join "`n")"
+    Set-Content $readme ((Get-Content -Raw $readme) -replace '(?m)^\| Reuse \|.*\n', '')
+    Assert-Equal 2 @(Test-WallpaperFolder -Path $dir | Where-Object { $_ -like '*needs the row*' }).Count 'no Reuse row'
+    $used = @(Test-WallpaperUse -Path $dir -Values @{ night = @{ a = 'wallpapers/lamp.jpg'; b = 'wallpapers/web/loft.jpg' } } -Source 'values.json')
+    Assert-Equal 2 @($used | Where-Object { $_ -like '*keeps it out of pages and screenshots*' }).Count "used: $used"
+}
+
+Test 'Wallpaper: the screenshot backdrops have an open license' {
+    $root = Split-Path -Parent $PSScriptRoot
+    $credits = Read-WallpaperCredit -Path (Join-Path $root 'wallpapers')
+    foreach ($n in 'cabin-seating.jpg', 'mission-fireplace.jpg') {
+        Assert-True (Test-WallpaperLicense $credits[$n].License) "$n passes"
+        Assert-True (-not (Get-WallpaperReuse $credits[$n].License)) "$n is open"
+    }
 }
 
 Test 'Wallpaper: candidates filtered and ranked by variant' {
@@ -2584,6 +2627,8 @@ Test 'Entry: wallpaper.ps1 -Add -Source refuses a museum download that is not a 
     Assert-Equal 1 $r.Exit "exit code, output:`n$($r.Text)"
     Assert-True ($r.Text -like '*not a JPEG*') "no reason in:`n$($r.Text)"
     Assert-True (-not (Test-Path (Join-Path (Split-Path -Parent $PSScriptRoot) 'wallpapers' 'test-museum-refusal.jpg'))) 'nothing written'
+    $r = Invoke-Script 'wallpaper.ps1' @('-Add', $wide, '-Source', 'https://example.org/artworks/1', '-License', 'Used with permission', '-Name', 'test-museum-refusal', '-Variant', 'day')
+    Assert-True ($r.Exit -ne 0 -and $r.Text -like '*permissions/test-museum-refusal.md first*') "no permission recorded: $($r.Text)"
     $r = Invoke-Script 'wallpaper.ps1' @('-Add', $wide, '-Source', 'not-a-url', '-Name', 'test-museum-refusal', '-Variant', 'day')
     Assert-True ($r.Exit -ne 0 -and $r.Text -like '*-Source*') "a bad -Source is not refused:`n$($r.Text)"
 }

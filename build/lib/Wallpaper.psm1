@@ -23,13 +23,21 @@ $Format = @{ MinWidth = 1920 }
 
 # Licenses that allow redistribution, as Wikimedia Commons names them
 # (LicenseShortName). Attribution licenses are fine: the credit is recorded
-# anyway. NonCommercial and NoDerivatives are not.
+# anyway. So are NonCommercial ones and the artist's written permission, with
+# limits (ADR 0020). NoDerivatives is not.
+$Permission = 'Used with permission'
 $LicensePatterns = @(
-    '^CC0( 1\.0)?$'
+    '^CC0( 1\.0)?(, public domain dedication)?$'
     '^Public domain$'
     '^PDM( 1\.0)?$'
-    '^CC BY(-SA)? [1-4]\.0$'
+    '^CC BY(-NC)?(-SA)? [1-4]\.0$'
+    "^$Permission`$"
 )
+# What a restricted wallpaper's section tells its reader, by license.
+$ReuseNotes = [ordered]@{
+    '^CC BY-NC'      = 'Not for commercial use'
+    "^$Permission`$" = 'Only as part of Inglenook, and not for commercial use. For anything else, ask the artist'
+}
 
 # Polite downloads from Wikimedia Commons. Requests are spaced at least
 # MinGapSeconds apart, across every running copy of the finder. On a 429 or
@@ -100,6 +108,9 @@ function New-WallpaperSection {
     )
     $credit = Get-WallpaperCredit -Candidate $Candidate
     foreach ($k in $credit.Keys) { $lines += "| $k | $($credit[$k]) |" }
+    if ($Candidate.License -eq $Permission) { $lines += "| Permission | [Recorded here](permissions/$Name.md) |" }
+    $reuse = Get-WallpaperReuse $Candidate.License
+    if ($reuse) { $lines += "| Reuse | $reuse |" }
     return $lines -join "`n"
 }
 
@@ -118,10 +129,25 @@ function Get-WallpaperVariant {
 }
 
 function Test-WallpaperLicense {
-    # True when a Commons LicenseShortName allows redistribution.
+    # True when a license, by its Commons LicenseShortName, allows redistribution.
     param([AllowEmptyString()][string]$License)
     foreach ($p in $LicensePatterns) { if ($License.Trim() -match $p) { return $true } }
     return $false
+}
+
+function Get-WallpaperReuse {
+    # What a restricted wallpaper may not be used for (ADR 0020), or nothing
+    # when its license is open.
+    param([AllowEmptyString()][string]$License)
+    foreach ($p in $ReuseNotes.Keys) { if ($License.Trim() -match $p) { return $ReuseNotes[$p] } }
+}
+
+function Get-WallpaperLicenseUrl {
+    # The deed of a Creative Commons license by its short name, or ''.
+    param([AllowEmptyString()][string]$License)
+    if ($License -match '^CC (BY(?:-NC)?(?:-SA)?) ([1-4]\.0)$') { return "https://creativecommons.org/licenses/$($Matches[1].ToLowerInvariant())/$($Matches[2])" }
+    if ($License -match '^CC0') { return 'https://creativecommons.org/publicdomain/zero/1.0/' }
+    return ''
 }
 
 function Test-WallpaperFormat {
@@ -229,7 +255,8 @@ function Test-WallpaperUse {
     <#
     .SYNOPSIS
         A port may show a wallpaper only in a variant the wallpaper is marked
-        for, or in either when it is marked both (ADR 0007). Checks every
+        for, or in either when it is marked both (ADR 0007), and never a
+        restricted one (ADR 0020). Checks every
         wallpapers/<name>.jpg and web copy (wallpapers/web/<name>.jpg) a
         port's values.json names, by the mark of its original. Returns a list
         of problems.
@@ -242,6 +269,7 @@ function Test-WallpaperUse {
     $readme = if (Test-Path $readmePath) { [System.IO.File]::ReadAllText($readmePath) } else { '' }
     $marks = @{}
     foreach ($s in [regex]::Split($readme, '(?m)^(?=##+ )')) { $n = Get-SectionFile $s; if ($n) { $marks[$n] = Get-SectionMark $s } }
+    $credits = if ($readme) { Read-WallpaperCredit -Path $Path } else { @{} }
     foreach ($variant in @($Values.Keys | Sort-Object)) {
         $set = $Values[$variant]
         if ($set -isnot [System.Collections.IDictionary]) { continue }
@@ -251,6 +279,7 @@ function Test-WallpaperUse {
                 $mark = $marks[$m.Groups[2].Value]
                 if (-not $mark) { $problems.Add("${Source}: $variant uses $n, which wallpapers/README.md does not mark.") }
                 elseif ($mark -ne $variant -and $mark -ne 'both') { $problems.Add("${Source}: $variant uses $n, which wallpapers/README.md marks $mark.") }
+                if ($mark -and (Get-WallpaperReuse $credits[$m.Groups[2].Value].License)) { $problems.Add("${Source}: $variant uses $n, whose license ($($credits[$m.Groups[2].Value].License)) keeps it out of pages and screenshots.") }
             }
         }
     }
@@ -262,8 +291,10 @@ function Test-WallpaperFolder {
     .SYNOPSIS
         Every wallpaper has a thumbnail and a credit with a variant mark in
         the folder's README, and every web copy (web/<name>.jpg) a wallpaper. A pair is one section with a subsection per
-        image: one day and one night, listed before single images. Returns a
-        list of problems. Needs no image library, so CI runs it.
+        image: one day and one night, listed before single images. Each license
+        allows redistribution, and a restricted one (ADR 0020) says so in a
+        Reuse row, with a permissions/<name>.md when it is the artist's
+        permission. Returns a list of problems. Needs no image library, so CI runs it.
     #>
     param([Parameter(Mandatory)][string]$Path)
     $problems = [System.Collections.Generic.List[string]]::new()
@@ -284,6 +315,7 @@ function Test-WallpaperFolder {
             if ($images.Count -ne 2 -or ($marks -join ',') -ne 'day,night') { $problems.Add("wallpapers/README.md: the $title pair needs one day and one night image.") }
         }
     }
+    $credits = if ($readme) { Read-WallpaperCredit -Path $Path } else { @{} }
     $images = @(Get-ChildItem -Path $Path -File | Where-Object Name -ne 'README.md')
     foreach ($f in $images) {
         $n = $f.Name
@@ -293,6 +325,11 @@ function Test-WallpaperFolder {
         foreach ($row in 'Author', 'Source', 'License') {
             if ($sections[$n] -notmatch "(?m)^\| $row \| \S") { $problems.Add("wallpapers/README.md: the $n section has no $row.") }
         }
+        $license = $credits[$n].License
+        if ($license -and -not (Test-WallpaperLicense $license)) { $problems.Add("wallpapers/README.md: the $n license '$license' does not clearly allow redistribution.") }
+        $reuse = Get-WallpaperReuse $license
+        if ($reuse -and -not $sections[$n].Contains("| Reuse | $reuse |")) { $problems.Add("wallpapers/README.md: the $n section needs the row '| Reuse | $reuse |'.") }
+        if ($license -eq $Permission -and -not (Test-Path (Join-Path $Path 'permissions' "$($f.BaseName).md"))) { $problems.Add("wallpapers/$n is used with permission, but there is no permissions/$($f.BaseName).md.") }
         if (-not (Get-SectionMark $sections[$n])) { $problems.Add("wallpapers/README.md: the $n section has no Variant (day, night, or both).") }
     }
     foreach ($sub in 'thumbs', 'web') {
@@ -302,10 +339,16 @@ function Test-WallpaperFolder {
             if (-not (Test-Path (Join-Path $Path $t.Name))) { $problems.Add("wallpapers/$sub/$($t.Name) has no wallpaper.") }
         }
     }
+    $permissionDir = Join-Path $Path 'permissions'
+    if (Test-Path $permissionDir) {
+        foreach ($t in Get-ChildItem -Path $permissionDir -File) {
+            if (-not (Test-Path (Join-Path $Path "$($t.BaseName).jpg"))) { $problems.Add("wallpapers/permissions/$($t.Name) has no wallpaper.") }
+        }
+    }
     foreach ($n in $sections.Keys) {
         if (-not (Test-Path (Join-Path $Path $n))) { $problems.Add("wallpapers/README.md credits $n, which does not exist.") }
     }
     return $problems
 }
 
-Export-ModuleMember -Function Read-WallpaperCredit, Get-WallpaperCredit, New-WallpaperSection, Get-WallpaperRetryDelay, Test-WallpaperFolder, Test-WallpaperUse, Get-WallpaperRules, Get-WallpaperVariant, Select-WallpaperCandidate, Test-WallpaperLicense, Test-WallpaperFormat, Measure-WallpaperFit
+Export-ModuleMember -Function Read-WallpaperCredit, Get-WallpaperCredit, New-WallpaperSection, Get-WallpaperRetryDelay, Test-WallpaperFolder, Test-WallpaperUse, Get-WallpaperRules, Get-WallpaperVariant, Select-WallpaperCandidate, Test-WallpaperLicense, Get-WallpaperReuse, Get-WallpaperLicenseUrl, Test-WallpaperFormat, Measure-WallpaperFit

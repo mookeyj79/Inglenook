@@ -12,7 +12,7 @@ Wallpapers are optional found images that go with the theme (ADR 0007). The them
 
 Gates (the script refuses an image that fails one):
 
-- **License** allows redistribution: CC0, public domain, CC BY, or CC BY-SA.
+- **License** allows redistribution: CC0, public domain, CC BY, or CC BY-SA. Also CC BY-NC, CC BY-NC-SA, and the artist's written permission, which make a wallpaper restricted (ADR 0020): never in a screenshot or on the preview site. A credit alone is not permission.
 - **Format**: a landscape JPEG at least 1920 px wide.
 
 Grades (they rank results and never refuse):
@@ -27,6 +27,7 @@ What to look for:
 - **Day**: sunlit cabin interiors, window light on plants, a forest seen through a window.
 - **Night**: firelit or lamplit libraries and reading rooms, fireplaces.
 - **Paintings** (ADR 0017): public domain landscape paintings, a cabin, chalet, cottage or mill in its landscape, and open country. Search for the museum's upload on Commons, such as `"<artist> <title>" Art Institute of Chicago`. Skip a strong yellow cast, a washed-out or hazy look, very dark and very light at once, mostly dark, and abstract work.
+- **Illustrated rooms** (ADR 0020), anime style included: a cozy, lived-in room by day or by lamplight. Commons has few; look on the artist's own page. Skip fan art of someone else's series.
 
 Make day and night pairs where possible: the same kind of room, once in daylight and once by the fire.
 
@@ -84,6 +85,8 @@ pwsh build/wallpaper.ps1 -Add "<image url>|<image url>" -Source "<museum page>|<
 ```
 
 For the Art Institute of Chicago, the image URL is `https://www.artic.edu/iiif/2/<image_id>/full/3000,/0/default.jpg`, the same 3000 px copy the museum's own download button gives; `image_id` is in `https://api.artic.edu/api/v1/artworks/<id>`. Fill in the section's Author, Date and Subject from the museum's page, and name the museum in Source: `[Art Institute of Chicago](<page>)`.
+
+An image from its artist's page works the same way, with the license as that page states it: `-Source "<artist's page>" -License "CC BY-NC 4.0"`. For `-License "Used with permission"`, write `wallpapers/permissions/<short-name>.md` first. "Add a wallpaper" in CONTRIBUTING.md says what to ask the artist, what goes in the record, and how to link an image that cannot be in the repo.
 
 Paste it into `wallpapers/README.md`:
 

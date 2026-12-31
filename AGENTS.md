@@ -23,7 +23,7 @@ docs/research/              research notes behind the palette
 prototypes/                 throwaway prototype pages, gitignored
 palette/palette.json        every color as OKLCH, for both variants, and the roles (source of truth for values)
 wallpapers/                 optional found images, thumbnails, web copies for the preview site (web/),
-                            and credits (README.md)
+                            credits (README.md), and artists' permissions (permissions/<name>.md, ADR 0020)
 Ports/ports.json            category names and icon credits, planned ports, and unlisted folders for the ports page
 Ports/categories/           one icon per category (<category>.svg), shown on cards with no icon of their own; not a port
 Ports/preview/              the preview site: landing page with live demos, ports page, install-guide shell
