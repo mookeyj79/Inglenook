@@ -4,6 +4,8 @@
 # /sys over the real ones, and taskset holds btm to four real CPUs so the machine's
 # four decide the count. Every number is the same on every update, so once the graphs
 # have filled their 30 second window the screen holds still.
+# PROOT_NO_SECCOMP: with its seccomp shortcut, proot 5.4 on Ubuntu 26.04 sees no file
+# opened after the start, so the app would read the real /proc.
 # The settings here are layout and update rate only, never a color. The process list
 # has focus, with its top row selected.
 set -euo pipefail
@@ -43,5 +45,5 @@ mkdir -p "$machine"
 cat > ~/.inglenook-cli <<SH
 python3 -I '$here/machine.py' '$machine' "\$(id -u)" &
 until [ -e '$machine/ready' ]; do sleep 0.05; done
-exec proot -b '$machine/proc:/proc' -b '$machine/sys:/sys' -b '$machine/passwd:/etc/passwd' taskset -c 0-3 btm 2>/dev/null
+PROOT_NO_SECCOMP=1 exec proot -b '$machine/proc:/proc' -b '$machine/sys:/sys' -b '$machine/passwd:/etc/passwd' taskset -c 0-3 btm 2>/dev/null
 SH
