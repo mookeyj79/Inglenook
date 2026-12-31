@@ -2904,6 +2904,37 @@ Test 'Entry: wallpaper.ps1 -Add -Source refuses a museum download that is not a 
     Assert-True ($r.Exit -ne 0 -and $r.Text -like '*-Source*') "a bad -Source is not refused:`n$($r.Text)"
 }
 
+Test 'Entry: wallpaper.ps1 -Search keeps the variant asked for, and says when Commons is busy' {
+    # The web calls are replaced before the script runs, so nothing goes to Commons.
+    $gray = Join-Path $Tmp 'preview.ppm'
+    New-TestImage $gray 480 270
+    $title = 'File:Test ' + [guid]::NewGuid().ToString('N') + '.jpg'   # previews are cached by title
+    $found = @{ query = @{ pages = @(@{ title = $title; index = 1; imageinfo = @(@{
+        width = 3000; height = 2000; mime = 'image/jpeg'; url = 'https://example.org/a.jpg'; thumburl = 'https://example.org/t.jpg'; descriptionurl = 'https://example.org/a'
+        extmetadata = @{ LicenseShortName = @{ value = 'CC0' }; Artist = @{ value = 'Ann' } } }) }) } }
+    # A search error Commons gave on 2026-12-31, with status 200.
+    $busy = @{ error = @{ code = 'cirrussearch-too-busy-error'; info = 'Search is currently too busy. Please try again later.' } }
+    $search = { param($Answer, $Variant)
+        $file = Join-Path $Tmp 'answer.json'; [System.IO.File]::WriteAllText($file, ($Answer | ConvertTo-Json -Depth 9))
+        $run = Join-Path $Tmp 'search.ps1'
+        [System.IO.File]::WriteAllText($run, @"
+function Invoke-RestMethod { Get-Content -Raw '$file' | ConvertFrom-Json }
+function Invoke-WebRequest { param(`$Uri, `$OutFile, `$UserAgent) Copy-Item '$gray' `$OutFile }
+& '$(Join-Path $PSScriptRoot 'wallpaper.ps1')' -Search 'cabin' -Variant $Variant
+exit `$LASTEXITCODE
+"@)
+        $out = & (Get-Process -Id $PID).Path -NoProfile -File $run 2>&1
+        @{ Exit = $LASTEXITCODE; Text = ($out | ForEach-Object { "$_" }) -join "`n" }
+    }
+    $r = & $search $found 'day'
+    Assert-True $r.Text.Contains("  $title") "the light image is not listed for day:`n$($r.Text)"
+    $r = & $search $found 'night'
+    Assert-True (-not $r.Text.Contains("  $title")) "the light image is listed for night:`n$($r.Text)"
+    $r = & $search $busy 'day'
+    Assert-Equal 3 $r.Exit "exit code when busy, output:`n$($r.Text)"
+    Assert-True ($r.Text -like '*busy*' -and $r.Text -notlike '*Nothing found*') "busy is not said:`n$($r.Text)"
+}
+
 Test 'Entry: contrast.ps1 lists every measurement of the palette and passes' {
     $r = Invoke-Script 'contrast.ps1' @()
     Assert-Equal 0 $r.Exit "exit code, output:`n$($r.Text)"

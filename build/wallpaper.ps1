@@ -300,7 +300,16 @@ function Invoke-Commons([hashtable]$Query) {
     $Query['action'] = 'query'; $Query['format'] = 'json'; $Query['formatversion'] = '2'
     $pairs = foreach ($k in $Query.Keys) { "$k=$([uri]::EscapeDataString([string]$Query[$k]))" }
     $uri = "$CommonsApi`?$($pairs -join '&')"
-    return Invoke-Polite { Invoke-RestMethod -Uri $uri -UserAgent $UserAgent }
+    $answer = Invoke-Polite { Invoke-RestMethod -Uri $uri -UserAgent $UserAgent }
+    # The API reports its own errors with status 200, and no results.
+    if ($answer.PSObject.Properties['error']) {
+        if ($answer.error.code -match 'too-busy|ratelimited|maxlag') {
+            Write-Host "Commons is busy ($($answer.error.code)). Wait a few minutes, then run the same command again."
+            exit $RateLimitExit
+        }
+        throw "Commons answered with an error: $($answer.error.code): $($answer.error.info)"
+    }
+    return $answer
 }
 
 $InfoProps = @{
@@ -456,7 +465,8 @@ if ($PSCmdlet.ParameterSetName -eq 'Scrub') {
 
 if ($PSCmdlet.ParameterSetName -eq 'Search') {
     if ($Variants.Count -gt 1) { throw '-Search takes one -Variant.' }
-    $Variant = if ($Variants.Count) { $Variants[0] } else { $null }
+    # Not $Variant: that is declared as a list, so one name put in it stays a list.
+    $only = if ($Variants.Count) { $Variants[0] } else { $null }
     $q = @{
         generator = 'search'; gsrnamespace = '6'; gsrlimit = '50'
         gsrsearch = "$Search filetype:bitmap filemime:image/jpeg filew:>$($MinWidth - 1)"
@@ -481,7 +491,7 @@ if ($PSCmdlet.ParameterSetName -eq 'Search') {
         [pscustomobject]@{ Candidate = $c; Fit = $fit; Problems = $problems }
     }
     $measured = @($graded | Where-Object { $_.Problems.Count -eq 0 })
-    $want = if ($Variant) { @{ Variant = $Variant } } else { @{} }
+    $want = if ($only) { @{ Variant = $only } } else { @{} }
     $pass = @(Select-WallpaperCandidate -Candidate $measured @want)
     $other = $measured.Count - $pass.Count
     $fail = @($graded | Where-Object { $_.Problems.Count -gt 0 })
@@ -497,7 +507,7 @@ if ($PSCmdlet.ParameterSetName -eq 'Search') {
     }
 
     Write-Host ''
-    $for = if ($Variant) { " for $Variant" } else { '' }
+    $for = if ($only) { " for $only" } else { '' }
     Write-Host "Pass the gates$for ($($pass.Count)), calmest first:"
     if ($pass) { foreach ($g in $pass | Select-Object -First $Limit) { & $show $g } }
     else { Write-Host '  none. Try other words, or -All to see why each failed.' }
