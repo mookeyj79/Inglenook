@@ -66,7 +66,7 @@ Files to use:
 1. <Where to set the font in this app. Real menu or setting name.>
 2. <Pick **FiraCode Nerd Font Mono** or **Ubuntu Sans**. Say which name the app shows if it differs.>
 
-<If the app cannot change its font, say so in one line and delete the steps.>
+<If there is no font to set, delete this section.>
 
 ## Check that it worked
 
@@ -78,7 +78,7 @@ Files to use:
 
 ## Switch automatically
 
-<One part for each platform in port.json. Name several in one heading when they work the same, as in "### Windows, macOS and Linux". Each opens with the label for its "switching" value (ADR 0019).>
+<One part for each platform in port.json. Name several in one heading when they work the same, as in "### Windows, macOS and Linux". Each opens with the label for its "switching" value (ADR 0019). If it cannot switch on any platform, delete this section and say why under Known limits.>
 
 ### Linux
 

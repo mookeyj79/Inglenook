@@ -11,7 +11,7 @@ UbuntuSansMono Nerd Font was considered for terminals as well, as the closest ma
 
 ## Consequences
 
-- Every port README has a **Set the font** section that names one of the two. Apps that cannot change their font say so.
+- A port README has a **Set the font** section that names one of the two. A port with no font to set leaves the section out.
 - The fonts are a recommendation, not a requirement: a port still works with any font.
 - Fira Code has no italics, so an app that wants them slants the regular letters.
 - A website loads plain Fira Code, since its visitors have no Nerd Font.

@@ -954,10 +954,22 @@ Test 'Guide: the list of ports that switch comes from every port.json' {
 Test 'Guide: a missing, repeated, misplaced or out of order section is a problem' {
     $g = New-TestGuide
     $has = { param($Text, $Like, $What) $p = @(Get-GuideProblem -Text $Text -Switching $GuideSwitching) -join ' '; Assert-True ($p -like $Like) "$What`: $p" }
-    & $has ($g -replace '(?m)^## Set the font\n', '') "*no '## Set the font'*" 'missing'
+    & $has ($g -replace '(?m)^## Uninstall\n', '') "*no '## Uninstall'*" 'missing'
     & $has ($g + "`n## Sources`n") "*'## Sources' 2 times*" 'repeated'
     & $has ($g.Replace("## Set the font`n", "## Follow along`n`n## Set the font`n")) "*'## Follow along' in the wrong place*" 'misplaced'
     & $has ($g.Replace('## Uninstall', '## TMP').Replace('## Troubleshooting', '## Uninstall').Replace('## TMP', '## Troubleshooting')) "*out of order*" 'order'
+}
+
+Test 'Guide: a section that does not apply is left out' {
+    $noFont = Update-GuideContents ((New-TestGuide) -replace '(?m)^## Set the font\n', '')
+    Assert-Equal @() @(Get-GuideProblem -Text $noFont -Switching $GuideSwitching) 'no font to set'
+    $cut = { param($Text) Update-GuideContents ($Text -replace '(?ms)^## Switch automatically\n.*?(?=^## )', '') }
+    $never = @{ windows = 'never'; linux = 'never' }
+    $noSwitch = & $cut (New-TestGuide)
+    Assert-Equal @() @(Get-GuideProblem -Text $noSwitch -Switching $never) 'never switches'
+    Assert-Equal @() @(Get-GuideProblem -Text (Update-GuideContents $noSwitch.Replace("## Uninstall`n", "## Glass`n`n## Uninstall`n")) -Switching $never) 'its own section goes after switching by hand'
+    Assert-True ((@(Get-GuideProblem -Text $noSwitch -Switching $GuideSwitching) -join ' ') -like "*no '## Switch automatically'*") 'left out, but one system can switch'
+    Assert-True ((@(Get-GuideProblem -Text (New-TestGuide "### Windows and Linux`n`n**Cannot switch automatically.** No.") -Switching $never) -join ' ') -like "*'never' for every system*") 'there, but no system can switch'
 }
 
 Test 'Guide: the layout CONTRIBUTING.md describes matches the rules' {

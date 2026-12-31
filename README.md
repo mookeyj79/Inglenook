@@ -48,7 +48,7 @@ Each port says how far it gets:
 
 1. Open the port's folder, `Ports/<app_name>/`, and read its `README.md`, or open the port from the [ports page](https://mookeyj79.github.io/Inglenook/ports/). It is a step-by-step install guide, and most have screenshots of both variants.
 2. Take the files the guide names from `dist/day/` or `dist/night/`. Generated files are committed, so there is nothing to build.
-3. Follow the guide, including **Set the font**. Some guides hand you a script or a package for that app, such as a VS Code extension. You run it as a step of the guide; nothing runs on its own.
+3. Follow the guide, including **Set the font** where it has one. Some guides hand you a script or a package for that app, such as a VS Code extension. You run it as a step of the guide; nothing runs on its own.
 
 Each guide also says how to switch between Day and Night.
 

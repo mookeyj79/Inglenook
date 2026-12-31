@@ -15,7 +15,6 @@ Mouse cursors for Linux desktops, recolored from Bibata Modern: rounded, dark in
 
 - [Before you start](#before-you-start)
 - [Install](#install)
-- [Set the font](#set-the-font)
 - [Check that it worked](#check-that-it-worked)
 - [Switch between Day and Night](#switch-between-day-and-night)
 - [Switch automatically](#switch-automatically)
@@ -42,7 +41,15 @@ Mouse cursors for Linux desktops, recolored from Bibata Modern: rounded, dark in
    - **GNOME**: open **Tweaks** > **Appearance**, and pick it under **Cursor**.
 6. Log out and back in, so that every app uses the new cursors.
 
-Or from a terminal in the repo folder, for Night on Cinnamon:
+Or from a terminal in the repo folder, on Cinnamon. For Day:
+
+```sh
+mkdir -p ~/.icons
+tar -xzf Ports/linux-cursors/dist/day/inglenook-day-cursors.tar.gz -C ~/.icons
+gsettings set org.cinnamon.desktop.interface cursor-theme "Inglenook Day"
+```
+
+For Night:
 
 ```sh
 mkdir -p ~/.icons
@@ -51,10 +58,6 @@ gsettings set org.cinnamon.desktop.interface cursor-theme "Inglenook Night"
 ```
 
 [Inglenook for Linux Folders](../linux-folders/README.md) uses the same folder names, so both can share one folder.
-
-## Set the font
-
-Cursors have no font. To set one for your desktop, see [Inglenook for Cinnamon](../cinnamon/README.md#set-the-font) or [Font](../../README.md#font) in the main README.
 
 ## Check that it worked
 

@@ -17,7 +17,6 @@ This is for the qBittorrent desktop app. The Web UI is not covered.
 
 - [Before you start](#before-you-start)
 - [Install](#install)
-- [Set the font](#set-the-font)
 - [Check that it worked](#check-that-it-worked)
 - [Switch between Day and Night](#switch-between-day-and-night)
 - [Switch automatically](#switch-automatically)
@@ -50,10 +49,6 @@ Files to use:
 
 - Inglenook Day: `dist/day/` (`config.json`, `stylesheet.qss`)
 - Inglenook Night: `dist/night/` (`config.json`, `stylesheet.qss`)
-
-## Set the font
-
-qBittorrent has no font setting. It uses your system's interface font.
 
 ## Check that it worked
 
@@ -89,6 +84,7 @@ Inglenook Day is a soft, faintly green off-white; Inglenook Night is a warm, dar
 - **Icons keep qBittorrent's own colors.** The toolbar and status icons are not recolored.
 - **The title bar** is drawn by your system, not by qBittorrent.
 - **The Web UI** keeps its own look.
+- **The font** is your system's interface font. qBittorrent has no setting for it.
 
 ## Sources
 

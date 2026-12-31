@@ -19,7 +19,7 @@ GNOME Terminal and Xfce Terminal were the first. From the applet's source:
 
 ## Consequences
 
-- Every port's guide has a **Switch automatically** section, with a part for each system the app runs on. Each part opens with one label, recorded in the `switching` field of the port's `port.json`:
+- A port's guide has a **Switch automatically** section, with a part for each system the app runs on. A port that cannot switch on any of them leaves the section out, and says why under **Known limits**. Each part opens with one label, recorded in the `switching` field of the port's `port.json`:
 
   | `switching` | Label | When |
   |---|---|---|
@@ -27,7 +27,7 @@ GNOME Terminal and Xfce Terminal were the first. From the applet's source:
   | `terminal` | Follows your terminal. | The app takes its colors or its variant from the terminal |
   | `applet` | Switches with the Cinnamon applet. | The applet sets this theme itself, with no command |
   | `command` | Switches with a command. | One command switches it. The part has the reader copy the scripts and links to the Cinnamon guide, the one place that explains how to set the applet up |
-  | `never` | Cannot switch automatically. | It cannot be done safely. The part says why |
+  | `never` | Cannot switch automatically. | It cannot be done safely on this system. The part says why |
   | `soon` | Coming soon... | Nobody has looked into it or tested it yet |
 
 - A port gets a command only when it is safe while the app is open, even if the change shows after a restart. A command never closes or restarts an app.

@@ -11,7 +11,6 @@ Each variant is a BetterDiscord theme: one `.theme.css` file you drop into Bette
 
 - [Before you start](#before-you-start)
 - [Install](#install)
-- [Set the font](#set-the-font)
 - [Check that it worked](#check-that-it-worked)
 - [Switch between Day and Night](#switch-between-day-and-night)
 - [Switch automatically](#switch-automatically)
@@ -44,10 +43,6 @@ Files to use:
 
 - Inglenook Day: `dist/day/inglenook-day.theme.css`
 - Inglenook Night: `dist/night/inglenook-night.theme.css`
-
-## Set the font
-
-Discord's own font settings cannot pick another typeface, and this theme leaves the font as it is.
 
 ## Check that it worked
 
@@ -86,6 +81,7 @@ Install both files once. Each one only colors its own appearance: Inglenook Day 
 - Images, emoji, role colors, avatars, and server banners keep their own colors.
 - Some screens, such as Nitro and Shop pages, keep Discord's own colors.
 - A Discord update can rename the colors the theme sets, leaving parts of the window in Discord's own colors until the theme is updated.
+- The font stays Discord's own.
 
 ## Sources
 

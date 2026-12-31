@@ -18,7 +18,6 @@
 - [Set the font](#set-the-font)
 - [Check that it worked](#check-that-it-worked)
 - [Switch between Day and Night](#switch-between-day-and-night)
-- [Switch automatically](#switch-automatically)
 - [Uninstall](#uninstall)
 - [Troubleshooting](#troubleshooting)
 - [Known limits](#known-limits)
@@ -103,12 +102,6 @@ Reload the app. Its background turns warm walnut (Night) or soft green-gray (Day
 1. Stylus: replace the pasted theme with the other file's contents, or keep two styles and turn one off.
 2. Self-hosted: change `inglenook-night` to `inglenook-day` in `TP_THEME`, the `sub_filter` line, or the `@import`, then reload the app (recreate the container for the Docker mod).
 
-## Switch automatically
-
-### Web
-
-**Cannot switch automatically.** theme.park loads the one theme you gave it, whatever mode your system is in.
-
 ## Uninstall
 
 1. Stylus: delete the style.
@@ -130,6 +123,7 @@ Reload the app. Its background turns warm walnut (Night) or soft green-gray (Day
 - Parts theme.park does not reach keep the app's own look. If the app has its own light and dark mode, pick dark with Inglenook Night and light with Inglenook Day. In File Browser it is under **Settings**, **Global Settings**.
 - The Petio loading spinner keeps its own color.
 - Where an app shades a poster or backdrop picture, the shade is solid, so it covers the picture.
+- The theme does not follow your system's light or dark setting: theme.park loads the one theme you gave it.
 
 ## Sources
 

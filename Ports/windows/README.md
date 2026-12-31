@@ -13,7 +13,6 @@ For the terminal, use the [Windows Terminal](../windows-terminal/README.md) port
 
 - [Before you start](#before-you-start)
 - [Install](#install)
-- [Set the font](#set-the-font)
 - [Check that it worked](#check-that-it-worked)
 - [Switch between Day and Night](#switch-between-day-and-night)
 - [Switch automatically](#switch-automatically)
@@ -49,10 +48,6 @@ Files to use:
 
 - Inglenook Day: `dist/day/inglenook-day.theme`, with `wallpapers/cabin-seating.jpg`
 - Inglenook Night: `dist/night/inglenook-night.theme`, with `wallpapers/mission-fireplace.jpg`
-
-## Set the font
-
-Windows has no setting for the font of its own menus and windows, so the theme cannot set it. Set the font in each app instead, as each port's guide describes.
 
 ## Check that it worked
 
@@ -95,6 +90,7 @@ The theme is solid. Windows has its own **Transparency effects** switch in **Set
 - **The accent color shifts a little.** Windows makes its own lighter and darker shades of the accent: in dark mode, links and switches use a lighter shade.
 - **Old Control Panel windows and dialogs** stay light in dark mode. That is how Windows draws them.
 - **No warning or error colors.** Windows keeps its own colors for those.
+- **The font of Windows' own menus and windows** stays the same. Windows has no setting for it.
 
 ## Sources
 

@@ -15,7 +15,6 @@ Each variant is one style file for Yami, the theme OBS Studio ships with: `dist/
 
 - [Before you start](#before-you-start)
 - [Install](#install)
-- [Set the font](#set-the-font)
 - [Check that it worked](#check-that-it-worked)
 - [Switch between Day and Night](#switch-between-day-and-night)
 - [Switch automatically](#switch-automatically)
@@ -48,12 +47,6 @@ Files to use:
 
 - Inglenook Day: `dist/day/inglenook-day.ovt`
 - Inglenook Night: `dist/night/inglenook-night.ovt`
-
-## Set the font
-
-OBS Studio has no setting for the font of its own window, so it keeps its default font. **Font Size** under **Settings** > **Appearance** changes only the size.
-
-To use Ubuntu Sans on screen in your stream, pick it in a Text source: double-click the source, click **Select Font**, and choose **Ubuntu Sans**. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 ## Check that it worked
 
@@ -89,6 +82,7 @@ Inglenook Day is a soft, faintly green off-white; Inglenook Night is a warm, dar
 - **Pinned and preview groups in the audio mixer** look the same as the default group. Their header names tell them apart.
 - **Hovering over a selected row** does not change its color.
 - **Plugin docks and dialogs** that bring their own colors keep them.
+- **The font** of the OBS window stays its default. OBS has no setting for it.
 
 ## Sources
 
