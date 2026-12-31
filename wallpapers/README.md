@@ -4,7 +4,7 @@ Optional desktop wallpapers that go well with Inglenook, each marked with the va
 
 Port screenshots and the preview site show Cabin Seating in Day and Mission Fireplace in Night. The `web/` folder holds the smaller copies the site loads.
 
-Every image is a found photo or a public domain painting, with a license that allows redistribution. Its author, source, and license are listed in its section below. Photos come first, then paintings.
+Every image is a found photo, a public domain painting or an illustrated room, with a license that allows redistribution. Its author, source, and license are listed in its section below. Photos come first, then paintings, then illustrated rooms.
 
 ## Cabin Seating
 
@@ -299,3 +299,93 @@ Every image is a found photo or a public domain painting, with a license that al
 | Date | 1830 |
 | Source | [Art Institute of Chicago](https://www.artic.edu/artworks/90048) |
 | License | Public domain |
+
+## Cottage Kitchen Fields
+
+[![Cottage Kitchen Fields](thumbs/cottage-kitchen-fields.jpg)](cottage-kitchen-fields.jpg)
+
+| | |
+|---|---|
+| File | [`cottage-kitchen-fields.jpg`](cottage-kitchen-fields.jpg), 1920 × 1080, converted from the artist's PNG at the same size, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A sunlit cottage kitchen with green cupboards, open to fields and mountains |
+| Author | [WineChan](https://winechan.itch.io/) |
+| Date | Unknown |
+| Source | [winechan.itch.io](https://winechan.itch.io/cottage-kitchen), which says: "This is public domain, which means you can do whatever you want with it without the need to give credit." |
+| License | Public domain |
+| AI | The artist's page is labeled "AI Assisted, Graphics" |
+
+## Cottage Kitchen Window
+
+[![Cottage Kitchen Window](thumbs/cottage-kitchen-window.jpg)](cottage-kitchen-window.jpg)
+
+| | |
+|---|---|
+| File | [`cottage-kitchen-window.jpg`](cottage-kitchen-window.jpg), 1920 × 1080, converted from the artist's PNG at the same size, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A cottage kitchen with a wide window over the sink, looking onto green hills |
+| Author | [WineChan](https://winechan.itch.io/) |
+| Date | Unknown |
+| Source | [winechan.itch.io](https://winechan.itch.io/cottage-kitchen), which says: "This is public domain, which means you can do whatever you want with it without the need to give credit." |
+| License | Public domain |
+| AI | The artist's page is labeled "AI Assisted, Graphics" |
+
+## Cottage Study
+
+[![Cottage Study](thumbs/cottage-study.jpg)](cottage-study.jpg)
+
+| | |
+|---|---|
+| File | [`cottage-study.jpg`](cottage-study.jpg), 1920 × 1080, converted from the artist's PNG at the same size, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A cottage study with a big wooden table, bookshelves and two windows onto a meadow |
+| Author | [WineChan](https://winechan.itch.io/) |
+| Date | Unknown |
+| Source | [winechan.itch.io](https://winechan.itch.io/cottage-study), which says: "This is public domain, which means you can do whatever you want with it without the need to give credit." |
+| License | Public domain |
+| AI | The artist's page is labeled "AI Assisted, Graphics" |
+
+## Cottage Bedroom
+
+[![Cottage Bedroom](thumbs/cottage-bedroom.jpg)](cottage-bedroom.jpg)
+
+| | |
+|---|---|
+| File | [`cottage-bedroom.jpg`](cottage-bedroom.jpg), 1920 × 1080, converted from the artist's PNG at the same size, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A cottage bedroom with three windows onto a valley and mountains |
+| Author | [WineChan](https://winechan.itch.io/) |
+| Date | Unknown |
+| Source | [winechan.itch.io](https://winechan.itch.io/cottage-bedroom), which says: "This is public domain, which means you can do whatever you want with it without the need to give credit." |
+| License | Public domain |
+| AI | The artist's page is labeled "AI Assisted, Graphics" |
+
+## City Dorm Room
+
+[![City Dorm Room](thumbs/city-dorm-room.jpg)](city-dorm-room.jpg)
+
+| | |
+|---|---|
+| File | [`city-dorm-room.jpg`](city-dorm-room.jpg), 1920 × 1080, converted from the artist's PNG at the same size, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A student's room with a desk, bookshelves and a view of city towers |
+| Author | [WineChan](https://winechan.itch.io/) |
+| Date | Unknown |
+| Source | [winechan.itch.io](https://winechan.itch.io/college-boy-dorm-room), which says: "This is public domain, which means you can do whatever you want with it without the need to give credit." |
+| License | Public domain |
+| AI | The artist's page is labeled "AI Assisted, Graphics" |
+
+## Sunlit Classroom
+
+[![Sunlit Classroom](thumbs/sunlit-classroom.jpg)](sunlit-classroom.jpg)
+
+| | |
+|---|---|
+| File | [`sunlit-classroom.jpg`](sunlit-classroom.jpg), 1920 × 1080, converted from the artist's PNG at the same size, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | An empty Japanese classroom with sun across the desks and green board |
+| Author | [WineChan](https://winechan.itch.io/) |
+| Date | Unknown |
+| Source | [winechan.itch.io](https://winechan.itch.io/japanese-classroom), which says: "This is public domain, which means you can do whatever you want with it without the need to give credit." |
+| License | Public domain |
+| AI | The artist's page is labeled "AI Assisted, Graphics" |
