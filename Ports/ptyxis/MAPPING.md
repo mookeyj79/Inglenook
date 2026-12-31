@@ -31,5 +31,9 @@ For maintainers. The install guide is [README.md](README.md).
 
 ## Screenshot recipe
 
-- Ptyxis needs no login or license. The recipe is manual because it isn't packaged for the Photographer's base image, and it starts the shell through a systemd user session, which a container doesn't have.
-- The palette was tried in a Mint 27 container with Ptyxis 50.1 in both styles: the background, title bar, cursor, info wash and red showed as mapped. No shell ran there, so the other terminal colors were not seen. Not tried: root and SSH sessions, and switching with the desktop.
+- Ptyxis needs no login or license. The recipe is automatic, on the Photographer's Linux Mint 27 base.
+- `ptyxis-agent` starts the shell through `systemd-run --user --scope` whenever it finds `systemd-run` 240 or newer, and no setting turns that off ([`ptyxis-run-context.c`](https://gitlab.gnome.org/chergert/ptyxis/-/blob/50.1/agent/ptyxis-run-context.c), `has_systemd`). The container has the program but no user session, so the shell would not start. The recipe moves `systemd-run` aside with `dpkg-divert`, and the agent then starts the shell directly.
+- `GTK_THEME` is unset for Ptyxis, because libadwaita does not support it. `GSK_RENDERER=cairo` draws without a graphics card.
+- The recipe picks the palette, style and font with `gsettings`, in place of the clicks in the install guide. Those clicks are not tested by hand.
+- The shots show the background, text, title bar, cursor, and the ANSI red, green, yellow, blue, magenta, cyan and bright black. They don't show the bell, root and SSH colors, or the other ANSI colors.
+- An earlier try by hand in a Mint 27 container showed the info wash as mapped. Not tried: root and SSH sessions, and switching with the desktop.
