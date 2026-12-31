@@ -213,7 +213,7 @@ Every port's `README.md` is its install guide, and every guide has these section
 |---|---|
 | **Contents** | Links to the main sections. `pwsh build/guides.ps1` writes it; never edit it by hand |
 | **Before you start** | The app version needed, and anything to install or turn on first |
-| **Install** | Numbered steps, one action each. Another way to install is a `###` here, not a section of its own |
+| **Install** | Numbered steps, one action each, with the command to run (below). Another way to install is a `###` here, not a section of its own |
 | **Set the font** | Where the app, or the terminal it runs in, sets its font. Leave it out if there is no font to set |
 | **Check that it worked** | What the reader should see |
 | **Switch between Day and Night** | How to switch by hand |
@@ -242,6 +242,10 @@ A section only this app needs, such as **Make it see-through (optional)**, goes 
 
 - Write for someone who has never themed this app.
 - One action per step. Use the real menu, setting and file names, as the app's official docs or the app itself show them.
+- Give a command for everything a command can do: getting the files, making a folder, copying, adding a line to a config file, reloading, removing. Never write only "copy this file into that folder". Choices made in the app's own menus stay as words.
+- Say in a sentence what each command does, above its code block. When several commands run in one go with nothing to decide between them, one block to paste is fine, with a line first on what it does.
+- Give each system its own full list under a `###` heading when its commands differ, so nobody has to pick lines out of a mixed one. Use PowerShell on Windows, and commands that also work in Windows PowerShell 5.1.
+- A command must be safe to run twice and must not overwrite a config file the reader may already have. Add to it, or save a copy first.
 - Follow your own steps on a clean install before you submit. Whatever you did not try, say so in `MAPPING.md`.
 - Say what the reader should see when a step worked, and how to undo it all.
 - Give paths that work for anyone: `~/.config/...` or `%APPDATA%\...`, never your own home folder.
