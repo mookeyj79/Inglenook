@@ -31,22 +31,76 @@ KiCad keeps its color themes as JSON files in a `colors` folder inside its setti
 
 ## Install
 
-1. Open KiCad.
-2. Open **Preferences** > **Preferences...** and select **PCB Editor** > **Colors** in the list on the left.
-3. Click **Open Theme Folder**. Your file manager opens the `colors` folder. If you would rather find it by hand, it is:
-   - Windows: `%APPDATA%\kicad\<version>\colors`, such as `%APPDATA%\kicad\9.0\colors`
-   - Linux: `~/.config/kicad/<version>/colors`
-   - macOS: `~/Library/Preferences/kicad/<version>/colors`
+Follow the part for your system, then pick the theme in KiCad.
 
-   Create the `colors` folder if it is not there.
-4. Copy `inglenook-day.json` and `inglenook-night.json` into that folder.
-5. Close KiCad completely, then open it again. KiCad reads new theme files only when it starts.
-6. Open **Preferences** > **Preferences...** again.
-7. Select **PCB Editor** > **Colors** and pick **Inglenook Night** (or **Inglenook Day**) from the theme list at the top.
-8. Select **Footprint Editor** > **Colors** and pick the same theme.
-9. Select **Schematic Editor** > **Colors** and pick the same theme. The Symbol Editor uses the Schematic Editor's theme unless you change it under **Symbol Editor** > **Colors**.
-10. Select **Gerber Viewer** > **Colors** and pick the same theme.
-11. Click **OK**.
+### Windows
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. In KiCad, open **Help** > **About KiCad** and note the first two numbers of the version, such as `9.0`. KiCad keeps a settings folder for each.
+
+3. Put your version in the first line, then run this. It makes the `colors` folder, if it is not there yet, and copies both variants into it:
+
+   ```powershell
+   $version = "9.0"
+   New-Item -ItemType Directory -Force "$env:APPDATA\kicad\$version\colors"
+   Copy-Item Ports/kicad/dist/day/inglenook-day.json, Ports/kicad/dist/night/inglenook-night.json "$env:APPDATA\kicad\$version\colors"
+   ```
+
+### Linux
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. In KiCad, open **Help** > **About KiCad** and note the first two numbers of the version, such as `9.0`. KiCad keeps a settings folder for each.
+
+3. Put your version in the first line, then run this. It makes the `colors` folder, if it is not there yet, and copies both variants into it:
+
+   ```sh
+   version=9.0
+   mkdir -p ~/.config/kicad/$version/colors
+   cp Ports/kicad/dist/day/inglenook-day.json Ports/kicad/dist/night/inglenook-night.json ~/.config/kicad/$version/colors/
+   ```
+
+### macOS
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. In KiCad, open **Help** > **About KiCad** and note the first two numbers of the version, such as `9.0`. KiCad keeps a settings folder for each.
+
+3. Put your version in the first line, then run this. It makes the `colors` folder, if it is not there yet, and copies both variants into it:
+
+   ```sh
+   version=9.0
+   mkdir -p ~/Library/Preferences/kicad/$version/colors
+   cp Ports/kicad/dist/day/inglenook-day.json Ports/kicad/dist/night/inglenook-night.json ~/Library/Preferences/kicad/$version/colors/
+   ```
+
+### Pick the theme in KiCad
+
+1. Close KiCad completely, then open it again. KiCad reads new theme files only when it starts.
+2. Open **Preferences** > **Preferences...**.
+3. Select **PCB Editor** > **Colors** in the list on the left and pick **Inglenook Night** (or **Inglenook Day**) from the theme list at the top.
+4. Select **Footprint Editor** > **Colors** and pick the same theme.
+5. Select **Schematic Editor** > **Colors** and pick the same theme. The Symbol Editor uses the Schematic Editor's theme unless you change it under **Symbol Editor** > **Colors**.
+6. Select **Gerber Viewer** > **Colors** and pick the same theme.
+7. Click **OK**.
+
+To see the folder your KiCad reads, click **Open Theme Folder** on any **Colors** page.
 
 Files to use:
 
@@ -86,7 +140,26 @@ In Inglenook Night the PCB Editor canvas turns a warm dark brown, with front cop
 1. Open **Preferences** > **Preferences...**.
 2. For each of **PCB Editor**, **Footprint Editor**, **Schematic Editor**, and **Gerber Viewer**, open its **Colors** page and pick **KiCad Default**.
 3. Click **OK**.
-4. Click **Open Theme Folder** on any **Colors** page and delete `inglenook-day.json` and `inglenook-night.json`.
+4. Delete both theme files, with your KiCad version in the first line. On Windows:
+
+   ```powershell
+   $version = "9.0"
+   Remove-Item "$env:APPDATA\kicad\$version\colors\inglenook-day.json", "$env:APPDATA\kicad\$version\colors\inglenook-night.json" -ErrorAction SilentlyContinue
+   ```
+
+   On Linux:
+
+   ```sh
+   version=9.0
+   rm -f ~/.config/kicad/$version/colors/inglenook-day.json ~/.config/kicad/$version/colors/inglenook-night.json
+   ```
+
+   On macOS:
+
+   ```sh
+   version=9.0
+   rm -f ~/Library/Preferences/kicad/$version/colors/inglenook-day.json ~/Library/Preferences/kicad/$version/colors/inglenook-night.json
+   ```
 
 ## Troubleshooting
 

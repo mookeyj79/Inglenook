@@ -31,14 +31,130 @@ This port sets Flameshot's capture screen colors: the selection frame and tool b
 
 ## Install
 
-1. Quit Flameshot: right-click its tray icon and choose **Quit**. Flameshot writes its settings file while it runs, so a change made with it open can be lost.
-2. Open the folder that holds Flameshot's settings, and create it if it does not exist:
-   - Windows: `%APPDATA%\flameshot\`
-   - Linux and macOS: `~/.config/flameshot/`
-3. If the folder has no `flameshot.ini` yet, save [`dist/day/flameshot.ini`](dist/day/flameshot.ini) or [`dist/night/flameshot.ini`](dist/night/flameshot.ini) there as `flameshot.ini`, and go to step 6.
-4. If `flameshot.ini` is already there, open it in a text editor and find the `[General]` line. Add it at the top of the file if it is missing.
-5. Open the variant's file from step 3 and copy its four lines (`uiColor`, `contrastUiColor`, `drawColor`, `userColors`) under `[General]`. Where one of those names is already in the section, replace that line instead of adding a second one. Save the file.
-6. Start Flameshot again.
+### Windows
+
+Run these in PowerShell.
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Quit Flameshot: right-click its tray icon and choose **Quit**. Flameshot writes its settings file while it runs, so a change made with it open can be lost.
+3. Check whether you already have a settings file:
+
+   ```powershell
+   Test-Path "$env:APPDATA\flameshot\flameshot.ini"
+   ```
+
+   If it prints `True`, go to step 5. If it prints `False`, do step 4.
+
+4. Create the settings folder and copy the variant's file into it, then go to step 9. This never replaces a file you already have. For Day:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:APPDATA\flameshot"
+   if (-not (Test-Path "$env:APPDATA\flameshot\flameshot.ini")) { Copy-Item Ports/flameshot/dist/day/flameshot.ini "$env:APPDATA\flameshot\flameshot.ini" }
+   ```
+
+   For Night:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:APPDATA\flameshot"
+   if (-not (Test-Path "$env:APPDATA\flameshot\flameshot.ini")) { Copy-Item Ports/flameshot/dist/night/flameshot.ini "$env:APPDATA\flameshot\flameshot.ini" }
+   ```
+
+5. Save a copy of your settings file. If the copy is already there, this keeps it:
+
+   ```powershell
+   if (-not (Test-Path "$env:APPDATA\flameshot\flameshot.ini.before-inglenook")) { Copy-Item "$env:APPDATA\flameshot\flameshot.ini" "$env:APPDATA\flameshot\flameshot.ini.before-inglenook" }
+   ```
+
+6. Show the variant's colors, and copy its four lines (`uiColor`, `contrastUiColor`, `drawColor`, `userColors`). For Day:
+
+   ```powershell
+   Get-Content Ports/flameshot/dist/day/flameshot.ini
+   ```
+
+   For Night:
+
+   ```powershell
+   Get-Content Ports/flameshot/dist/night/flameshot.ini
+   ```
+
+7. Open your settings file:
+
+   ```powershell
+   notepad "$env:APPDATA\flameshot\flameshot.ini"
+   ```
+
+8. Paste the four lines under `[General]`, and save the file. Add `[General]` at the top if it is missing. Where one of those names is already in the section, replace that line instead of adding a second one.
+9. Start Flameshot again.
+
+### Linux and macOS
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Quit Flameshot: right-click its tray icon and choose **Quit**. Flameshot writes its settings file while it runs, so a change made with it open can be lost.
+3. Check whether you already have a settings file:
+
+   ```sh
+   ls ~/.config/flameshot/flameshot.ini
+   ```
+
+   If it prints the path, go to step 5. If it says there is no such file, do step 4.
+
+4. Create the settings folder and copy the variant's file into it, then go to step 9. This never replaces a file you already have. For Day:
+
+   ```sh
+   mkdir -p ~/.config/flameshot
+   [ -e ~/.config/flameshot/flameshot.ini ] || cp Ports/flameshot/dist/day/flameshot.ini ~/.config/flameshot/flameshot.ini
+   ```
+
+   For Night:
+
+   ```sh
+   mkdir -p ~/.config/flameshot
+   [ -e ~/.config/flameshot/flameshot.ini ] || cp Ports/flameshot/dist/night/flameshot.ini ~/.config/flameshot/flameshot.ini
+   ```
+
+5. Save a copy of your settings file. If the copy is already there, this keeps it:
+
+   ```sh
+   [ -e ~/.config/flameshot/flameshot.ini.before-inglenook ] || cp ~/.config/flameshot/flameshot.ini ~/.config/flameshot/flameshot.ini.before-inglenook
+   ```
+
+6. Show the variant's colors, and copy its four lines (`uiColor`, `contrastUiColor`, `drawColor`, `userColors`). For Day:
+
+   ```sh
+   cat Ports/flameshot/dist/day/flameshot.ini
+   ```
+
+   For Night:
+
+   ```sh
+   cat Ports/flameshot/dist/night/flameshot.ini
+   ```
+
+7. Open your settings file:
+
+   ```sh
+   nano ~/.config/flameshot/flameshot.ini
+   ```
+
+8. Paste the four lines under `[General]`, and save the file. Add `[General]` at the top if it is missing. Where one of those names is already in the section, replace that line instead of adding a second one.
+9. Start Flameshot again.
+
+Files to use:
+
+- Inglenook Day: [`dist/day/flameshot.ini`](dist/day/flameshot.ini)
+- Inglenook Night: [`dist/night/flameshot.ini`](dist/night/flameshot.ini)
 
 ## Set the font
 
@@ -57,7 +173,7 @@ Take a screenshot and select an area. The frame around the selection and the too
 ## Switch between Day and Night
 
 1. Quit Flameshot.
-2. Replace the four lines in `flameshot.ini` with the ones from the other variant's file, as in Install steps 4 and 5.
+2. Replace the four lines in `flameshot.ini` with the ones from the other variant's file, as in steps 6 to 8 of [Install](#install).
 3. Start Flameshot again.
 
 ## Switch automatically
@@ -69,8 +185,20 @@ Take a screenshot and select an area. The frame around the selection and the too
 ## Uninstall
 
 1. Quit Flameshot.
-2. Delete the `uiColor`, `contrastUiColor`, `drawColor` and `userColors` lines from `flameshot.ini`. If the file holds nothing else, delete the file.
-3. Start Flameshot again. It goes back to its own colors.
+2. Open the settings file. On Windows, in PowerShell:
+
+   ```powershell
+   notepad "$env:APPDATA\flameshot\flameshot.ini"
+   ```
+
+   On Linux and macOS:
+
+   ```sh
+   nano ~/.config/flameshot/flameshot.ini
+   ```
+
+3. Delete the `uiColor`, `contrastUiColor`, `drawColor` and `userColors` lines and save the file. If you had colors of your own before, copy them back from `flameshot.ini.before-inglenook` in the same folder.
+4. Start Flameshot again. It goes back to its own colors, or to yours.
 
 ## Troubleshooting
 

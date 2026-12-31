@@ -32,12 +32,35 @@
 
 ## Install
 
-1. Make the folder: `mkdir -p ~/.config/inglenook`
-2. Download [`dist/day/zsh-history-substring-search.zsh`](dist/day/zsh-history-substring-search.zsh) (or [`dist/night/zsh-history-substring-search.zsh`](dist/night/zsh-history-substring-search.zsh)) and save it as `~/.config/inglenook/zsh-history-substring-search.zsh`.
-3. Open `~/.zshrc` and add this line after the line that loads the plugin (the plugin's own `source` line, or `source $ZSH/oh-my-zsh.sh` with Oh My Zsh):
+The theme is one file that sets both highlights. Zsh loads it when it starts.
+
+1. Get the theme files:
 
    ```sh
-   source ~/.config/inglenook/zsh-history-substring-search.zsh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Copy the file for your variant into `~/.config/inglenook/`.
+
+   For Day:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/zsh-history-substring-search/dist/day/zsh-history-substring-search.zsh ~/.config/inglenook/zsh-history-substring-search.zsh
+   ```
+
+   For Night:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/zsh-history-substring-search/dist/night/zsh-history-substring-search.zsh ~/.config/inglenook/zsh-history-substring-search.zsh
+   ```
+
+3. Load it from `~/.zshrc`. This adds the line once, at the end, so it comes after the line that loads the plugin (the plugin's own `source` line, or `source $ZSH/oh-my-zsh.sh` with Oh My Zsh):
+
+   ```sh
+   grep -qsxF 'source ~/.config/inglenook/zsh-history-substring-search.zsh' ~/.zshrc || printf '\n%s\n' 'source ~/.config/inglenook/zsh-history-substring-search.zsh' >> ~/.zshrc
    ```
 
 4. Open a new terminal.
@@ -58,7 +81,20 @@ The plugin draws in your terminal, so it uses the terminal's font. Set [FiraCode
 
 ## Switch between Day and Night
 
-1. Replace `~/.config/inglenook/zsh-history-substring-search.zsh` with the file from the other variant.
+1. Go to the `Inglenook` folder you cloned, and copy the other variant over the one you have.
+
+   To Day:
+
+   ```sh
+   cp Ports/zsh-history-substring-search/dist/day/zsh-history-substring-search.zsh ~/.config/inglenook/zsh-history-substring-search.zsh
+   ```
+
+   To Night:
+
+   ```sh
+   cp Ports/zsh-history-substring-search/dist/night/zsh-history-substring-search.zsh ~/.config/inglenook/zsh-history-substring-search.zsh
+   ```
+
 2. Open a new terminal.
 
 ## Switch automatically
@@ -69,8 +105,19 @@ The plugin draws in your terminal, so it uses the terminal's font. Set [FiraCode
 
 ## Uninstall
 
-1. Delete the `source ~/.config/inglenook/zsh-history-substring-search.zsh` line from `~/.zshrc`.
-2. Delete `~/.config/inglenook/zsh-history-substring-search.zsh`.
+1. Remove the theme's line from `~/.zshrc`. The command saves a copy of the file first, ending in `.inglenook-bak`.
+
+   ```sh
+   cp ~/.zshrc ~/.zshrc.inglenook-bak &&
+     grep -vxF 'source ~/.config/inglenook/zsh-history-substring-search.zsh' ~/.zshrc.inglenook-bak > ~/.zshrc
+   ```
+
+2. Delete the theme file:
+
+   ```sh
+   rm -f ~/.config/inglenook/zsh-history-substring-search.zsh
+   ```
+
 3. Open a new terminal. The plugin's own magenta and red highlights are back.
 
 ## Troubleshooting

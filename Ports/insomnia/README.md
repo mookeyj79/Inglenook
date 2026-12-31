@@ -31,13 +31,98 @@
 
 Each variant is an Insomnia theme plugin: a folder with two files, `package.json` and `theme.js`.
 
-1. Open Insomnia and go to **Preferences** (bottom left, or **Application** > **Preferences**), then the **Plugins** tab.
-2. Click **Reveal Plugins Folder**. On Windows it is `%APPDATA%\Insomnia\plugins\`, on macOS `~/Library/Application Support/Insomnia/plugins/`, and on Linux `~/.config/Insomnia/plugins/`.
-3. In that folder, make a folder named `insomnia-plugin-inglenook-day`.
-4. Copy `dist/day/package.json` and `dist/day/theme.js` into it.
-5. Make a second folder named `insomnia-plugin-inglenook-night`, and copy `dist/night/package.json` and `dist/night/theme.js` into it.
-6. Back in **Preferences** > **Plugins**, click **Reload** beside the plugin list. Both appear in the list as Inglenook Day and Inglenook Night.
-7. Open the **Themes** tab and click **Inglenook Day** or **Inglenook Night**.
+### Windows
+
+Run the commands in PowerShell.
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Make a folder for the Day plugin in Insomnia's plugins folder, and copy its two files into it:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:APPDATA\Insomnia\plugins\insomnia-plugin-inglenook-day"
+   Copy-Item Ports/insomnia/dist/day/package.json, Ports/insomnia/dist/day/theme.js "$env:APPDATA\Insomnia\plugins\insomnia-plugin-inglenook-day"
+   ```
+
+3. Do the same for the Night plugin:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:APPDATA\Insomnia\plugins\insomnia-plugin-inglenook-night"
+   Copy-Item Ports/insomnia/dist/night/package.json, Ports/insomnia/dist/night/theme.js "$env:APPDATA\Insomnia\plugins\insomnia-plugin-inglenook-night"
+   ```
+
+4. Open Insomnia and go to **Preferences** (bottom left, or **Application** > **Preferences**), then the **Plugins** tab.
+
+5. Click **Reload** beside the plugin list. Both appear in the list as Inglenook Day and Inglenook Night.
+
+6. Open the **Themes** tab and click **Inglenook Day** or **Inglenook Night**.
+
+### macOS
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Make a folder for the Day plugin in Insomnia's plugins folder, and copy its two files into it:
+
+   ```sh
+   mkdir -p "$HOME/Library/Application Support/Insomnia/plugins/insomnia-plugin-inglenook-day"
+   cp Ports/insomnia/dist/day/package.json Ports/insomnia/dist/day/theme.js "$HOME/Library/Application Support/Insomnia/plugins/insomnia-plugin-inglenook-day"
+   ```
+
+3. Do the same for the Night plugin:
+
+   ```sh
+   mkdir -p "$HOME/Library/Application Support/Insomnia/plugins/insomnia-plugin-inglenook-night"
+   cp Ports/insomnia/dist/night/package.json Ports/insomnia/dist/night/theme.js "$HOME/Library/Application Support/Insomnia/plugins/insomnia-plugin-inglenook-night"
+   ```
+
+4. Open Insomnia and go to **Preferences** (bottom left, or **Application** > **Preferences**), then the **Plugins** tab.
+
+5. Click **Reload** beside the plugin list. Both appear in the list as Inglenook Day and Inglenook Night.
+
+6. Open the **Themes** tab and click **Inglenook Day** or **Inglenook Night**.
+
+### Linux
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Make a folder for the Day plugin in Insomnia's plugins folder, and copy its two files into it:
+
+   ```sh
+   mkdir -p "$HOME/.config/Insomnia/plugins/insomnia-plugin-inglenook-day"
+   cp Ports/insomnia/dist/day/package.json Ports/insomnia/dist/day/theme.js "$HOME/.config/Insomnia/plugins/insomnia-plugin-inglenook-day"
+   ```
+
+3. Do the same for the Night plugin:
+
+   ```sh
+   mkdir -p "$HOME/.config/Insomnia/plugins/insomnia-plugin-inglenook-night"
+   cp Ports/insomnia/dist/night/package.json Ports/insomnia/dist/night/theme.js "$HOME/.config/Insomnia/plugins/insomnia-plugin-inglenook-night"
+   ```
+
+4. Open Insomnia and go to **Preferences** (bottom left, or **Application** > **Preferences**), then the **Plugins** tab.
+
+5. Click **Reload** beside the plugin list. Both appear in the list as Inglenook Day and Inglenook Night.
+
+6. Open the **Themes** tab and click **Inglenook Day** or **Inglenook Night**.
+
+### Good to know
+
+To open the plugins folder from Insomnia, click **Reveal Plugins Folder** in **Preferences** > **Plugins**.
 
 Files to use:
 
@@ -71,9 +156,41 @@ The sidebar sits a shade deeper than the request and response panes, the **Send*
 
 ## Uninstall
 
+### Windows
+
 1. Go to **Preferences** > **Themes** and pick any other theme.
-2. Go to **Preferences** > **Plugins**, click **Reveal Plugins Folder**, and delete the `insomnia-plugin-inglenook-day` and `insomnia-plugin-inglenook-night` folders.
-3. Click **Reload** beside the plugin list.
+
+2. Remove the two plugin folders:
+
+   ```powershell
+   Remove-Item "$env:APPDATA\Insomnia\plugins\insomnia-plugin-inglenook-day", "$env:APPDATA\Insomnia\plugins\insomnia-plugin-inglenook-night" -Recurse -Force -ErrorAction SilentlyContinue
+   ```
+
+3. Go to **Preferences** > **Plugins** and click **Reload** beside the plugin list.
+
+### macOS
+
+1. Go to **Preferences** > **Themes** and pick any other theme.
+
+2. Remove the two plugin folders:
+
+   ```sh
+   rm -rf "$HOME/Library/Application Support/Insomnia/plugins/insomnia-plugin-inglenook-day" "$HOME/Library/Application Support/Insomnia/plugins/insomnia-plugin-inglenook-night"
+   ```
+
+3. Go to **Preferences** > **Plugins** and click **Reload** beside the plugin list.
+
+### Linux
+
+1. Go to **Preferences** > **Themes** and pick any other theme.
+
+2. Remove the two plugin folders:
+
+   ```sh
+   rm -rf "$HOME/.config/Insomnia/plugins/insomnia-plugin-inglenook-day" "$HOME/.config/Insomnia/plugins/insomnia-plugin-inglenook-night"
+   ```
+
+3. Go to **Preferences** > **Plugins** and click **Reload** beside the plugin list.
 
 ## Troubleshooting
 

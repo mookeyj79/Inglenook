@@ -25,14 +25,86 @@
 
 ## Install
 
-1. Download both theme files, listed under **Files to use** below.
-2. Open Typora's preferences: **File > Preferences** on Windows and Linux, **Typora > Settings** (Cmd+,) on macOS.
-3. Go to **Appearance** and click **Open Theme Folder**. A file manager window opens on Typora's `themes` folder.
-4. Copy `inglenook-day.css` and `inglenook-night.css` into that folder. Keep the file names as they are: Typora ignores theme files with capital letters or spaces in their names.
+### Windows
+
+Run the commands in PowerShell.
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. In Typora, open **File > Preferences**, go to **Appearance**, and click **Open Theme Folder**. File Explorer opens Typora's `themes` folder.
+3. Click the address bar in File Explorer and copy the path. Put it where `<theme folder>` is:
+
+   ```powershell
+   $themes = "<theme folder>"
+   ```
+
+4. Copy the Day and Night themes into it. Keep the file names as they are: Typora ignores theme files with capital letters or spaces in their names.
+
+   ```powershell
+   Copy-Item Ports/typora/dist/day/inglenook-day.css $themes
+   Copy-Item Ports/typora/dist/night/inglenook-night.css $themes
+   ```
+
 5. Quit Typora and open it again.
 6. Open the **Themes** menu and pick **Inglenook Day** or **Inglenook Night**.
 
-On macOS the theme folder is usually `~/Library/Application Support/abnerworks.Typora/themes/`.
+### macOS
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Set the theme folder. This is the usual one:
+
+   ```sh
+   themes="$HOME/Library/Application Support/abnerworks.Typora/themes"
+   ```
+
+   To check it, open **Typora > Settings** (Cmd+,), go to **Appearance**, and click **Open Theme Folder**. If another folder opens, use its path instead.
+
+3. Copy the Day and Night themes into it. Keep the file names as they are: Typora ignores theme files with capital letters or spaces in their names.
+
+   ```sh
+   cp Ports/typora/dist/day/inglenook-day.css "$themes/"
+   cp Ports/typora/dist/night/inglenook-night.css "$themes/"
+   ```
+
+4. Quit Typora and open it again.
+5. Open the **Themes** menu and pick **Inglenook Day** or **Inglenook Night**.
+
+### Linux
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. In Typora, open **File > Preferences**, go to **Appearance**, and click **Open Theme Folder**. Your file manager opens Typora's `themes` folder.
+3. Copy the folder's path from the file manager. Put it where `<theme folder>` is:
+
+   ```sh
+   themes="<theme folder>"
+   ```
+
+4. Copy the Day and Night themes into it. Keep the file names as they are: Typora ignores theme files with capital letters or spaces in their names.
+
+   ```sh
+   cp Ports/typora/dist/day/inglenook-day.css "$themes/"
+   cp Ports/typora/dist/night/inglenook-night.css "$themes/"
+   ```
+
+5. Quit Typora and open it again.
+6. Open the **Themes** menu and pick **Inglenook Day** or **Inglenook Night**.
 
 Files to use:
 
@@ -47,9 +119,25 @@ The theme sets FiraCode Nerd Font Mono for inline code, code blocks, and source 
 
 Body text keeps Typora's own default font. To use another one, such as Ubuntu Sans:
 
-1. In the theme folder (step 3 of Install), create a file named `inglenook-day.user.css`, and another named `inglenook-night.user.css`.
-2. Put this line in each: `#write { font-family: "Ubuntu Sans", sans-serif; }`
-3. Restart Typora.
+1. Create one small CSS file for each variant in the theme folder. Set `themes` first, as in [Install](#install). These commands leave a file you already have alone; if you have one, add the `#write` line to it yourself.
+
+   On Windows, in PowerShell:
+
+   ```powershell
+   foreach ($file in "$themes\inglenook-day.user.css", "$themes\inglenook-night.user.css") {
+       if (-not (Test-Path $file)) { Set-Content $file '#write { font-family: "Ubuntu Sans", sans-serif; }' }
+   }
+   ```
+
+   On macOS and Linux:
+
+   ```sh
+   for file in "$themes/inglenook-day.user.css" "$themes/inglenook-night.user.css"; do
+     [ -e "$file" ] || echo '#write { font-family: "Ubuntu Sans", sans-serif; }' > "$file"
+   done
+   ```
+
+2. Restart Typora.
 
 Typora loads a `<theme>.user.css` file after its theme, so your font survives updates to the theme file.
 
@@ -78,9 +166,22 @@ The page is a soft off-white in Day or a warm dark brown in Night. Links and the
 ## Uninstall
 
 1. Open the **Themes** menu and pick another theme, such as **Github**.
-2. Open preferences, go to **Appearance**, and click **Open Theme Folder**.
-3. Delete `inglenook-day.css` and `inglenook-night.css`, and any `inglenook-day.user.css` or `inglenook-night.user.css` you made.
-4. Restart Typora.
+2. Quit Typora.
+3. Delete the theme files, and the font files if you made them. Set `themes` first, as in [Install](#install).
+
+   On Windows, in PowerShell:
+
+   ```powershell
+   Remove-Item "$themes\inglenook-day.css", "$themes\inglenook-night.css" -ErrorAction Ignore
+   Remove-Item "$themes\inglenook-day.user.css", "$themes\inglenook-night.user.css" -ErrorAction Ignore
+   ```
+
+   On macOS and Linux:
+
+   ```sh
+   rm -f "$themes/inglenook-day.css" "$themes/inglenook-night.css"
+   rm -f "$themes/inglenook-day.user.css" "$themes/inglenook-night.user.css"
+   ```
 
 ## Troubleshooting
 

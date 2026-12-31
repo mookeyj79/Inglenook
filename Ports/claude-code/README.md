@@ -153,7 +153,17 @@ Claude Code's **auto** option switches only between the built-in themes.
 
 1. In Claude Code, run `/theme`.
 2. Pick **Dark** (or any built-in theme) and press **Enter**.
-3. Delete `inglenook-day.json` and `inglenook-night.json` from the `themes` folder.
+3. Delete the two theme files. On Windows, in PowerShell:
+
+   ```powershell
+   Remove-Item ~/.claude/themes/inglenook-day.json, ~/.claude/themes/inglenook-night.json
+   ```
+
+   On macOS and Linux:
+
+   ```sh
+   rm ~/.claude/themes/inglenook-day.json ~/.claude/themes/inglenook-night.json
+   ```
 
 ## Troubleshooting
 

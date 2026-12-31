@@ -27,49 +27,189 @@
 - The first server-motd release with `[colors]` (`server-motd --help` lists `--colors`).
 - A terminal that shows 24-bit color. Most do: Windows Terminal, GNOME Terminal, iTerm2, and others.
 
-Each variant is one file, `server-motd.toml`, holding only a `[colors]` table. Use it one of three ways below.
+Each variant is one file, `server-motd.toml`, holding only a `[colors]` table. Use it in one of the three ways below.
 
 ## Install
 
-### Paste it into config.toml (the login banner)
+### Put it in config.toml (the login banner)
 
 This is the way that reaches the banner shown at login.
 
-1. Open your server-motd config: `/etc/server-motd/config.toml` on Linux, `%APPDATA%\server-motd\config.toml` on Windows.
-2. Open [`dist/day/server-motd.toml`](dist/day/server-motd.toml) or [`dist/night/server-motd.toml`](dist/night/server-motd.toml) and copy the `[colors]` table.
-3. Paste it at the end of `config.toml`. If the file already has a `[colors]` table, replace that one.
-4. Run `server-motd check --no-probe`. It prints no warning about colors.
+#### Linux
+
+The config file is `/etc/server-motd/config.toml`.
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. See whether your server-motd config already has a `[colors]` table:
+
+   ```sh
+   sudo grep -n '^\[colors\]' /etc/server-motd/config.toml
+   ```
+
+   If this prints nothing, go on to step 3. If it finds one, open the file, delete that table, and save:
+
+   ```sh
+   sudo nano /etc/server-motd/config.toml
+   ```
+
+3. Add the theme to the end of the file. It does nothing if there is still a `[colors]` table. For Day:
+
+   ```sh
+   sudo grep -q '^\[colors\]' /etc/server-motd/config.toml || { echo; cat Ports/server-motd/dist/day/server-motd.toml; } | sudo tee -a /etc/server-motd/config.toml
+   ```
+
+   For Night:
+
+   ```sh
+   sudo grep -q '^\[colors\]' /etc/server-motd/config.toml || { echo; cat Ports/server-motd/dist/night/server-motd.toml; } | sudo tee -a /etc/server-motd/config.toml
+   ```
+
+4. Check the file. It prints no warning about colors.
+
+   ```sh
+   server-motd check --no-probe
+   ```
+
+#### Windows
+
+The config file is `%APPDATA%\server-motd\config.toml`. Run these in PowerShell.
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. See whether your server-motd config already has a `[colors]` table:
+
+   ```powershell
+   Select-String -Path "$env:APPDATA\server-motd\config.toml" -Pattern '^\[colors\]'
+   ```
+
+   If this prints nothing, go on to step 3. If it finds one, open the file, delete that table, and save:
+
+   ```powershell
+   notepad "$env:APPDATA\server-motd\config.toml"
+   ```
+
+3. Add the theme to the end of the file. It does nothing if there is still a `[colors]` table. For Day:
+
+   ```powershell
+   if (-not (Select-String -Path "$env:APPDATA\server-motd\config.toml" -Pattern '^\[colors\]' -Quiet)) { Add-Content "$env:APPDATA\server-motd\config.toml" '', (Get-Content Ports\server-motd\dist\day\server-motd.toml) }
+   ```
+
+   For Night:
+
+   ```powershell
+   if (-not (Select-String -Path "$env:APPDATA\server-motd\config.toml" -Pattern '^\[colors\]' -Quiet)) { Add-Content "$env:APPDATA\server-motd\config.toml" '', (Get-Content Ports\server-motd\dist\night\server-motd.toml) }
+   ```
+
+4. Check the file. It prints no warning about colors.
+
+   ```powershell
+   server-motd check --no-probe
+   ```
 
 ### Pass the file with --colors
 
-1. Create the folder `~/.config/inglenook/` (on Windows, `%USERPROFILE%\.config\inglenook\`).
-2. Save [`dist/day/server-motd.toml`](dist/day/server-motd.toml) or [`dist/night/server-motd.toml`](dist/night/server-motd.toml) there as `server-motd.toml`.
-3. Run:
+The file's colors are laid over any `[colors]` in `config.toml`.
+
+1. Get the theme files, in any shell:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Copy the file for your variant into `~/.config/inglenook/` (on Windows, `%USERPROFILE%\.config\inglenook\`). On Linux, for Day:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/server-motd/dist/day/server-motd.toml ~/.config/inglenook/server-motd.toml
+   ```
+
+   For Night:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/server-motd/dist/night/server-motd.toml ~/.config/inglenook/server-motd.toml
+   ```
+
+   In PowerShell on Windows, for Day:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.config/inglenook
+   Copy-Item Ports\server-motd\dist\day\server-motd.toml ~/.config/inglenook/server-motd.toml
+   ```
+
+   For Night:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.config/inglenook
+   Copy-Item Ports\server-motd\dist\night\server-motd.toml ~/.config/inglenook/server-motd.toml
+   ```
+
+3. Run server-motd with it. On Linux:
 
    ```sh
    server-motd --colors ~/.config/inglenook/server-motd.toml
    ```
 
-The file's colors are laid over any `[colors]` in `config.toml`.
+   On Windows:
+
+   ```powershell
+   server-motd --colors "$HOME\.config\inglenook\server-motd.toml"
+   ```
 
 ### With the Ansible role
 
-Add the table as a `colors` dict under `server_motd_config`, with the values from the variant's file:
+1. Get the theme files:
 
-```yaml
-server_motd_config:
-  colors:
-    border: "..."
-    title: "..."
-    heading: "..."
-    label: "..."
-    info: "..."
-    ok: "..."
-    warn: "..."
-    crit: "..."
-    unavailable: "..."
-  modules: [...]
-```
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Print the colors of your variant. For Day:
+
+   ```sh
+   cat Ports/server-motd/dist/day/server-motd.toml
+   ```
+
+   For Night:
+
+   ```sh
+   cat Ports/server-motd/dist/night/server-motd.toml
+   ```
+
+3. Add them as a `colors` dict under `server_motd_config`, with each value from the file:
+
+   ```yaml
+   server_motd_config:
+     colors:
+       border: "..."
+       title: "..."
+       heading: "..."
+       label: "..."
+       info: "..."
+       ok: "..."
+       warn: "..."
+       crit: "..."
+       unavailable: "..."
+     modules: [...]
+   ```
+
+Files to use:
+
+- Inglenook Day: [`dist/day/server-motd.toml`](dist/day/server-motd.toml)
+- Inglenook Night: [`dist/night/server-motd.toml`](dist/night/server-motd.toml)
 
 ## Set the font
 
@@ -86,7 +226,49 @@ Log in again, or run `server-motd`. The host name at the top is a warm amber, la
 
 ## Switch between Day and Night
 
-1. Replace the `[colors]` table in `config.toml`, or the file in `~/.config/inglenook/`, with the other variant's.
+If the theme is in `config.toml`:
+
+1. Open the file, delete the `[colors]` table, and save. On Linux:
+
+   ```sh
+   sudo nano /etc/server-motd/config.toml
+   ```
+
+   On Windows:
+
+   ```powershell
+   notepad "$env:APPDATA\server-motd\config.toml"
+   ```
+
+2. Add the other variant: run its command from step 3 of [Put it in config.toml](#put-it-in-configtoml-the-login-banner), from the `Inglenook` folder you cloned.
+
+If you pass the file with `--colors`:
+
+1. Copy the other variant's file over the one you have, from the `Inglenook` folder you cloned. On Linux, for Night:
+
+   ```sh
+   cp Ports/server-motd/dist/night/server-motd.toml ~/.config/inglenook/server-motd.toml
+   ```
+
+   For Day:
+
+   ```sh
+   cp Ports/server-motd/dist/day/server-motd.toml ~/.config/inglenook/server-motd.toml
+   ```
+
+   On Windows, for Night:
+
+   ```powershell
+   Copy-Item Ports\server-motd\dist\night\server-motd.toml ~/.config/inglenook/server-motd.toml
+   ```
+
+   For Day:
+
+   ```powershell
+   Copy-Item Ports\server-motd\dist\day\server-motd.toml ~/.config/inglenook/server-motd.toml
+   ```
+
+With the Ansible role, put the other variant's values in the `colors` dict and run your playbook again.
 
 ## Switch automatically
 
@@ -96,14 +278,39 @@ Log in again, or run `server-motd`. The host name at the top is a warm amber, la
 
 ## Uninstall
 
-1. Delete the `[colors]` table from `config.toml`, or stop passing `--colors`.
-2. server-motd is back to your terminal's own colors.
+1. If the theme is in `config.toml`, open the file, delete the `[colors]` table, and save. On Linux:
+
+   ```sh
+   sudo nano /etc/server-motd/config.toml
+   ```
+
+   On Windows:
+
+   ```powershell
+   notepad "$env:APPDATA\server-motd\config.toml"
+   ```
+
+   With the Ansible role, delete the `colors` dict and run your playbook again.
+
+2. If you pass the file with `--colors`, stop passing it, and delete the file. On Linux:
+
+   ```sh
+   rm -f ~/.config/inglenook/server-motd.toml
+   ```
+
+   On Windows:
+
+   ```powershell
+   if (Test-Path ~/.config/inglenook/server-motd.toml) { Remove-Item ~/.config/inglenook/server-motd.toml }
+   ```
+
+server-motd is back to your terminal's own colors.
 
 ## Troubleshooting
 
 - **No colors at all**: the output is not a terminal, or `--color never` is set. The login hook passes `--color always`.
-- **A warning about a color key or value**: your server-motd is older than the first release with `[colors]`, or the table was pasted twice. Keep one `[colors]` table.
-- **`--colors` is ignored**: the login banner runs from its own hook, which reads `config.toml` only. Paste the table there instead.
+- **A warning about a color key or value**: your server-motd is older than the first release with `[colors]`, or the table is in the file twice. Keep one `[colors]` table.
+- **`--colors` is ignored**: the login banner runs from its own hook, which reads `config.toml` only. Add the table there instead.
 
 ## Known limits
 

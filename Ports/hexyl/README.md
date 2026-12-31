@@ -33,24 +33,69 @@ hexyl reads its colors from environment variables. The theme is a file that sets
 
 ### Zsh or Bash (Linux, macOS, WSL)
 
-1. Create the folder `~/.config/inglenook/`.
-2. Save [`dist/day/hexyl.sh`](dist/day/hexyl.sh) or [`dist/night/hexyl.sh`](dist/night/hexyl.sh) there as `hexyl.sh`.
-3. Add this line to the end of `~/.zshrc` (Zsh) or `~/.bashrc` (Bash):
+1. Get the theme files:
 
    ```sh
-   source ~/.config/inglenook/hexyl.sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Make the folder `~/.config/inglenook/` and copy the file for your variant into it. For Day:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/hexyl/dist/day/hexyl.sh ~/.config/inglenook/hexyl.sh
+   ```
+
+   For Night:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/hexyl/dist/night/hexyl.sh ~/.config/inglenook/hexyl.sh
+   ```
+
+3. Load it when your shell starts. This adds one line to the end of your startup file, unless the line is already there. For Zsh:
+
+   ```sh
+   grep -qsxF 'source ~/.config/inglenook/hexyl.sh' ~/.zshrc || printf '\n%s\n' 'source ~/.config/inglenook/hexyl.sh' >> ~/.zshrc
+   ```
+
+   For Bash:
+
+   ```sh
+   grep -qsxF 'source ~/.config/inglenook/hexyl.sh' ~/.bashrc || printf '\n%s\n' 'source ~/.config/inglenook/hexyl.sh' >> ~/.bashrc
    ```
 
 4. Open a new terminal.
 
 ### PowerShell (Windows, macOS, Linux)
 
-1. Create the folder `~/.config/inglenook/` (on Windows, `%USERPROFILE%\.config\inglenook\`).
-2. Save [`dist/day/hexyl.ps1`](dist/day/hexyl.ps1) or [`dist/night/hexyl.ps1`](dist/night/hexyl.ps1) there as `hexyl.ps1`.
-3. Run `notepad $PROFILE` (or open `$PROFILE` in any editor) and add this line to the end:
+1. Get the theme files:
 
    ```powershell
-   . ~/.config/inglenook/hexyl.ps1
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Make the folder `~/.config/inglenook/` (on Windows, `%USERPROFILE%\.config\inglenook\`) and copy the file for your variant into it. For Day:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.config/inglenook
+   Copy-Item Ports/hexyl/dist/day/hexyl.ps1 ~/.config/inglenook/hexyl.ps1
+   ```
+
+   For Night:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.config/inglenook
+   Copy-Item Ports/hexyl/dist/night/hexyl.ps1 ~/.config/inglenook/hexyl.ps1
+   ```
+
+3. Load it when PowerShell starts. This creates your profile if you have none, and adds one line to the end of it, unless the line is already there:
+
+   ```powershell
+   if (-not (Test-Path $PROFILE)) { New-Item -ItemType File -Force $PROFILE }
+   if (-not (Select-String -Path $PROFILE -SimpleMatch 'inglenook/hexyl.ps1' -Quiet)) { Add-Content $PROFILE '', '. ~/.config/inglenook/hexyl.ps1' }
    ```
 
 4. Open a new PowerShell window.
@@ -76,7 +121,30 @@ Run `hexyl --print-color-table`. Each kind of byte shows in its own color: null 
 
 ## Switch between Day and Night
 
-1. Save the other variant's file over `~/.config/inglenook/hexyl.sh` (or `hexyl.ps1`).
+1. Copy the other variant's file over the one you have. Run this from the `Inglenook` folder you cloned. In Zsh or Bash, for Night:
+
+   ```sh
+   cp Ports/hexyl/dist/night/hexyl.sh ~/.config/inglenook/hexyl.sh
+   ```
+
+   For Day:
+
+   ```sh
+   cp Ports/hexyl/dist/day/hexyl.sh ~/.config/inglenook/hexyl.sh
+   ```
+
+   In PowerShell, for Night:
+
+   ```powershell
+   Copy-Item Ports/hexyl/dist/night/hexyl.ps1 ~/.config/inglenook/hexyl.ps1
+   ```
+
+   For Day:
+
+   ```powershell
+   Copy-Item Ports/hexyl/dist/day/hexyl.ps1 ~/.config/inglenook/hexyl.ps1
+   ```
+
 2. Open a new terminal.
 
 ## Switch automatically
@@ -87,8 +155,38 @@ Run `hexyl --print-color-table`. Each kind of byte shows in its own color: null 
 
 ## Uninstall
 
-1. Remove the `source ~/.config/inglenook/hexyl.sh` line (or the `. ~/.config/inglenook/hexyl.ps1` line) from your profile.
-2. Delete the file from `~/.config/inglenook/`.
+1. Remove the line from your startup file. In Zsh or Bash, this saves a copy of the file first, with `.inglenook.bak` at the end of its name. For Zsh:
+
+   ```sh
+   cp ~/.zshrc ~/.zshrc.inglenook.bak &&
+   grep -vxF 'source ~/.config/inglenook/hexyl.sh' ~/.zshrc.inglenook.bak > ~/.zshrc
+   ```
+
+   For Bash:
+
+   ```sh
+   cp ~/.bashrc ~/.bashrc.inglenook.bak &&
+   grep -vxF 'source ~/.config/inglenook/hexyl.sh' ~/.bashrc.inglenook.bak > ~/.bashrc
+   ```
+
+   In PowerShell, open your profile (on macOS and Linux, open `$PROFILE` in any editor), delete the `. ~/.config/inglenook/hexyl.ps1` line, and save:
+
+   ```powershell
+   notepad $PROFILE
+   ```
+
+2. Delete the theme from `~/.config/inglenook/`. In Zsh or Bash:
+
+   ```sh
+   rm -f ~/.config/inglenook/hexyl.sh
+   ```
+
+   In PowerShell:
+
+   ```powershell
+   if (Test-Path ~/.config/inglenook/hexyl.ps1) { Remove-Item ~/.config/inglenook/hexyl.ps1 }
+   ```
+
 3. Open a new terminal. hexyl is back to its own colors.
 
 ## Troubleshooting
@@ -96,6 +194,7 @@ Run `hexyl --print-color-table`. Each kind of byte shows in its own color: null 
 - **The colors did not change**: run `hexyl --version`. Versions before 0.17 ignore the variables.
 - **The colors look wrong or too bright**: your terminal may not show 24-bit color. Use a terminal that does.
 - **No colors at all**: the `NO_COLOR` variable is set, or the output is not going to a terminal. Use `hexyl --color=always` to force them.
+- **"running scripts is disabled on this system"**: Windows PowerShell does not run profiles until you allow it. Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then open a new window.
 
 ## Known limits
 

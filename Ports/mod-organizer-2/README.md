@@ -25,22 +25,61 @@
 
 ## Install
 
-1. Open the folder Mod Organizer 2 is installed in, the one with `ModOrganizer.exe`. It has a folder named `stylesheets`. In Mod Organizer 2 you can also open it from **Settings**, the **Theme** tab, **Explore...**.
-2. Copy everything inside `dist/day/stylesheets/` into that `stylesheets` folder: the file `Inglenook Day.qss` and the folder `inglenook-day`.
-3. Copy everything inside `dist/night/stylesheets/` into the same folder: `Inglenook Night.qss` and the folder `inglenook-night`.
-4. Start Mod Organizer 2 and open **Settings** (the wrench button on the tool bar).
-5. Open the **Theme** tab.
-6. In **Style**, pick **Inglenook Day** or **Inglenook Night**.
-7. Click **OK**. The window changes at once.
+Run the commands in PowerShell.
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Set the `stylesheets` folder. It is next to `ModOrganizer.exe`, in the folder Mod Organizer 2 is installed in. Put that folder's path where `<Mod Organizer 2 folder>` is:
+
+   ```powershell
+   $stylesheets = "<Mod Organizer 2 folder>\stylesheets"
+   ```
+
+   To find it from Mod Organizer 2, open **Settings**, the **Theme** tab, and click **Explore...**. Then close Mod Organizer 2.
+
+   If the folder is under `C:\Program Files`, you need administrator rights: right-click **PowerShell** in the Start menu, click **Run as administrator**, go back to the `Inglenook` folder with `cd`, and run this step there.
+
+3. Copy the Day style, `Inglenook Day.qss`, and its folder `inglenook-day`, which holds the check marks:
+
+   ```powershell
+   Copy-Item -Recurse -Force Ports/mod-organizer-2/dist/day/stylesheets/* $stylesheets
+   ```
+
+4. Copy the Night style, `Inglenook Night.qss`, and its folder `inglenook-night`:
+
+   ```powershell
+   Copy-Item -Recurse -Force Ports/mod-organizer-2/dist/night/stylesheets/* $stylesheets
+   ```
+
+5. Start Mod Organizer 2 and open **Settings** (the wrench button on the tool bar).
+6. Open the **Theme** tab.
+7. In **Style**, pick **Inglenook Day** or **Inglenook Night**.
+8. Click **OK**. The window changes at once.
 
 Then set the mod list colors, which Mod Organizer 2 keeps apart from the style:
 
-8. Open `dist/day/mod-list-colors.txt` for Day, or `dist/night/mod-list-colors.txt` for Night. It lists one value for each row of the color table.
-9. Open **Settings**, the **Theme** tab. Under **Colors**, double-click **Is overwritten (loose files)**.
-10. In the color window, type that row's value from the file into the **HTML** box.
-11. Set **Alpha channel** to 255, so the color is solid.
-12. Click **OK**.
-13. Repeat steps 9 to 12 for every row in the file, then click **OK** in **Settings**.
+9. Show the values for your variant, one for each row of the color table. For Day:
+
+   ```powershell
+   Get-Content Ports/mod-organizer-2/dist/day/mod-list-colors.txt
+   ```
+
+   For Night:
+
+   ```powershell
+   Get-Content Ports/mod-organizer-2/dist/night/mod-list-colors.txt
+   ```
+
+10. Open **Settings**, the **Theme** tab. Under **Colors**, double-click **Is overwritten (loose files)**.
+11. In the color window, type that row's value from the list into the **HTML** box.
+12. Set **Alpha channel** to 255, so the color is solid.
+13. Click **OK**.
+14. Repeat steps 10 to 13 for every row in the list, then click **OK** in **Settings**.
 
 Files to use:
 
@@ -63,7 +102,7 @@ The window turns soft green-gray in Day or warm dark brown in Night. The selecte
 
 1. Open **Settings**, the **Theme** tab.
 2. In **Style**, pick the other variant and click **OK**.
-3. Set the mod list colors again from the other variant's `mod-list-colors.txt`, as in the install steps.
+3. Set the mod list colors again with the other variant's values, as in steps 9 to 14 of [Install](#install).
 
 ## Switch automatically
 
@@ -77,12 +116,19 @@ The window turns soft green-gray in Day or warm dark brown in Night. The selecte
 2. In **Style**, pick **None** or the style you used before.
 3. Under **Colors**, click **Reset Colors**.
 4. Click **OK**.
-5. Close Mod Organizer 2 and delete `Inglenook Day.qss`, `Inglenook Night.qss`, and the folders `inglenook-day` and `inglenook-night` from the `stylesheets` folder.
+5. Close Mod Organizer 2.
+6. In PowerShell, delete the styles and their folders. Use the same `stylesheets` folder as in step 2 of [Install](#install):
+
+   ```powershell
+   $stylesheets = "<Mod Organizer 2 folder>\stylesheets"
+   Remove-Item "$stylesheets\Inglenook Day.qss", "$stylesheets\Inglenook Night.qss" -ErrorAction Ignore
+   Remove-Item -Recurse -Force "$stylesheets\inglenook-day", "$stylesheets\inglenook-night" -ErrorAction Ignore
+   ```
 
 ## Troubleshooting
 
 - **Inglenook is not in the Style list**: the `.qss` files must sit directly in the `stylesheets` folder next to `ModOrganizer.exe`, not in a folder below it. Restart Mod Organizer 2 after copying.
-- **Checked boxes are amber squares with no check mark**: the `inglenook-day` or `inglenook-night` folder is missing or has a different name. Copy it again next to its `.qss` file.
+- **Checked boxes are amber squares with no check mark**: the `inglenook-day` or `inglenook-night` folder is missing or has a different name. Copy it again with step 3 or 4 of [Install](#install).
 - **Conflict highlights look see-through or too strong**: set **Alpha channel** to 255 for every row under **Colors**.
 
 ## Known limits

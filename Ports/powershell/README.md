@@ -31,17 +31,39 @@ Colors the output PowerShell formats itself through `$PSStyle`: errors, warnings
 
 ## Install
 
-1. Make the folder: `New-Item -ItemType Directory -Force ~/.config/inglenook`
-2. Download [`dist/day/psstyle.ps1`](dist/day/psstyle.ps1) (or [`dist/night/psstyle.ps1`](dist/night/psstyle.ps1)) and save it as `~/.config/inglenook/psstyle.ps1`.
-3. On Windows, unblock the downloaded file so PowerShell will load it: `Unblock-File ~/.config/inglenook/psstyle.ps1`
-4. If you have no profile yet, make one: `if (-not (Test-Path $PROFILE)) { New-Item -ItemType File -Force $PROFILE }`
-5. Run `notepad $PROFILE` (or open `$PROFILE` in any editor) and add this line near the end:
+Run these commands in PowerShell 7. They are the same on Windows, macOS and Linux.
+
+1. Get the theme files:
 
    ```powershell
-   . ~/.config/inglenook/psstyle.ps1
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
    ```
 
-6. Open a new PowerShell window.
+2. Copy the file for your variant into `~/.config/inglenook/`.
+
+   For Day:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.config/inglenook
+   Copy-Item Ports/powershell/dist/day/psstyle.ps1 ~/.config/inglenook/psstyle.ps1
+   ```
+
+   For Night:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.config/inglenook
+   Copy-Item Ports/powershell/dist/night/psstyle.ps1 ~/.config/inglenook/psstyle.ps1
+   ```
+
+3. Load it from your PowerShell profile. This creates the profile if you have none, and adds the line once, at the end:
+
+   ```powershell
+   if (-not (Test-Path $PROFILE)) { New-Item -ItemType File -Force $PROFILE }
+   if (-not (Select-String -Path $PROFILE -SimpleMatch 'inglenook/psstyle.ps1' -Quiet)) { Add-Content $PROFILE "`n. ~/.config/inglenook/psstyle.ps1" }
+   ```
+
+4. Open a new PowerShell window.
 
 Files to use:
 
@@ -58,7 +80,20 @@ Run `Get-ChildItem`. The column headers are blue, folder names are blue and bold
 
 ## Switch between Day and Night
 
-1. Replace `~/.config/inglenook/psstyle.ps1` with the file from the other variant.
+1. Go to the `Inglenook` folder you cloned, and copy the other variant over the one you have.
+
+   To Day:
+
+   ```powershell
+   Copy-Item Ports/powershell/dist/day/psstyle.ps1 ~/.config/inglenook/psstyle.ps1
+   ```
+
+   To Night:
+
+   ```powershell
+   Copy-Item Ports/powershell/dist/night/psstyle.ps1 ~/.config/inglenook/psstyle.ps1
+   ```
+
 2. Open a new PowerShell window.
 
 ## Switch automatically
@@ -69,13 +104,26 @@ Run `Get-ChildItem`. The column headers are blue, folder names are blue and bold
 
 ## Uninstall
 
-1. Delete the `.` line from your profile.
-2. Delete `~/.config/inglenook/psstyle.ps1`.
+1. Remove the theme's line from your profile. The command saves a copy of your profile first, ending in `.inglenook-bak`.
+
+   ```powershell
+   if (Test-Path $PROFILE) {
+       Copy-Item $PROFILE "$PROFILE.inglenook-bak"
+       Get-Content "$PROFILE.inglenook-bak" | Where-Object { $_ -ne '. ~/.config/inglenook/psstyle.ps1' } | Set-Content -Encoding UTF8 $PROFILE
+   }
+   ```
+
+2. Delete the theme file:
+
+   ```powershell
+   Remove-Item ~/.config/inglenook/psstyle.ps1 -ErrorAction Ignore
+   ```
+
 3. Open a new PowerShell window. PowerShell's own colors are back.
 
 ## Troubleshooting
 
-- **"cannot be loaded because running scripts is disabled" or "is not digitally signed"**: on Windows, run `Unblock-File ~/.config/inglenook/psstyle.ps1`. If scripts are off altogether, allow your own with `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+- **"cannot be loaded because running scripts is disabled" or "is not digitally signed"**: on Windows, a file from a downloaded ZIP is blocked until you run `Unblock-File ~/.config/inglenook/psstyle.ps1`. If scripts are off altogether, allow your own with `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 - **Nothing changed**: check `$PSVersionTable.PSVersion`. On versions before 7.4 the file does nothing. Also check that you opened the profile of the PowerShell you run: `$PROFILE` differs between PowerShell 7 and Windows PowerShell, and between terminals and editors.
 - **Colors look wrong or banded**: your terminal shows only 256 colors. Turn on 24-bit color in the terminal, or use one that has it.
 - **No colors at all**: `NO_COLOR` is set, or `TERM` is `xterm` or `dumb`, which make PowerShell print plain text.

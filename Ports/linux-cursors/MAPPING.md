@@ -26,7 +26,7 @@ The spinner's soft shadow is left out: it was see-through black.
 - **Modern, right-handed, X11 only.** Bibata also has Original (sharp) and mirrored sets, and Windows builds. The build can make them from the same kind of template.
 - **A `.tar.gz`, not a folder.** One variant is about 30 MB of uncompressed cursor files and 89 links to them, which is about 1 MB packed. Git cannot check links out on every Windows drive, so they are lines in `aliases.links` and the build puts them in the archive.
 - **`cursors/thumbnail.png`** is the arrow again, as the picture Cinnamon's **Themes** settings show under **Mouse Pointer**. Without it they show a stock arrow. No app asks for a cursor of that name.
-- **No `index.theme`.** libXcursor and Cinnamon need only the `cursors` folder, and Linux Folders ships an `index.theme` under the same theme name, so the two unpack into one folder without a conflict. A cursor missing here falls back to the desktop's default.
+- **No `index.theme`.** libXcursor and Cinnamon need only the `cursors` folder, and Linux Folders ships an `index.theme` under the same theme name, so the two unpack into one folder without a conflict. KDE Plasma does need one: its [theme list](https://invent.kde.org/plasma/plasma-workspace/-/blob/master/kcms/cursortheme/xcursor/thememodel.cpp) skips a folder without it, so the README has Plasma users add a two-line file. Read in Plasma's source, not tried on Plasma. A cursor missing here falls back to the desktop's default.
 - **Colors the screenshots cannot show:** the spinner turns, so the busy cursors are left out of the scene.
 
 ## Research

@@ -30,25 +30,125 @@
 
 ## Install
 
-1. Make the themes folder in your home folder: `mkdir -p ~/.themes`
-2. Copy both theme folders into it, keeping their names: `Inglenook Day` and `Inglenook Night`.
-3. Pick the theme for your desktop:
-   - **MATE**: open **Control Center** > **Appearance** > **Theme** > **Customize...**. On the **Controls** tab pick **Inglenook Day** or **Inglenook Night**. On the **Window Border** tab pick the same name. Click **Close**.
-   - **Cinnamon**: use [Inglenook for Cinnamon](../cinnamon/README.md) instead. It includes this theme and adds the panel and menus. To use this one alone, open **System Settings** > **Themes** and set **Applications** to **Inglenook Day** or **Inglenook Night**, which sets the window borders too.
-   - **Any other desktop**: open `~/.config/gtk-3.0/settings.ini` (make it if it is missing) and put `gtk-theme-name=Inglenook Day` under a `[Settings]` line. Do the same in `~/.config/gtk-4.0/settings.ini`.
-4. Close and reopen your apps.
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create the themes folder in your home folder, if it is not there yet:
+
+   ```sh
+   mkdir -p ~/.themes
+   ```
+
+3. Copy both variants into it:
+
+   ```sh
+   cp -r "Ports/gtk/dist/day/Inglenook Day" "Ports/gtk/dist/night/Inglenook Night" ~/.themes/
+   ```
+
+4. Pick the theme, as shown below for [MATE](#mate), [Cinnamon](#cinnamon) or [any other desktop](#any-other-desktop).
+5. Close and reopen your apps.
 
 Files to use:
 
 - Inglenook Day: `dist/day/Inglenook Day/`
 - Inglenook Night: `dist/night/Inglenook Night/`
 
+### MATE
+
+Open **Control Center** > **Appearance** > **Theme** > **Customize...**. On the **Controls** tab pick **Inglenook Day** or **Inglenook Night**. On the **Window Border** tab pick the same name. Click **Close**.
+
+Or set both from a terminal. For Day:
+
+```sh
+gsettings set org.mate.interface gtk-theme "Inglenook Day"
+gsettings set org.mate.Marco.general theme "Inglenook Day"
+```
+
+For Night:
+
+```sh
+gsettings set org.mate.interface gtk-theme "Inglenook Night"
+gsettings set org.mate.Marco.general theme "Inglenook Night"
+```
+
+### Cinnamon
+
+Use [Inglenook for Cinnamon](../cinnamon/README.md) instead. It includes this theme and adds the panel and menus.
+
+To use this one alone, open **System Settings** > **Themes** and set **Applications** to **Inglenook Day** or **Inglenook Night**, which sets the window borders too. Or from a terminal. For Day:
+
+```sh
+gsettings set org.cinnamon.desktop.interface gtk-theme "Inglenook Day"
+```
+
+For Night:
+
+```sh
+gsettings set org.cinnamon.desktop.interface gtk-theme "Inglenook Night"
+```
+
+### Any other desktop
+
+1. Create the GTK 3 and GTK 4 settings files if you have none. Files you already have stay as they are:
+
+   ```sh
+   mkdir -p ~/.config/gtk-3.0 ~/.config/gtk-4.0
+   [ -e ~/.config/gtk-3.0/settings.ini ] || echo '[Settings]' > ~/.config/gtk-3.0/settings.ini
+   [ -e ~/.config/gtk-4.0/settings.ini ] || echo '[Settings]' > ~/.config/gtk-4.0/settings.ini
+   ```
+
+2. Open the GTK 3 file:
+
+   ```sh
+   nano ~/.config/gtk-3.0/settings.ini
+   ```
+
+3. Paste the line for your variant under `[Settings]`. If the file already has a `gtk-theme-name` line, replace it. For Day:
+
+   ```ini
+   gtk-theme-name=Inglenook Day
+   ```
+
+   For Night:
+
+   ```ini
+   gtk-theme-name=Inglenook Night
+   ```
+
+4. Save the file (in nano: **Ctrl+O**, **Enter**, **Ctrl+X**).
+5. Open the GTK 4 file, and do steps 3 and 4 again:
+
+   ```sh
+   nano ~/.config/gtk-4.0/settings.ini
+   ```
+
 ### GTK 4 apps built with libadwaita (optional)
 
-Apps built with libadwaita, such as most new GNOME apps, ignore the theme you pick. You can still give them the theme's colors:
+Apps built with libadwaita, such as most new GNOME apps, ignore the theme you pick. You can still give them the theme's colors. Run these in the `Inglenook` folder:
 
-1. Make the folder: `mkdir -p ~/.config/gtk-4.0`
-2. Copy `gtk-4.0/gtk.css` from the variant you want into `~/.config/gtk-4.0/`. If a `gtk.css` is already there, rename the old one first.
+1. Create the folder, and rename a `gtk.css` of your own if you have one, so it is kept as `gtk.css.before-inglenook`:
+
+   ```sh
+   mkdir -p ~/.config/gtk-4.0
+   if [ -e ~/.config/gtk-4.0/gtk.css ] && ! grep -q Inglenook ~/.config/gtk-4.0/gtk.css; then mv ~/.config/gtk-4.0/gtk.css ~/.config/gtk-4.0/gtk.css.before-inglenook; fi
+   ```
+
+2. Copy the colors. For Day:
+
+   ```sh
+   cp "Ports/gtk/dist/day/Inglenook Day/gtk-4.0/gtk.css" ~/.config/gtk-4.0/gtk.css
+   ```
+
+   For Night:
+
+   ```sh
+   cp "Ports/gtk/dist/night/Inglenook Night/gtk-4.0/gtk.css" ~/.config/gtk-4.0/gtk.css
+   ```
+
 3. Close and reopen the app.
 
 libadwaita does not officially support this file, so a libadwaita update can stop it working. Some parts of libadwaita apps stay see-through or keep their own shading.
@@ -61,14 +161,26 @@ Inglenook uses [Ubuntu Sans](https://github.com/canonical/Ubuntu-Sans-fonts) for
 2. Pick **Ubuntu Sans** for every font but the fixed-width one.
 3. Pick **Ubuntu Sans Mono** for **Fixed width font** (MATE) or **Monospace font** (Cinnamon).
 
+On Cinnamon you can also set them from a terminal: see [Set the font](../cinnamon/README.md#set-the-font) in the Cinnamon guide.
+
 ## Check that it worked
 
 Open any app with a settings window. Buttons and boxes are soft and solid, a checked box or a switched-on switch is amber, and the window border has a plain title bar with simple line buttons.
 
 ## Switch between Day and Night
 
-1. Pick the other variant in the same place as in step 3 of the install, for both the controls and the window border.
-2. If you use the libadwaita file, copy the other variant's `gtk.css` over it.
+1. Pick the other variant in the same place as when you installed it, or run its command again: see [MATE](#mate), [Cinnamon](#cinnamon) or [any other desktop](#any-other-desktop).
+2. If you use the libadwaita file, copy the other variant's over it, from the `Inglenook` folder. For Day:
+
+   ```sh
+   cp "Ports/gtk/dist/day/Inglenook Day/gtk-4.0/gtk.css" ~/.config/gtk-4.0/gtk.css
+   ```
+
+   For Night:
+
+   ```sh
+   cp "Ports/gtk/dist/night/Inglenook Night/gtk-4.0/gtk.css" ~/.config/gtk-4.0/gtk.css
+   ```
 
 ## Switch automatically
 
@@ -80,9 +192,33 @@ It does not change the libadwaita file. Other desktops are not tested.
 
 ## Uninstall
 
-1. Pick your old theme again in step 3 of the install.
-2. Delete `~/.themes/Inglenook Day` and `~/.themes/Inglenook Night`.
-3. If you copied the libadwaita file, delete `~/.config/gtk-4.0/gtk.css`.
+1. Pick your old theme again, in the same place as when you installed this one. To go back to your system's default from a terminal, on MATE:
+
+   ```sh
+   gsettings reset org.mate.interface gtk-theme
+   gsettings reset org.mate.Marco.general theme
+   ```
+
+   On Cinnamon:
+
+   ```sh
+   gsettings reset org.cinnamon.desktop.interface gtk-theme
+   ```
+
+   On any other desktop, remove the `gtk-theme-name` line from both `settings.ini` files, or put your old one back.
+
+2. Delete both theme folders. Skip this if you also use [Inglenook for Cinnamon](../cinnamon/README.md), which has the same folder names:
+
+   ```sh
+   rm -rf ~/.themes/"Inglenook Day" ~/.themes/"Inglenook Night"
+   ```
+
+3. If you copied the libadwaita file, delete it, and put back your own if you had one:
+
+   ```sh
+   if grep -qs Inglenook ~/.config/gtk-4.0/gtk.css; then rm ~/.config/gtk-4.0/gtk.css; fi
+   if [ -e ~/.config/gtk-4.0/gtk.css.before-inglenook ]; then mv ~/.config/gtk-4.0/gtk.css.before-inglenook ~/.config/gtk-4.0/gtk.css; fi
+   ```
 
 ## Troubleshooting
 

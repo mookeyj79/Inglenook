@@ -30,17 +30,87 @@ Dopamine is a music player for Windows, macOS, and Linux. It reads its themes fr
 
 ## Install
 
-1. Download or clone this repo.
-2. Open Dopamine.
-3. Click the menu button (three lines) at the top left and choose **Settings**.
-4. Open the **Appearance** tab.
-5. Click **Add more themes**. Dopamine opens its themes folder:
-   - Windows: `%APPDATA%\Dopamine\Themes`
-   - macOS: `~/Library/Application Support/Dopamine/Themes`
-   - Linux: `~/.config/Dopamine/Themes`
-6. Copy `Ports/dopamine/dist/day/inglenook-day.theme` and `Ports/dopamine/dist/night/inglenook-night.theme` into that folder.
-7. Back in Dopamine, click **Refresh themes**. Two new swatches appear under **Theme**. Hover one to see its name.
-8. Click the **Inglenook Night** swatch and turn **Use light theme** off. For Day, click **Inglenook Day** and turn **Use light theme** on.
+### Windows
+
+Run the commands in PowerShell.
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create the themes folder, if it is not there yet:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:APPDATA\Dopamine\Themes"
+   ```
+
+3. Copy the Day and Night themes into it:
+
+   ```powershell
+   Copy-Item Ports/dopamine/dist/day/inglenook-day.theme "$env:APPDATA\Dopamine\Themes"
+   Copy-Item Ports/dopamine/dist/night/inglenook-night.theme "$env:APPDATA\Dopamine\Themes"
+   ```
+
+4. Open Dopamine. Click the menu button (three lines) at the top left and choose **Settings**.
+5. Open the **Appearance** tab and click **Refresh themes**. Two new swatches appear under **Theme**. Hover one to see its name.
+6. Click the **Inglenook Night** swatch and turn **Use light theme** off. For Day, click **Inglenook Day** and turn **Use light theme** on.
+
+### macOS
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create the themes folder, if it is not there yet:
+
+   ```sh
+   mkdir -p ~/"Library/Application Support/Dopamine/Themes"
+   ```
+
+3. Copy the Day and Night themes into it:
+
+   ```sh
+   cp Ports/dopamine/dist/day/inglenook-day.theme ~/"Library/Application Support/Dopamine/Themes"/
+   cp Ports/dopamine/dist/night/inglenook-night.theme ~/"Library/Application Support/Dopamine/Themes"/
+   ```
+
+4. Open Dopamine. Click the menu button (three lines) at the top left and choose **Settings**.
+5. Open the **Appearance** tab and click **Refresh themes**. Two new swatches appear under **Theme**. Hover one to see its name.
+6. Click the **Inglenook Night** swatch and turn **Use light theme** off. For Day, click **Inglenook Day** and turn **Use light theme** on.
+
+### Linux
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create the themes folder, if it is not there yet:
+
+   ```sh
+   mkdir -p ~/.config/Dopamine/Themes
+   ```
+
+3. Copy the Day and Night themes into it:
+
+   ```sh
+   cp Ports/dopamine/dist/day/inglenook-day.theme ~/.config/Dopamine/Themes/
+   cp Ports/dopamine/dist/night/inglenook-night.theme ~/.config/Dopamine/Themes/
+   ```
+
+4. Open Dopamine. Click the menu button (three lines) at the top left and choose **Settings**.
+5. Open the **Appearance** tab and click **Refresh themes**. Two new swatches appear under **Theme**. Hover one to see its name.
+6. Click the **Inglenook Night** swatch and turn **Use light theme** off. For Day, click **Inglenook Day** and turn **Use light theme** on.
+
+**Add more themes** on the **Appearance** tab opens the themes folder, if you want to check where it is.
 
 Files to use:
 
@@ -68,9 +138,25 @@ Each variant is its own theme, so **Use light theme** alone does not switch betw
 ## Uninstall
 
 1. Open **Settings** > **Appearance** and click another theme's swatch, such as **Dopamine**.
-2. Click **Add more themes** to open the themes folder.
-3. Delete `inglenook-day.theme` and `inglenook-night.theme`.
-4. Click **Refresh themes**.
+2. Delete the two theme files. On Windows, in PowerShell:
+
+   ```powershell
+   Remove-Item "$env:APPDATA\Dopamine\Themes\inglenook-day.theme", "$env:APPDATA\Dopamine\Themes\inglenook-night.theme" -ErrorAction Ignore
+   ```
+
+   On macOS:
+
+   ```sh
+   rm -f ~/"Library/Application Support/Dopamine/Themes"/inglenook-day.theme ~/"Library/Application Support/Dopamine/Themes"/inglenook-night.theme
+   ```
+
+   On Linux:
+
+   ```sh
+   rm -f ~/.config/Dopamine/Themes/inglenook-day.theme ~/.config/Dopamine/Themes/inglenook-night.theme
+   ```
+
+3. Click **Refresh themes**.
 
 ## Troubleshooting
 

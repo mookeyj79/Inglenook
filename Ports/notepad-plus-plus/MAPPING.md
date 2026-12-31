@@ -81,5 +81,5 @@ Search results panel:
 
 - Notepad++ is free software under the GPL. It needs no login or license key. See its [LICENSE](https://github.com/notepad-plus-plus/notepad-plus-plus/blob/master/LICENSE).
 - The recipe uses the portable ZIP of 8.9.9.1, pinned by sha256, so `config.xml`, `session.xml`, and `themes\` sit next to `notepad++.exe`. Portable builds ship `disableNppAutoUpdate.xml`, so nothing updates during the shot.
-- **apply** copies both themes into `themes\`, as Install steps 2 and 3 do. Writing the `DarkMode` line in `config.xml` (enabled for Night, with `darkThemeName` and `lightThemeName`) stands in for Install steps 5 to 8, picking the mode and the theme in the dialogs: not tested by hand.
+- **apply** copies both themes into `themes\`, as Install steps 2 to 4 do. Writing the `DarkMode` line in `config.xml` (enabled for Night, with `darkThemeName` and `lightThemeName`) stands in for Install steps 6 to 9, picking the mode and the theme in the dialogs: not tested by hand.
 - **stage** raises the font size to 12 in the copied themes. It also sets the window size, stops the caret from blinking (`blinkRate` 0), and writes `session.xml`, which opens the scene file with a word selected.

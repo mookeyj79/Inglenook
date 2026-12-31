@@ -29,12 +29,75 @@
 
 ## Install
 
-1. Download or clone this repo.
-2. Make a folder for Heroic themes, such as `Documents\Heroic Themes` on Windows or `~/.config/inglenook/heroic` on macOS and Linux.
-3. Copy `inglenook-day.css` and `inglenook-night.css` into that folder. Keep the file names as they are: Heroic reads the theme's name from the file name.
-4. Open Heroic and click **Settings** in the sidebar, then **General**.
-5. Under **Custom Themes Path**, click the folder icon and pick the folder from step 2.
-6. Open **Select Theme** and pick **inglenook-day.css** or **inglenook-night.css**.
+### Windows
+
+Run the commands in PowerShell.
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create a folder for Heroic themes:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:USERPROFILE\Documents\Heroic Themes"
+   ```
+
+3. Copy both themes into it. Keep the file names as they are: Heroic reads the theme's name from the file name.
+
+   ```powershell
+   Copy-Item Ports/heroic/dist/day/inglenook-day.css "$env:USERPROFILE\Documents\Heroic Themes"
+   Copy-Item Ports/heroic/dist/night/inglenook-night.css "$env:USERPROFILE\Documents\Heroic Themes"
+   ```
+
+4. Print the full path of that folder, and copy it:
+
+   ```powershell
+   echo "$env:USERPROFILE\Documents\Heroic Themes"
+   ```
+
+5. Open Heroic and click **Settings** in the sidebar, then **General**.
+
+6. Paste the path into **Custom Themes Path** and press **Tab**. You can also click the folder icon and pick the folder.
+
+7. Open **Select Theme** and pick **inglenook-day.css** or **inglenook-night.css**.
+
+### macOS and Linux
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create a folder for Heroic themes:
+
+   ```sh
+   mkdir -p "$HOME/.config/inglenook/heroic"
+   ```
+
+3. Copy both themes into it. Keep the file names as they are: Heroic reads the theme's name from the file name.
+
+   ```sh
+   cp Ports/heroic/dist/day/inglenook-day.css "$HOME/.config/inglenook/heroic"
+   cp Ports/heroic/dist/night/inglenook-night.css "$HOME/.config/inglenook/heroic"
+   ```
+
+4. Print the full path of that folder, and copy it:
+
+   ```sh
+   echo "$HOME/.config/inglenook/heroic"
+   ```
+
+5. Open Heroic and click **Settings** in the sidebar, then **General**.
+
+6. Paste the path into **Custom Themes Path** and press **Tab**. You can also click the folder icon and pick the folder.
+
+7. Open **Select Theme** and pick **inglenook-day.css** or **inglenook-night.css**.
 
 Files to use:
 
@@ -68,8 +131,29 @@ The background turns soft green-gray in Day or warm brown in Night, and the page
 
 ## Uninstall
 
+### Windows
+
 1. Open **Select Theme** and pick one of Heroic's own themes, such as **Midnight Mirage**.
-2. Delete the two Inglenook files from your themes folder.
+
+2. Clear **Custom Themes Path**, unless you keep other themes in that folder.
+
+3. Remove the theme files:
+
+   ```powershell
+   Remove-Item "$env:USERPROFILE\Documents\Heroic Themes\inglenook-day.css", "$env:USERPROFILE\Documents\Heroic Themes\inglenook-night.css" -ErrorAction SilentlyContinue
+   ```
+
+### macOS and Linux
+
+1. Open **Select Theme** and pick one of Heroic's own themes, such as **Midnight Mirage**.
+
+2. Clear **Custom Themes Path**, unless you keep other themes in that folder.
+
+3. Remove the theme files:
+
+   ```sh
+   rm -f "$HOME/.config/inglenook/heroic/inglenook-day.css" "$HOME/.config/inglenook/heroic/inglenook-night.css"
+   ```
 
 ## Troubleshooting
 

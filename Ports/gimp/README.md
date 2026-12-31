@@ -30,19 +30,84 @@ This port is a GIMP theme: the window around your image, the docks and their tab
 
 ## Install
 
-1. Download [`dist/day/Inglenook/gimp-light.css`](dist/day/Inglenook/gimp-light.css) (Day) and [`dist/night/Inglenook/gimp-dark.css`](dist/night/Inglenook/gimp-dark.css) (Night).
-2. Open GIMP's folder for themes, and create it if it does not exist:
-   - Windows: `%APPDATA%\GIMP\3.2\themes\`
-   - Linux, GIMP from Flathub: `~/.var/app/org.gimp.GIMP/config/GIMP/3.2/themes/`
-   - Linux, any other GIMP: `~/.config/GIMP/3.2/themes/`
-   - macOS: `~/Library/Application Support/GIMP/3.2/themes/`
-3. In that folder, create a folder named `Inglenook`.
-4. Save both files in the `Inglenook` folder.
-5. Close GIMP if it is open, then start it again.
-6. Choose **Edit > Preferences**, then **Interface > Theme** in the list on the left.
-7. In the theme list, select **Inglenook**.
-8. Under the theme list, choose the color scheme: **Light Colors** for Inglenook Day, **Dark Colors** for Inglenook Night.
-9. Click **OK**.
+Follow the part for your system, then pick the theme in GIMP.
+
+### Windows
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Make an `Inglenook` folder in GIMP's `themes` folder, and copy both variants into it. `gimp-light.css` is Day and `gimp-dark.css` is Night:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:APPDATA\GIMP\3.2\themes\Inglenook"
+   Copy-Item Ports/gimp/dist/day/Inglenook/gimp-light.css, Ports/gimp/dist/night/Inglenook/gimp-dark.css "$env:APPDATA\GIMP\3.2\themes\Inglenook"
+   ```
+
+### Linux, GIMP from Flathub
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Make an `Inglenook` folder in GIMP's `themes` folder, and copy both variants into it. `gimp-light.css` is Day and `gimp-dark.css` is Night:
+
+   ```sh
+   mkdir -p ~/.var/app/org.gimp.GIMP/config/GIMP/3.2/themes/Inglenook
+   cp Ports/gimp/dist/day/Inglenook/gimp-light.css Ports/gimp/dist/night/Inglenook/gimp-dark.css ~/.var/app/org.gimp.GIMP/config/GIMP/3.2/themes/Inglenook/
+   ```
+
+### Linux, any other GIMP
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Make an `Inglenook` folder in GIMP's `themes` folder, and copy both variants into it. `gimp-light.css` is Day and `gimp-dark.css` is Night:
+
+   ```sh
+   mkdir -p ~/.config/GIMP/3.2/themes/Inglenook
+   cp Ports/gimp/dist/day/Inglenook/gimp-light.css Ports/gimp/dist/night/Inglenook/gimp-dark.css ~/.config/GIMP/3.2/themes/Inglenook/
+   ```
+
+### macOS
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Make an `Inglenook` folder in GIMP's `themes` folder, and copy both variants into it. `gimp-light.css` is Day and `gimp-dark.css` is Night:
+
+   ```sh
+   mkdir -p "$HOME/Library/Application Support/GIMP/3.2/themes/Inglenook"
+   cp Ports/gimp/dist/day/Inglenook/gimp-light.css Ports/gimp/dist/night/Inglenook/gimp-dark.css "$HOME/Library/Application Support/GIMP/3.2/themes/Inglenook/"
+   ```
+
+### Pick the theme in GIMP
+
+1. Close GIMP if it is open, then start it again.
+2. Choose **Edit > Preferences**, then **Interface > Theme** in the list on the left.
+3. In the theme list, select **Inglenook**.
+4. Under the theme list, choose the color scheme: **Light Colors** for Inglenook Day, **Dark Colors** for Inglenook Night.
+5. Click **OK**.
+
+Files to use:
+
+- Inglenook Day: [`dist/day/Inglenook/gimp-light.css`](dist/day/Inglenook/gimp-light.css)
+- Inglenook Night: [`dist/night/Inglenook/gimp-dark.css`](dist/night/Inglenook/gimp-dark.css)
 
 ## Check that it worked
 
@@ -67,7 +132,29 @@ On Linux, this needs a desktop that tells apps about dark mode.
 ## Uninstall
 
 1. Choose **Edit > Preferences**, then **Interface > Theme**, and select **Default**.
-2. Delete the `Inglenook` folder from the folder in Install step 2.
+2. Delete the `Inglenook` folder. On Windows:
+
+   ```powershell
+   Remove-Item -Recurse -Force "$env:APPDATA\GIMP\3.2\themes\Inglenook" -ErrorAction SilentlyContinue
+   ```
+
+   On Linux, GIMP from Flathub:
+
+   ```sh
+   rm -rf ~/.var/app/org.gimp.GIMP/config/GIMP/3.2/themes/Inglenook
+   ```
+
+   On Linux, any other GIMP:
+
+   ```sh
+   rm -rf ~/.config/GIMP/3.2/themes/Inglenook
+   ```
+
+   On macOS:
+
+   ```sh
+   rm -rf "$HOME/Library/Application Support/GIMP/3.2/themes/Inglenook"
+   ```
 
 ## Troubleshooting
 

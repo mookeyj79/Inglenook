@@ -45,10 +45,10 @@ The port has no app slots. It exposes the palette as CSS custom properties, name
 ## Screenshot recipe
 
 - The port needs no login or license, and has no app of its own: the recipe shoots the web scene in the Photographer's pinned Chromium (`chromium` in `build/photograph/pins.json`, Mint 22.3's package). The recipe has no `version`; the pins file pins the browser and the Ubuntu package date pins the font package.
-- **apply** follows Install: steps 2 and 3 are the two `cp` lines, into `~/site/css`.
+- **apply** follows Install: step 2 is the two `cp` lines, into `~/site/css`.
 - **Scripted stand-ins** (not tested by hand):
-  - Step 1 (download or clone the repo) is the repo the Photographer mounts.
-  - Steps 4 and 5 (link both files, use the properties) are the scene's own page, `build/photograph/scenes/web/web/`: `index.html` links both files before `site.css`, and `site.css` maps the properties once, with the Night set under `:root[data-theme="night"]`. The page sets `data-theme` from `#day` or `#night` in its address, as a site's own switch would.
+  - Step 1 (clone the repo) is the repo the Photographer mounts.
+  - Steps 3 and 4 (link both files, use the properties) are the scene's own page, `build/photograph/scenes/web/web/`: `index.html` links both files before `site.css`, and `site.css` maps the properties once, with the Night set under `:root[data-theme="night"]`. The page sets `data-theme` from `#day` or `#night` in its address, as a site's own switch would.
   - Set the font: `install` adds Ubuntu's `fonts-firacode` so the page finds Fira Code (and `fonts-ubuntu` for Ubuntu Sans, the prose) without the network, in place of the Google Fonts link or `@font-face` files.
 - **launch** runs `scenes/web/browser.sh`: Chromium as an app window (no toolbar) with the stock frame, 1200x660 at scale 1, centered, with no first-run page, sync, updates or background networking.
 - **Shown:** base (page), deep (header, footer, code block, inline code), raised (the Checks card, tag pills), hover (the current menu item), line (every border and divider), text, dim (lead, menu, tags, code punctuation), faint (date line, comment, footer, card note), accent (the link, the button) with on_accent, the accent wash (a selected phrase), the error and success washes (diff lines), the warning wash (the note), error, warning, success and info (the Checks list, each with a word as well as a color), oxblood and ivy (badges), and the syntax colors for keys and functions, strings, numbers, keywords, types, references (a path) and tags (an attribute).

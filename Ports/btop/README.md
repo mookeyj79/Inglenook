@@ -30,18 +30,77 @@
 
 ## Install
 
-1. Pick the theme file: `dist/day/inglenook-day.theme` for Inglenook Day, `dist/night/inglenook-night.theme` for Inglenook Night.
-2. Make btop's themes folder if it does not exist:
-   - Windows (btop4win): a `themes` folder next to `btop4win.exe`
-   - Linux and macOS: `~/.config/btop/themes/` (or `$XDG_CONFIG_HOME/btop/themes/` if you set `XDG_CONFIG_HOME`)
-3. Save the theme file into that folder.
-4. Open btop, press `Esc`, and choose **Options**.
+### Linux and macOS
+
+If you set `XDG_CONFIG_HOME`, use `$XDG_CONFIG_HOME/btop` in place of `~/.config/btop` below.
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create btop's themes folder, if it is not there yet:
+
+   ```sh
+   mkdir -p ~/.config/btop/themes
+   ```
+
+3. Copy both variants into it:
+
+   ```sh
+   cp Ports/btop/dist/day/inglenook-day.theme Ports/btop/dist/night/inglenook-night.theme ~/.config/btop/themes/
+   ```
+
+4. Start btop, press `Esc`, and choose **Options**:
+
+   ```sh
+   btop
+   ```
+
 5. Under **Color theme**, pick `inglenook-day` or `inglenook-night`, then close the menu.
 
-Instead of steps 4 and 5, you can set it in btop's config file (`btop.conf`, next to `btop4win.exe` on Windows, in `~/.config/btop/` elsewhere):
+### Windows (btop4win)
+
+btop4win reads themes from a `themes` folder next to `btop4win.exe`. Run these in PowerShell.
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Tell PowerShell where btop4win is. Change the path to the folder that holds your `btop4win.exe`:
+
+   ```powershell
+   $btop = 'C:\path\to\btop4win'
+   ```
+
+3. Create the themes folder, if it is not there yet, and copy both variants into it. Use the same PowerShell window:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$btop\themes"
+   Copy-Item Ports\btop\dist\day\inglenook-day.theme, Ports\btop\dist\night\inglenook-night.theme "$btop\themes"
+   ```
+
+4. Open btop4win, press `Esc`, and choose **Options**.
+
+5. Under **Color theme**, pick `inglenook-day` or `inglenook-night`, then close the menu.
+
+### Set it in the config file instead
+
+In place of the last two steps, you can change the `color_theme` line in btop's config file, `btop.conf`. It is in `~/.config/btop/` on Linux and macOS, and next to `btop4win.exe` on Windows. For Day:
 
 ```
 color_theme = "inglenook-day"
+```
+
+For Night:
+
+```
+color_theme = "inglenook-night"
 ```
 
 Files to use:
@@ -64,8 +123,11 @@ The background turns the theme's soft neutral, the CPU graph is a muted blue, an
 
 ## Switch between Day and Night
 
-1. Save both theme files in the themes folder.
-2. In **Options**, change **Color theme**, or change `color_theme` in `btop.conf`.
+1. In btop, press `Esc` and choose **Options**.
+
+2. Under **Color theme**, pick the other variant. Both are in the list, because the install steps copy both.
+
+Or change `color_theme` in `btop.conf`.
 
 ## Switch automatically
 
@@ -80,7 +142,19 @@ The theme draws its own background. To let your terminal's background show throu
 ## Uninstall
 
 1. In **Options**, set **Color theme** back to `Default`.
-2. Delete the theme file from the themes folder.
+
+2. Delete the theme files. On Linux and macOS:
+
+   ```sh
+   rm -f ~/.config/btop/themes/inglenook-day.theme ~/.config/btop/themes/inglenook-night.theme
+   ```
+
+   On Windows, with the path to the folder that holds your `btop4win.exe`:
+
+   ```powershell
+   $btop = 'C:\path\to\btop4win'
+   Get-ChildItem "$btop\themes" -Filter 'inglenook-*.theme' | Remove-Item
+   ```
 
 ## Troubleshooting
 

@@ -31,11 +31,29 @@ This port is a color scheme for Meld's file comparison: the text, the line numbe
 
 ## Install
 
-1. Download [`dist/day/inglenook-day.xml`](dist/day/inglenook-day.xml) and [`dist/night/inglenook-night.xml`](dist/night/inglenook-night.xml).
-2. Open the folder for color schemes, and create it if it does not exist:
-   - Windows: `%LOCALAPPDATA%\gtksourceview-4\styles\`
-   - Linux: `~/.local/share/gtksourceview-4/styles/`
-3. Save both files in that folder.
+### Windows
+
+Run these in PowerShell.
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create the folder for color schemes, if it is not there yet:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\gtksourceview-4\styles"
+   ```
+
+3. Copy both variants into it:
+
+   ```powershell
+   Copy-Item Ports/meld/dist/day/inglenook-day.xml, Ports/meld/dist/night/inglenook-night.xml "$env:LOCALAPPDATA\gtksourceview-4\styles"
+   ```
+
 4. Close Meld if it is open, then start it again.
 5. Open the menu (the button with three lines at the top right) and choose **Preferences**.
 6. Go to the **Editor** tab.
@@ -43,12 +61,62 @@ This port is a color scheme for Meld's file comparison: the text, the line numbe
 8. For Inglenook Night, turn on **Prefer dark theme** on the same tab. For Inglenook Day, turn it off.
 9. Close the Preferences window.
 
+### Linux
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create the folder for color schemes, if it is not there yet:
+
+   ```sh
+   mkdir -p ~/.local/share/gtksourceview-4/styles
+   ```
+
+3. Copy both variants into it:
+
+   ```sh
+   cp Ports/meld/dist/day/inglenook-day.xml Ports/meld/dist/night/inglenook-night.xml ~/.local/share/gtksourceview-4/styles/
+   ```
+
+4. Close Meld if it is open, then start it again.
+5. Pick the scheme, and the light or dark window around it. For Day:
+
+   ```sh
+   gsettings set org.gnome.meld style-scheme "inglenook-day"
+   gsettings set org.gnome.meld prefer-dark-theme false
+   ```
+
+   For Night:
+
+   ```sh
+   gsettings set org.gnome.meld style-scheme "inglenook-night"
+   gsettings set org.gnome.meld prefer-dark-theme true
+   ```
+
+   Or in Meld: open the menu (the button with three lines at the top right), choose **Preferences**, and go to the **Editor** tab. Under **Syntax highlighting color scheme:**, choose **Inglenook Day** or **Inglenook Night**. On the same tab, turn **Prefer dark theme** on for Night or off for Day.
+
+Files to use:
+
+- Inglenook Day: [`dist/day/inglenook-day.xml`](dist/day/inglenook-day.xml)
+- Inglenook Night: [`dist/night/inglenook-night.xml`](dist/night/inglenook-night.xml)
+
 ## Set the font
 
 Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
 1. In **Preferences**, on the **Editor** tab, turn off **Use the system fixed width font**.
 2. Click the button next to **Editor font:** and pick **FiraCode Nerd Font Mono**.
+
+Or, on Linux, set it from a terminal. The number is the size:
+
+```sh
+gsettings set org.gnome.meld use-system-font false
+gsettings set org.gnome.meld custom-font "FiraCode Nerd Font Mono 12"
+```
 
 ## Check that it worked
 
@@ -59,6 +127,20 @@ Compare two files. The background matches the variant, inserted lines sit on a s
 1. In **Preferences**, on the **Editor** tab, choose the other scheme under **Syntax highlighting color scheme:**.
 2. Turn **Prefer dark theme** on for Night or off for Day.
 
+Or, on Linux, from a terminal. For Day:
+
+```sh
+gsettings set org.gnome.meld style-scheme "inglenook-day"
+gsettings set org.gnome.meld prefer-dark-theme false
+```
+
+For Night:
+
+```sh
+gsettings set org.gnome.meld style-scheme "inglenook-night"
+gsettings set org.gnome.meld prefer-dark-theme true
+```
+
 ## Switch automatically
 
 ### Windows and Linux
@@ -67,8 +149,24 @@ Compare two files. The background matches the variant, inserted lines sit on a s
 
 ## Uninstall
 
-1. In **Preferences**, on the **Editor** tab, choose another scheme, such as **Meld base**.
-2. Delete `inglenook-day.xml` and `inglenook-night.xml` from the folder in Install step 2.
+1. In **Preferences**, on the **Editor** tab, choose another scheme, such as **Meld base**. Or, on Linux, put the scheme and the window back to their defaults from a terminal:
+
+   ```sh
+   gsettings reset org.gnome.meld style-scheme
+   gsettings reset org.gnome.meld prefer-dark-theme
+   ```
+
+2. Delete both files. On Windows, in PowerShell:
+
+   ```powershell
+   Remove-Item "$env:LOCALAPPDATA\gtksourceview-4\styles\inglenook-day.xml", "$env:LOCALAPPDATA\gtksourceview-4\styles\inglenook-night.xml" -ErrorAction SilentlyContinue
+   ```
+
+   On Linux:
+
+   ```sh
+   rm -f ~/.local/share/gtksourceview-4/styles/inglenook-day.xml ~/.local/share/gtksourceview-4/styles/inglenook-night.xml
+   ```
 
 ## Troubleshooting
 

@@ -33,20 +33,134 @@ gdu is a fast disk usage analyzer for the terminal. It reads its colors from the
 
 ### Linux and macOS
 
-1. Create the folder `~/.config/gdu/`:
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create gdu's config folder, if it is not there yet:
 
    ```sh
    mkdir -p ~/.config/gdu
    ```
 
-2. If you have no gdu config file yet (neither `~/.config/gdu/gdu.yaml` nor `~/.gdu.yaml`), save [`dist/day/gdu.yaml`](dist/day/gdu.yaml) or [`dist/night/gdu.yaml`](dist/night/gdu.yaml) there as `gdu.yaml`.
-3. If you already have one, open it and replace its `style:` section, or add one, with the `style:` section of the variant's file. Keep the rest of your file.
-4. Run `gdu`.
+3. See whether you already have a gdu config file:
+
+   ```sh
+   ls ~/.config/gdu/gdu.yaml ~/.gdu.yaml
+   ```
+
+   If it finds neither, go on to step 4. If it lists one, go to step 5.
+
+4. With no config file yet, copy the theme there as your config file. It does nothing if you have one. For Day:
+
+   ```sh
+   [ -e ~/.config/gdu/gdu.yaml ] || [ -e ~/.gdu.yaml ] || cp Ports/gdu/dist/day/gdu.yaml ~/.config/gdu/gdu.yaml
+   ```
+
+   For Night:
+
+   ```sh
+   [ -e ~/.config/gdu/gdu.yaml ] || [ -e ~/.gdu.yaml ] || cp Ports/gdu/dist/night/gdu.yaml ~/.config/gdu/gdu.yaml
+   ```
+
+   Go to step 6.
+
+5. With a config file of your own, print the theme and copy the lines from `style:` down. For Day:
+
+   ```sh
+   cat Ports/gdu/dist/day/gdu.yaml
+   ```
+
+   For Night:
+
+   ```sh
+   cat Ports/gdu/dist/night/gdu.yaml
+   ```
+
+   Then open your config file, paste the lines over its `style:` section, or at the end if it has none, and save. Keep the rest of your file.
+
+   If your file is `~/.config/gdu/gdu.yaml`:
+
+   ```sh
+   nano ~/.config/gdu/gdu.yaml
+   ```
+
+   If it is `~/.gdu.yaml`:
+
+   ```sh
+   nano ~/.gdu.yaml
+   ```
+
+6. Start gdu:
+
+   ```sh
+   gdu
+   ```
 
 ### Windows
 
-1. Save [`dist/day/gdu.yaml`](dist/day/gdu.yaml) or [`dist/night/gdu.yaml`](dist/night/gdu.yaml) as `%USERPROFILE%\.gdu.yaml`. If that file already exists, merge the `style:` section into it as in step 3 above.
-2. Run `gdu`.
+On Windows the config file is `%USERPROFILE%\.gdu.yaml`. Run these in PowerShell.
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. See whether you already have a gdu config file:
+
+   ```powershell
+   Test-Path ~/.gdu.yaml
+   ```
+
+   If it says `False`, go on to step 3. If it says `True`, go to step 4.
+
+3. With no config file yet, copy the theme there as your config file. It does nothing if you have one. For Day:
+
+   ```powershell
+   if (-not (Test-Path ~/.gdu.yaml)) { Copy-Item Ports\gdu\dist\day\gdu.yaml ~/.gdu.yaml }
+   ```
+
+   For Night:
+
+   ```powershell
+   if (-not (Test-Path ~/.gdu.yaml)) { Copy-Item Ports\gdu\dist\night\gdu.yaml ~/.gdu.yaml }
+   ```
+
+   Go to step 5.
+
+4. With a config file of your own, print the theme and copy the lines from `style:` down. For Day:
+
+   ```powershell
+   Get-Content Ports\gdu\dist\day\gdu.yaml
+   ```
+
+   For Night:
+
+   ```powershell
+   Get-Content Ports\gdu\dist\night\gdu.yaml
+   ```
+
+   Then open your config file, paste the lines over its `style:` section, or at the end if it has none, and save. Keep the rest of your file.
+
+   ```powershell
+   notepad "$HOME\.gdu.yaml"
+   ```
+
+5. Start gdu:
+
+   ```powershell
+   gdu
+   ```
+
+Files to use:
+
+- Inglenook Day: [`dist/day/gdu.yaml`](dist/day/gdu.yaml)
+- Inglenook Night: [`dist/night/gdu.yaml`](dist/night/gdu.yaml)
 
 ## Set the font
 
@@ -58,7 +172,35 @@ The bars at the top and bottom are a quiet panel color instead of bright blue. S
 
 ## Switch between Day and Night
 
-1. Replace the `style:` section of your `gdu.yaml` with the other variant's.
+If your config file holds more than the theme, replace its `style:` section with the other variant's, as in the install step for a config file of your own.
+
+If it holds nothing but the theme, copy the other variant over it, from the `Inglenook` folder you cloned. This replaces the whole file.
+
+1. On Linux and macOS, for Night:
+
+   ```sh
+   cp Ports/gdu/dist/night/gdu.yaml ~/.config/gdu/gdu.yaml
+   ```
+
+   For Day:
+
+   ```sh
+   cp Ports/gdu/dist/day/gdu.yaml ~/.config/gdu/gdu.yaml
+   ```
+
+   On Windows, for Night:
+
+   ```powershell
+   Copy-Item Ports\gdu\dist\night\gdu.yaml ~/.gdu.yaml
+   ```
+
+   For Day:
+
+   ```powershell
+   Copy-Item Ports\gdu\dist\day\gdu.yaml ~/.gdu.yaml
+   ```
+
+2. Start gdu again.
 
 ## Switch automatically
 
@@ -68,7 +210,29 @@ The bars at the top and bottom are a quiet panel color instead of bright blue. S
 
 ## Uninstall
 
-1. Delete the `style:` section from your `gdu.yaml`, or delete the file if it holds nothing else.
+1. If your config file holds more than the theme, open it, delete the `style:` section, and save. On Linux and macOS (or `~/.gdu.yaml`, if that is the one you use):
+
+   ```sh
+   nano ~/.config/gdu/gdu.yaml
+   ```
+
+   On Windows:
+
+   ```powershell
+   notepad "$HOME\.gdu.yaml"
+   ```
+
+2. If it holds nothing but the theme, delete the file instead. On Linux and macOS:
+
+   ```sh
+   rm -f ~/.config/gdu/gdu.yaml
+   ```
+
+   On Windows:
+
+   ```powershell
+   if (Test-Path ~/.gdu.yaml) { Remove-Item -Force ~/.gdu.yaml }
+   ```
 
 ## Troubleshooting
 

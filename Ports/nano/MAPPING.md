@@ -45,5 +45,5 @@ Neutral slots flip between the variants (black is `text` in Day and `raised` in 
 
 - nano needs no login or license (GPLv3: https://www.nano-editor.org/).
 - Host: GNOME Terminal, the Inglenook port, so the 16 slots are Inglenook's.
-- The recipe saves the file as `~/.config/nano/nanorc`, the README's step 2 for a reader with no nanorc.
+- The recipe saves the file as `~/.config/nano/nanorc`, what the README's step 3 gives a reader with no nanorc.
 - `drive.py` types `^6` and three `^N` into nano through a pseudo terminal to make the selection, standing in for the reader's keys: not tested by hand.

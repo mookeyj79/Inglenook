@@ -31,24 +31,95 @@ Each variant is a KDE color scheme: `dist/day/inglenook-day.colors` is **Ingleno
 
 ## Install
 
-### Kdenlive
+### Kdenlive on Windows
 
-1. Download or clone this repo.
-2. Open the color scheme folder, and make it if it is missing:
-   - **Windows**: press **Win+R**, type `%LOCALAPPDATA%`, and press **Enter**. Make a folder named `color-schemes` there.
-   - **Linux, Kdenlive from Flathub**: `~/.var/app/org.kde.kdenlive/data/color-schemes/`
-   - **Linux, any other install** (AppImage, distro package): `~/.local/share/color-schemes/`
-3. Copy `dist/day/inglenook-day.colors` and `dist/night/inglenook-night.colors` into it.
+Run these in PowerShell.
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create the color scheme folder, if it is not there yet:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\color-schemes"
+   ```
+
+3. Copy both variants into it:
+
+   ```powershell
+   Copy-Item Ports/kde/dist/day/inglenook-day.colors, Ports/kde/dist/night/inglenook-night.colors "$env:LOCALAPPDATA\color-schemes"
+   ```
+
 4. Quit Kdenlive if it is open, and start it again.
-5. Open **Settings** > **Color Scheme** and pick **Inglenook Day** or **Inglenook Night**.
+5. Open **Settings** > **Color Scheme** and pick **Inglenook Day** or **Inglenook Night**. The window recolors right away, and Kdenlive remembers the pick.
 
-Kdenlive remembers the pick. The window recolors right away.
+### Kdenlive on Linux, from Flathub
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create the color scheme folder, if it is not there yet:
+
+   ```sh
+   mkdir -p ~/.var/app/org.kde.kdenlive/data/color-schemes
+   ```
+
+3. Copy both variants into it:
+
+   ```sh
+   cp Ports/kde/dist/day/inglenook-day.colors Ports/kde/dist/night/inglenook-night.colors ~/.var/app/org.kde.kdenlive/data/color-schemes/
+   ```
+
+4. Quit Kdenlive if it is open, and start it again.
+5. Open **Settings** > **Color Scheme** and pick **Inglenook Day** or **Inglenook Night**. The window recolors right away, and Kdenlive remembers the pick.
+
+### Kdenlive on Linux, any other install
+
+This is for the AppImage and for your distribution's package.
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create the color scheme folder, if it is not there yet:
+
+   ```sh
+   mkdir -p ~/.local/share/color-schemes
+   ```
+
+3. Copy both variants into it:
+
+   ```sh
+   cp Ports/kde/dist/day/inglenook-day.colors Ports/kde/dist/night/inglenook-night.colors ~/.local/share/color-schemes/
+   ```
+
+4. Quit Kdenlive if it is open, and start it again.
+5. Open **Settings** > **Color Scheme** and pick **Inglenook Day** or **Inglenook Night**. The window recolors right away, and Kdenlive remembers the pick.
 
 ### Other KDE apps
 
-Okular, K3b and other KDE apps read the same folder (step 2 above, `~/.local/share/color-schemes/` on Linux). An app from Flathub reads its own: `~/.var/app/<app id>/data/color-schemes/`, such as `org.kde.okular`.
+Okular, K3b and other KDE apps read the same folder as Kdenlive.
 
-1. Copy both `.colors` files into the folder.
+1. Do steps 1 to 3 of the list above for your system: **Kdenlive on Windows**, or **Kdenlive on Linux, any other install**. If you did them for Kdenlive, there is nothing more to copy.
+
+   An app from Flathub reads its own folder instead. This one is for Okular; for another app, change `org.kde.okular` in both lines to its app id, which `flatpak list` shows:
+
+   ```sh
+   mkdir -p ~/.var/app/org.kde.okular/data/color-schemes
+   cp Ports/kde/dist/day/inglenook-day.colors Ports/kde/dist/night/inglenook-night.colors ~/.var/app/org.kde.okular/data/color-schemes/
+   ```
+
 2. Restart the app.
 3. Open **Settings** > **Color Scheme** (in some apps **Settings** > **Window Color Scheme**) and pick **Inglenook Day** or **Inglenook Night**.
 
@@ -56,9 +127,38 @@ Okular, K3b and other KDE apps read the same folder (step 2 above, `~/.local/sha
 
 On Plasma, the scheme can color every KDE app at once.
 
-1. Open **System Settings** > **Colors & Themes** > **Colors**.
-2. Click **Install from File...** and pick `dist/day/inglenook-day.colors`. Do the same for `dist/night/inglenook-night.colors`.
-3. Click **Inglenook Day** or **Inglenook Night**, then **Apply**.
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create the color scheme folder, if it is not there yet:
+
+   ```sh
+   mkdir -p ~/.local/share/color-schemes
+   ```
+
+3. Copy both variants into it:
+
+   ```sh
+   cp Ports/kde/dist/day/inglenook-day.colors Ports/kde/dist/night/inglenook-night.colors ~/.local/share/color-schemes/
+   ```
+
+4. Turn on the scheme. For Day:
+
+   ```sh
+   plasma-apply-colorscheme inglenook-day
+   ```
+
+   For Night:
+
+   ```sh
+   plasma-apply-colorscheme inglenook-night
+   ```
+
+   Or open **System Settings** > **Colors & Themes** > **Colors**, click **Inglenook Day** or **Inglenook Night**, then **Apply**.
 
 Files to use:
 
@@ -82,6 +182,8 @@ Inglenook Day is a soft, faintly green off-white; Inglenook Night is a warm, dar
 
 Picking **Default** in the menu follows the desktop again.
 
+On KDE Plasma, run the other command from step 4 of [KDE Plasma](#kde-plasma), or pick the other variant in **System Settings** > **Colors & Themes** > **Colors** and click **Apply**.
+
 ## Switch automatically
 
 ### Windows and Linux
@@ -90,10 +192,24 @@ Picking **Default** in the menu follows the desktop again.
 
 ## Uninstall
 
-1. Open **Settings** > **Color Scheme** and pick **Default**.
-2. Delete `inglenook-day.colors` and `inglenook-night.colors` from the `color-schemes` folder.
+1. Open **Settings** > **Color Scheme** and pick **Default**. On Plasma, pick another scheme in **System Settings** > **Colors & Themes** > **Colors** and click **Apply**.
+2. Delete both files. On Windows, in PowerShell:
 
-On Plasma, pick another scheme in **System Settings** > **Colors & Themes** > **Colors**, then remove Inglenook there with its delete button.
+   ```powershell
+   Remove-Item "$env:LOCALAPPDATA\color-schemes\inglenook-day.colors", "$env:LOCALAPPDATA\color-schemes\inglenook-night.colors" -ErrorAction SilentlyContinue
+   ```
+
+   On Linux, for Kdenlive from Flathub. For another Flathub app, change `org.kde.kdenlive` to its app id:
+
+   ```sh
+   rm -f ~/.var/app/org.kde.kdenlive/data/color-schemes/inglenook-day.colors ~/.var/app/org.kde.kdenlive/data/color-schemes/inglenook-night.colors
+   ```
+
+   On Linux, for any other install and for Plasma:
+
+   ```sh
+   rm -f ~/.local/share/color-schemes/inglenook-day.colors ~/.local/share/color-schemes/inglenook-night.colors
+   ```
 
 ## Troubleshooting
 
@@ -113,6 +229,7 @@ On Plasma, pick another scheme in **System Settings** > **Colors & Themes** > **
 - [KColorScheme API](https://api.kde.org/frameworks/kcolorscheme/html/classKColorScheme.html): the color sets and roles a scheme defines
 - [KColorScheme source](https://invent.kde.org/frameworks/kcolorscheme/-/blob/master/src/kcolorschememodel.cpp): schemes are the `*.colors` files in each `color-schemes` data folder
 - [Breeze color schemes](https://invent.kde.org/plasma/breeze/-/tree/master/colors): the file format, as KDE ships it
+- [`plasma-apply-colorscheme` source](https://invent.kde.org/plasma/plasma-workspace/-/blob/master/kcms/colors/plasma-apply-colorscheme.cpp): the command that turns on a scheme in Plasma
 - [Plasma manual: Colors](https://docs.kde.org/stable_kf6/en/plasma-workspace/kcontrol/colors/): installing a scheme from a file
 - [Qt: QStandardPaths](https://doc.qt.io/qt-6/qstandardpaths.html): the data folders on Windows and Linux
 - [Flatpak: Sandbox permissions](https://docs.flatpak.org/en/latest/sandbox-permissions.html): a Flatpak app's own data folder

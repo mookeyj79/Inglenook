@@ -11,7 +11,7 @@
 
 The port has two parts:
 
-- **Color schemes** color the terminal text and background. They install as a [JSON fragment](https://learn.microsoft.com/windows/terminal/json-fragment-extensions), so you copy files instead of pasting JSON.
+- **Color schemes** color the terminal text and background. They install as a [JSON fragment](https://learn.microsoft.com/windows/terminal/json-fragment-extensions), so you copy two files and paste nothing.
 - **Themes** color the tab row and the window frame. Fragments cannot hold themes, so these are pasted into `settings.json`.
 
 Installed this way, Windows Terminal follows your Windows light or dark setting: Day in light mode, Night in dark mode.
@@ -40,25 +40,49 @@ Installed this way, Windows Terminal follows your Windows light or dark setting:
 
 ### Color schemes
 
-1. Download or clone this repo.
-2. Open File Explorer, click the address bar, type `%LOCALAPPDATA%\Microsoft\Windows Terminal`, and press **Enter**.
-3. If there is no `Fragments` folder, create one. Open it.
-4. Inside `Fragments`, create a folder named `Inglenook` and open it.
-5. Copy these two files into it:
-   - `Ports/windows-terminal/dist/day/schemes-day.json`
-   - `Ports/windows-terminal/dist/night/schemes-night.json`
+Run these in PowerShell.
 
-   The first file is now at `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\Inglenook\schemes-day.json`.
-6. Close every Windows Terminal window, then open it again. Fragments are read at startup.
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create a folder for the color schemes:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\Microsoft\Windows Terminal\Fragments\Inglenook"
+   ```
+
+3. Copy the Day and Night color schemes into it:
+
+   ```powershell
+   Copy-Item Ports/windows-terminal/dist/day/schemes-day.json "$env:LOCALAPPDATA\Microsoft\Windows Terminal\Fragments\Inglenook"
+   Copy-Item Ports/windows-terminal/dist/night/schemes-night.json "$env:LOCALAPPDATA\Microsoft\Windows Terminal\Fragments\Inglenook"
+   ```
 
 ### Themes
 
-7. Press **Ctrl+,** to open **Settings**.
-8. Click **Open JSON file** in the bottom-left corner. `settings.json` opens in your editor.
-9. Find the line `"themes": [`. If there is none, add `"themes": [],` on a new line right after the first `{` in the file.
-10. Open `Ports/windows-terminal/dist/day/themes-day.json`. Copy the `{ ... }` object between its `[` and `]`, and paste it inside the `"themes"` brackets in `settings.json`.
-11. Do the same with `Ports/windows-terminal/dist/night/themes-night.json`. Put a comma between the two objects.
-12. Find the top-level `"theme"` line (add it after `"themes"` if missing) and set it to:
+4. Put both themes on the clipboard, with the comma that goes between them:
+
+   ```powershell
+   $themes = foreach ($file in 'day/themes-day.json', 'night/themes-night.json') {
+       (Get-Content -Raw "Ports/windows-terminal/dist/$file" | ConvertFrom-Json).themes | ConvertTo-Json -Depth 5
+   }
+   $themes -join ",`n" | Set-Clipboard
+   ```
+
+5. Press **Ctrl+,** to open **Settings**.
+6. Click **Open JSON file** in the bottom-left corner. `settings.json` opens in your editor.
+7. Find the line `"themes": [`. If there is none, add this on a new line right after the first `{` in the file:
+
+   ```json
+   "themes": [],
+   ```
+
+8. Click right after the `[` of `"themes"` and paste. If the brackets already held other themes, type a comma after what you pasted.
+9. Find the top-level `"theme"` line (add it after `"themes"` if missing) and set it to:
 
     ```json
     "theme": { "dark": "Inglenook Night", "light": "Inglenook Day" },
@@ -66,7 +90,7 @@ Installed this way, Windows Terminal follows your Windows light or dark setting:
 
 ### Profile defaults
 
-13. Find `"defaults"` inside `"profiles"`. Add these lines inside its braces:
+10. Find `"defaults"` inside `"profiles"`. Paste these lines inside its braces. If other lines follow them, add a comma after the last one:
 
     ```json
     "colorScheme": { "dark": "Inglenook Night", "light": "Inglenook Day" },
@@ -75,7 +99,8 @@ Installed this way, Windows Terminal follows your Windows light or dark setting:
     ```
 
     `intenseTextStyle` keeps bold text in the normal text color instead of a lighter gray.
-14. Save `settings.json`. Windows Terminal applies it right away. If it shows an error banner, a comma is missing or extra (see Troubleshooting).
+11. Save `settings.json`. If Windows Terminal shows an error banner, a comma is missing or extra (see [Troubleshooting](#troubleshooting)).
+12. Close every Windows Terminal window, then open it again. It reads the color schemes only when it starts.
 
 If a profile in `"list"` sets its own `colorScheme`, `intenseTextStyle`, or `font`, it overrides these defaults. Remove those lines from the profile to use Inglenook.
 
@@ -88,7 +113,7 @@ Files to use:
 
 Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
-Step 13 already sets it. To set it from the settings screen instead:
+Step 10 of [Install](#install) already sets it. To set it from the settings screen instead:
 
 1. Press **Ctrl+,**, then click **Defaults** under **Profiles** in the left menu.
 2. Click **Appearance**, then **Font face**.
@@ -104,9 +129,32 @@ Windows Terminal follows Windows, as described in [Switch automatically](#switch
 
 To keep one variant whatever Windows uses:
 
-1. Open `settings.json` (steps 7 and 8).
-2. Set `"theme"` and, in `"profiles"` > `"defaults"`, `"colorScheme"` to the same name, for example `"Inglenook Night"`.
-3. Save.
+1. Open `settings.json` (steps 5 and 6 of [Install](#install)).
+2. Change the `"theme"` line. For Day:
+
+   ```json
+   "theme": "Inglenook Day",
+   ```
+
+   For Night:
+
+   ```json
+   "theme": "Inglenook Night",
+   ```
+
+3. In `"profiles"` > `"defaults"`, change the `"colorScheme"` line to the same variant. For Day:
+
+   ```json
+   "colorScheme": "Inglenook Day",
+   ```
+
+   For Night:
+
+   ```json
+   "colorScheme": "Inglenook Night",
+   ```
+
+4. Save.
 
 ## Switch automatically
 
@@ -120,18 +168,28 @@ The theme is solid. Windows Terminal has its own transparency settings, `opacity
 
 ## Uninstall
 
-1. Delete the folder `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\Inglenook`.
-2. Open `settings.json` (steps 7 and 8).
+1. In PowerShell, delete the color schemes:
+
+   ```powershell
+   Remove-Item -Recurse -Force "$env:LOCALAPPDATA\Microsoft\Windows Terminal\Fragments\Inglenook" -ErrorAction Ignore
+   ```
+
+2. Open `settings.json` (steps 5 and 6 of [Install](#install)).
 3. Remove the two Inglenook objects from `"themes"`.
-4. Set `"theme": "system"`.
+4. Set the `"theme"` line back to:
+
+   ```json
+   "theme": "system",
+   ```
+
 5. Remove the `colorScheme`, `intenseTextStyle`, and `font` lines you added to `"defaults"`.
 6. Save, then restart Windows Terminal.
 
 ## Troubleshooting
 
-- **The Inglenook schemes are missing from the Color scheme list**: check the folder in step 5, and restart every Windows Terminal window. Copy the files from the repo again if you edited them; Windows Terminal ignores a fragment saved as UTF-16.
+- **The Inglenook schemes are missing from the Color scheme list**: check that both files are in `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\Inglenook`, and restart every Windows Terminal window. Copy the files from the repo again if you edited them; Windows Terminal ignores a fragment saved as UTF-16.
 - **Error banner after saving `settings.json`**: usually a missing comma between pasted theme objects, or a trailing comma after the last one.
-- **Day shows in dark mode, or Night in light mode**: `"theme"` and `"colorScheme"` must both be the `{ "dark": ..., "light": ... }` pair from steps 12 and 13.
+- **Day shows in dark mode, or Night in light mode**: `"theme"` and `"colorScheme"` must both be the `{ "dark": ..., "light": ... }` pair from steps 9 and 10 of [Install](#install).
 - **Some colors look shifted**: set `"adjustIndistinguishableColors": "never"` in `"defaults"`. That setting changes text colors it thinks are too close to the background.
 
 ## Known limits

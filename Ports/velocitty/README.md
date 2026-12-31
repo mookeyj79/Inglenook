@@ -31,7 +31,13 @@ Velocitty is the default terminal in Linux Mint 27. The theme is one palette nam
 
 ## Install
 
-1. Download or clone this repo, and open a terminal in its folder.
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
 2. Create the folder for your own palettes:
 
    ```sh

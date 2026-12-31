@@ -33,8 +33,22 @@ Every property name starts with the variant, such as `--inglenook-day-base` and 
 
 ## Install
 
-1. Download or clone this repo.
-2. Copy `Ports/web/dist/day/inglenook-day.css` and `Ports/web/dist/night/inglenook-night.css` into your site's CSS folder.
+The commands work in PowerShell and in a macOS or Linux terminal.
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Copy both files into your site's CSS folder. Put that folder where `~/my-site/css` is:
+
+   ```sh
+   cp Ports/web/dist/day/inglenook-day.css ~/my-site/css/
+   cp Ports/web/dist/night/inglenook-night.css ~/my-site/css/
+   ```
+
 3. Link both from your page's `<head>`, before your own stylesheet:
 
    ```html
@@ -142,7 +156,25 @@ Inglenook uses [Fira Code](https://github.com/tonsky/FiraCode) for code. Visitor
      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap">
      ```
 
-   - From your own site: download `fira-code-latin-400-normal.woff2` and `fira-code-latin-600-normal.woff2` from the [@fontsource/fira-code package](https://www.npmjs.com/package/@fontsource/fira-code) (`files/`), put them in your site's `fonts/` folder, and add one `@font-face` rule each:
+   - From your own site: download the regular and semibold files of the [@fontsource/fira-code package](https://www.npmjs.com/package/@fontsource/fira-code) into your site's `fonts` folder. Put that folder where `~/my-site/fonts` is.
+
+     On Windows, in PowerShell:
+
+     ```powershell
+     New-Item -ItemType Directory -Force ~/my-site/fonts
+     Invoke-WebRequest -UseBasicParsing https://cdn.jsdelivr.net/npm/@fontsource/fira-code/files/fira-code-latin-400-normal.woff2 -OutFile ~/my-site/fonts/fira-code-latin-400-normal.woff2
+     Invoke-WebRequest -UseBasicParsing https://cdn.jsdelivr.net/npm/@fontsource/fira-code/files/fira-code-latin-600-normal.woff2 -OutFile ~/my-site/fonts/fira-code-latin-600-normal.woff2
+     ```
+
+     On macOS and Linux:
+
+     ```sh
+     mkdir -p ~/my-site/fonts
+     curl -fL -o ~/my-site/fonts/fira-code-latin-400-normal.woff2 https://cdn.jsdelivr.net/npm/@fontsource/fira-code/files/fira-code-latin-400-normal.woff2
+     curl -fL -o ~/my-site/fonts/fira-code-latin-600-normal.woff2 https://cdn.jsdelivr.net/npm/@fontsource/fira-code/files/fira-code-latin-600-normal.woff2
+     ```
+
+     Then add both to your CSS:
 
      ```css
      @font-face {
@@ -151,6 +183,13 @@ Inglenook uses [Fira Code](https://github.com/tonsky/FiraCode) for code. Visitor
        font-weight: 400;
        font-display: swap;
        src: url("/fonts/fira-code-latin-400-normal.woff2") format("woff2");
+     }
+     @font-face {
+       font-family: "Fira Code";
+       font-style: normal;
+       font-weight: 600;
+       font-display: swap;
+       src: url("/fonts/fira-code-latin-600-normal.woff2") format("woff2");
      }
      ```
 
@@ -182,7 +221,13 @@ Both variants are loaded at once, so switching is your site's choice:
 ## Uninstall
 
 1. Remove the two `<link>` lines from your `<head>`.
-2. Delete `inglenook-day.css` and `inglenook-night.css`.
+2. Delete the two files from your site's CSS folder:
+
+   ```sh
+   rm ~/my-site/css/inglenook-day.css
+   rm ~/my-site/css/inglenook-night.css
+   ```
+
 3. Replace any `var(--inglenook-...)` in your CSS with your own values.
 
 ## Troubleshooting

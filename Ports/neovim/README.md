@@ -32,17 +32,94 @@
 
 One colorscheme holds both variants. It shows Inglenook Day when Neovim's `background` option is `light` and Inglenook Night when it is `dark`.
 
-1. Open Neovim and run `:echo stdpath('config')` to find your config folder. On Windows it is `~\AppData\Local\nvim`; on Linux and macOS it is `~/.config/nvim`.
-2. In that folder, create a folder named `colors` and copy [`dist/day/colors/inglenook.lua`](dist/day/colors/inglenook.lua) into it.
-3. In the same config folder, create the folders `lua\inglenook` (Windows) or `lua/inglenook` (Linux and macOS).
-4. Copy [`dist/day/lua/inglenook/day.lua`](dist/day/lua/inglenook/day.lua) and [`dist/night/lua/inglenook/night.lua`](dist/night/lua/inglenook/night.lua) into `lua/inglenook`.
-5. Open `init.lua` in the config folder (create it if it is missing) and add this line at the end:
+The files go in Neovim's config folder: `~/.config/nvim` on Linux and macOS, `~\AppData\Local\nvim` on Windows. To check yours, run `:echo stdpath('config')` in Neovim. If it says something else, use that folder in the commands below.
 
-   ```lua
-   vim.cmd.colorscheme('inglenook')
+### Linux and macOS
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
    ```
 
-   If you use `init.vim` instead, add `colorscheme inglenook`.
+2. Create the folders for the theme, if they are not there yet:
+
+   ```sh
+   mkdir -p ~/.config/nvim/colors ~/.config/nvim/lua/inglenook
+   ```
+
+3. Copy the colorscheme:
+
+   ```sh
+   cp Ports/neovim/dist/day/colors/inglenook.lua ~/.config/nvim/colors/
+   ```
+
+4. Copy both variants:
+
+   ```sh
+   cp Ports/neovim/dist/day/lua/inglenook/day.lua Ports/neovim/dist/night/lua/inglenook/night.lua ~/.config/nvim/lua/inglenook/
+   ```
+
+5. Turn it on. This adds one line to the end of your config, unless it is already there. If you use `init.lua`, or have no config yet:
+
+   ```sh
+   grep -qsxF "vim.cmd.colorscheme('inglenook')" ~/.config/nvim/init.lua || printf '\n%s\n' "vim.cmd.colorscheme('inglenook')" >> ~/.config/nvim/init.lua
+   ```
+
+   If you use `init.vim` instead:
+
+   ```sh
+   grep -qsxF "colorscheme inglenook" ~/.config/nvim/init.vim || printf '\n%s\n' "colorscheme inglenook" >> ~/.config/nvim/init.vim
+   ```
+
+6. Restart Neovim.
+
+### Windows
+
+Run these in PowerShell.
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create the folders for the theme, if they are not there yet:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\nvim\colors", "$env:LOCALAPPDATA\nvim\lua\inglenook"
+   ```
+
+3. Copy the colorscheme:
+
+   ```powershell
+   Copy-Item Ports\neovim\dist\day\colors\inglenook.lua "$env:LOCALAPPDATA\nvim\colors"
+   ```
+
+4. Copy both variants:
+
+   ```powershell
+   Copy-Item Ports\neovim\dist\day\lua\inglenook\day.lua, Ports\neovim\dist\night\lua\inglenook\night.lua "$env:LOCALAPPDATA\nvim\lua\inglenook"
+   ```
+
+5. Turn it on. This adds one line to the end of your config, unless it is already there. If you use `init.lua`, or have no config yet:
+
+   ```powershell
+   $init = "$env:LOCALAPPDATA\nvim\init.lua"
+   if (-not (Test-Path $init)) { New-Item -ItemType File $init }
+   if (-not (Select-String -Path $init -SimpleMatch "vim.cmd.colorscheme('inglenook')" -Quiet)) { Add-Content $init '', "vim.cmd.colorscheme('inglenook')" }
+   ```
+
+   If you use `init.vim` instead:
+
+   ```powershell
+   $init = "$env:LOCALAPPDATA\nvim\init.vim"
+   if (-not (Test-Path $init)) { New-Item -ItemType File $init }
+   if (-not (Select-String -Path $init -SimpleMatch "colorscheme inglenook" -Quiet)) { Add-Content $init '', "colorscheme inglenook" }
+   ```
+
 6. Restart Neovim.
 
 Files to use:
@@ -67,7 +144,29 @@ Run `:colorscheme`. Neovim prints `inglenook`, and the background turns soft gre
 ## Switch between Day and Night
 
 1. Run `:set background=dark` for Inglenook Night, or `:set background=light` for Inglenook Day. The colors change at once.
-2. To always start in one variant, add `vim.o.background = 'dark'` (or `'light'`) to `init.lua` above the `colorscheme` line.
+2. To always start in one variant, open `init.lua` and add a line above the `colorscheme` line. Its place matters, so paste it by hand. On Linux and macOS:
+
+   ```sh
+   nano ~/.config/nvim/init.lua
+   ```
+
+   On Windows:
+
+   ```powershell
+   notepad "$env:LOCALAPPDATA\nvim\init.lua"
+   ```
+
+   The line for Day:
+
+   ```lua
+   vim.o.background = 'light'
+   ```
+
+   The line for Night:
+
+   ```lua
+   vim.o.background = 'dark'
+   ```
 
 ## Switch automatically
 
@@ -81,13 +180,37 @@ Neovim has no transparency of its own. Some terminals do: Windows Terminal (**Se
 
 ## Uninstall
 
-1. Delete `colors/inglenook.lua` and the `lua/inglenook` folder from your config folder.
-2. Remove the `colorscheme inglenook` line from `init.lua` or `init.vim`.
+1. Delete the theme files. On Linux and macOS:
+
+   ```sh
+   rm -f ~/.config/nvim/colors/inglenook.lua
+   rm -rf ~/.config/nvim/lua/inglenook
+   ```
+
+   On Windows:
+
+   ```powershell
+   if (Test-Path "$env:LOCALAPPDATA\nvim\colors\inglenook.lua") { Remove-Item -Recurse "$env:LOCALAPPDATA\nvim\colors\inglenook.lua" }
+   if (Test-Path "$env:LOCALAPPDATA\nvim\lua\inglenook") { Remove-Item -Recurse "$env:LOCALAPPDATA\nvim\lua\inglenook" }
+   ```
+
+2. Open your config, remove the `colorscheme` line for Inglenook, and save. If you use `init.vim`, open that instead. On Linux and macOS:
+
+   ```sh
+   nano ~/.config/nvim/init.lua
+   ```
+
+   On Windows:
+
+   ```powershell
+   notepad "$env:LOCALAPPDATA\nvim\init.lua"
+   ```
+
 3. Restart Neovim.
 
 ## Troubleshooting
 
-- **`E185: Cannot find color scheme 'inglenook'`**: `colors/inglenook.lua` is not in the config folder from step 1. Check the folder name is `colors`.
+- **`E185: Cannot find color scheme 'inglenook'`**: `colors/inglenook.lua` is not in the config folder that `:echo stdpath('config')` shows. Check the folder name is `colors`.
 - **`inglenook: neither lua/inglenook/day.lua nor night.lua is installed`**: copy the files from step 4 into `lua/inglenook`, not into `lua`.
 - **The colors look wrong or too bright**: your terminal does not show 24-bit color. Run `:set termguicolors?`; if it says `notermguicolors`, add `vim.o.termguicolors = true` to `init.lua`, or use a terminal that supports 24-bit color.
 - **Neovim shows the wrong variant**: Neovim could not read your terminal's background. Set `background` in `init.lua` as in "Switch between Day and Night".

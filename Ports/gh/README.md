@@ -35,29 +35,76 @@ The theme is two files: `gh-markdown.json`, the Markdown style, and a small shel
 
 ### Zsh or Bash (Linux, macOS, WSL)
 
-1. Make the folder: `mkdir -p ~/.config/inglenook`
-2. Download [`dist/day/gh-markdown.json`](dist/day/gh-markdown.json) (or [`dist/night/gh-markdown.json`](dist/night/gh-markdown.json)) and save it as `~/.config/inglenook/gh-markdown.json`.
-3. Download [`dist/day/gh.sh`](dist/day/gh.sh) (or [`dist/night/gh.sh`](dist/night/gh.sh)) and save it as `~/.config/inglenook/gh.sh`.
-4. Open `~/.zshrc` (Zsh) or `~/.bashrc` (Bash) and add this line near the end, after any line that sets `GLAMOUR_STYLE`:
+1. Get the theme files:
 
    ```sh
-   source ~/.config/inglenook/gh.sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
    ```
 
-5. Open a new terminal.
+2. Make the folder `~/.config/inglenook/` and copy both files for your variant into it. For Day:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/gh/dist/day/gh-markdown.json ~/.config/inglenook/gh-markdown.json
+   cp Ports/gh/dist/day/gh.sh ~/.config/inglenook/gh.sh
+   ```
+
+   For Night:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/gh/dist/night/gh-markdown.json ~/.config/inglenook/gh-markdown.json
+   cp Ports/gh/dist/night/gh.sh ~/.config/inglenook/gh.sh
+   ```
+
+3. Load it when your shell starts. This adds one line to the end of your startup file, after any line that sets `GLAMOUR_STYLE`, unless the line is already there. For Zsh:
+
+   ```sh
+   grep -qsxF 'source ~/.config/inglenook/gh.sh' ~/.zshrc || printf '\n%s\n' 'source ~/.config/inglenook/gh.sh' >> ~/.zshrc
+   ```
+
+   For Bash:
+
+   ```sh
+   grep -qsxF 'source ~/.config/inglenook/gh.sh' ~/.bashrc || printf '\n%s\n' 'source ~/.config/inglenook/gh.sh' >> ~/.bashrc
+   ```
+
+4. Open a new terminal.
 
 ### PowerShell (Windows, macOS, Linux)
 
-1. Make the folder: `New-Item -ItemType Directory -Force ~/.config/inglenook`
-2. Download [`dist/day/gh-markdown.json`](dist/day/gh-markdown.json) (or [`dist/night/gh-markdown.json`](dist/night/gh-markdown.json)) and save it as `~/.config/inglenook/gh-markdown.json`.
-3. Download [`dist/day/gh.ps1`](dist/day/gh.ps1) (or [`dist/night/gh.ps1`](dist/night/gh.ps1)) and save it as `~/.config/inglenook/gh.ps1`.
-4. Run `notepad $PROFILE` (or open `$PROFILE` in any editor) and add this line near the end, after any line that sets `GLAMOUR_STYLE`:
+1. Get the theme files:
 
    ```powershell
-   . ~/.config/inglenook/gh.ps1
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
    ```
 
-5. Open a new PowerShell window.
+2. Make the folder `~/.config/inglenook/` (on Windows, `%USERPROFILE%\.config\inglenook\`) and copy both files for your variant into it. For Day:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.config/inglenook
+   Copy-Item Ports/gh/dist/day/gh-markdown.json ~/.config/inglenook/gh-markdown.json
+   Copy-Item Ports/gh/dist/day/gh.ps1 ~/.config/inglenook/gh.ps1
+   ```
+
+   For Night:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.config/inglenook
+   Copy-Item Ports/gh/dist/night/gh-markdown.json ~/.config/inglenook/gh-markdown.json
+   Copy-Item Ports/gh/dist/night/gh.ps1 ~/.config/inglenook/gh.ps1
+   ```
+
+3. Load it when PowerShell starts. This creates your profile if you have none, and adds one line to the end of it, after any line that sets `GLAMOUR_STYLE`, unless the line is already there:
+
+   ```powershell
+   if (-not (Test-Path $PROFILE)) { New-Item -ItemType File -Force $PROFILE }
+   if (-not (Select-String -Path $PROFILE -SimpleMatch 'inglenook/gh.ps1' -Quiet)) { Add-Content $PROFILE '', '. ~/.config/inglenook/gh.ps1' }
+   ```
+
+4. Open a new PowerShell window.
 
 ### Setting the variable another way
 
@@ -78,7 +125,30 @@ Run `gh repo view cli/cli`. Headings are a soft purple, link text is amber, and 
 
 ## Switch between Day and Night
 
-1. Replace `~/.config/inglenook/gh-markdown.json` with the file from the other variant. The shell file is the same for both.
+1. Copy the other variant's `gh-markdown.json` over the one you have. The shell file works the same for both. Run this from the `Inglenook` folder you cloned. In Zsh or Bash, for Night:
+
+   ```sh
+   cp Ports/gh/dist/night/gh-markdown.json ~/.config/inglenook/gh-markdown.json
+   ```
+
+   For Day:
+
+   ```sh
+   cp Ports/gh/dist/day/gh-markdown.json ~/.config/inglenook/gh-markdown.json
+   ```
+
+   In PowerShell, for Night:
+
+   ```powershell
+   Copy-Item Ports/gh/dist/night/gh-markdown.json ~/.config/inglenook/gh-markdown.json
+   ```
+
+   For Day:
+
+   ```powershell
+   Copy-Item Ports/gh/dist/day/gh-markdown.json ~/.config/inglenook/gh-markdown.json
+   ```
+
 2. Run the gh command again. No new terminal is needed.
 
 ## Switch automatically
@@ -89,8 +159,39 @@ Run `gh repo view cli/cli`. Headings are a soft purple, link text is amber, and 
 
 ## Uninstall
 
-1. Delete the `source` (or `.`) line from your profile.
-2. Delete `~/.config/inglenook/gh.sh` (or `gh.ps1`) and `~/.config/inglenook/gh-markdown.json`.
+1. Remove the line from your startup file. In Zsh or Bash, this saves a copy of the file first, with `.inglenook.bak` at the end of its name. For Zsh:
+
+   ```sh
+   cp ~/.zshrc ~/.zshrc.inglenook.bak &&
+   grep -vxF 'source ~/.config/inglenook/gh.sh' ~/.zshrc.inglenook.bak > ~/.zshrc
+   ```
+
+   For Bash:
+
+   ```sh
+   cp ~/.bashrc ~/.bashrc.inglenook.bak &&
+   grep -vxF 'source ~/.config/inglenook/gh.sh' ~/.bashrc.inglenook.bak > ~/.bashrc
+   ```
+
+   In PowerShell, open your profile (on macOS and Linux, open `$PROFILE` in any editor), delete the `. ~/.config/inglenook/gh.ps1` line, and save:
+
+   ```powershell
+   notepad $PROFILE
+   ```
+
+2. Delete the theme from `~/.config/inglenook/`. In Zsh or Bash:
+
+   ```sh
+   rm -f ~/.config/inglenook/gh-markdown.json ~/.config/inglenook/gh.sh
+   ```
+
+   In PowerShell:
+
+   ```powershell
+   if (Test-Path ~/.config/inglenook/gh-markdown.json) { Remove-Item ~/.config/inglenook/gh-markdown.json }
+   if (Test-Path ~/.config/inglenook/gh.ps1) { Remove-Item ~/.config/inglenook/gh.ps1 }
+   ```
+
 3. Open a new terminal. gh goes back to its own light or dark style.
 
 ## Troubleshooting
@@ -98,6 +199,7 @@ Run `gh repo view cli/cli`. Headings are a soft purple, link text is amber, and 
 - **gh says "glamour: error reading file"**: `gh-markdown.json` is not where `GLAMOUR_STYLE` points. Check with `echo $GLAMOUR_STYLE` (or `$env:GLAMOUR_STYLE`) and save the file there.
 - **Colors look wrong or banded**: your terminal shows only 256 colors. Turn on 24-bit color in the terminal, or use one that has it.
 - **No colors at all**: gh only colors output that goes to a terminal. Piped output, and `NO_COLOR` set, stay plain.
+- **"running scripts is disabled on this system"**: Windows PowerShell does not run profiles until you allow it. Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then open a new window.
 
 ## Known limits
 

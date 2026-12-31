@@ -32,17 +32,29 @@ Xfce Terminal is the default terminal in Xfce desktops such as Xubuntu and Linux
 
 ## Install
 
-1. Create the folder `~/.local/share/xfce4/terminal/colorschemes/`:
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create the folder for color presets, if it is not there yet:
 
    ```sh
    mkdir -p ~/.local/share/xfce4/terminal/colorschemes
    ```
 
-2. Save [`dist/day/inglenook-day.theme`](dist/day/inglenook-day.theme), [`dist/night/inglenook-night.theme`](dist/night/inglenook-night.theme), or both into that folder.
-3. Open Xfce Terminal and pick **Edit** > **Preferences**. If the menu bar is hidden, right-click in the window and pick **Preferences**.
-4. Open the **Colors** tab.
-5. Open the **Presets** list at the bottom of the tab and pick **Inglenook Day** or **Inglenook Night**.
-6. Click **Close**.
+3. Copy both variants into it:
+
+   ```sh
+   cp Ports/xfce-terminal/dist/day/inglenook-day.theme Ports/xfce-terminal/dist/night/inglenook-night.theme ~/.local/share/xfce4/terminal/colorschemes/
+   ```
+
+4. Open Xfce Terminal and pick **Edit** > **Preferences**. If the menu bar is hidden, right-click in the window and pick **Preferences**.
+5. Open the **Colors** tab.
+6. Open the **Presets** list at the bottom of the tab and pick **Inglenook Day** or **Inglenook Night**.
+7. Click **Close**.
 
 Every open window changes at once: the background turns soft off-white in Day or warm dark brown in Night.
 
@@ -59,6 +71,13 @@ Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in
 2. Untick **Use system font**.
 3. Click the font button next to it, search for `FiraCode Nerd Font Mono`, pick it, set the size, and click **Select**.
 
+Or, in Xfce Terminal 1.1 or later, set it from a terminal. The number is the size:
+
+```sh
+xfconf-query -c xfce4-terminal -p /font-use-system -n -t bool -s false
+xfconf-query -c xfce4-terminal -p /font-name -n -t string -s 'FiraCode Nerd Font Mono 12'
+```
+
 ## Check that it worked
 
 Run `ls --color` in a folder with some files: folders show in a muted blue, and the cursor is a solid amber block. Select some text: it gets a soft amber band and stays readable.
@@ -68,6 +87,18 @@ Run `ls --color` in a folder with some files: folders show in a muted blue, and 
 1. Open **Edit** > **Preferences** > **Colors**.
 2. Pick the other variant in **Presets**.
 
+Or, in Xfce Terminal 1.1 or later, run a script from the `Inglenook` folder that sets the same colors. For Day:
+
+```sh
+bash Ports/xfce-terminal/dist/day/day.sh
+```
+
+For Night:
+
+```sh
+bash Ports/xfce-terminal/dist/night/night.sh
+```
+
 The window frame, menu bar, and tabs follow your desktop theme.
 
 ## Switch automatically
@@ -76,14 +107,19 @@ The window frame, menu bar, and tabs follow your desktop theme.
 
 **Switches with a command.** The Cinnamon applet runs it for you, and every open window changes at once. This needs Xfce Terminal 1.1 or later.
 
-1. In the repo folder, copy the two scripts to a place that stays put:
+1. In the `Inglenook` folder, copy the two scripts to a place that stays put:
 
    ```sh
    mkdir -p ~/.local/share/inglenook/xfce-terminal
    cp Ports/xfce-terminal/dist/day/day.sh Ports/xfce-terminal/dist/night/night.sh ~/.local/share/inglenook/xfce-terminal/
    ```
 
-2. Try one: `bash ~/.local/share/inglenook/xfce-terminal/day.sh` turns Xfce Terminal to Day.
+2. Try one. This turns Xfce Terminal to Day:
+
+   ```sh
+   bash ~/.local/share/inglenook/xfce-terminal/day.sh
+   ```
+
 3. Set up the applet once, for all your apps: see [Switch your apps too](../cinnamon/README.md#switch-your-apps-too) in the Cinnamon guide. If you have done that for another app, there is nothing more to do.
 
 Switching changes only the colors. Your font and other settings stay. On another desktop, a tool that can run a command at each switch can run the same scripts. That is not tested.
@@ -97,10 +133,18 @@ The theme is solid. Xfce Terminal has its own transparency setting:
 
 ## Uninstall
 
-If you set up automatic switching, delete the folder `~/.local/share/inglenook/xfce-terminal/` first, or the next switch puts the colors back.
+1. If you set up automatic switching, delete its scripts first, or the next switch puts the colors back:
 
-1. Open **Edit** > **Preferences** > **Colors** and pick another preset, such as **Tango**, in **Presets**.
-2. Delete `inglenook-day.theme` and `inglenook-night.theme` from `~/.local/share/xfce4/terminal/colorschemes/`.
+   ```sh
+   rm -rf ~/.local/share/inglenook/xfce-terminal
+   ```
+
+2. Open **Edit** > **Preferences** > **Colors** and pick another preset, such as **Tango**, in **Presets**.
+3. Delete both presets:
+
+   ```sh
+   rm -f ~/.local/share/xfce4/terminal/colorschemes/inglenook-day.theme ~/.local/share/xfce4/terminal/colorschemes/inglenook-night.theme
+   ```
 
 ## Troubleshooting
 

@@ -29,14 +29,34 @@ Each variant is one theme file that Telegram Desktop opens as a whole: the color
 
 Telegram keeps one theme for day mode and one for night mode. Install Day first, then Night, so the Night Mode switch moves between them.
 
-1. Download or clone this repo.
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
 2. In Telegram, open the main menu (the three lines at the top left). If **Night Mode** is on, turn it off.
+
 3. Open **Settings** > **Chat Settings**.
+
 4. Under **Chat wallpaper**, click **Choose from file**.
-5. Pick `Ports/telegram/dist/day/inglenook-day.tdesktop-theme`. Telegram previews the theme and its chat wallpaper.
+
+5. In the `Inglenook` folder you cloned, pick the Day theme. Telegram previews the theme and its chat wallpaper.
+
+   ```text
+   Ports/telegram/dist/day/inglenook-day.tdesktop-theme
+   ```
+
 6. Click **Keep changes**.
+
 7. Open the main menu and turn on **Night Mode**.
-8. Do steps 3 to 6 again with `Ports/telegram/dist/night/inglenook-night.tdesktop-theme`.
+
+8. Do steps 3 to 6 again, and pick the Night theme this time:
+
+   ```text
+   Ports/telegram/dist/night/inglenook-night.tdesktop-theme
+   ```
 
 Files to use:
 

@@ -31,37 +31,85 @@ Each variant is its own small VS Code extension: `dist/day/` is **Inglenook Day*
 
 ## Install
 
-1. Download or clone this repo.
-2. Open a terminal (PowerShell on Windows) in the repo folder.
-3. Go to the Day extension:
+### Windows
 
+Run these in PowerShell.
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
    ```
+
+2. Package the Day extension, then come back to the `Inglenook` folder. This makes `inglenook-day.vsix`:
+
+   ```powershell
    cd Ports/vscode/dist/day
+   npx.cmd --yes "@vscode/vsce" package --out inglenook-day.vsix
+   cd ../../../..
    ```
 
-4. Package it:
+3. Package the Night extension, then come back to the `Inglenook` folder. This makes `inglenook-night.vsix`:
 
-   ```
-   npx @vscode/vsce package
-   ```
-
-   If `npx` asks to install `@vscode/vsce`, answer `y`. When it finishes, the folder holds a file named `inglenook-day-<version>.vsix`.
-5. Do the same for Night:
-
-   ```
-   cd ../night
-   npx @vscode/vsce package
+   ```powershell
+   cd Ports/vscode/dist/night
+   npx.cmd --yes "@vscode/vsce" package --out inglenook-night.vsix
+   cd ../../../..
    ```
 
-   This makes `inglenook-night-<version>.vsix`.
-6. Open VS Code. Press **Ctrl+Shift+P**, type `Extensions: Install from VSIX`, and press **Enter**.
-7. Pick `Ports/vscode/dist/day/inglenook-day-<version>.vsix` and click **Install**. VS Code shows "Completed installing extension".
-8. Repeat steps 6 and 7 with `Ports/vscode/dist/night/inglenook-night-<version>.vsix`.
-9. Press **Ctrl+K**, then **Ctrl+T** to open the color theme list. Pick **Inglenook Day** or **Inglenook Night**.
+4. Install both in VS Code:
 
-Steps 6 to 8 can also be done from a terminal: `code --install-extension inglenook-day-<version>.vsix`.
+   ```powershell
+   code --install-extension Ports/vscode/dist/day/inglenook-day.vsix
+   code --install-extension Ports/vscode/dist/night/inglenook-night.vsix
+   ```
 
-On macOS, use **Cmd** where these steps say **Ctrl**.
+5. Open VS Code. Press **Ctrl+K**, then **Ctrl+T** to open the color theme list. Pick **Inglenook Day** or **Inglenook Night**.
+
+### macOS and Linux
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Package the Day extension, then come back to the `Inglenook` folder. This makes `inglenook-day.vsix`:
+
+   ```sh
+   cd Ports/vscode/dist/day
+   npx --yes @vscode/vsce package --out inglenook-day.vsix
+   cd ../../../..
+   ```
+
+3. Package the Night extension, then come back to the `Inglenook` folder. This makes `inglenook-night.vsix`:
+
+   ```sh
+   cd Ports/vscode/dist/night
+   npx --yes @vscode/vsce package --out inglenook-night.vsix
+   cd ../../../..
+   ```
+
+4. On macOS, make sure the `code` command works in the terminal: in VS Code, press **Cmd+Shift+P**, type `shell command`, and run **Shell Command: Install 'code' command in PATH**. On Linux, skip this step.
+
+5. Install both in VS Code:
+
+   ```sh
+   code --install-extension Ports/vscode/dist/day/inglenook-day.vsix
+   code --install-extension Ports/vscode/dist/night/inglenook-night.vsix
+   ```
+
+6. Open VS Code. Press **Ctrl+K**, then **Ctrl+T** (on macOS, **Cmd+K**, then **Cmd+T**) to open the color theme list. Pick **Inglenook Day** or **Inglenook Night**.
+
+### Install from the VS Code window
+
+If the `code` command does not work, this replaces the step that uses it.
+
+1. Open VS Code. Press **Ctrl+Shift+P** (**Cmd+Shift+P** on macOS), type `Extensions: Install from VSIX`, and press **Enter**.
+2. Pick `Ports/vscode/dist/day/inglenook-day.vsix` and click **Install**. VS Code shows "Completed installing extension".
+3. Do the same with `Ports/vscode/dist/night/inglenook-night.vsix`.
 
 Files to use:
 
@@ -70,15 +118,49 @@ Files to use:
 
 ### Install without Node.js
 
-Newer versions of VS Code may ignore extension folders copied by hand, so use this only if the steps above are not an option.
+Newer versions of VS Code may ignore extension folders copied by hand, so use this only if the steps above are not an option. If the themes are not in the list afterwards, use the steps above instead.
 
-1. Close every VS Code window.
-2. Open File Explorer, click the address bar, type `%USERPROFILE%\.vscode\extensions`, and press **Enter**. On macOS and Linux the folder is `~/.vscode/extensions`.
-3. Copy the folder `Ports/vscode/dist/day` into it and rename the copy to `inglenook.inglenook-day`.
-4. Copy `Ports/vscode/dist/night` the same way and rename it to `inglenook.inglenook-night`.
-5. Open VS Code and continue with step 9 above.
+#### Windows
 
-If the themes are not in the list, use the VSIX steps instead.
+Run these in PowerShell.
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Close every VS Code window.
+3. Copy both extensions into VS Code's extensions folder:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.vscode/extensions/inglenook.inglenook-day, ~/.vscode/extensions/inglenook.inglenook-night
+   Copy-Item -Recurse -Force Ports/vscode/dist/day/* ~/.vscode/extensions/inglenook.inglenook-day
+   Copy-Item -Recurse -Force Ports/vscode/dist/night/* ~/.vscode/extensions/inglenook.inglenook-night
+   ```
+
+4. Open VS Code. Press **Ctrl+K**, then **Ctrl+T**, and pick **Inglenook Day** or **Inglenook Night**.
+
+#### macOS and Linux
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Close every VS Code window.
+3. Copy both extensions into VS Code's extensions folder:
+
+   ```sh
+   mkdir -p ~/.vscode/extensions/inglenook.inglenook-day ~/.vscode/extensions/inglenook.inglenook-night
+   cp -R Ports/vscode/dist/day/. ~/.vscode/extensions/inglenook.inglenook-day/
+   cp -R Ports/vscode/dist/night/. ~/.vscode/extensions/inglenook.inglenook-night/
+   ```
+
+4. Open VS Code. Press **Ctrl+K**, then **Ctrl+T** (on macOS, **Cmd+K**, then **Cmd+T**), and pick **Inglenook Day** or **Inglenook Night**.
 
 ## Set the font
 
@@ -87,7 +169,7 @@ Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in
 VS Code sets the editor and the terminal font separately. Both take FiraCode Nerd Font Mono, which has the icons of shell prompts and file listings.
 
 1. Press **Ctrl+Shift+P**, type `Preferences: Open User Settings (JSON)`, and press **Enter**.
-2. Add these lines inside the outer braces:
+2. Paste these lines inside the outer braces. If other lines follow them, add a comma after the last one:
 
    ```json
    "editor.fontFamily": "'FiraCode Nerd Font Mono'",
@@ -111,7 +193,7 @@ To switch by hand, press **Ctrl+K**, then **Ctrl+T**, and pick the other variant
 **Follows the system by itself.**
 
 1. Open your user `settings.json` (step 1 of [Set the font](#set-the-font)).
-2. Add:
+2. Paste these lines inside the outer braces. If other lines follow them, add a comma after the last one:
 
    ```json
    "window.autoDetectColorScheme": true,
@@ -127,19 +209,34 @@ To switch by hand, press **Ctrl+K**, then **Ctrl+T**, and pick the other variant
 
 ## Uninstall
 
-1. Open the Extensions view with **Ctrl+Shift+X**.
-2. Search for `@installed Inglenook`.
-3. Click the gear on **Inglenook Day** and choose **Uninstall**. Do the same for **Inglenook Night**.
-4. Press **Ctrl+K**, then **Ctrl+T**, and pick another theme, such as **Light Modern** or **Dark Modern**.
-5. Remove the `window.autoDetectColorScheme`, `workbench.preferredLightColorTheme`, `workbench.preferredDarkColorTheme`, and font lines from `settings.json` if you added them.
+1. Press **Ctrl+K**, then **Ctrl+T**, and pick another theme, such as **Light Modern** or **Dark Modern**.
+2. Uninstall both extensions. In a terminal, on any system:
 
-If you used the folder install, close VS Code and delete the two `inglenook.inglenook-*` folders from the extensions folder instead.
+   ```sh
+   code --uninstall-extension inglenook.inglenook-day
+   code --uninstall-extension inglenook.inglenook-night
+   ```
+
+   Or open the Extensions view with **Ctrl+Shift+X**, search for `@installed Inglenook`, click the gear on each one, and choose **Uninstall**.
+3. Remove the `window.autoDetectColorScheme`, `workbench.preferredLightColorTheme`, `workbench.preferredDarkColorTheme`, and font lines from `settings.json` if you added them.
+
+If you used the folder install, close VS Code and delete the two folders instead of step 2. On Windows, in PowerShell:
+
+```powershell
+Remove-Item -Recurse -Force ~/.vscode/extensions/inglenook.inglenook-day, ~/.vscode/extensions/inglenook.inglenook-night -ErrorAction Ignore
+```
+
+On macOS and Linux:
+
+```sh
+rm -rf ~/.vscode/extensions/inglenook.inglenook-day ~/.vscode/extensions/inglenook.inglenook-night
+```
 
 ## Troubleshooting
 
-- **`npx` is not recognized**: Node.js is not installed or the terminal was opened before installing it. Install Node.js LTS and open a new terminal.
+- **`npx` or `npx.cmd` is not recognized**: Node.js is not installed or the terminal was opened before installing it. Install Node.js LTS and open a new terminal.
 - **`vsce` stops and asks a question**: answer `y`. It may ask about a missing README in the extension folder.
-- **Inglenook is not in the theme list**: reload with **Ctrl+Shift+P** > `Developer: Reload Window`. If you used the folder install, use the VSIX steps.
+- **Inglenook is not in the theme list**: reload with **Ctrl+Shift+P** > `Developer: Reload Window`. If you used the folder install, package and install the extensions as in [Install](#install) instead.
 - **Terminal colors look a little off**: VS Code adjusts terminal text it thinks is hard to read. Set `"terminal.integrated.minimumContrastRatio": 1` to show Inglenook's colors as they are.
 - **The title bar is the system default**: set `"window.titleBarStyle": "custom"`. On Windows this is the default.
 - **Some colors look like VS Code's own theme**: a setting in `workbench.colorCustomizations` or `editor.tokenColorCustomizations` overrides Inglenook. Remove it, or check for another theme extension forcing colors.

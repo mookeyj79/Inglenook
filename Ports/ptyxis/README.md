@@ -28,8 +28,14 @@ Ptyxis is the default terminal in newer Ubuntu releases and other GNOME desktops
 
 ## Install
 
-1. Download or clone this repo, and open a terminal in its folder.
-2. Create the folder for your own palettes:
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create the folder for your own palettes, if it is not there yet:
 
    ```sh
    mkdir -p ~/.local/share/org.gnome.Ptyxis/palettes
@@ -86,7 +92,7 @@ The theme is solid. Ptyxis has its own **Transparency** setting, in the settings
 2. Delete the palette:
 
    ```sh
-   rm ~/.local/share/org.gnome.Ptyxis/palettes/Inglenook.palette
+   rm -f ~/.local/share/org.gnome.Ptyxis/palettes/Inglenook.palette
    ```
 
 ## Troubleshooting

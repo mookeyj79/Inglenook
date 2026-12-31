@@ -25,7 +25,12 @@
 ## Before you start
 
 - Linux, with a desktop that is not KDE Plasma (Plasma sets Qt colors itself). This guide is for Cinnamon, MATE, Xfce and other GTK desktops.
-- qt5ct for Qt 5 apps and qt6ct for Qt 6 apps. Install both, so every Qt app is covered. On Linux Mint, Ubuntu and Debian: `sudo apt install qt5ct qt6ct`
+- qt5ct for Qt 5 apps and qt6ct for Qt 6 apps. Install both, so every Qt app is covered. On Linux Mint, Ubuntu and Debian:
+
+  ```sh
+  sudo apt install qt5ct qt6ct
+  ```
+
 - To match the rest of the desktop, also install the [Cinnamon](../cinnamon/README.md) theme on Cinnamon, or the [GTK and MATE](../gtk/README.md) theme on other desktops.
 
 ## Install
@@ -34,27 +39,64 @@
 
 Qt apps only read qt5ct and qt6ct when the `QT_QPA_PLATFORMTHEME` variable says so. One value serves both: qt6ct also answers to `qt5ct`, and qt5ct to `qt6ct`.
 
-1. Check what is set now: run `echo $QT_QPA_PLATFORMTHEME` in a terminal. If it prints `qt5ct` or `qt6ct`, skip to the next section.
-2. Open `~/.profile` in a text editor and add this line to the end:
+1. Check what is set now. If this prints `qt5ct` or `qt6ct`, skip to **Add the color scheme** below:
 
    ```sh
-   export QT_QPA_PLATFORMTHEME=qt5ct
+   echo $QT_QPA_PLATFORMTHEME
+   ```
+
+2. Set the variable in `~/.profile`. This adds the line to the end of the file, once:
+
+   ```sh
+   grep -qxF 'export QT_QPA_PLATFORMTHEME=qt5ct' ~/.profile || printf '\n%s\n' 'export QT_QPA_PLATFORMTHEME=qt5ct' >> ~/.profile
    ```
 
 3. Log out and log back in.
 
-To set it for every user instead, put the same line in a new file, `/etc/X11/Xsession.d/100-qt5ct`.
+To set it for every user instead, put the same line in a new file, `/etc/X11/Xsession.d/100-qt5ct`. This leaves the file alone if you already have one:
+
+```sh
+[ -e /etc/X11/Xsession.d/100-qt5ct ] || echo 'export QT_QPA_PLATFORMTHEME=qt5ct' | sudo tee /etc/X11/Xsession.d/100-qt5ct
+```
 
 ### Add the color scheme
 
-1. Make the color scheme folders: `mkdir -p ~/.config/qt5ct/colors ~/.config/qt6ct/colors`
-2. Copy both files, `Inglenook Day.conf` and `Inglenook Night.conf`, into `~/.config/qt5ct/colors/` and into `~/.config/qt6ct/colors/`.
-3. Open **Qt5 Settings** (`qt5ct`) from the menu.
-4. On the **Appearance** tab, set **Style** to **Fusion**.
-5. Under **Palette**, pick **Custom**, then pick **Inglenook Day** or **Inglenook Night** under **Color scheme**.
-6. Click **Apply**, then **OK**.
-7. Open **Qt6 Settings** (`qt6ct`) and do steps 4 to 6 again.
-8. Close and reopen your Qt apps.
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create the color scheme folders, if they are not there yet:
+
+   ```sh
+   mkdir -p ~/.config/qt5ct/colors ~/.config/qt6ct/colors
+   ```
+
+3. Copy both variants into both folders:
+
+   ```sh
+   cp "Ports/qtct/dist/day/Inglenook Day.conf" "Ports/qtct/dist/night/Inglenook Night.conf" ~/.config/qt5ct/colors/
+   cp "Ports/qtct/dist/day/Inglenook Day.conf" "Ports/qtct/dist/night/Inglenook Night.conf" ~/.config/qt6ct/colors/
+   ```
+
+4. Open **Qt5 Settings** from the menu, or from a terminal:
+
+   ```sh
+   qt5ct
+   ```
+
+5. On the **Appearance** tab, set **Style** to **Fusion**.
+6. Under **Palette**, pick **Custom**, then pick **Inglenook Day** or **Inglenook Night** under **Color scheme**.
+7. Click **Apply**, then **OK**.
+8. Open **Qt6 Settings** and do steps 5 to 7 again:
+
+   ```sh
+   qt6ct
+   ```
+
+9. Close and reopen your Qt apps.
 
 Files to use:
 
@@ -89,8 +131,24 @@ The preview on the **Appearance** tab of either settings window turns soft and s
 ## Uninstall
 
 1. In **Qt5 Settings** > **Appearance**, set **Palette** back to **Default**, and click **Apply**. Do the same in **Qt6 Settings**.
-2. Delete `Inglenook Day.conf` and `Inglenook Night.conf` from `~/.config/qt5ct/colors/` and `~/.config/qt6ct/colors/`.
-3. To stop Qt apps reading qt5ct and qt6ct, remove the `QT_QPA_PLATFORMTHEME` line from `~/.profile` and log in again.
+2. Delete the color schemes:
+
+   ```sh
+   rm -f ~/.config/qt5ct/colors/"Inglenook Day.conf" ~/.config/qt5ct/colors/"Inglenook Night.conf"
+   rm -f ~/.config/qt6ct/colors/"Inglenook Day.conf" ~/.config/qt6ct/colors/"Inglenook Night.conf"
+   ```
+
+3. To stop Qt apps reading qt5ct and qt6ct, remove the line from `~/.profile`, then log out and back in:
+
+   ```sh
+   sed -i '/^export QT_QPA_PLATFORMTHEME=qt5ct$/d' ~/.profile
+   ```
+
+   If you set it for every user, delete that file instead:
+
+   ```sh
+   sudo rm -f /etc/X11/Xsession.d/100-qt5ct
+   ```
 
 ## Troubleshooting
 

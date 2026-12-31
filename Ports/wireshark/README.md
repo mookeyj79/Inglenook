@@ -34,21 +34,86 @@ Each variant has two parts: `dist/day/` is **Inglenook Day** and `dist/night/` i
 
 ## Install
 
-1. Download or clone this repo.
-2. In Wireshark, open **Help** > **About Wireshark** > **Folders**. Keep it open: steps 3 and 7 use two of its folders.
-3. Open the folder shown as **Personal configuration**. It is usually:
-   - Windows: `%APPDATA%\Wireshark` (press **Win+R**, type it, and press **Enter**).
-   - Linux and macOS: `~/.config/wireshark`.
-4. Make a folder named `profiles` in it, if there is none.
-5. Copy the folder `Ports/wireshark/dist/day` into `profiles` and rename the copy to `Inglenook Day`.
-6. Copy `Ports/wireshark/dist/night` into `profiles` the same way and rename it to `Inglenook Night`.
-7. Open the folder shown as **Personal Themes**, making it if it does not exist yet. It is usually:
-   - Windows: `%APPDATA%\Wireshark\themes`.
-   - Linux and macOS: `~/.local/lib/wireshark/themes`.
-8. Copy `Ports/wireshark/dist/day/inglenook-day.jsonc` and `Ports/wireshark/dist/night/inglenook-night.jsonc` into it.
-9. Close the About window. Open **Edit** > **Preferences** (on macOS, **Wireshark** > **Preferences**) and select **Appearance** > **Theme**.
-10. Set **Theme** to **Inglenook Day** and **Appearance mode** to **Light**, or **Theme** to **Inglenook Night** and **Appearance mode** to **Dark**. Click **OK**.
-11. Click **Profile** at the right end of the status bar at the bottom of the window, and pick the profile of the same name.
+The commands use Wireshark's usual folders. To check yours, open **Help** > **About Wireshark** > **Folders**: the profiles go in `profiles` inside **Personal configuration**, and the themes in **Personal Themes**. If a folder there differs, use it in the commands instead.
+
+### Windows
+
+Run the commands in PowerShell.
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create Wireshark's profiles folder, if it is not there yet:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:APPDATA\Wireshark\profiles"
+   ```
+
+3. Copy the Day and Night profiles into it. A profile that is already there is left alone, so your own changes to it stay:
+
+   ```powershell
+   if (-not (Test-Path "$env:APPDATA\Wireshark\profiles\Inglenook Day")) { Copy-Item -Recurse Ports/wireshark/dist/day "$env:APPDATA\Wireshark\profiles\Inglenook Day" }
+   if (-not (Test-Path "$env:APPDATA\Wireshark\profiles\Inglenook Night")) { Copy-Item -Recurse Ports/wireshark/dist/night "$env:APPDATA\Wireshark\profiles\Inglenook Night" }
+   ```
+
+4. Create the folder for themes, and copy both themes into it:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:APPDATA\Wireshark\themes"
+   Copy-Item Ports/wireshark/dist/day/inglenook-day.jsonc "$env:APPDATA\Wireshark\themes"
+   Copy-Item Ports/wireshark/dist/night/inglenook-night.jsonc "$env:APPDATA\Wireshark\themes"
+   ```
+
+5. Start Wireshark, or restart it if it is running. Open **Edit** > **Preferences** and select **Appearance** > **Theme**.
+
+6. Set **Theme** to **Inglenook Day** and **Appearance mode** to **Light**, or **Theme** to **Inglenook Night** and **Appearance mode** to **Dark**. Click **OK**.
+
+7. Click **Profile** at the right end of the status bar at the bottom of the window, and pick the profile of the same name.
+
+### macOS and Linux
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create Wireshark's profiles folder, if it is not there yet:
+
+   ```sh
+   mkdir -p "$HOME/.config/wireshark/profiles"
+   ```
+
+3. Copy the Day and Night profiles into it. A profile that is already there is left alone, so your own changes to it stay:
+
+   ```sh
+   [ -d "$HOME/.config/wireshark/profiles/Inglenook Day" ] || cp -R Ports/wireshark/dist/day "$HOME/.config/wireshark/profiles/Inglenook Day"
+   [ -d "$HOME/.config/wireshark/profiles/Inglenook Night" ] || cp -R Ports/wireshark/dist/night "$HOME/.config/wireshark/profiles/Inglenook Night"
+   ```
+
+4. Create the folder for themes, and copy both themes into it:
+
+   ```sh
+   mkdir -p "$HOME/.local/lib/wireshark/themes"
+   cp Ports/wireshark/dist/day/inglenook-day.jsonc "$HOME/.local/lib/wireshark/themes"
+   cp Ports/wireshark/dist/night/inglenook-night.jsonc "$HOME/.local/lib/wireshark/themes"
+   ```
+
+5. Start Wireshark, or restart it if it is running. Open **Edit** > **Preferences** (on macOS, **Wireshark** > **Preferences**) and select **Appearance** > **Theme**.
+
+6. Set **Theme** to **Inglenook Day** and **Appearance mode** to **Light**, or **Theme** to **Inglenook Night** and **Appearance mode** to **Dark**. Click **OK**.
+
+7. Click **Profile** at the right end of the status bar at the bottom of the window, and pick the profile of the same name.
+
+### Good to know
+
+- The theme belongs to Wireshark as a whole; the profile holds the coloring rules. Pick both, in the same variant.
+- To replace an Inglenook profile with a newer version, remove it first with the command in step 4 of [Uninstall](#uninstall). That also removes your own changes to it, such as the font.
 
 Files to use:
 
@@ -61,11 +126,11 @@ The theme belongs to Wireshark as a whole; the profile holds the coloring rules.
 
 Wireshark 4 has no themes. The profile carries the colors there: its `preferences` file sets the selected, marked, and ignored packets, Follow Stream, the filter entry, and **View** > **Colorize Conversation**. The rest of the window follows your system theme.
 
-1. Do steps 1 to 6 of **Install**. On Wireshark 4, **Help** > **About Wireshark** > **Folders** has no **Personal Themes** folder; skip the theme files.
+1. Do steps 1 to 3 of **Install** for your system. Skip step 4: Wireshark 4 has no **Personal Themes** folder.
 2. Click **Profile** at the right end of the status bar and pick **Inglenook Day** or **Inglenook Night**.
 3. Use Inglenook Night with your system in dark mode, and Inglenook Day in light mode, so the rest of the window matches.
 
-To set the font on Wireshark 4, open **Edit** > **Preferences** > **Appearance** > **Font and Colors**, click **Main window font**, pick **FiraCode Nerd Font Mono**, and click **OK** twice. To switch variants, pick the other profile. To uninstall, pick **Default** and delete the two profile folders.
+To set the font on Wireshark 4, open **Edit** > **Preferences** > **Appearance** > **Font and Colors**, click **Main window font**, pick **FiraCode Nerd Font Mono**, and click **OK** twice. To switch variants, pick the other profile. To uninstall, pick **Default** and remove the two profile folders with the command in step 4 of [Uninstall](#uninstall).
 
 On Wireshark 4 the menus, panes, packet details, and bytes view follow your system theme, including the blue (or other) selection in the packet details and bytes view.
 
@@ -86,7 +151,7 @@ The status bar says **Profile: Inglenook Day** or **Profile: Inglenook Night**. 
 ## Switch between Day and Night
 
 1. Open **Edit** > **Preferences** > **Appearance** > **Theme**.
-2. Set **Theme** and **Appearance mode** to the other variant, as in step 10 of **Install**, and click **OK**.
+2. Set **Theme** and **Appearance mode** to the other variant, as in step 6 of **Install**, and click **OK**.
 3. Click **Profile** in the status bar and pick the other Inglenook profile.
 
 ## Switch automatically
@@ -97,10 +162,41 @@ The status bar says **Profile: Inglenook Day** or **Profile: Inglenook Night**. 
 
 ## Uninstall
 
+### Windows
+
 1. Open **Edit** > **Preferences** > **Appearance** > **Theme**, set **Theme** to **Wireshark Default** and **Appearance mode** to **System**, and click **OK**.
+
 2. Click **Profile** in the status bar and pick **Default**.
-3. Delete `inglenook-day.jsonc` and `inglenook-night.jsonc` from the **Personal Themes** folder.
-4. Delete the `Inglenook Day` and `Inglenook Night` folders from the `profiles` folder.
+
+3. Remove the themes:
+
+   ```powershell
+   Remove-Item "$env:APPDATA\Wireshark\themes\inglenook-day.jsonc", "$env:APPDATA\Wireshark\themes\inglenook-night.jsonc" -ErrorAction SilentlyContinue
+   ```
+
+4. Remove the profiles, with any changes you made to them:
+
+   ```powershell
+   Remove-Item "$env:APPDATA\Wireshark\profiles\Inglenook Day", "$env:APPDATA\Wireshark\profiles\Inglenook Night" -Recurse -Force -ErrorAction SilentlyContinue
+   ```
+
+### macOS and Linux
+
+1. Open **Edit** > **Preferences** (on macOS, **Wireshark** > **Preferences**) > **Appearance** > **Theme**, set **Theme** to **Wireshark Default** and **Appearance mode** to **System**, and click **OK**.
+
+2. Click **Profile** in the status bar and pick **Default**.
+
+3. Remove the themes:
+
+   ```sh
+   rm -f "$HOME/.local/lib/wireshark/themes/inglenook-day.jsonc" "$HOME/.local/lib/wireshark/themes/inglenook-night.jsonc"
+   ```
+
+4. Remove the profiles, with any changes you made to them:
+
+   ```sh
+   rm -rf "$HOME/.config/wireshark/profiles/Inglenook Day" "$HOME/.config/wireshark/profiles/Inglenook Night"
+   ```
 
 ## Troubleshooting
 

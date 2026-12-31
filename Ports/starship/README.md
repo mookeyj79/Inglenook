@@ -40,40 +40,126 @@ Each variant has three files:
 
 ### Zsh or Bash (Linux, macOS, WSL)
 
-1. Create the folder `~/.config/inglenook/`.
-2. Save [`dist/day/starship.toml`](dist/day/starship.toml) or [`dist/night/starship.toml`](dist/night/starship.toml) there as `starship.toml`.
-3. Save [`dist/day/starship.sh`](dist/day/starship.sh) or [`dist/night/starship.sh`](dist/night/starship.sh) there as `starship.sh`.
-4. Add this line to the end of `~/.zshrc` (Zsh) or `~/.bashrc` (Bash):
+1. Get the theme files:
 
    ```sh
-   source ~/.config/inglenook/starship.sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
    ```
 
-5. Open a new terminal. The prompt shows the colored segments.
+2. Copy your variant's two files into `~/.config/inglenook/`.
+
+   For Day:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/starship/dist/day/starship.toml ~/.config/inglenook/starship.toml
+   cp Ports/starship/dist/day/starship.sh ~/.config/inglenook/starship.sh
+   ```
+
+   For Night:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/starship/dist/night/starship.toml ~/.config/inglenook/starship.toml
+   cp Ports/starship/dist/night/starship.sh ~/.config/inglenook/starship.sh
+   ```
+
+3. Load it from your shell's startup file. This adds the line once, at the end.
+
+   For Zsh:
+
+   ```sh
+   grep -qsxF 'source ~/.config/inglenook/starship.sh' ~/.zshrc || printf '\n%s\n' 'source ~/.config/inglenook/starship.sh' >> ~/.zshrc
+   ```
+
+   For Bash:
+
+   ```sh
+   grep -qsxF 'source ~/.config/inglenook/starship.sh' ~/.bashrc || printf '\n%s\n' 'source ~/.config/inglenook/starship.sh' >> ~/.bashrc
+   ```
+
+4. Open a new terminal. The prompt shows the colored segments.
 
 ### PowerShell (Windows, macOS, Linux)
 
-1. Create the folder `~/.config/inglenook/` (on Windows, `%USERPROFILE%\.config\inglenook\`).
-2. Save [`dist/day/starship.toml`](dist/day/starship.toml) or [`dist/night/starship.toml`](dist/night/starship.toml) there as `starship.toml`.
-3. Save [`dist/day/starship.ps1`](dist/day/starship.ps1) or [`dist/night/starship.ps1`](dist/night/starship.ps1) there as `starship.ps1`.
-4. Run `notepad $PROFILE` (or open `$PROFILE` in any editor) and add this line to the end:
+1. Get the theme files:
 
    ```powershell
-   . ~/.config/inglenook/starship.ps1
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
    ```
 
-5. Open a new PowerShell window.
+2. Copy your variant's two files into `~/.config/inglenook/`.
+
+   For Day:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.config/inglenook
+   Copy-Item Ports/starship/dist/day/starship.toml ~/.config/inglenook/starship.toml
+   Copy-Item Ports/starship/dist/day/starship.ps1 ~/.config/inglenook/starship.ps1
+   ```
+
+   For Night:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.config/inglenook
+   Copy-Item Ports/starship/dist/night/starship.toml ~/.config/inglenook/starship.toml
+   Copy-Item Ports/starship/dist/night/starship.ps1 ~/.config/inglenook/starship.ps1
+   ```
+
+3. Load it from your PowerShell profile. This creates the profile if you have none, and adds the line once, at the end:
+
+   ```powershell
+   if (-not (Test-Path $PROFILE)) { New-Item -ItemType File -Force $PROFILE }
+   if (-not (Select-String -Path $PROFILE -SimpleMatch 'inglenook/starship.ps1' -Quiet)) { Add-Content $PROFILE "`n. ~/.config/inglenook/starship.ps1" }
+   ```
+
+4. Open a new PowerShell window. The prompt shows the colored segments.
 
 ### Setting the variable another way
 
-Set `STARSHIP_CONFIG` to the full path of the saved `starship.toml`. Or skip the variable and save `starship.toml` as `~/.config/starship.toml`, the file Starship reads by default.
+Set `STARSHIP_CONFIG` to the full path of the saved `starship.toml`. Or skip the variable and save `starship.toml` as `~/.config/starship.toml`, the file Starship reads by default. If you already have a file there, save a copy of it first.
 
 ### Keeping your own prompt
 
-To keep your own `starship.toml` and only take the colors, copy two things from the Inglenook file into yours:
+To keep your own `starship.toml` and only take the colors, add two things from the Inglenook files to yours. The commands use `~/.config/starship.toml`, so change that path if your file is somewhere else. Run them in the `Inglenook` folder from step 1.
 
-1. The line `palette = "inglenook-day"` (or `"inglenook-night"`). Put it near the top, above every `[section]`. If your file already has a `palette = ` line, replace it.
-2. The whole `[palettes.inglenook-day]` (or `[palettes.inglenook-night]`) table at the end of the file. Paste it at the end of yours.
+1. Add the Day and Night color tables to the end of your file. Each is added once.
+
+   Zsh or Bash:
+
+   ```sh
+   for v in day night; do
+     grep -qF "[palettes.inglenook-$v]" ~/.config/starship.toml ||
+       { echo; sed -n '/^\[palettes\./,$p' "Ports/starship/dist/$v/starship.toml"; } >> ~/.config/starship.toml
+   done
+   ```
+
+   PowerShell:
+
+   ```powershell
+   foreach ($v in 'day', 'night') {
+       if (-not (Select-String -Path ~/.config/starship.toml -SimpleMatch "[palettes.inglenook-$v]" -Quiet)) {
+           $table = (Get-Content -Raw "Ports/starship/dist/$v/starship.toml") -replace '(?s)^.*(?=\[palettes\.)', ''
+           Add-Content ~/.config/starship.toml "`n$table"
+       }
+   }
+   ```
+
+2. Open your `starship.toml` and paste one of these lines near the top, above every `[section]`. If your file already has a `palette = ` line, replace it. To switch later, change this line.
+
+   For Day:
+
+   ```toml
+   palette = "inglenook-day"
+   ```
+
+   For Night:
+
+   ```toml
+   palette = "inglenook-night"
+   ```
 
 Starship's color names (`red`, `green`, `blue` and the rest) then use Inglenook's colors, and you can also use the names in the table, such as `fg:success` or `bg:oxblood`, in your own styles.
 
@@ -99,7 +185,20 @@ Starship draws in your terminal's font, and the prompt's segment edges and icons
 
 ## Switch between Day and Night
 
-1. Save the other variant's `starship.toml` over `~/.config/inglenook/starship.toml`.
+1. Go to the `Inglenook` folder you cloned, and copy the other variant's prompt over the one you have. These commands work in Zsh, Bash and PowerShell.
+
+   To Day:
+
+   ```sh
+   cp Ports/starship/dist/day/starship.toml ~/.config/inglenook/starship.toml
+   ```
+
+   To Night:
+
+   ```sh
+   cp Ports/starship/dist/night/starship.toml ~/.config/inglenook/starship.toml
+   ```
+
 2. Open a new terminal tab.
 
 Switch your terminal's color scheme at the same time, so the prompt matches the background behind it.
@@ -112,11 +211,54 @@ Switch your terminal's color scheme at the same time, so the prompt matches the 
 
 ## Uninstall
 
-1. Remove the `source ~/.config/inglenook/starship.sh` line (or the `. ~/.config/inglenook/starship.ps1` line) from your profile.
-2. Delete `starship.toml` and `starship.sh` (or `starship.ps1`) from `~/.config/inglenook/`.
+### Zsh or Bash
+
+1. Remove the theme's line from your shell's startup file. The command saves a copy of the file first, ending in `.inglenook-bak`.
+
+   For Zsh:
+
+   ```sh
+   cp ~/.zshrc ~/.zshrc.inglenook-bak &&
+     grep -vxF 'source ~/.config/inglenook/starship.sh' ~/.zshrc.inglenook-bak > ~/.zshrc
+   ```
+
+   For Bash:
+
+   ```sh
+   cp ~/.bashrc ~/.bashrc.inglenook-bak &&
+     grep -vxF 'source ~/.config/inglenook/starship.sh' ~/.bashrc.inglenook-bak > ~/.bashrc
+   ```
+
+2. Delete the theme files:
+
+   ```sh
+   rm -f ~/.config/inglenook/starship.toml ~/.config/inglenook/starship.sh
+   ```
+
 3. Open a new terminal. Starship is back to `~/.config/starship.toml`, or to its default prompt if that file does not exist.
 
-If you only copied the palette into your own file, delete the `palette = ` line and the `[palettes.inglenook-...]` table instead.
+### PowerShell
+
+1. Remove the theme's line from your profile. The command saves a copy of your profile first, ending in `.inglenook-bak`.
+
+   ```powershell
+   if (Test-Path $PROFILE) {
+       Copy-Item $PROFILE "$PROFILE.inglenook-bak"
+       Get-Content "$PROFILE.inglenook-bak" | Where-Object { $_ -ne '. ~/.config/inglenook/starship.ps1' } | Set-Content -Encoding UTF8 $PROFILE
+   }
+   ```
+
+2. Delete the theme files:
+
+   ```powershell
+   Remove-Item ~/.config/inglenook/starship.toml, ~/.config/inglenook/starship.ps1 -ErrorAction Ignore
+   ```
+
+3. Open a new PowerShell window. Starship is back to `~/.config/starship.toml`, or to its default prompt if that file does not exist.
+
+### If you only took the colors
+
+Open your own `starship.toml` and delete the `palette = ` line and the two `[palettes.inglenook-...]` tables.
 
 ## Troubleshooting
 
@@ -125,6 +267,7 @@ If you only copied the palette into your own file, delete the `palette = ` line 
 - **Boxes or question marks instead of the segment edges and icons**: set your terminal font to FiraCode Nerd Font Mono.
 - **The colors look wrong or too bright**: your terminal may not show 24-bit color. On Windows, use Windows Terminal rather than the old console window.
 - **The prompt is hard to read in Day**: the terminal is still on a dark scheme. Switch the terminal to Inglenook Day too.
+- **"running scripts is disabled on this system"**: Windows PowerShell does not run profiles until you allow it. Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then open a new window.
 
 ## Known limits
 

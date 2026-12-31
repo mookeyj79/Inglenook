@@ -29,10 +29,26 @@
 
 ## Install
 
-1. Download both theme files below.
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
 2. Open Ghidra. In the project window (the one titled **Ghidra:** and your project name), choose **Edit** > **Theme** > **Import...**.
-3. Pick `inglenook-night.theme` and click **Import**. Ghidra switches to Inglenook Night and saves a copy in its own `themes` folder.
-4. Choose **Edit** > **Theme** > **Import...** again and pick `inglenook-day.theme`. Ghidra switches to Inglenook Day.
+3. Pick the Night theme file, inside the `Inglenook` folder you just made, and click **Import**. Ghidra switches to Inglenook Night and saves a copy in its own `themes` folder.
+
+   ```text
+   Ports/ghidra/dist/night/inglenook-night.theme
+   ```
+
+4. Choose **Edit** > **Theme** > **Import...** again, pick the Day theme file and click **Import**. Ghidra switches to Inglenook Day.
+
+   ```text
+   Ports/ghidra/dist/day/inglenook-day.theme
+   ```
+
 5. If Ghidra asks to restart because the look and feel changed, click **Yes**.
 
 Files to use:

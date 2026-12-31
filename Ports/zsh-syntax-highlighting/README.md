@@ -31,12 +31,33 @@
 
 The theme is one file that sets the plugin's `ZSH_HIGHLIGHT_STYLES`. Zsh loads it when it starts.
 
-1. Make the folder: `mkdir -p ~/.config/inglenook`
-2. Download [`dist/day/zsh-syntax-highlighting.zsh`](dist/day/zsh-syntax-highlighting.zsh) (or [`dist/night/zsh-syntax-highlighting.zsh`](dist/night/zsh-syntax-highlighting.zsh)) and save it as `~/.config/inglenook/zsh-syntax-highlighting.zsh`.
-3. Open `~/.zshrc` and add this line after the line that loads the plugin (`source .../zsh-syntax-highlighting.zsh`, or `source $ZSH/oh-my-zsh.sh` with Oh My Zsh):
+1. Get the theme files:
 
-   ```zsh
-   source ~/.config/inglenook/zsh-syntax-highlighting.zsh
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Copy the file for your variant into `~/.config/inglenook/`.
+
+   For Day:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/zsh-syntax-highlighting/dist/day/zsh-syntax-highlighting.zsh ~/.config/inglenook/zsh-syntax-highlighting.zsh
+   ```
+
+   For Night:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/zsh-syntax-highlighting/dist/night/zsh-syntax-highlighting.zsh ~/.config/inglenook/zsh-syntax-highlighting.zsh
+   ```
+
+3. Load it from `~/.zshrc`. This adds the line once, at the end, so it comes after the line that loads the plugin (`source .../zsh-syntax-highlighting.zsh`, or `source $ZSH/oh-my-zsh.sh` with Oh My Zsh):
+
+   ```sh
+   grep -qsxF 'source ~/.config/inglenook/zsh-syntax-highlighting.zsh' ~/.zshrc || printf '\n%s\n' 'source ~/.config/inglenook/zsh-syntax-highlighting.zsh' >> ~/.zshrc
    ```
 
 4. Open a new terminal.
@@ -56,7 +77,20 @@ Type `echo "hello" --help` and do not press Enter. `echo` turns blue, `"hello"` 
 
 ## Switch between Day and Night
 
-1. Save the other variant's file over `~/.config/inglenook/zsh-syntax-highlighting.zsh`.
+1. Go to the `Inglenook` folder you cloned, and copy the other variant over the one you have.
+
+   To Day:
+
+   ```sh
+   cp Ports/zsh-syntax-highlighting/dist/day/zsh-syntax-highlighting.zsh ~/.config/inglenook/zsh-syntax-highlighting.zsh
+   ```
+
+   To Night:
+
+   ```sh
+   cp Ports/zsh-syntax-highlighting/dist/night/zsh-syntax-highlighting.zsh ~/.config/inglenook/zsh-syntax-highlighting.zsh
+   ```
+
 2. Open a new terminal.
 
 ## Switch automatically
@@ -67,8 +101,19 @@ Type `echo "hello" --help` and do not press Enter. `echo` turns blue, `"hello"` 
 
 ## Uninstall
 
-1. Remove the `source ~/.config/inglenook/zsh-syntax-highlighting.zsh` line from `~/.zshrc`.
-2. Delete `~/.config/inglenook/zsh-syntax-highlighting.zsh`.
+1. Remove the theme's line from `~/.zshrc`. The command saves a copy of the file first, ending in `.inglenook-bak`.
+
+   ```sh
+   cp ~/.zshrc ~/.zshrc.inglenook-bak &&
+     grep -vxF 'source ~/.config/inglenook/zsh-syntax-highlighting.zsh' ~/.zshrc.inglenook-bak > ~/.zshrc
+   ```
+
+2. Delete the theme file:
+
+   ```sh
+   rm -f ~/.config/inglenook/zsh-syntax-highlighting.zsh
+   ```
+
 3. Open a new terminal. The plugin is back to its own colors.
 
 ## Troubleshooting
