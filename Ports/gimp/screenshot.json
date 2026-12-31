@@ -15,7 +15,7 @@
     "bash \"$INGLENOOK_SCENE/gimp/stage.sh\""
   ],
   "launch": [
-    "gimp --no-splash \"$HOME/gimp-demo/porch.xcf\""
+    "BABL_TOLERANCE=0 gimp --no-splash \"$HOME/gimp-demo/porch.xcf\""
   ],
   "window": {
     "title": "GIMP$"

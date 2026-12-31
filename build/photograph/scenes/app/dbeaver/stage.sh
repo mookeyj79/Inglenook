@@ -58,6 +58,19 @@ cat > "$ws/General/.dbeaver/project-metadata.json" <<'EOF'
 }
 EOF
 
+# Fixed column widths for the Files panel. With none saved, DBeaver sizes the columns to
+# their contents when the tree loads and again on the window's first resize, so where the
+# divider lands depends on which comes first.
+cat > "$ws/.metadata/.config/column_settings.xml" <<'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<items>
+  <item id="projectExplorer">
+    <column name="Name" visible="true" order="0" width="188"/>
+    <column name="DataSource" visible="true" order="1" width="128"/>
+  </item>
+</items>
+EOF
+
 prefs="$ws/.metadata/.plugins/org.eclipse.core.runtime/.settings"
 # The README's font step: FiraCode Nerd Font Mono as DBeaver's monospace font, the SQL editor's font.
 printf 'org.jkiss.dbeaver.dbeaver.ui.fonts.monospace=1|FiraCode Nerd Font Mono|10.0|0|GTK|1|;\n' >> "$prefs/org.eclipse.ui.workbench.prefs"

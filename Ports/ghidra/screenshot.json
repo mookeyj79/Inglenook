@@ -14,11 +14,12 @@
   ],
   "stage": [
     "d=\"$HOME/.config/ghidra/ghidra_${INGLENOOK_VERSION}_PUBLIC\"; printf 'USER_AGREEMENT=ACCEPT\\nSHOW_TIPS=false\\nGhidraShowWhatsNew=false\\n' >> \"$d/preferences\"",
+    "cp \"$INGLENOOK_SCENE/ghidra/FrontEndTool.xml\" \"$HOME/.config/ghidra/ghidra_${INGLENOOK_VERSION}_PUBLIC/\"",
     "mkdir -p \"$HOME/scene\" && /opt/ghidra/support/analyzeHeadless \"$HOME/scene\" Scene -import /bin/true > /tmp/analyze.log 2>&1"
   ],
   "launch": [
     "/opt/ghidra/ghidraRun \"$HOME/scene/Scene.gpr:/true\"",
-    "for i in $(seq 600); do xdotool search --onlyvisible --name '^CodeBrowser: Scene:/true$' >/dev/null 2>&1 && xdotool search --onlyvisible --name '^Ghidra: Scene$' >/dev/null 2>&1 && break; sleep 0.2; done; for w in $(xdotool search --onlyvisible --name '^Ghidra: Scene$'); do xdotool windowminimize \"$w\"; done"
+    "bash \"$INGLENOOK_SCENE/ghidra/front.sh\""
   ],
   "window": {
     "title": "^CodeBrowser: Scene:/true$"
