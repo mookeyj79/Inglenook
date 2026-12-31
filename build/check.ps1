@@ -47,8 +47,9 @@
                      the palette, templates) parses and ends with a newline.
    12. Wallpapers    Every image in wallpapers/ has a thumbnail and a section in
                      wallpapers/README.md with its author, source, license, and
-                     variant mark. Each pair has one day and one night image,
-                     and pairs come before single images. A port's values.json
+                     variant mark, under its group's heading, and the overview
+                     at the top is current. Each pair has one day and one night
+                     image, and pairs come before single images. A port's values.json
                      shows a wallpaper only in a variant it is marked for.
                      Every license allows redistribution, and a restricted one
                      (NonCommercial, or the artist's permission) says so and
@@ -77,7 +78,7 @@
     .githooks, or prek install) gets a warning.
 
     The rules live in build/lib/: Palette.psm1, Placeholders.psm1,
-    Shell.psm1, Build.psm1, Catalog.psm1, Guide.psm1, Privacy.psm1, Wallpaper.psm1, and the scene
+    Shell.psm1, Build.psm1, Catalog.psm1, Guide.psm1, Privacy.psm1, Wallpaper.psm1, WallpaperPack.psm1, and the scene
     folder rules in Photographer.psm1. This script runs them and reports.
 
 .EXAMPLE
@@ -89,7 +90,7 @@ param()
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-foreach ($m in 'Palette', 'Placeholders', 'Shell', 'Build', 'Catalog', 'Guide', 'Privacy', 'Wallpaper', 'Photographer') {
+foreach ($m in 'Palette', 'Placeholders', 'Shell', 'Build', 'Catalog', 'Guide', 'Privacy', 'Wallpaper', 'WallpaperPack', 'Photographer') {
     Import-Module (Join-Path $PSScriptRoot 'lib' "$m.psm1") -Force
 }
 
@@ -364,6 +365,12 @@ foreach ($s in $script:MissingShells) { $script:Warnings.Add("Format: $s is not 
 Invoke-Section 'Wallpapers' {
     $wallpaperDir = Join-Path $RepoRoot 'wallpapers'
     foreach ($e in Test-WallpaperFolder -Path $wallpaperDir) { Add-Failure "Wallpapers: $e" }
+    $wallpaperText = [System.IO.File]::ReadAllText((Join-Path $wallpaperDir 'README.md'))
+    $wallpaperCredits = Read-WallpaperCredit -Path $wallpaperDir
+    $packs = @(Get-WallpaperPack -Credits $wallpaperCredits -Groups (Get-WallpaperGroup) -ThemeName 'any')
+    if ((Update-WallpaperOverview -Text $wallpaperText -Packs $packs -Credits $wallpaperCredits) -cne $wallpaperText) {
+        Add-Failure 'Wallpapers: the overview in wallpapers/README.md is stale. Run: pwsh build/wallpaper-packs.ps1 -Overview'
+    }
     foreach ($port in $catalog.Ports) {
         $valuesPath = Join-Path $port.Dir 'values.json'
         if (-not (Test-Path $valuesPath)) { continue }

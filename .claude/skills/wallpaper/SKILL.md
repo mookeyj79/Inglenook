@@ -91,12 +91,12 @@ An image from its artist's page works the same way, with the license as that pag
 Paste it into `wallpapers/README.md`:
 
 - Add each image as a single. Make a pair only when the user asks for one.
-- A single image gets its own `##` section, after the last one.
-- A pair is one `##` section, listed before single images, with both thumbnails and a `###` subsection per image: one `day`, one `night`.
+- A single image gets its own `###` section, at the end of its group: `## Photos`, `## Paintings` or `## Illustrated Rooms`.
+- A pair is one `###` section, listed before its group's single images, with both thumbnails and a `####` subsection per image: one `day`, one `night`.
 
 Rewrite **Subject** as one plain line. Keep the README to what a reader needs: image, mark, credit, license. No measurements or notes.
 
-Then run `pwsh build/check.ps1`. It confirms every wallpaper has a thumbnail, a credit, and a mark, and every pair has one day and one night image.
+Then run `pwsh build/wallpaper-packs.ps1 -Overview`, which redraws the thumbnails at the top, and `pwsh build/check.ps1`. It confirms every wallpaper has a group, a thumbnail, a credit, and a mark, and every pair has one day and one night image.
 
 ## Report back
 

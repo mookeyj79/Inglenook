@@ -26,7 +26,7 @@ foreach ($k in 'GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_COMMON_DIR', '
     Remove-Item -LiteralPath "Env:$k" -ErrorAction Ignore
 }
 
-foreach ($m in 'Palette', 'Placeholders', 'Shell', 'Build', 'Catalog', 'Guide', 'Privacy', 'Wallpaper', 'Png', 'Photographer', 'ScreenshotRun') {
+foreach ($m in 'Palette', 'Placeholders', 'Shell', 'Build', 'Catalog', 'Guide', 'Privacy', 'Wallpaper', 'WallpaperPack', 'Png', 'Photographer', 'ScreenshotRun') {
     Import-Module (Join-Path $PSScriptRoot 'lib' "$m.psm1") -Force
 }
 
@@ -2590,7 +2590,7 @@ Test 'Wallpaper: credit and README section of a Commons file' {
     Assert-Equal 'Unknown' $credit['Author'] 'no author'
     Assert-Equal 'Unknown' $credit['Date'] 'no date'
     $s = New-WallpaperSection -Candidate $c -Name 'reading-room' -Variant 'night'
-    foreach ($want in '## Reading Room', '[![Reading Room](thumbs/reading-room.jpg)](reading-room.jpg)', '| Variant | Night |', '| License | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |',
+    foreach ($want in '### Reading Room', '[![Reading Room](thumbs/reading-room.jpg)](reading-room.jpg)', '| Variant | Night |', '| License | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |',
         ('| File | [{0}reading-room.jpg{0}](reading-room.jpg), 4000 {1} 3000, original picture, hidden data reduced to its credit |' -f [char]96, [char]0xD7)) {
         Assert-True $s.Contains($want) "no '$want' in:`n$s"
     }
@@ -2627,7 +2627,7 @@ Test 'Wallpaper: a restricted wallpaper says so, records its permission, and sta
             License = $i[1]; LicenseUrl = (Get-WallpaperLicenseUrl $i[1]); Author = 'A'; AuthorUrl = $null; Date = ''; Description = 'A room' })
     }
     $readme = Join-Path $dir 'README.md'
-    Set-Content $readme ("# Wallpapers`n`n" + ($sections -join "`n`n"))
+    Set-Content $readme ("# Wallpapers`n`n## Photos`n`n" + ($sections -join "`n`n"))
     Set-Content (Join-Path $dir 'permissions' 'gone.md') 'x'
     $all = @(Test-WallpaperFolder -Path $dir)
     foreach ($want in "nook.jpg license 'Free for personal use'", 'no permissions/loft.md', 'permissions/gone.md has no wallpaper') { Assert-True (($all -join "`n") -like "*$want*") "expected '$want' in:`n$($all -join "`n")" }
@@ -2672,7 +2672,9 @@ Test 'Wallpaper: folder needs thumbnails and credits' {
     Set-Content (Join-Path $dir 'README.md') @"
 # Wallpapers
 
-## Good
+## Photos
+
+### Good
 
 | File | [``good.jpg``](good.jpg) |
 | Variant | Day |
@@ -2680,7 +2682,7 @@ Test 'Wallpaper: folder needs thumbnails and credits' {
 | Source | [S](https://example.invalid) |
 | License | CC0 |
 
-## Gone
+### Gone
 
 | File | [``gone.jpg``](gone.jpg) |
 "@
@@ -2709,41 +2711,43 @@ $(if ($Mark) { "| Variant | $Mark |" })
     Set-Content (Join-Path $dir 'README.md') @"
 # Wallpapers
 
-## Dunes
+## Photos
 
-### Day
+### Dunes
+
+#### Day
 
 $(& $image 'day' 'Day')
 
-### Night
+#### Night
 
 $(& $image 'night' 'Night')
 
-## Snow
+### Snow
 
-### One
+#### One
 
 $(& $image 'snow-a' 'Day')
 
-### Two
+#### Two
 
 $(& $image 'snow-b' 'day')
 
-## Fog
+### Fog
 
 $(& $image 'fog' 'Both')
 
-## Odd
+### Odd
 
 $(& $image 'odd' '')
 
-## Late
+### Late
 
-### Day
+#### Day
 
 $(& $image 'late-a' 'Day')
 
-### Night
+#### Night
 
 $(& $image 'late-b' 'Night')
 "@
@@ -2753,6 +2757,9 @@ $(& $image 'late-b' 'Night')
     }
     foreach ($fine in 'Dunes', 'day.jpg', 'night.jpg', 'fog.jpg') { Assert-True ($all -notlike "*$fine*") "$fine should pass:`n$all" }
     Assert-Equal 3 @(Test-WallpaperFolder -Path $dir).Count "problems:`n$all"
+    $readme = Join-Path $dir 'README.md'
+    Set-Content $readme ((Get-Content -Raw $readme) -replace '## Photos', '## Snaps')
+    Assert-Equal 8 @(Test-WallpaperFolder -Path $dir | Where-Object { $_ -like '*is not a ### section under ## Photos*' }).Count 'an unknown group'
 }
 
 Test 'Wallpaper: a port uses a wallpaper only for a variant it is marked for' {
@@ -2770,6 +2777,81 @@ Test 'Wallpaper: a port uses a wallpaper only for a variant it is marked for' {
         "values.json: night uses snow.jpg, which wallpapers/README.md marks day.",
         "values.json: night uses web/snow.jpg, which wallpapers/README.md marks day."
     ) @(Test-WallpaperUse -Path $dir -Values $bad -Source 'values.json') 'problems'
+}
+
+# --- Wallpaper packs --------------------------------------------------------------
+
+function New-TestPacks {
+    $dir = Join-Path $Tmp ('wp-' + [guid]::NewGuid().ToString('N')); New-Item -ItemType Directory -Path $dir | Out-Null
+    $image = { param($Title, $Name, $Mark, $License) "### $Title`n`n| File | [``$Name.jpg``]($Name.jpg), 4000 $([char]0xD7) 3000, original picture, cleaned |`n| Variant | $Mark |`n| Author | Ann |`n| Source | [Commons](https://example.org/wiki/File:The_$Name.jpg) |`n| License | $License |`n" }
+    $text = "# W`n`nIntro.`n`n## Photos`n`n$(& $image 'Tea & Cake' 'tea' 'Day' '[CC BY 2.0](https://example.org/by)')`n$(& $image 'Dusk' 'dusk' 'Both' 'Public domain')`n## Illustrated Rooms`n`n$(& $image "Fox's Den" 'den' 'Night' '[CC BY-NC 4.0](https://example.org/nc)')"
+    [System.IO.File]::WriteAllText((Join-Path $dir 'README.md'), $text)
+    $credits = Read-WallpaperCredit -Path $dir
+    return @{ Text = $text; Credits = $credits; Packs = @(Get-WallpaperPack -Credits $credits -Groups (Get-WallpaperGroup) -ThemeName 'Test') }
+}
+
+Test 'Packs: a group heading and a variant mark decide the pack, and Both is in two' {
+    $t = New-TestPacks
+    Assert-Equal @('Test Photos Day: tea.jpg dusk.jpg', 'Test Photos Night: dusk.jpg', 'Test Illustrated Rooms Night: den.jpg') @($t.Packs | ForEach-Object { "$($_.Name): $($_.Files)" }) 'packs'
+    Assert-Equal 'test-illustrated-rooms-night' $t.Packs[2].Slug 'slug'
+}
+
+Test 'Packs: credits name the license, what changed and any limit' {
+    $t = New-TestPacks
+    $day = New-PackCredits -Pack $t.Packs[0] -Credits $t.Credits -Resized @{ 'tea.jpg' = 'from 4000 x 3000 to 3840 x 2880' }
+    foreach ($want in 'Title:        Tea & Cake', 'Source title: The tea', 'Author:       Ann', 'License link: https://example.org/by', 'Changes:      cleaned; resized from 4000 x 3000 to 3840 x 2880') { Assert-True $day.Contains($want) "no '$want' in:`n$day" }
+    Assert-Equal 1 ([regex]::Matches($day, 'resized').Count) 'only the resized image says so'
+    $rooms = New-PackCredits -Pack $t.Packs[2] -Credits $t.Credits -Reuse @{ 'den.jpg' = (Get-WallpaperReuse 'CC BY-NC 4.0') }
+    Assert-True $rooms.Contains('RESTRICTED:   Not for commercial use') "restricted:`n$rooms"
+}
+
+Test 'Packs: the theme has the required sections and leaves color and mode alone' {
+    $t = New-TestPacks
+    $theme = New-PackTheme -Pack $t.Packs[0] -Credits "One`nTwo`n"
+    foreach ($want in '[Control Panel\Desktop]', '[Slideshow]', '[VisualStyles]', '[MasterThemeSelector]', 'Wallpaper=DesktopBackground\tea.jpg', 'ImagesRootPath=DesktopBackground', '; Two') { Assert-True $theme.Contains("$want`r`n") "no '$want' in:`n$theme" }
+    Assert-True ($theme -notmatch '(?m)^(AppMode|SystemMode|ColorizationColor|AutoColorization)=') 'no color or mode'
+}
+
+Test 'Packs: the XML escapes names and points beside itself' {
+    $t = New-TestPacks
+    $xml = [xml](New-PackBackgroundXml -Pack $t.Packs[0] -Credits $t.Credits)
+    Assert-Equal @('Tea & Cake', 'Dusk') @($xml.DocumentElement.wallpaper.name) 'names'
+    Assert-Equal '../backgrounds/Test Photos Day/tea.jpg' $xml.DocumentElement.wallpaper[0].filename 'file'
+}
+
+Test 'Packs: uninstall removes only what install added' {
+    if (-not (Get-Command sh -ErrorAction SilentlyContinue)) { return }
+    $p = (New-TestPacks).Packs[0]
+    $root = Join-Path $Tmp ([guid]::NewGuid().ToString('N')); $src = Join-Path $root 'pack'; $list = Join-Path $root 'config/cinnamon/backgrounds/user-folders.lst'
+    New-Item -ItemType Directory -Path (Join-Path $src 'images'), (Split-Path $list) -Force | Out-Null
+    foreach ($f in 'images/tea.jpg', 'images/dusk.jpg', 'CREDITS.txt', "$($p.Slug).xml") { Set-Content (Join-Path $src $f) 'x' }
+    foreach ($k in 'install', 'uninstall') { [System.IO.File]::WriteAllText((Join-Path $src "$k.sh"), (New-PackScript -Pack $p -Kind $k)) }
+    [System.IO.File]::WriteAllText($list, '/home/me/Pictures')   # no line break at its end
+    $old = @{ HOME = $env:HOME; XDG_DATA_HOME = $env:XDG_DATA_HOME; XDG_CONFIG_HOME = $env:XDG_CONFIG_HOME }
+    try {
+        $env:HOME = $root; $env:XDG_DATA_HOME = Join-Path $root 'data'; $env:XDG_CONFIG_HOME = Join-Path $root 'config'
+        $folder = Join-Path $root 'data/backgrounds/Test Photos Day'
+        foreach ($i in 1, 2) { $null = & sh (Join-Path $src 'install.sh'); Assert-Equal 0 $LASTEXITCODE 'install' }
+        Assert-Equal @('/home/me/Pictures', $folder) @(Get-Content $list) 'listed once'
+        Set-Content (Join-Path $folder 'mine.jpg') 'x'
+        $null = & sh (Join-Path $folder 'uninstall.sh'); Assert-Equal 0 $LASTEXITCODE 'uninstall'
+        Assert-Equal @('mine.jpg') @((Get-ChildItem $folder).Name) 'a file of the user stays'
+        Assert-Equal 2 @(Get-Content $list).Count 'and so does its folder in the list'
+        Remove-Item (Join-Path $folder 'mine.jpg')
+        $null = & sh (Join-Path $src 'uninstall.sh')
+        Assert-True (-not (Test-Path $folder)) 'the empty folder goes'
+        Assert-Equal @('/home/me/Pictures') @(Get-Content $list) 'the list is as it was'
+        Assert-Equal 0 @(Get-ChildItem (Join-Path $root 'data') -Recurse -File).Count 'nothing left'
+    }
+    finally { foreach ($k in $old.Keys) { [Environment]::SetEnvironmentVariable($k, $old[$k]) } }
+}
+
+Test 'Packs: the overview links every image, and rewriting it changes nothing' {
+    $t = New-TestPacks
+    $once = Update-WallpaperOverview -Text $t.Text -Packs $t.Packs -Credits $t.Credits
+    foreach ($want in '[Photos](#photos)', '[Illustrated Rooms](#illustrated-rooms)', '| **Day** (2) |', '<a href="#tea--cake"><img src="thumbs/tea.jpg" alt="Tea &amp; Cake"', '<a href="#foxs-den">') { Assert-True $once.Contains($want) "no '$want' in:`n$once" }
+    Assert-True ($once.IndexOf('/overview') -lt $once.IndexOf('## Photos')) 'before the first group'
+    Assert-Equal $once (Update-WallpaperOverview -Text $once -Packs $t.Packs -Credits $t.Credits) 'a second run'
 }
 
 # --- Entry scripts --------------------------------------------------------------

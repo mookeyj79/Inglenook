@@ -1,6 +1,9 @@
 # Assembled GitHub Pages site (build/site.ps1)
 _site/
 
+# Wallpaper packs (build/wallpaper-packs.ps1)
+_packs/
+
 # Throwaway prototypes, kept on your machine only
 prototypes/
 

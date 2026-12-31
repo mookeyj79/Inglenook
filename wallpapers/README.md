@@ -4,9 +4,30 @@ Optional desktop wallpapers that go well with Inglenook, each marked with the va
 
 Port screenshots and the preview site show Cabin Seating in Day and Mission Fireplace in Night. The `web/` folder holds the smaller copies the site loads.
 
-Every image is a found photo, a public domain painting or an illustrated room, with a license that allows redistribution. Its author, source, and license are listed in its section below. Photos come first, then paintings, then illustrated rooms.
+Every image is a found photo, a public domain painting or an illustrated room, with a license that allows redistribution. Its author, source, and license are listed in its section below. Select a thumbnail to go there. An image that suits both variants is shown under Day and Night.
 
-## Cabin Seating
+<!-- overview: written by build/wallpaper-packs.ps1 -Overview -->
+
+| | [Photos](#photos) |
+|---|---|
+| **Day** (5) | <a href="#cabin-seating"><img src="thumbs/cabin-seating.jpg" alt="Cabin Seating" title="Cabin Seating" width="150"></a> <a href="#orchid-parlour"><img src="thumbs/orchid-parlour.jpg" alt="Orchid Parlour" title="Orchid Parlour" width="150"></a> <a href="#syon-conservatory"><img src="thumbs/syon-conservatory.jpg" alt="Syon Conservatory" title="Syon Conservatory" width="150"></a> <a href="#porch-coffee"><img src="thumbs/porch-coffee.jpg" alt="Porch Coffee" title="Porch Coffee" width="150"></a> <a href="#cabin-porch-view"><img src="thumbs/cabin-porch-view.jpg" alt="Cabin Porch View" title="Cabin Porch View" width="150"></a> |
+| **Night** (6) | <a href="#mission-fireplace"><img src="thumbs/mission-fireplace.jpg" alt="Mission Fireplace" title="Mission Fireplace" width="150"></a> <a href="#de-haar-library"><img src="thumbs/de-haar-library.jpg" alt="De Haar Library" title="De Haar Library" width="150"></a> <a href="#long-room"><img src="thumbs/long-room.jpg" alt="Long Room" title="Long Room" width="150"></a> <a href="#coal-fire"><img src="thumbs/coal-fire.jpg" alt="Coal Fire" title="Coal Fire" width="150"></a> <a href="#abbotsford-study"><img src="thumbs/abbotsford-study.jpg" alt="Abbotsford Study" title="Abbotsford Study" width="150"></a> <a href="#candlelight"><img src="thumbs/candlelight.jpg" alt="Candlelight" title="Candlelight" width="150"></a> |
+
+| | [Paintings](#paintings) |
+|---|---|
+| **Day** (4) | <a href="#after-a-summer-shower"><img src="thumbs/summer-shower.jpg" alt="After a Summer Shower" title="After a Summer Shower" width="150"></a> <a href="#catskill-mountains"><img src="thumbs/catskill-mountains.jpg" alt="Catskill Mountains" title="Catskill Mountains" width="150"></a> <a href="#icebound"><img src="thumbs/icebound.jpg" alt="Icebound" title="Icebound" width="150"></a> <a href="#the-petite-creuse-river"><img src="thumbs/creuse-river.jpg" alt="The Petite Creuse River" title="The Petite Creuse River" width="150"></a> |
+| **Night** (9) | <a href="#an-alpine-scene"><img src="thumbs/alpine-scene.jpg" alt="An Alpine Scene" title="An Alpine Scene" width="150"></a> <a href="#the-old-mill"><img src="thumbs/old-mill.jpg" alt="The Old Mill" title="The Old Mill" width="150"></a> <a href="#the-cottage-by-the-roadside-stormy-sky"><img src="thumbs/roadside-cottage.jpg" alt="The Cottage by the Roadside, Stormy Sky" title="The Cottage by the Roadside, Stormy Sky" width="150"></a> <a href="#landscape"><img src="thumbs/hillside-house.jpg" alt="Landscape" title="Landscape" width="150"></a> <a href="#after-a-summer-shower"><img src="thumbs/summer-shower.jpg" alt="After a Summer Shower" title="After a Summer Shower" width="150"></a> <a href="#catskill-mountains"><img src="thumbs/catskill-mountains.jpg" alt="Catskill Mountains" title="Catskill Mountains" width="150"></a> <a href="#view-of-cotopaxi"><img src="thumbs/cotopaxi.jpg" alt="View of Cotopaxi" title="View of Cotopaxi" width="150"></a> <a href="#the-petite-creuse-river"><img src="thumbs/creuse-river.jpg" alt="The Petite Creuse River" title="The Petite Creuse River" width="150"></a> <a href="#distant-view-of-niagara-falls"><img src="thumbs/niagara-distant.jpg" alt="Distant View of Niagara Falls" title="Distant View of Niagara Falls" width="150"></a> |
+
+| | [Illustrated Rooms](#illustrated-rooms) |
+|---|---|
+| **Day** (10) | <a href="#cottage-kitchen-fields"><img src="thumbs/cottage-kitchen-fields.jpg" alt="Cottage Kitchen Fields" title="Cottage Kitchen Fields" width="150"></a> <a href="#cottage-kitchen-window"><img src="thumbs/cottage-kitchen-window.jpg" alt="Cottage Kitchen Window" title="Cottage Kitchen Window" width="150"></a> <a href="#cottage-study"><img src="thumbs/cottage-study.jpg" alt="Cottage Study" title="Cottage Study" width="150"></a> <a href="#cottage-bedroom"><img src="thumbs/cottage-bedroom.jpg" alt="Cottage Bedroom" title="Cottage Bedroom" width="150"></a> <a href="#city-dorm-room"><img src="thumbs/city-dorm-room.jpg" alt="City Dorm Room" title="City Dorm Room" width="150"></a> <a href="#sunlit-classroom"><img src="thumbs/sunlit-classroom.jpg" alt="Sunlit Classroom" title="Sunlit Classroom" width="150"></a> <a href="#harbor-bedroom"><img src="thumbs/harbor-bedroom.jpg" alt="Harbor Bedroom" title="Harbor Bedroom" width="150"></a> <a href="#bay-bedroom"><img src="thumbs/bay-bedroom.jpg" alt="Bay Bedroom" title="Bay Bedroom" width="150"></a> <a href="#sunny-study"><img src="thumbs/sunny-study.jpg" alt="Sunny Study" title="Sunny Study" width="150"></a> <a href="#computer-corner"><img src="thumbs/computer-corner.jpg" alt="Computer Corner" title="Computer Corner" width="150"></a> |
+| **Night** (2) | <a href="#starlit-library"><img src="thumbs/starlit-library.jpg" alt="Starlit Library" title="Starlit Library" width="150"></a> <a href="#city-lights-bedroom"><img src="thumbs/city-lights-bedroom.jpg" alt="City Lights Bedroom" title="City Lights Bedroom" width="150"></a> |
+
+<!-- /overview -->
+
+## Photos
+
+### Cabin Seating
 
 [![Cabin Seating](thumbs/cabin-seating.jpg)](cabin-seating.jpg)
 
@@ -20,7 +41,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cozy_interior_of_a_wooden_cabin_with_a_seating_area.jpg) |
 | License | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 
-## Orchid Parlour
+### Orchid Parlour
 
 [![Orchid Parlour](thumbs/orchid-parlour.jpg)](orchid-parlour.jpg)
 
@@ -34,7 +55,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Orkide_i_finstua_mot_vest.jpg) |
 | License | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 
-## Syon Conservatory
+### Syon Conservatory
 
 [![Syon Conservatory](thumbs/syon-conservatory.jpg)](syon-conservatory.jpg)
 
@@ -48,7 +69,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Interior_-_Great_Conservatory_-_Syon_House_-_London,_UK_-_DSC07529.jpg) |
 | License | [CC0 1.0, public domain dedication](https://creativecommons.org/publicdomain/zero/1.0/) |
 
-## Porch Coffee
+### Porch Coffee
 
 [![Porch Coffee](thumbs/porch-coffee.jpg)](porch-coffee.jpg)
 
@@ -62,7 +83,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Coffee_on_the_porch_for_two_at_Twin_Lakes_State_Park_cabin_(17863722371).jpg) |
 | License | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 
-## Cabin Porch View
+### Cabin Porch View
 
 [![Cabin Porch View](thumbs/cabin-porch-view.jpg)](cabin-porch-view.jpg)
 
@@ -76,7 +97,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:JR_-_9-18-20_-_Cabin_12_porch_view.jpg) |
 | License | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 
-## Mission Fireplace
+### Mission Fireplace
 
 [![Mission Fireplace](thumbs/mission-fireplace.jpg)](mission-fireplace.jpg)
 
@@ -90,7 +111,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_fireplace_in_the_dining_room_of_the_mission_house_at_the_The_Elms_-_Formerly_the_Te_Papa_Mission_Station.jpg) |
 | License | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 
-## De Haar Library
+### De Haar Library
 
 [![De Haar Library](thumbs/de-haar-library.jpg)](de-haar-library.jpg)
 
@@ -104,7 +125,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Castle_De_Haar_(1892-1913)_-_Neogothic_architect_Pierre_Cuypers_09_-_Library_Interiors_-_Fireplace.jpg) |
 | License | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 
-## Long Room
+### Long Room
 
 [![Long Room](thumbs/long-room.jpg)](long-room.jpg)
 
@@ -118,7 +139,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Long_Room_Interior,_Trinity_College_Dublin,_Ireland_-_Diliff.jpg) |
 | License | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 
-## Coal Fire
+### Coal Fire
 
 [![Coal Fire](thumbs/coal-fire.jpg)](coal-fire.jpg)
 
@@ -132,7 +153,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fireplace_coalfire.jpg) |
 | License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 
-## Abbotsford Study
+### Abbotsford Study
 
 [![Abbotsford Study](thumbs/abbotsford-study.jpg)](abbotsford-study.jpg)
 
@@ -146,7 +167,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Abbotsford_House_Study_Room.jpg) |
 | License | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 
-## Candlelight
+### Candlelight
 
 [![Candlelight](thumbs/candlelight.jpg)](candlelight.jpg)
 
@@ -160,7 +181,9 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Candlelight_(11622436113).jpg) |
 | License | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 
-## An Alpine Scene
+## Paintings
+
+### An Alpine Scene
 
 [![An Alpine Scene](thumbs/alpine-scene.jpg)](alpine-scene.jpg)
 
@@ -174,7 +197,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_An_Alpine_Scene_-_1901.456_-_Art_Institute_of_Chicago.jpg), from the [Art Institute of Chicago](https://www.artic.edu/artworks/39554) |
 | License | Public domain |
 
-## The Old Mill
+### The Old Mill
 
 [![The Old Mill](thumbs/old-mill.jpg)](old-mill.jpg)
 
@@ -188,7 +211,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:George_Inness_-_The_Old_Mill_-_1939.388_-_Art_Institute_of_Chicago.jpg), from the [Art Institute of Chicago](https://www.artic.edu/artworks/30701) |
 | License | Public domain |
 
-## The Cottage by the Roadside, Stormy Sky
+### The Cottage by the Roadside, Stormy Sky
 
 [![The Cottage by the Roadside, Stormy Sky](thumbs/roadside-cottage.jpg)](roadside-cottage.jpg)
 
@@ -202,7 +225,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jules_Dupr%C3%A9_-_The_Cottage_by_the_Roadside,_Stormy_Sky_-_1894.1058_-_Art_Institute_of_Chicago.jpg), from the [Art Institute of Chicago](https://www.artic.edu/artworks/891) |
 | License | Public domain |
 
-## Landscape
+### Landscape
 
 [![Landscape](thumbs/hillside-house.jpg)](hillside-house.jpg)
 
@@ -216,7 +239,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jean_Charles_Cazin_-_Landscape_-_1894.1037_-_Art_Institute_of_Chicago.jpg), from the [Art Institute of Chicago](https://www.artic.edu/artworks/874) |
 | License | Public domain |
 
-## After a Summer Shower
+### After a Summer Shower
 
 [![After a Summer Shower](thumbs/summer-shower.jpg)](summer-shower.jpg)
 
@@ -230,7 +253,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:George_Inness_-_After_a_Summer_Shower_-_1911.29_-_Art_Institute_of_Chicago.jpg), from the [Art Institute of Chicago](https://www.artic.edu/artworks/64715) |
 | License | Public domain |
 
-## Catskill Mountains
+### Catskill Mountains
 
 [![Catskill Mountains](thumbs/catskill-mountains.jpg)](catskill-mountains.jpg)
 
@@ -244,7 +267,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:George_Inness_-_Catskill_Mountains_-_1912.1623_-_Art_Institute_of_Chicago.jpg), from the [Art Institute of Chicago](https://www.artic.edu/artworks/68388) |
 | License | Public domain |
 
-## View of Cotopaxi
+### View of Cotopaxi
 
 [![View of Cotopaxi](thumbs/cotopaxi.jpg)](cotopaxi.jpg)
 
@@ -258,7 +281,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frederic_Edwin_Church_-_View_of_Cotopaxi_-_1919.753_-_Art_Institute_of_Chicago.jpg), from the [Art Institute of Chicago](https://www.artic.edu/artworks/76571) |
 | License | Public domain |
 
-## Icebound
+### Icebound
 
 [![Icebound](thumbs/icebound.jpg)](icebound.jpg)
 
@@ -272,7 +295,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:John_Henry_Twachtman_-_Icebound_-_1917.200_-_Art_Institute_of_Chicago.jpg), from the [Art Institute of Chicago](https://www.artic.edu/artworks/72801) |
 | License | Public domain |
 
-## The Petite Creuse River
+### The Petite Creuse River
 
 [![The Petite Creuse River](thumbs/creuse-river.jpg)](creuse-river.jpg)
 
@@ -286,7 +309,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [Art Institute of Chicago](https://www.artic.edu/artworks/81546) |
 | License | Public domain |
 
-## Distant View of Niagara Falls
+### Distant View of Niagara Falls
 
 [![Distant View of Niagara Falls](thumbs/niagara-distant.jpg)](niagara-distant.jpg)
 
@@ -300,7 +323,9 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [Art Institute of Chicago](https://www.artic.edu/artworks/90048) |
 | License | Public domain |
 
-## Cottage Kitchen Fields
+## Illustrated Rooms
+
+### Cottage Kitchen Fields
 
 [![Cottage Kitchen Fields](thumbs/cottage-kitchen-fields.jpg)](cottage-kitchen-fields.jpg)
 
@@ -315,7 +340,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | License | Public domain |
 | AI | The artist's page is labeled "AI Assisted, Graphics" |
 
-## Cottage Kitchen Window
+### Cottage Kitchen Window
 
 [![Cottage Kitchen Window](thumbs/cottage-kitchen-window.jpg)](cottage-kitchen-window.jpg)
 
@@ -330,7 +355,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | License | Public domain |
 | AI | The artist's page is labeled "AI Assisted, Graphics" |
 
-## Cottage Study
+### Cottage Study
 
 [![Cottage Study](thumbs/cottage-study.jpg)](cottage-study.jpg)
 
@@ -345,7 +370,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | License | Public domain |
 | AI | The artist's page is labeled "AI Assisted, Graphics" |
 
-## Cottage Bedroom
+### Cottage Bedroom
 
 [![Cottage Bedroom](thumbs/cottage-bedroom.jpg)](cottage-bedroom.jpg)
 
@@ -360,7 +385,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | License | Public domain |
 | AI | The artist's page is labeled "AI Assisted, Graphics" |
 
-## City Dorm Room
+### City Dorm Room
 
 [![City Dorm Room](thumbs/city-dorm-room.jpg)](city-dorm-room.jpg)
 
@@ -375,7 +400,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | License | Public domain |
 | AI | The artist's page is labeled "AI Assisted, Graphics" |
 
-## Sunlit Classroom
+### Sunlit Classroom
 
 [![Sunlit Classroom](thumbs/sunlit-classroom.jpg)](sunlit-classroom.jpg)
 
@@ -390,7 +415,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | License | Public domain |
 | AI | The artist's page is labeled "AI Assisted, Graphics" |
 
-## Harbor Bedroom
+### Harbor Bedroom
 
 [![Harbor Bedroom](thumbs/harbor-bedroom.jpg)](harbor-bedroom.jpg)
 
@@ -405,7 +430,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | AI | The artist's page says "Created using AI tools" |
 
-## Bay Bedroom
+### Bay Bedroom
 
 [![Bay Bedroom](thumbs/bay-bedroom.jpg)](bay-bedroom.jpg)
 
@@ -420,7 +445,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | AI | The artist's page says "Created using AI tools" |
 
-## Sunny Study
+### Sunny Study
 
 [![Sunny Study](thumbs/sunny-study.jpg)](sunny-study.jpg)
 
@@ -435,7 +460,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | AI | The artist's page has no AI label, but the original file's metadata marks it as AI-generated |
 
-## Computer Corner
+### Computer Corner
 
 [![Computer Corner](thumbs/computer-corner.jpg)](computer-corner.jpg)
 
@@ -450,7 +475,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | AI | The artist's page has no AI label, but the original file's metadata marks it as AI-generated |
 
-## Starlit Library
+### Starlit Library
 
 [![Starlit Library](thumbs/starlit-library.jpg)](starlit-library.jpg)
 
@@ -465,7 +490,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | AI | The artist's page says "Created using AI tools" |
 
-## City Lights Bedroom
+### City Lights Bedroom
 
 [![City Lights Bedroom](thumbs/city-lights-bedroom.jpg)](city-lights-bedroom.jpg)
 

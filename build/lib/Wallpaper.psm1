@@ -6,6 +6,10 @@
 
 Set-StrictMode -Version Latest
 
+# The groups wallpapers/README.md is laid out in, one ## heading each. An image's
+# group is the heading its section sits under, and says which pack it is in.
+$Groups = @('Photos', 'Paintings', 'Illustrated Rooms')
+
 # Measured on a small copy of the image. A plain, softly lit photo reads
 # saturation under 15 and detail under 0.5. Busy photos (trees, shelves of
 # books) read 2 to 4. Over a limit is a grade, not a failure.
@@ -99,7 +103,7 @@ function New-WallpaperSection {
     $text = (Get-Culture).TextInfo
     $title = $text.ToTitleCase(($Name -replace '-', ' '))
     $lines = @(
-        "## $title", '',
+        "### $title", '',
         "[![$title](thumbs/$Name.jpg)]($Name.jpg)", '',
         '| | |', '|---|---|',
         "| File | [``$Name.jpg``]($Name.jpg), $($Candidate.Width) $([char]0xD7) $($Candidate.Height), original picture, hidden data reduced to its credit |",
@@ -230,10 +234,15 @@ function Get-SectionMark([string]$Text) { $m = [regex]::Match($Text, '(?mi)^\| V
 
 function Read-WallpaperCredit {
     # Each image's credit from wallpapers/README.md, by file name:
-    # @{ Author; License; LicenseUrl; Source }, without the Markdown.
+    # @{ Title; Group; Mark; Author; License; LicenseUrl; Source; Original; Edits; Note }, without
+    # the Markdown. Group is the ## heading it sits under, which is also its pack.
+    # Original is the title it had at its source, Edits what adding it changed.
     param([Parameter(Mandatory)][string]$Path)
     $out = [ordered]@{}
+    $group = ''
     foreach ($s in [regex]::Split([System.IO.File]::ReadAllText((Join-Path $Path 'README.md')), '(?m)^(?=##+ )')) {
+        $heading = [regex]::Match($s, '^(#+) (.+)$', 'Multiline')
+        if ($heading.Groups[1].Value -eq '##') { $group = $heading.Groups[2].Value.Trim() }
         $file = Get-SectionFile $s
         if (-not $file) { continue }
         $row = { param($k) [regex]::Match($s, "(?m)^\| $k \| (.*?) \|\s*$").Groups[1].Value }
@@ -242,10 +251,16 @@ function Read-WallpaperCredit {
         $license = & $link (& $row 'License')
         $source = & $link (& $row 'Source')
         $author = & $link (& $row 'Author')
+        $sourceUrl = $source.Groups['url'].Value
+        $titled = [regex]::Match($source.Groups['after'].Value, 'titled "([^"]+)"').Groups[1].Value
+        $commons = [regex]::Match($sourceUrl, '/wiki/File:(.+)\.\w+$').Groups[1].Value
         $out[$file] = @{
+            Original = $(if ($titled) { $titled } else { [uri]::UnescapeDataString($commons) -replace '_', ' ' })
+            Edits = [regex]::Match((& $row 'File'), '\d [\u00D7x] \d+, (.+)$').Groups[1].Value
+            Title = $heading.Groups[2].Value.Trim(); Group = $group; Mark = Get-SectionMark $s; Note = & $row 'AI'
             Author = $(if ($author.Success) { $author.Groups['text'].Value } else { & $row 'Author' })
             License = $(if ($license.Success) { $license.Groups['text'].Value } else { & $row 'License' })
-            LicenseUrl = $license.Groups['url'].Value; Source = $source.Groups['url'].Value
+            LicenseUrl = $license.Groups['url'].Value; Source = $sourceUrl
         }
     }
     return $out
@@ -290,8 +305,8 @@ function Test-WallpaperFolder {
     <#
     .SYNOPSIS
         Every wallpaper has a thumbnail and a credit with a variant mark in
-        the folder's README, and every web copy (web/<name>.jpg) a wallpaper. A pair is one section with a subsection per
-        image: one day and one night, listed before single images. Each license
+        the folder's README, and every web copy (web/<name>.jpg) a wallpaper. A section sits under its group's heading. A pair is one section with a subsection per
+        image: one day and one night, listed before the group's single images. Each license
         allows redistribution, and a restricted one (ADR 0020) says so in a
         Reuse row, with a permissions/<name>.md when it is the artist's
         permission. Returns a list of problems. Needs no image library, so CI runs it.
@@ -302,17 +317,21 @@ function Test-WallpaperFolder {
     $readmePath = Join-Path $Path 'README.md'
     $readme = if (Test-Path $readmePath) { [System.IO.File]::ReadAllText($readmePath) } else { $problems.Add('wallpapers/README.md does not exist.'); '' }
     $sections = @{}
-    $seenSingle = $false
-    foreach ($s in [regex]::Split($readme, '(?m)^(?=## )')) {
-        $title = [regex]::Match($s, '^## (.+)$', 'Multiline').Groups[1].Value.Trim()
-        $parts = @([regex]::Split($s, '(?m)^(?=### )') | Select-Object -Skip 1)
-        if (-not $parts) { $parts = @($s) }
-        $images = @(foreach ($part in $parts) { $n = Get-SectionFile $part; if ($n) { $sections[$n] = $part; @{ Name = $n; Mark = Get-SectionMark $part } } })
-        if ($images.Count -eq 1) { $seenSingle = $true }
-        if ($images.Count -gt 1) {
-            if ($seenSingle) { $problems.Add("wallpapers/README.md: the $title pair comes after a single image. List pairs first.") }
-            $marks = @($images | ForEach-Object { $_.Mark }) | Sort-Object
-            if ($images.Count -ne 2 -or ($marks -join ',') -ne 'day,night') { $problems.Add("wallpapers/README.md: the $title pair needs one day and one night image.") }
+    $grouped = @{}
+    foreach ($block in [regex]::Split($readme, '(?m)^(?=## )')) {
+        $group = [regex]::Match($block, '^## (.+)$', 'Multiline').Groups[1].Value.Trim()
+        $seenSingle = $false
+        foreach ($s in [regex]::Split($block, '(?m)^(?=### )')) {
+            $title = [regex]::Match($s, '^### (.+)$', 'Multiline').Groups[1].Value.Trim()
+            $parts = @([regex]::Split($s, '(?m)^(?=#### )') | Select-Object -Skip 1)
+            if (-not $parts) { $parts = @($s) }
+            $images = @(foreach ($part in $parts) { $n = Get-SectionFile $part; if ($n) { $sections[$n] = $part; $grouped[$n] = $group -cin $Groups -and $title; @{ Name = $n; Mark = Get-SectionMark $part } } })
+            if ($images.Count -eq 1) { $seenSingle = $true }
+            if ($images.Count -gt 1) {
+                if ($seenSingle) { $problems.Add("wallpapers/README.md: the $title pair comes after a single image. List pairs first.") }
+                $marks = @($images | ForEach-Object { $_.Mark }) | Sort-Object
+                if ($images.Count -ne 2 -or ($marks -join ',') -ne 'day,night') { $problems.Add("wallpapers/README.md: the $title pair needs one day and one night image.") }
+            }
         }
     }
     $credits = if ($readme) { Read-WallpaperCredit -Path $Path } else { @{} }
@@ -322,6 +341,7 @@ function Test-WallpaperFolder {
         if ($n -notmatch '^[a-z0-9]+(-[a-z0-9]+)*\.jpg$') { $problems.Add("wallpapers/$n is not a <short-name>.jpg file."); continue }
         if (-not (Test-Path (Join-Path $Path 'thumbs' $n))) { $problems.Add("wallpapers/$n has no thumbs/$n.") }
         if (-not $sections.ContainsKey($n)) { $problems.Add("wallpapers/$n has no section in wallpapers/README.md."); continue }
+        if (-not $grouped[$n]) { $problems.Add("wallpapers/README.md: the $n section is not a ### section under ## $($Groups -join ', ## ').") }
         foreach ($row in 'Author', 'Source', 'License') {
             if ($sections[$n] -notmatch "(?m)^\| $row \| \S") { $problems.Add("wallpapers/README.md: the $n section has no $row.") }
         }
@@ -351,4 +371,6 @@ function Test-WallpaperFolder {
     return $problems
 }
 
-Export-ModuleMember -Function Read-WallpaperCredit, Get-WallpaperCredit, New-WallpaperSection, Get-WallpaperRetryDelay, Test-WallpaperFolder, Test-WallpaperUse, Get-WallpaperRules, Get-WallpaperVariant, Select-WallpaperCandidate, Test-WallpaperLicense, Get-WallpaperReuse, Get-WallpaperLicenseUrl, Test-WallpaperFormat, Measure-WallpaperFit
+function Get-WallpaperGroup { return $Groups }
+
+Export-ModuleMember -Function Get-WallpaperGroup, Read-WallpaperCredit, Get-WallpaperCredit, New-WallpaperSection, Get-WallpaperRetryDelay, Test-WallpaperFolder, Test-WallpaperUse, Get-WallpaperRules, Get-WallpaperVariant, Select-WallpaperCandidate, Test-WallpaperLicense, Get-WallpaperReuse, Get-WallpaperLicenseUrl, Test-WallpaperFormat, Measure-WallpaperFit

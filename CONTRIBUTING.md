@@ -376,9 +376,11 @@ A NonCommercial image or one used with permission is **restricted** ([ADR 0020](
 
 Lightness, saturation, and detail are grades. They rank search results and suggest a variant from lightness: `day` at L* 60 or above, `night` at 40 or below, `both` in between.
 
-`-Add` needs `-Variant day`, `night`, or `both`. It saves the original as `wallpapers/<name>.jpg`, with its picture untouched and its hidden data (camera, serial numbers, dates, places, contact details) replaced by its credit, a 640 px thumbnail in `wallpapers/thumbs/`, and prints the credit section for [`wallpapers/README.md`](wallpapers/README.md). A pair (one Day and one Night image of the same kind of scene) is one section with a subsection per image, listed before single images. `check.ps1` confirms every image has a thumbnail, a credit, and a variant mark, and every pair has one Day and one Night image.
+`-Add` needs `-Variant day`, `night`, or `both`. It saves the original as `wallpapers/<name>.jpg`, with its picture untouched and its hidden data (camera, serial numbers, dates, places, contact details) replaced by its credit, a 640 px thumbnail in `wallpapers/thumbs/`, and prints the credit section for [`wallpapers/README.md`](wallpapers/README.md). Paste the section at the end of its group (**Photos**, **Paintings** or **Illustrated Rooms**), then run `pwsh build/wallpaper-packs.ps1 -Overview` to redraw the thumbnails at the top. A pair (one Day and one Night image of the same kind of scene) is one section with a subsection per image, listed before its group's single images. `check.ps1` confirms every image has a group, a thumbnail, a credit, and a variant mark, the overview is current, and every pair has one Day and one Night image.
 
 The preview site shows a web copy, not the original: `-Web` writes a 2400 px copy to `wallpapers/web/`, and the preview's `values.json` names it. `check.ps1` confirms every web copy has its original and that a page shows it only in a variant its original is marked for.
+
+**Packs.** `pwsh build/wallpaper-packs.ps1` builds each group, in Day and in Night, as a Windows `.deskthemepack` and a Linux archive in `_packs/`, which is not committed. The group's heading and the variant mark decide which pack an image is in, and one marked Both is in two. It needs `gcab` (`sudo apt install gcab`). Publish each `-CREDITS.txt` beside its `.deskthemepack`: the credits are also inside, as comments in the `.theme` file.
 
 ## Branches and pull requests
 

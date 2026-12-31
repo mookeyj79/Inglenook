@@ -154,6 +154,10 @@ _Avoid_: Background image
 **Wallpaper pair**:
 Two wallpapers of the same kind of scene, one for Day and one for Night.
 
+**Wallpaper pack**:
+One group of wallpapers (Photos, Paintings or Illustrated Rooms) in one variant, built for Windows and for Linux by `build/wallpaper-packs.ps1`.
+_Avoid_: Theme pack, collection
+
 **Restricted wallpaper**:
 A wallpaper with a NonCommercial license, or used with its artist's permission. Never in a screenshot or on the preview site.
 _Avoid_: Non-free wallpaper
