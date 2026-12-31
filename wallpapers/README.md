@@ -389,3 +389,93 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [winechan.itch.io](https://winechan.itch.io/japanese-classroom), which says: "This is public domain, which means you can do whatever you want with it without the need to give credit." |
 | License | Public domain |
 | AI | The artist's page is labeled "AI Assisted, Graphics" |
+
+## Harbor Bedroom
+
+[![Harbor Bedroom](thumbs/harbor-bedroom.jpg)](harbor-bedroom.jpg)
+
+| | |
+|---|---|
+| File | [`harbor-bedroom.jpg`](harbor-bedroom.jpg), 2912 × 1632, converted from the artist's PNG at the same size, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A bedroom lined with books and plants, with a wide window over a sunny harbor |
+| Author | [0RBX0](https://www.deviantart.com/0rbx0) |
+| Date | June 2024 |
+| Source | [deviantart.com](https://www.deviantart.com/0rbx0/art/Cosy-Wallpaper-free-1068216003), titled "Cosy Wallpaper free" |
+| License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| AI | The artist's page says "Created using AI tools" |
+
+## Bay Bedroom
+
+[![Bay Bedroom](thumbs/bay-bedroom.jpg)](bay-bedroom.jpg)
+
+| | |
+|---|---|
+| File | [`bay-bedroom.jpg`](bay-bedroom.jpg), 2912 × 1632, converted from the artist's PNG at the same size, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A shaded bedroom with full bookshelves, looking onto a blue bay and green hills |
+| Author | [0RBX0](https://www.deviantart.com/0rbx0) |
+| Date | June 2024 |
+| Source | [deviantart.com](https://www.deviantart.com/0rbx0/art/Cosy-Bedroom---daytime-waterview-2-1065777340), titled "Cosy Bedroom - daytime waterview 2" |
+| License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| AI | The artist's page says "Created using AI tools" |
+
+## Sunny Study
+
+[![Sunny Study](thumbs/sunny-study.jpg)](sunny-study.jpg)
+
+| | |
+|---|---|
+| File | [`sunny-study.jpg`](sunny-study.jpg), 2912 × 1632, converted from the artist's PNG at the same size, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A wooden desk and shelves in warm sun, beside a window full of clouds |
+| Author | [moakoa](https://www.deviantart.com/moakoa) |
+| Date | Unknown |
+| Source | [deviantart.com](https://www.deviantart.com/moakoa/art/%28Free-to-use%29-Background-Asset-1116156295), titled "(Free to use) Background Asset" |
+| License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| AI | The artist's page has no AI label, but the original file's metadata marks it as AI-generated |
+
+## Computer Corner
+
+[![Computer Corner](thumbs/computer-corner.jpg)](computer-corner.jpg)
+
+| | |
+|---|---|
+| File | [`computer-corner.jpg`](computer-corner.jpg), 2912 × 1632, converted from the artist's PNG at the same size, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A desk with two screens, speakers and trailing plants by tall city windows |
+| Author | [moakoa](https://www.deviantart.com/moakoa) |
+| Date | Unknown |
+| Source | [deviantart.com](https://www.deviantart.com/moakoa/art/%28Free-to-use%29-Background-Asset-1116156385), titled "(Free to use) Background Asset" |
+| License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| AI | The artist's page has no AI label, but the original file's metadata marks it as AI-generated |
+
+## Starlit Library
+
+[![Starlit Library](thumbs/starlit-library.jpg)](starlit-library.jpg)
+
+| | |
+|---|---|
+| File | [`starlit-library.jpg`](starlit-library.jpg), 2912 × 1632, converted from the artist's PNG at the same size, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A lamplit library with a desk under a glass roof and the Milky Way |
+| Author | [0RBX0](https://www.deviantart.com/0rbx0) |
+| Date | June 2024 |
+| Source | [deviantart.com](https://www.deviantart.com/0rbx0/art/Cosy-Bedroom---stars-2-1065779502), titled "Cosy Bedroom - stars 2" |
+| License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| AI | The artist's page says "Created using AI tools" |
+
+## City Lights Bedroom
+
+[![City Lights Bedroom](thumbs/city-lights-bedroom.jpg)](city-lights-bedroom.jpg)
+
+| | |
+|---|---|
+| File | [`city-lights-bedroom.jpg`](city-lights-bedroom.jpg), 3584 × 1344, converted from the artist's PNG at the same size, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A lamplit bedroom with bookshelves and city lights across the water |
+| Author | [0RBX0](https://www.deviantart.com/0rbx0) |
+| Date | June 2024 |
+| Source | [deviantart.com](https://www.deviantart.com/0rbx0/art/Cosy-Bedroom---water-view-1-1065774875), titled "Cosy Bedroom - water view 1" |
+| License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| AI | The artist's page says "Created using AI tools" |
