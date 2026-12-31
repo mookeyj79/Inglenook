@@ -18,6 +18,6 @@
     "gnome-terminal -- bash \"$INGLENOOK_SCENE/run.sh\""
   ],
   "window": {
-    "class": "gnome-terminal-server"
+    "class": "Gnome-terminal"
   }
 }

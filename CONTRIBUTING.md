@@ -150,7 +150,7 @@ The quickest way is [Claude Code](https://claude.com/claude-code): open the repo
      "apply": ["bash \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT/install.sh\""],
      "stage": [],
      "launch": ["gnome-terminal -- bash \"$INGLENOOK_SCENE/run.sh\""],
-     "window": { "class": "gnome-terminal-server" }
+     "window": { "class": "Gnome-terminal" }
    }
    ```
 

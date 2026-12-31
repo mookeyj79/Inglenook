@@ -14,5 +14,5 @@
   "launch": [
     "gnome-terminal --geometry=110x30 -- bash \"$INGLENOOK_SCENE/run.sh\""
   ],
-  "window": { "class": "gnome-terminal-server" }
+  "window": { "class": "Gnome-terminal" }
 }
