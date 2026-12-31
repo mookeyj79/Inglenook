@@ -1,18 +1,25 @@
 name: screenshots
 
 # Retakes port screenshots, and the preview shots, with the Photographer (build/photograph.ps1).
-# On main: every stale port is shot, and images whose exact pixels changed arrive
-# in one rolling pull request from build/screenshots, rebuilt from main each run.
+# On main: a push shoots only the ports whose own files it changed. A change to
+# something shared (the Photographer, a pin, a scene's shared files, a host, the
+# backdrop) shoots nothing by itself. A line in the merged pull request's body decides
+# instead: "Reshoot: fzf, btop" shoots exactly those ports, "Reshoot: stale" every stale
+# one, "Reshoot: all" every port, and "Reshoot: none" nothing. The run summary always
+# lists the ports left out of date.
+# Images whose exact pixels changed arrive in one rolling pull request from
+# build/screenshots, rebuilt from the newest main each run. Shots it already holds stay
+# while they are right for main and this run did not retake them.
 # An image a retake matched exactly gets only a new stamp, listed as stamp only, so
 # its port is fresh again. Stamps ride along with a real change: on their own (no
-# pixel changed, no README table added) they never open or update the pull request.
+# pixel changed, no README table added) they never open the pull request.
 # On a pull request: the ports whose own files it changed are shot, and one port of each
-# scene kind when it changed something they share (the font, the Photographer), since the
-# run on main shoots them all. The images are attached to the
+# scene kind when it changed something they share (the font, the Photographer). A Reshoot
+# line in its body is checked here, so a wrong port name fails before the merge. The images are attached to the
 # run, and the summary says whether they match the ones committed in the pull request.
 # Not on the rolling pull request itself: its images are the ones the run on main just
 # shot, so shooting them again proves nothing.
-# Run workflow: an optional port and "all"; it delivers only from main.
+# Run workflow: an optional list of ports, or "all"; empty means every stale port. It delivers only from main.
 # Manual recipes are shot by hand: on main, each stale one keeps one
 # "Screenshots for <app>" issue open, and its issue closes once it is fresh.
 #
@@ -58,7 +65,7 @@ on:
   workflow_dispatch:
     inputs:
       port:
-        description: 'One port to shoot (its folder under Ports/). Empty: every stale port.'
+        description: 'Ports to shoot, comma-separated (their folders under Ports/). Empty: every stale port.'
         type: string
         required: false
       all:
@@ -68,9 +75,13 @@ on:
 
 permissions: {}
 
-# A newer merge cancels an older run.
+# On a pull request, a newer push cancels the older run. On main every run is a group of
+# its own and none is cancelled: a run shoots only its own push's ports, so a cancelled one
+# would lose them. One shared group without cancelling is no better, since GitHub keeps only
+# one waiting run per group and drops the others. Runs that finish together are safe: deliver
+# starts over when another run moved the rolling branch.
 concurrency:
-  group: screenshots-${{ github.ref }}
+  group: screenshots-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: true
 
 jobs:
@@ -83,6 +94,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
+      pull-requests: read   # the merged pull request's body, and whether the rolling one is open
     outputs:
       shoot: ${{ steps.plan.outputs.shoot }}
       count: ${{ steps.plan.outputs.count }}
@@ -96,16 +108,69 @@ jobs:
         if: github.event_name == 'pull_request'
         run: git worktree add --detach "$RUNNER_TEMP/base" HEAD^1
 
+      # The whole push, not its last commit. Without a usable commit to compare with (a
+      # new branch, or one GitHub no longer has), the push counts as changing no port.
+      - name: Check out main as it was before the push
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [[ "$BEFORE" =~ ^[0-9a-f]{40}$ && ! "$BEFORE" =~ ^0+$ ]] && git fetch -q --depth=1 origin "$BEFORE"; then
+            git worktree add --detach "$RUNNER_TEMP/base" "$BEFORE"
+          else
+            echo "::warning title=No commit to compare with::Cannot tell which ports this push changed. The summary lists the ports that are out of date."
+          fi
+
+      # The body is untrusted text: it only ever goes into a file. A push event has none,
+      # so it is looked up by the merge commit. No pull request (a direct push) or a failed
+      # lookup leaves the file empty, which is no Reshoot line.
+      - name: Read the pull request's body
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body="$RUNNER_TEMP/pr-body.md"
+          : > "$body"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            jq -r '.pull_request.body // ""' "$GITHUB_EVENT_PATH" > "$body"
+            exit 0
+          fi
+          for try in 1 2 3; do
+            if gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" > "$RUNNER_TEMP/pulls.json"; then
+              pr=$(jq -c --arg sha "$GITHUB_SHA" 'map(select(.merged_at != null and .merge_commit_sha == $sha and .base.ref == "main"))[0] // empty' "$RUNNER_TEMP/pulls.json")
+              if [ -n "$pr" ]; then
+                jq -r '.body // ""' <<<"$pr" > "$body"
+                echo "Read the body of #$(jq -r .number <<<"$pr")."
+                exit 0
+              fi
+            fi
+            if [ "$try" -lt 3 ]; then sleep "${RETRY_WAIT:-5}"; fi
+          done
+          echo "::notice title=No pull request found::No merged pull request found for this push, so no Reshoot line applies."
+
+      # Only to say which stale ports already have shots waiting there.
+      - name: Check out the open rolling pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh pr list --head build/screenshots --base main --state open --json number,isCrossRepository --jq 'map(select(.isCrossRepository | not))[0].number // empty' || true)
+          if [ -n "$open" ] && git fetch -q --depth=1 origin build/screenshots; then
+            git worktree add --detach "$RUNNER_TEMP/rolling" FETCH_HEAD
+          fi
+
       - name: Plan
         id: plan
         env:
           PORT: ${{ inputs.port }}
           ALL: ${{ inputs.all }}
         run: |
-          args=(plan -Out "$RUNNER_TEMP/plan.json")
-          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then args+=(-BaseRoot "$RUNNER_TEMP/base")
-          elif [ -n "$PORT" ]; then args+=(-Port "$PORT")
+          args=(plan -Out "$RUNNER_TEMP/plan.json" -Summary "$GITHUB_STEP_SUMMARY")
+          if [ -d "$RUNNER_TEMP/base" ]; then args+=(-BaseRoot "$RUNNER_TEMP/base"); fi
+          if [ -d "$RUNNER_TEMP/rolling" ]; then args+=(-Rolling "$RUNNER_TEMP/rolling"); fi
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then args+=(-Body "$RUNNER_TEMP/pr-body.md")
+          elif [ "$GITHUB_EVENT_NAME" = push ]; then args+=(-Push -Body "$RUNNER_TEMP/pr-body.md")
           elif [ "$ALL" = true ]; then args+=(-All)
+          elif [ -n "$PORT" ]; then args+=("-Port:$PORT")
           fi
           pwsh -NoProfile -File build/screenshots.ps1 "${args[@]}"
           echo "shoot=$(jq -c .shoot "$RUNNER_TEMP/plan.json")" >> "$GITHUB_OUTPUT"
@@ -206,7 +271,12 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
+      # Every commit but no old file: the step below finds the main commit the rolling
+      # branch is based on, and git fetches the few files it needs.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
 
       - uses: actions/download-artifact@v8
         with:
@@ -220,53 +290,106 @@ jobs:
           merge-multiple: true
           path: ${{ runner.temp }}/shots
 
-      - name: Put the changed images and new stamps on main
-        run: pwsh -NoProfile -File build/screenshots.ps1 deliver -Results "$RUNNER_TEMP/shots" -Out "$RUNNER_TEMP/delivery.json"
-
+      # Builds the delivery in a checkout of the newest main, which may be ahead of the
+      # commit this run shot. Another run may deliver at the same time: the push only goes
+      # through if the rolling branch is still the one read here, and otherwise this starts
+      # over with that run's shots in it.
       - name: Open, update, or close the rolling pull request
         run: |
           set -euo pipefail
-          base=$(git rev-parse HEAD)
-          open=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')
-          args=(-Results "$RUNNER_TEMP/shots" -Plan "$RUNNER_TEMP/plan.json" -RunUrl "$RUN_URL")
-
-          if [ -z "$(git status --porcelain -- Ports)" ]; then
-            echo "Nothing to deliver." | tee -a "$GITHUB_STEP_SUMMARY"
-            if [ -n "$open" ]; then
-              gh pr close "$open" --comment "$(pwsh -NoProfile -File build/screenshots.ps1 note "${args[@]}")"
-            fi
-            exit 0
-          fi
-
-          # New stamps alone (no pixel changed): they wait for the next real change.
-          if [ "$(jq -r '.pull_request' "$RUNNER_TEMP/delivery.json")" != true ]; then
-            echo "Only stamps changed, no pixel: the rolling pull request is left alone." | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-
+          main="$RUNNER_TEMP/main"; rolling="$RUNNER_TEMP/rolling"; before="$RUNNER_TEMP/rolling-base"
+          delivery="$RUNNER_TEMP/delivery.json"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git switch -c "$BRANCH"
-          git add -- Ports
-          git commit -q -m "Retake screenshots" -m "Rebuilt from main at $base by $RUN_URL"
+          say() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          # Not a fork's branch of the same name.
+          open_pr() { gh pr list --head "$BRANCH" --base main --state open --json number,isCrossRepository --jq 'map(select(.isCrossRepository | not))[0].number // empty'; }
+          # True if no pull request, open or closed, ever had this commit: a run pushed it and
+          # has not opened its pull request yet (or could not), so its shots still count.
+          undelivered() { [ "$(gh pr list --head "$BRANCH" --state all --limit 100 --json headRefOid --jq "map(select(.headRefOid == \"$1\")) | length")" = 0 ]; }
+          tip() { git ls-remote origin "refs/heads/$BRANCH" | cut -f1; }
+          check_out() {  # <folder> <commit>
+            if [ -d "$1" ]; then git -C "$1" reset -q --hard; git -C "$1" clean -fdq; git -C "$1" checkout -q --detach "$2"
+            else git worktree add -q --detach "$1" "$2"; fi
+          }
 
-          # Same images as the open pull request already has: leave it alone.
-          if [ -n "$open" ] && git fetch -q --depth=1 origin "$BRANCH" 2>/dev/null \
-             && [ "$(git rev-parse 'FETCH_HEAD^{tree}')" = "$(git rev-parse 'HEAD^{tree}')" ]; then
-            echo "The open pull request #$open already has these images." | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 0
+          pushed=
+          for try in 1 2 3 4 5; do
+            git fetch -q origin +refs/heads/main:refs/remotes/origin/main
+            base=$(git rev-parse refs/remotes/origin/main)
+            check_out "$main" "$base"
+            lease=$(tip)
+            open=$(open_pr)
+            deliver=(-Root "$main" -Results "$RUNNER_TEMP/shots" -Out "$delivery")
+            if [ -n "$open" ]; then deliver+=(-Open); fi
+            if [ -n "$lease" ] && { [ -n "$open" ] || undelivered "$lease"; }; then
+              git fetch -q origin "$lease"
+              check_out "$rolling" "$lease"
+              check_out "$before" "$(git merge-base "$base" "$lease")"
+              deliver+=(-Rolling "$rolling" -RollingBase "$before")
+            fi
+            pwsh -NoProfile -File build/screenshots.ps1 deliver "${deliver[@]}"
+            args=(-Results "$RUNNER_TEMP/shots" -Plan "$RUNNER_TEMP/plan.json" -Delivery "$delivery" -RunUrl "$RUN_URL")
+
+            if [ -z "$(git -C "$main" status --porcelain -- Ports)" ]; then
+              if [ -n "$open" ]; then
+                if [ "$(tip)" != "$lease" ]; then continue; fi
+                note=$(pwsh -NoProfile -File build/screenshots.ps1 note "${args[@]}")
+                gh pr close "$open" --comment "$note"
+                say "$note"
+              else
+                say "Nothing to deliver."
+              fi
+              exit 0
+            fi
+
+            # New stamps alone (no pixel changed) do not open a pull request.
+            if [ "$(jq -r '.pull_request' "$delivery")" != true ]; then
+              say "Only stamps changed, no pixel: no pull request is opened for them."
+              exit 0
+            fi
+
+            git -C "$main" add -- Ports
+            git -C "$main" commit -q -m "Retake screenshots" -m "Rebuilt from main at $base by $RUN_URL"
+            commit=$(git -C "$main" rev-parse HEAD)
+
+            # Same images as the open pull request already has: leave it alone.
+            if [ -n "$open" ] && [ -n "$lease" ] && [ "$(git rev-parse "$lease^{tree}")" = "$(git rev-parse "$commit^{tree}")" ]; then
+              say "The open pull request #$open already has these images."
+              exit 0
+            fi
+
+            if git push --force-with-lease="refs/heads/$BRANCH:$lease" origin "$commit:refs/heads/$BRANCH"; then pushed=1; break; fi
+            echo "Could not push. Another run may have delivered: starting over (try $try)."
+            sleep "${RETRY_WAIT:-5}"
+          done
+          if [ -z "$pushed" ]; then
+            say "Could not deliver after five tries. The ports this run shot stay out of date."
+            echo "::error::Could not deliver to $BRANCH after five tries. Re-run this job."
+            exit 1
           fi
 
-          git push --force origin "HEAD:refs/heads/$BRANCH"
-          pwsh -NoProfile -File build/screenshots.ps1 body "${args[@]}" -Delivery "$RUNNER_TEMP/delivery.json" \
-            -Repo "$GITHUB_REPOSITORY" -Base "$base" -Commit "$(git rev-parse HEAD)" > "$RUNNER_TEMP/body.md"
-          if [ -n "$open" ]; then
-            cmd=(gh pr edit "$open" --body-file "$RUNNER_TEMP/body.md")
-          else
-            cmd=(gh pr create --base main --head "$BRANCH" --title 'Retake screenshots' --body-file "$RUNNER_TEMP/body.md")
-          fi
-          if ! out=$("${cmd[@]}" 2>&1); then
+          pwsh -NoProfile -File build/screenshots.ps1 body "${args[@]}" \
+            -Repo "$GITHUB_REPOSITORY" -Base "$base" -Commit "$commit" > "$RUNNER_TEMP/body.md"
+          done=
+          for try in 1 2 3; do
+            # A run that pushed after this one kept these shots and writes the body for both.
+            if [ "$(tip)" != "$commit" ]; then
+              say "A newer run has updated the rolling pull request, with this run's shots in it."
+              exit 0
+            fi
+            open=$(open_pr)
+            if [ -n "$open" ]; then
+              cmd=(gh pr edit "$open" --body-file "$RUNNER_TEMP/body.md")
+            else
+              cmd=(gh pr create --base main --head "$BRANCH" --title 'Retake screenshots' --body-file "$RUNNER_TEMP/body.md")
+            fi
+            if out=$("${cmd[@]}" 2>&1); then done=1; break; fi
             echo "$out"
+            if grep -qi 'not permitted to create or approve pull requests' <<<"$out"; then break; fi
+            sleep "${RETRY_WAIT:-5}"
+          done
+          if [ -z "$done" ]; then
             msg="Could not open or update the rolling pull request; the images are on $BRANCH only."
             if grep -qi 'not permitted to create or approve pull requests' <<<"$out"; then
               msg="$msg Turn on Settings > Actions > General > \"Allow GitHub Actions to create and approve pull requests\", then re-run this job."
@@ -284,9 +407,16 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
+          # An older run may finish last, so read the ports from the newest main.
+          root=()
+          if [ -d "$RUNNER_TEMP/main" ]; then
+            git fetch -q origin +refs/heads/main:refs/remotes/origin/main
+            git -C "$RUNNER_TEMP/main" checkout -q -f --detach refs/remotes/origin/main
+            root=(-Root "$RUNNER_TEMP/main")
+          fi
           gh issue list --state all --limit 1000 --json number,title,state,body,comments > "$RUNNER_TEMP/issues.json"
           pwsh -NoProfile -File build/screenshots.ps1 issues -Plan "$RUNNER_TEMP/plan.json" -Issues "$RUNNER_TEMP/issues.json" \
-            -RunUrl "$RUN_URL" -Out "$RUNNER_TEMP/issue-actions.json"
+            "${root[@]}" -RunUrl "$RUN_URL" -Out "$RUNNER_TEMP/issue-actions.json"
           mapfile -t actions < <(jq -c '.[]' "$RUNNER_TEMP/issue-actions.json")
           for a in "${actions[@]}"; do
             n=$(jq -r '.number // empty' <<<"$a")
