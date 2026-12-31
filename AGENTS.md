@@ -73,8 +73,8 @@ build/photograph.ps1        takes a port's Day and Night screenshots (the Photog
                             Docker, Windows only on a hosted runner in the screenshots workflow
 build/photograph/           pins.json, the Linux base image and take script, the Windows desktop
                             and take scripts, scenes/<kind>/ content
-build/screenshots.ps1       the screenshot workflow's steps that are not a shot (plan, summary, delivery)
-.github/workflows/screenshots.yml  retakes stale ports after a merge; delivers one rolling PR from build/screenshots,
+build/screenshots.ps1       the screenshot workflow's steps that are not a shot (stale list, plan, summary, delivery)
+.github/workflows/screenshots.yml  retakes ports after a merge (those it changed, or its Reshoot line); delivers one rolling PR from build/screenshots,
                             so new shots arrive on origin/build/screenshots, not main. Its deliver step needs the
                             repo setting "Allow GitHub Actions to create and approve pull requests"
 .githooks/pre-commit        runs test.ps1 and check.ps1 before a commit (git config core.hooksPath .githooks)
@@ -129,6 +129,7 @@ pwsh build/icon.ps1 -Search <words>      # find a card icon (see the port-icon s
 pwsh build/wallpaper.ps1 -Search <words> # find a wallpaper (see the wallpaper skill)
 pwsh build/photograph.ps1 -Port <app>    # take a Linux port's screenshots in Docker
 pwsh build/photograph.ps1                # retake every stale Linux port (-All: every Linux port)
+pwsh build/screenshots.ps1 stale         # list the stale ports, and why each is stale
 ```
 
 Run build and check before every commit that touches `palette/` or `Ports/`. Run the tests too when `build/` changes. In a new clone, turn the hook on once: `git config core.hooksPath .githooks` (or `prek install`).
@@ -143,12 +144,26 @@ The placeholder table (`{{<neutral>}}`, `{{<color>}}`, `{{<role>}}`, `{{color|wa
 - Do not install a theme on the user's machine or change system settings unless asked. Building files in the repo is the job.
 - For your own look at a render, capture at 1280x800 or crop to the area in question before reading the image.
 - To render a page headless (a prototype, `_site/`), use Playwright from one venv under `$HOME`, never the scratchpad: create it once with `uv venv ~/.venvs/playwright && uv pip install -p ~/.venvs/playwright playwright`, and launch the installed Chromium (`executable_path="/usr/bin/chromium"`) instead of `playwright install`.
-- Port screenshots come from the Photographer (`pwsh build/photograph.ps1 -Port <app_name>`), never from a mock, and so do the preview shots (`-Port preview`). Ask the user for shots only when the port has a manual recipe. Show the user every new or changed shot (the rolling PR counts). When the user asks to merge or land, merge the rolling screenshot PR too once its run delivers, then show its shots.
+- Port screenshots come from the Photographer (`pwsh build/photograph.ps1 -Port <app_name>`), never from a mock, and so do the preview shots (`-Port preview`). Ask the user for shots only when the port has a manual recipe. Show the user every new or changed shot (the rolling PR counts). On every landing, follow "Landing and reshoots" below.
 - Hand screenshot work and wallpaper searches to subagents whenever possible: taking and comparing shots, looking at contact sheets, reading image pages. Images and page dumps fill the main chat's context. The subagent looks at every image at full size and reports in text: what it found, the file paths, and any problem. The lead opens only an image that needs a decision, and shows the user the pull request or a picker page.
 - Before asking the user to lock a palette candidate, list every check it fails and every gamut warning.
 - Run `node --check` on a prototype page's script before rendering it: a syntax error leaves the page blank with no message.
 - READMEs are for their readers: a port README for the person installing it, the root README for a visitor. No measurements, role names, palette versions, ADR links, research notes, or notes to an agent in them. Reasons, mapping choices and research behind a port go in that port's MAPPING.md; decisions across ports go in `docs/adr/`.
 - Writing style for docs: plain and short. `check.ps1` fails on em dashes.
+
+### Landing and reshoots
+
+For every landing (`/land`, "merge this"). You work out the reshoots, never the user.
+
+1. **Before the merge, write the `Reshoot:` line in the PR body.** It decides exactly what the run on `main` shoots (forms: "How it stays current" in CONTRIBUTING.md, step 7).
+   - Compare the whole PR with `main`. Name each port whose screenshot could look different: colors, fonts, layout, staged content, app version. Comments, guides and uninstall scripts don't count. In doubt, name it.
+   - Shared changes (Photographer, pins, shared scenes, backdrop) count too, however many ports they alter. Don't ask first.
+   - List the stale ports from the PR branch, up to date with `main`: `git fetch origin && pwsh build/screenshots.ps1 stale`. Add leftovers whose picture is really out of date, unless the open rolling PR has a fresh shot waiting. Leave out a port that is stale only through a comment or a setup detail.
+   - No port to shoot: `Reshoot: none`. If the PR changes nothing that starts the workflow, use **Run workflow** for the leftovers.
+2. **After the run delivers, a subagent looks at every new shot** at full size, before the rolling PR merges.
+   - Leave a bad shot out ("Leave out a bad shot" in CONTRIBUTING.md, step 7), so the port keeps its old picture, and fix it in its own PR. Merge the good ones without waiting.
+   - Ask the user only when it is unclear whether a change is intended, or the theme's look needs a decision.
+3. **Show the user the merged shots, and report** which ports were reshot and why. Only list manual-recipe ports. Otherwise mention a port only if it keeps failing or needs shooting by hand.
 
 ## Agent skills
 

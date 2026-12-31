@@ -6,6 +6,8 @@
 
 <!-- Both screenshots, for a port or anything else that changes how something looks. -->
 
+<!-- Ports to retake after the merge, on a line of its own outside this comment, such as "Reshoot: fzf, btop" (or stale, all, none). Without it, the ports whose own files changed. -->
+
 ## Checklist
 
 For a port:

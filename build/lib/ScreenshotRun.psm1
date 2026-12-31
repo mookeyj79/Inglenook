@@ -22,12 +22,103 @@ function Get-FileBytesHash([string]$Path) {
 $JobPerTake = @('windows')
 $TakeJobs = 3   # the most takes Get-TakeVerdict reads
 
+function Get-PortAppName($Entry) {
+    if ($Entry.Meta -and $Entry.Meta['name']) { return [string]$Entry.Meta['name'] }
+    return $Entry.Name
+}
+
+function Get-PortShots([string]$RepoRoot, $Entry) {
+    # A port's current fingerprint and the names of its images, from a recipe or a shot list.
+    if ($Entry.Recipe) { return @{ Fingerprint = (Get-ShotFingerprint -RepoRoot $RepoRoot -Port $Entry.Name -Recipe $Entry.Recipe).Fingerprint; Names = @('day', 'night') } }
+    return @{ Fingerprint = (Get-PreviewFingerprint -RepoRoot $RepoRoot -Port $Entry.Name).Fingerprint; Names = @($Entry.Shots | ForEach-Object { $_['name'] }) }
+}
+
+function Get-ReshootText([string]$Text) {
+    # The lines of a pull request's body that count: not those in a code block or an
+    # HTML comment, which show an example or a hint and choose nothing.
+    $fence = ''
+    $comment = $false
+    foreach ($raw in ($Text -split '\r\n|\r|\n')) {
+        $line = $raw
+        if ($fence) {
+            if ($line -match '^ {0,3}(`{3,}|~{3,})\s*$' -and $Matches[1].StartsWith($fence)) { $fence = '' }
+            continue
+        }
+        if ($comment) {
+            $end = $line.IndexOf('-->')
+            if ($end -lt 0) { continue }
+            $line = $line.Substring($end + 3)
+            $comment = $false
+        }
+        elseif ($line -match '^ {0,3}(`{3,}(?=[^`]*$)|~{3,})') { $fence = $Matches[1]; continue }
+        $line = $line -replace '`[^`]*<!--[^`]*`', '' -replace '<!--.*?-->', ''
+        $start = $line.IndexOf('<!--')
+        if ($start -ge 0) { $line = $line.Substring(0, $start); $comment = $true }
+        $line
+    }
+}
+
+function Resolve-ShotPorts {
+    <#
+    .SYNOPSIS
+        Port names as someone typed them, matched to the ports the workflow can
+        shoot. Returns @{ Ports; Problems }.
+    .DESCRIPTION
+        Names are separated by commas or spaces, in any case, with or without
+        backticks. A name that is no port with a recipe or shot list, or whose
+        recipe is manual, is a problem. The text may come from anyone, so a
+        problem repeats only its plain characters.
+    #>
+    param([Parameter(Mandatory)][string]$RepoRoot, [string]$Names)
+    $ports = [System.Collections.Generic.List[string]]::new()
+    $problems = [System.Collections.Generic.List[string]]::new()
+    $entries = @((Get-PortCatalog -PortsRoot (Join-Path $RepoRoot 'Ports')).Ports | Where-Object { $_.Recipe -or $_.Shots })
+    foreach ($typed in @($Names -split '[,\s]+' | ForEach-Object { $_.Trim('`') } | Where-Object { $_ })) {
+        $entry = $entries | Where-Object Name -eq $typed | Select-Object -First 1
+        if (-not $entry) {
+            $shown = $typed -replace '[^A-Za-z0-9._-]', ''
+            if ($shown.Length -gt 40) { $shown = $shown.Substring(0, 40) }
+            $problems.Add("'$shown' is not a port the workflow can shoot. Use the port's folder name under Ports/.")
+        }
+        elseif ($entry.Recipe -and $entry.Recipe.Contains('manual')) { $problems.Add("$($entry.Name) is shot by hand, so the workflow cannot reshoot it.") }
+        elseif (-not $ports.Contains($entry.Name)) { $ports.Add($entry.Name) }
+    }
+    return [pscustomobject]@{ Ports = $ports.ToArray(); Problems = $problems.ToArray() }
+}
+
+function Read-ReshootChoice {
+    <#
+    .SYNOPSIS
+        What a pull request's body asks the run on main to shoot: its lines
+        "Reshoot: fzf, btop", "Reshoot: stale", "Reshoot: all" or "Reshoot: none".
+        Returns @{ Found; All; Stale; None; Ports; Problems }.
+    .DESCRIPTION
+        A line counts when it starts with Reshoot: (any case, bold or in a list
+        too) outside code blocks and HTML comments. Several lines add up. One
+        with nothing after the colon chooses nothing. none with anything else
+        is a problem, and so is a name Resolve-ShotPorts does not accept.
+    #>
+    param([Parameter(Mandatory)][string]$RepoRoot, [string]$Text)
+    $words = [System.Collections.Generic.List[string]]::new()
+    foreach ($line in @(Get-ReshootText $Text)) {
+        if ($line -match '^ {0,3}(?:[-*+] +)?\**Reshoot\**[ \t]*:\**(.*)$') {
+            foreach ($w in @($Matches[1] -split '[,\s]+' | ForEach-Object { $_.Trim('`') } | Where-Object { $_ })) { $words.Add($w) }
+        }
+    }
+    $names = Resolve-ShotPorts -RepoRoot $RepoRoot -Names (@($words | Where-Object { $_ -notin 'all', 'stale', 'none' }) -join ',')
+    $problems = @($names.Problems)
+    $none = $words -contains 'none'
+    if ($none -and @($words | Where-Object { $_ -ne 'none' }).Count) { $problems += "'none' cannot be combined with ports, stale or all." }
+    return [pscustomobject]@{ Found = $words.Count -gt 0; All = $words -contains 'all'; Stale = $words -contains 'stale'; None = $none
+                              Ports = $names.Ports; Problems = [string[]]$problems }
+}
+
 function Get-ShotTargets {
     <#
     .SYNOPSIS
         The jobs a run shoots, each with its runner label, the preview's
         shot list among them (on the Linux runner). Returns
-        @{ Shoot; Manual; ManualFresh; Skipped; Later; Errors }.
+        @{ Shoot; Manual; ManualFresh; Skipped; Later; Outdated; Unnamed; Errors }.
     .DESCRIPTION
         Shoot: @{ port; runner; variant; take } for each chosen port whose platform
         has a runner in the pins file (build/photograph/pins.json, 'runners').
@@ -42,14 +133,26 @@ function Get-ShotTargets {
         that is not pinned (one ending in -latest). Manual ports are listed
         whatever the run chooses.
 
-        Chosen: with -Port, that port; with -All, every recipe; with -BaseRoot
+        Outdated: @{ port; waiting } for each stale port that is not manual and not
+        in Shoot. waiting is true when Rolling, a checkout of the rolling pull
+        request's branch, already has its current shots.
+
+        Unnamed: on a push, the ports whose own inputs changed but which Choice leaves out.
+
+        Chosen: with -Port, those ports; with -All, every recipe; with -Push, the
+        ports Choice asks for (Read-ReshootChoice: named ports, every stale port,
+        every port, or none), and those only. When it asks for nothing (no Reshoot
+        line), the stale ports whose own inputs differ from BaseRoot's, a checkout
+        of the commit main was at before the push (none without BaseRoot). New committed shots alone choose no port
+        there: merging the rolling pull request must not shoot it all again.
+        A shared change chooses none either. With -BaseRoot and no -Push
         (a checkout of a pull request's base), every port whose own files or
         committed shots differ from the base's, and, when something shared changed
         (the Photographer, its pins, a host, a scene's shared files, a backdrop), one
         port of each scene kind and platform it touches. Later: the names of the
-        other ports it touches, which the run on main shoots; otherwise every stale port.
+        other ports it touches, which the merge leaves out of date. Otherwise every stale port.
     #>
-    param([Parameter(Mandatory)][string]$RepoRoot, [string]$Port, [switch]$All, [string]$BaseRoot)
+    param([Parameter(Mandatory)][string]$RepoRoot, [string[]]$Port, [switch]$All, [string]$BaseRoot, [switch]$Push, $Choice, [string]$Rolling)
     $catalog = Get-PortCatalog -PortsRoot (Join-Path $RepoRoot 'Ports')
     $pins = Read-JsonFile (Join-Path $RepoRoot 'build/photograph/pins.json') -Quiet
     $runners = if ($pins -and $pins['runners'] -is [System.Collections.IDictionary]) { $pins['runners'] } else { @{} }
@@ -60,7 +163,9 @@ function Get-ShotTargets {
     }
     $withRecipe = @($catalog.Ports | Where-Object Recipe | Sort-Object Name)
     $withList = @($catalog.Ports | Where-Object Shots | Sort-Object Name)
-    if ($Port -and -not ($withRecipe + $withList | Where-Object Name -eq $Port)) { throw "Ports/$Port has no screenshot.json or shots.json, or it is not valid." }
+    foreach ($name in $Port) {
+        if ($name -and -not ($withRecipe + $withList | Where-Object Name -eq $name)) { throw "Ports/$name has no screenshot.json or shots.json, or it is not valid." }
+    }
 
     $shoot = [System.Collections.Generic.List[object]]::new()
     $manual = [System.Collections.Generic.List[object]]::new()
@@ -68,7 +173,26 @@ function Get-ShotTargets {
     $skipped = [System.Collections.Generic.List[object]]::new()
     $change = @{}
     $later = @()
-    if ($BaseRoot) {
+    $outdated = [System.Collections.Generic.List[object]]::new()
+    $unnamed = [System.Collections.Generic.List[string]]::new()
+    $onPush = { param($name, $stale, $changed)
+        $asked = $Choice -and $Choice.Found
+        $yes = if ($asked) { -not $Choice.None -and ($Choice.All -or $name -in $Choice.Ports -or ($Choice.Stale -and $stale)) }
+               else { $stale -and $changed -eq 'own' }
+        if ($asked -and -not $yes -and $changed -eq 'own') { $unnamed.Add($name) }
+        return $yes
+    }
+    $addOutdated = { param($p, $fingerprint, $names)
+        $waiting = $Rolling -and -not (Test-ShotStale -Dir (Join-Path $Rolling 'Ports' $p.Name 'screenshots') -Fingerprint $fingerprint -Names $names)
+        $outdated.Add([ordered]@{ port = $p.Name; waiting = [bool]$waiting })
+    }
+    if ($Push) {
+        if ($BaseRoot) {
+            foreach ($p in $withRecipe) { $change[$p.Name] = Get-ShotChange -RepoRoot $RepoRoot -BaseRoot $BaseRoot -Port $p.Name -Recipe $p.Recipe -InputsOnly }
+            foreach ($p in $withList) { $change[$p.Name] = Get-ShotListInputChange -RepoRoot $RepoRoot -BaseRoot $BaseRoot -Port $p.Name }
+        }
+    }
+    elseif ($BaseRoot) {
         foreach ($p in $withRecipe) {
             if ($p.Recipe.Contains('manual')) { continue }
             $change[$p.Name] = Get-ShotChange -RepoRoot $RepoRoot -BaseRoot $BaseRoot -Port $p.Name -Recipe $p.Recipe
@@ -86,10 +210,13 @@ function Get-ShotTargets {
     foreach ($p in $withList) {
         $fingerprint = Get-PreviewFingerprint -RepoRoot $RepoRoot -Port $p.Name
         $names = @($p.Shots | ForEach-Object { $_['name'] })
-        $chosen = if ($Port) { $p.Name -eq $Port }
+        $stale = Test-ShotStale -Dir (Join-Path $p.Dir 'screenshots') -Fingerprint $fingerprint.Fingerprint -Names $names
+        $chosen = if ($Port) { $p.Name -in $Port }
                   elseif ($All) { $true }
+                  elseif ($Push) { & $onPush $p.Name $stale $change[$p.Name] }
                   elseif ($BaseRoot) { Test-ShotListChange -RepoRoot $RepoRoot -BaseRoot $BaseRoot -Port $p.Name -Fingerprint $fingerprint.Fingerprint -Names $names }
-                  else { Test-ShotStale -Dir (Join-Path $p.Dir 'screenshots') -Fingerprint $fingerprint.Fingerprint -Names $names }
+                  else { $stale }
+        if ($stale -and -not ($chosen -and $runners.Contains('linux'))) { & $addOutdated $p $fingerprint.Fingerprint $names }
         if (-not $chosen) { continue }
         if ($runners.Contains('linux')) { $shoot.Add([ordered]@{ port = $p.Name; runner = [string]$runners['linux']; variant = ''; take = '' }) }
         else { $skipped.Add([ordered]@{ port = $p.Name; platform = 'linux' }) }
@@ -99,17 +226,19 @@ function Get-ShotTargets {
         $fingerprint = Get-ShotFingerprint -RepoRoot $RepoRoot -Port $p.Name -Recipe $recipe
         $stale = Test-ShotStale -Dir (Join-Path $p.Dir 'screenshots') -Fingerprint $fingerprint.Fingerprint
         if ($recipe.Contains('manual')) {
-            $app = if ($p.Meta -and $p.Meta['name']) { [string]$p.Meta['name'] } else { $p.Name }
+            $app = Get-PortAppName $p
             if ($stale) { $manual.Add((Get-ManualState -RepoRoot $RepoRoot -Entry $p -App $app -Fingerprint $fingerprint)) }
             else { $manualFresh.Add([ordered]@{ port = $p.Name; app = $app }) }
             continue
         }
-        $chosen = if ($Port) { $p.Name -eq $Port }
+        $chosen = if ($Port) { $p.Name -in $Port }
                   elseif ($All) { $true }
+                  elseif ($Push) { & $onPush $p.Name $stale $change[$p.Name] }
                   elseif ($BaseRoot) { $change[$p.Name] -in 'own', 'sample' }
                   else { $stale }
-        if (-not $chosen) { continue }
         $platform = [string]$recipe['platform']
+        if ($stale -and -not ($chosen -and $runners.Contains($platform))) { & $addOutdated $p $fingerprint.Fingerprint @('day', 'night') }
+        if (-not $chosen) { continue }
         if ($runners.Contains($platform)) {
             $jobs = if ($platform -in $JobPerTake) { @(foreach ($v in 'day', 'night') { foreach ($t in 1..$TakeJobs) { @{ Variant = $v; Take = "$t" } } }) }
                     else { @(@{ Variant = ''; Take = '' }) }
@@ -118,7 +247,39 @@ function Get-ShotTargets {
         else { $skipped.Add([ordered]@{ port = $p.Name; platform = $platform }) }
     }
     return [pscustomobject]@{ Shoot = $shoot.ToArray(); Manual = $manual.ToArray(); ManualFresh = $manualFresh.ToArray()
-                              Skipped = $skipped.ToArray(); Later = [string[]]@($later | Sort-Object); Errors = $errors.ToArray() }
+                              Skipped = $skipped.ToArray(); Later = [string[]]@($later | Sort-Object)
+                              Outdated = @($outdated | Sort-Object { $_['port'] }); Unnamed = [string[]]@($unnamed | Sort-Object); Errors = $errors.ToArray() }
+}
+
+function Get-StalePorts {
+    <#
+    .SYNOPSIS
+        Every stale port, by name: @{ port; why; waiting; manual }. why is what
+        changed since its shots were stamped, waiting whether Rolling (a folder
+        with the rolling branch's Ports/) has its current shots.
+    #>
+    param([Parameter(Mandatory)][string]$RepoRoot, [string]$Rolling)
+    $targets = Get-ShotTargets -RepoRoot $RepoRoot -Push -Rolling $Rolling
+    $entries = @{}
+    foreach ($p in (Get-PortCatalog -PortsRoot (Join-Path $RepoRoot 'Ports')).Ports) { $entries[$p.Name] = $p }
+    $found = @(foreach ($o in $targets.Outdated) {
+        $p = $entries[$o['port']]
+        $recipe = if ($p.Recipe) { $p.Recipe } else { @{} }
+        $hostEntry = if ($recipe.Contains('host')) { $entries[[string]$recipe['host']] }
+        $fingerprint = if ($p.Recipe) { Get-ShotFingerprint -RepoRoot $RepoRoot -Port $p.Name -Recipe $recipe } else { Get-PreviewFingerprint -RepoRoot $RepoRoot -Port $p.Name }
+        $new = New-ShotStamp -Fingerprint $fingerprint -Recipe $recipe -HostRecipe $(if ($hostEntry) { $hostEntry.Recipe }) -PinsPath (Join-Path $RepoRoot 'build/photograph/pins.json') -RunnerImage 'any'
+        $why = 'no screenshots yet'
+        foreach ($v in (Get-PortShots $RepoRoot $p).Names) {
+            $png = Join-Path $p.Dir 'screenshots' "$v.png"
+            if (-not (Test-Path -LiteralPath $png -PathType Leaf)) { $why = "no $v.png yet"; break }
+            $old = (Read-ShotStamp -Path $png) ?? @{}
+            if ($old['fingerprint'] -ceq $fingerprint.Fingerprint) { continue }
+            $why = Get-ShotWhy -Old $old -New $new -App (Get-PortAppName $p) -HostApp $(if ($hostEntry) { Get-PortAppName $hostEntry } else { 'host' })
+            break
+        }
+        [ordered]@{ port = $p.Name; why = $why; waiting = $o['waiting']; manual = $false }
+    }) + @($targets.Manual | ForEach-Object { [ordered]@{ port = $_['port']; why = $(if ($_['why']) { $_['why'] } else { 'no screenshots yet' }); waiting = $false; manual = $true } })
+    return @($found | Sort-Object { $_['port'] })
 }
 
 function Get-ManualState([string]$RepoRoot, $Entry, [string]$App, $Fingerprint) {
@@ -161,6 +322,17 @@ function Test-ShotListChange([string]$RepoRoot, [string]$BaseRoot, [string]$Port
     return Test-CommittedShotChange -RepoRoot $RepoRoot -BaseRoot $BaseRoot -Port $Port -Names $Names
 }
 
+function Get-ShotListInputChange([string]$RepoRoot, [string]$BaseRoot, [string]$Port) {
+    # What a push changed of a shot list's inputs, as Get-ShotChange says it: the
+    # Photographer and the wallpapers are shared.
+    if (-not (Test-Path (Join-Path $BaseRoot 'Ports' $Port 'shots.json'))) { return 'own' }
+    $now = Get-PreviewFingerprint -RepoRoot $RepoRoot -Port $Port
+    $was = Get-PreviewFingerprint -RepoRoot $BaseRoot -Port $Port
+    if ($now.Fingerprint -ceq $was.Fingerprint) { return 'none' }
+    foreach ($k in 'port', 'assets', 'shots') { if ($now.Inputs[$k] -cne $was.Inputs[$k]) { return 'own' } }
+    return 'shared'
+}
+
 function Get-FolderHash([string]$Path) {
     # Every file's path and bytes, so a file added, removed or changed changes it. '' without the folder.
     if (-not (Test-Path -LiteralPath $Path -PathType Container)) { return '' }
@@ -169,13 +341,13 @@ function Get-FolderHash([string]$Path) {
     }) -join "`n"
 }
 
-function Get-ShotChange([string]$RepoRoot, [string]$BaseRoot, [string]$Port, $Recipe) {
-    # What a pull request changed of a port's shots: 'own' (its dist/, recipe, own scene
-    # folder or committed shots, or the port is new), 'shared' (only what it shares with
-    # other ports), or 'none'.
+function Get-ShotChange([string]$RepoRoot, [string]$BaseRoot, [string]$Port, $Recipe, [switch]$InputsOnly) {
+    # What a pull request or a push changed of a port's shots: 'own' (its dist/, recipe,
+    # own scene folder or committed shots, or the port is new), 'shared' (only what it
+    # shares with other ports), or 'none'. With -InputsOnly, committed shots do not count.
     $baseRecipe = Read-JsonFile (Join-Path $BaseRoot 'Ports' $Port 'screenshot.json') -Quiet
     if ($baseRecipe -isnot [System.Collections.IDictionary] -or -not $baseRecipe.Contains('kind')) { return 'own' }
-    if (Test-CommittedShotChange -RepoRoot $RepoRoot -BaseRoot $BaseRoot -Port $Port) { return 'own' }
+    if (-not $InputsOnly -and (Test-CommittedShotChange -RepoRoot $RepoRoot -BaseRoot $BaseRoot -Port $Port)) { return 'own' }
     $now = Get-ShotFingerprint -RepoRoot $RepoRoot -Port $Port -Recipe $Recipe
     $was = Get-ShotFingerprint -RepoRoot $BaseRoot -Port $Port -Recipe $baseRecipe
     if ($now.Fingerprint -ceq $was.Fingerprint) { return 'none' }
@@ -283,12 +455,74 @@ function Read-ShotResults {
     })
 }
 
+function Copy-CarriedShots {
+    <#
+    .SYNOPSIS
+        Puts the shots of earlier runs that wait in the open rolling pull request
+        into a checkout of main, if they are still right for it. Returns
+        @{ Carried; Dropped }.
+    .DESCRIPTION
+        Rolling is a checkout of the rolling branch, RollingBase one of the main
+        commit it last contained, so what differs between them is what earlier
+        runs delivered. A port's shots are kept when every image's stamp has the
+        port's current fingerprint, all of its images or none. Not for a port in
+        Except (this run retook it), nor one whose shots main has since replaced
+        with current ones. Carried: @{ port; app; why; images; restamped } with
+        images @{ path; variant; committed } whose pixels differ from main's and
+        restamped the paths whose stamp alone does. Dropped: the ports whose
+        waiting shots are out of date.
+    #>
+    param([Parameter(Mandatory)][string]$RepoRoot, [Parameter(Mandatory)][string]$Rolling, [Parameter(Mandatory)][string]$RollingBase, [string[]]$Except = @())
+    $carried = [System.Collections.Generic.List[object]]::new()
+    $dropped = [System.Collections.Generic.List[string]]::new()
+    $ports = @((Get-PortCatalog -PortsRoot (Join-Path $RepoRoot 'Ports')).Ports)
+    foreach ($p in @($ports | Where-Object { $_.Shots -or ($_.Recipe -and -not $_.Recipe.Contains('manual')) } | Sort-Object Name)) {
+        if ($p.Name -in $Except) { continue }
+        $names = if ($p.Shots) { @($p.Shots | ForEach-Object { $_['name'] }) } else { @('day', 'night') }
+        # Nothing delivered, or taken back by hand (a bad shot left out): main's shots stay.
+        if (-not (Test-CommittedShotChange -RepoRoot $Rolling -BaseRoot $RollingBase -Port $p.Name -Names $names)) { continue }
+        if (-not (Test-CommittedShotChange -RepoRoot $Rolling -BaseRoot $RepoRoot -Port $p.Name -Names $names)) { continue }
+        $fingerprint = (Get-PortShots $RepoRoot $p).Fingerprint
+        $mainFresh = -not (Test-ShotStale -Dir (Join-Path $p.Dir 'screenshots') -Fingerprint $fingerprint -Names $names)
+        if (Test-ShotStale -Dir (Join-Path $Rolling 'Ports' $p.Name 'screenshots') -Fingerprint $fingerprint -Names $names) {
+            if (-not $mainFresh) { $dropped.Add($p.Name) }
+            continue
+        }
+        if ($mainFresh -and (Test-CommittedShotChange -RepoRoot $RepoRoot -BaseRoot $RollingBase -Port $p.Name -Names $names)) { continue }
+        $images = [System.Collections.Generic.List[object]]::new()
+        $restamped = [System.Collections.Generic.List[string]]::new()
+        $why = ''
+        foreach ($v in $names) {
+            $rel = "Ports/$($p.Name)/screenshots/$v.png"
+            $from = Join-Path $Rolling $rel
+            $dest = Join-Path $RepoRoot $rel
+            if ((Get-FileBytesHash $from) -ceq (Get-FileBytesHash $dest)) { continue }
+            $committed = Test-Path -LiteralPath $dest -PathType Leaf
+            if ($committed -and (Compare-ShotPixels -Path $from -Other $dest).Same) { $restamped.Add($rel) }
+            else {
+                if (-not $why) {
+                    $old = if ($committed) { (Read-ShotStamp -Path $dest) ?? @{} } else { $null }
+                    $hostApp = if ($p.Recipe -and $p.Recipe.Contains('host')) { $ports | Where-Object Name -eq $p.Recipe['host'] | ForEach-Object { Get-PortAppName $_ } }
+                    $why = Get-ShotWhy -Old $old -New (Read-ShotStamp -Path $from) -App (Get-PortAppName $p) -HostApp ($hostApp ?? 'host')
+                }
+                $images.Add([ordered]@{ path = $rel; variant = $v; committed = $committed })
+            }
+            New-Item -ItemType Directory -Path (Split-Path $dest) -Force | Out-Null
+            Copy-Item -LiteralPath $from -Destination $dest -Force
+        }
+        if ($images.Count + $restamped.Count) {
+            $carried.Add([ordered]@{ port = $p.Name; app = (Get-PortAppName $p); why = $why; images = $images.ToArray(); restamped = $restamped.ToArray() })
+        }
+    }
+    return [pscustomobject]@{ Carried = $carried.ToArray(); Dropped = $dropped.ToArray() }
+}
+
 function Copy-ShotDelivery {
     <#
     .SYNOPSIS
         Puts a run's changed images into a checkout of main and adds every
         missing README Day and Night table (the preview lays out its own).
-        Returns @{ Images; Restamped; Tables; Results; PullRequest }.
+        Returns @{ Images; Restamped; Tables; Results; Carried; Dropped; Late; PullRequest }.
     .DESCRIPTION
         Results is the folder of photograph.ps1 -Report outputs, one folder per
         port with result.json and the last take of each image (a port's day
@@ -301,31 +535,66 @@ function Copy-ShotDelivery {
         Tables the ports whose README gained a table, Results every port's result.
         PullRequest is whether the rolling pull request should open or update:
         only when a pixel changed or a table was added. New stamps alone (the
-        Restamped images) ride along with the next real change.
+        Restamped images) never open it. They join it when it is open (-Open).
+
+        ShotFrom is the checkout the shots were taken from, when main (RepoRoot)
+        may have moved on since. A port whose fingerprint differs between the two
+        is not delivered but listed in Late. Shots main has replaced with current
+        ones in the meantime stay.
+
+        With Rolling and RollingBase, the shots waiting in the open rolling pull
+        request that are still right are kept (Copy-CarriedShots: Carried, Dropped).
+        A port this run retook without failing counts from this run only.
     #>
     param([Parameter(Mandatory)][string]$RepoRoot, [Parameter(Mandatory)][string]$Results,
-        [Parameter(Mandatory)][string]$DayName, [Parameter(Mandatory)][string]$NightName)
-    $all = Read-ShotResults $Results -RepoRoot $RepoRoot
+        [Parameter(Mandatory)][string]$DayName, [Parameter(Mandatory)][string]$NightName,
+        [string]$ShotFrom, [string]$Rolling, [string]$RollingBase, [switch]$Open)
+    $all = @(Read-ShotResults $Results -RepoRoot $RepoRoot)
     $images = [System.Collections.Generic.List[string]]::new()
     $restamped = [System.Collections.Generic.List[string]]::new()
+    $late = [System.Collections.Generic.List[string]]::new()
+    $done = [System.Collections.Generic.List[string]]::new()
+    $then = @{}
+    $now = @{}
+    if ($ShotFrom -and $all.Count) {
+        foreach ($p in (Get-PortCatalog -PortsRoot (Join-Path $ShotFrom 'Ports')).Ports) { $then[$p.Name] = $p }
+        foreach ($p in (Get-PortCatalog -PortsRoot (Join-Path $RepoRoot 'Ports')).Ports) { $now[$p.Name] = $p }
+    }
     foreach ($r in $all) {
         if ($r['status'] -notin 'changed', 'unchanged') { continue }
+        $replaced = $false
+        if ($ShotFrom) {
+            $a = $then[$r['port']]; $b = $now[$r['port']]
+            $shots = if ($b -and ($b.Recipe -or $b.Shots)) { Get-PortShots $RepoRoot $b }
+            if (-not $shots -or -not $a -or $shots.Fingerprint -cne (Get-PortShots $ShotFrom $a).Fingerprint) { $late.Add($r['port']); continue }
+            $replaced = Test-CommittedShotChange -RepoRoot $RepoRoot -BaseRoot $ShotFrom -Port $r['port'] -Names $shots.Names
+            if ($replaced -and -not (Test-ShotStale -Dir (Join-Path $b.Dir 'screenshots') -Fingerprint $shots.Fingerprint -Names $shots.Names)) { continue }
+        }
+        $done.Add($r['port'])
         foreach ($v in @($r['variants'].Keys)) {
             $x = $r['variants'][$v]
             $rel = "Ports/$($r['port'])/screenshots/$v.png"
             $dest = Join-Path $RepoRoot $rel
             $file = if ($x.Contains('file') -and $x['file']) { $x['file'] } else { "$v.png" }
             $take = Join-Path $Results $r['port'] $file
-            if ($x['verdict'] -eq 'changed') {
+            $verdict = $x['verdict']
+            # The verdict was against a shot main no longer has: compare with the one it has now.
+            if ($replaced -and (Test-Path -LiteralPath $take -PathType Leaf)) {
+                $verdict = if ((Test-Path -LiteralPath $dest -PathType Leaf) -and (Compare-ShotPixels -Path $take -Other $dest).Same) { 'unchanged' } else { 'changed' }
+            }
+            if ($verdict -eq 'changed') {
                 New-Item -ItemType Directory -Path (Split-Path $dest) -Force | Out-Null
                 Copy-Item -LiteralPath $take -Destination $dest -Force
                 $images.Add($rel)
             }
-            elseif ($x['verdict'] -eq 'unchanged' -and (Test-Path -LiteralPath $dest -PathType Leaf) -and (Test-Path -LiteralPath $take -PathType Leaf)) {
+            elseif ($verdict -eq 'unchanged' -and (Test-Path -LiteralPath $dest -PathType Leaf) -and (Test-Path -LiteralPath $take -PathType Leaf)) {
                 if (Update-ShotStamp -Committed $dest -Take $take) { $restamped.Add($rel) }
             }
         }
     }
+    $kept = if ($Rolling) { Copy-CarriedShots -RepoRoot $RepoRoot -Rolling $Rolling -RollingBase $RollingBase -Except $done.ToArray() }
+            else { [pscustomobject]@{ Carried = @(); Dropped = @() } }
+    $pixels = $images.Count + @($kept.Carried | ForEach-Object { $_['images'] }).Count
     $tables = [System.Collections.Generic.List[string]]::new()
     foreach ($dir in @(Get-ChildItem -LiteralPath (Join-Path $RepoRoot 'Ports') -Directory | Sort-Object Name)) {
         $readme = Join-Path $dir.FullName 'README.md'
@@ -336,7 +605,8 @@ function Copy-ShotDelivery {
         if ($updated -cne $text) { [System.IO.File]::WriteAllText($readme, $updated); $tables.Add($dir.Name) }
     }
     return [pscustomobject]@{ Images = $images.ToArray(); Restamped = $restamped.ToArray(); Tables = $tables.ToArray(); Results = $all
-        PullRequest = ($images.Count + $tables.Count) -gt 0 }
+        Carried = @($kept.Carried); Dropped = @($kept.Dropped); Late = $late.ToArray()
+        PullRequest = ($pixels + $tables.Count) -gt 0 -or ($Open -and ($restamped.Count + @($kept.Carried).Count) -gt 0) }
 }
 
 function Format-Failure($Result) {
@@ -355,15 +625,18 @@ function New-DeliveryBody {
     .DESCRIPTION
         Old images link to Base (the main commit the branch is rebuilt from),
         new ones to Commit (the delivery commit). Results as from
-        Copy-ShotDelivery; Images, Restamped and Tables as it returned them.
+        Copy-ShotDelivery; Images, Restamped, Tables, Carried, Dropped and Late as it
+        returned them. A carried port says that an earlier run took its shots.
     #>
     param([object[]]$Results = @(), [string[]]$Images = @(), [string[]]$Restamped = @(), [string[]]$Tables = @(), [object[]]$Manual = @(), [object[]]$Skipped = @(),
-        [Parameter(Mandatory)][string]$Repo, [Parameter(Mandatory)][string]$Base, [Parameter(Mandatory)][string]$Commit, [string]$RunUrl)
+        [object[]]$Carried = @(), [string[]]$Dropped = @(), [string[]]$Late = @(), [Parameter(Mandatory)][string]$Repo, [Parameter(Mandatory)][string]$Base, [Parameter(Mandatory)][string]$Commit, [string]$RunUrl)
     $raw = { param($sha, $path) "https://github.com/$Repo/raw/$sha/$path" }
     $lines = [System.Collections.Generic.List[string]]::new()
-    $lines.Add("Screenshots retaken after ``$($Base.Substring(0, [math]::Min(7, $Base.Length)))`` on ``main``. Every image shown below changed in its exact pixels, confirmed by a second take.")
+    $Carried = @($Carried | Where-Object { $_ })
+    $Restamped = @(@($Restamped) + @($Carried | ForEach-Object { $_['restamped'] }) | Where-Object { $_ })
+    $lines.Add("Screenshots retaken for ``$($Base.Substring(0, [math]::Min(7, $Base.Length)))`` on ``main``. Every image shown below changed in its exact pixels, confirmed by a second take.")
     $lines.Add('')
-    $lines.Add('> This branch is rebuilt from `main` and force-pushed on every run, so hand edits to it are lost. Fix a bad shot in the port, its recipe, or the Photographer on `main`.')
+    $lines.Add('> This branch is rebuilt from `main` and force-pushed on every run, so hand edits to it are lost. Shots from earlier runs stay while they still match `main`. Fix a bad shot in the port, its recipe, or the Photographer on `main`.')
     $lines.Add('')
     foreach ($r in $Results) {
         $mine = @(foreach ($v in @($r['variants'].Keys)) { $p = "Ports/$($r['port'])/screenshots/$v.png"; if ($Images -contains $p) { @{ Variant = $v; Path = $p } } })
@@ -378,9 +651,30 @@ function New-DeliveryBody {
         }
         $lines.Add('')
     }
+    foreach ($c in $Carried) {
+        $mine = @($c['images'] | Where-Object { $_ })
+        if (-not $mine.Count) { continue }
+        $lines.Add("## $($c['app'])"); $lines.Add('')
+        $lines.Add("Why: $($c['why'])"); $lines.Add('')
+        $lines.Add('Taken by an earlier run, not this one. Kept because nothing it shows has changed on `main` since.'); $lines.Add('')
+        $lines.Add('| | Before | After |'); $lines.Add('|---|---|---|')
+        foreach ($m in $mine) {
+            $label = (Get-Culture).TextInfo.ToTitleCase($m['variant'])
+            $before = if ($m['committed']) { "![$label before]($(& $raw $Base $m['path']))" } else { 'none' }
+            $lines.Add("| $label | $before | ![$label after]($(& $raw $Commit $m['path'])) |")
+        }
+        $lines.Add('')
+    }
+    $gone = @(@($Dropped) + @($Late) | Where-Object { $_ } | Sort-Object -Unique)
+    if ($gone.Count) {
+        $lines.Add('## Left out'); $lines.Add('')
+        $lines.Add('These were retaken, but `main` has since changed what they show, so their new shots are out of date too:'); $lines.Add('')
+        foreach ($p in $gone) { $lines.Add("- ``$p``") }
+        $lines.Add('')
+    }
     if ($Restamped.Count) {
         $lines.Add('## Stamp only'); $lines.Add('')
-        $lines.Add('A retake matched these images exactly, so no pixel changed. Each gets the new fingerprint in its stamp, so it is no longer retaken every run. New stamps alone never open this pull request: they wait for a real change.'); $lines.Add('')
+        $lines.Add('A retake matched these images exactly, so no pixel changed. Each gets the new fingerprint in its stamp, so its port is no longer out of date. New stamps alone never open this pull request.'); $lines.Add('')
         foreach ($i in $Restamped) { $lines.Add("- ``$i``") }
         $lines.Add('')
     }
@@ -413,14 +707,53 @@ function New-DeliveryNote {
     <#
     .SYNOPSIS
         The comment that closes the rolling pull request when a run has
-        nothing to deliver, naming any port that failed.
+        nothing to deliver, naming any port that failed, and any whose shots
+        are left out because main has changed since (Dropped, Late).
     #>
-    param([object[]]$Results = @(), [string]$RunUrl)
-    $note = 'Nothing to deliver: every retaken shot matches `main`, and every README has its table. Closing.'
+    param([object[]]$Results = @(), [string[]]$Dropped = @(), [string[]]$Late = @(), [string]$RunUrl)
+    $note = 'Nothing to deliver: no shot that is right for `main` differs from the one it has. Closing.'
+    $gone = @(@($Dropped) + @($Late) | Where-Object { $_ } | Sort-Object -Unique | ForEach-Object { "``$_``" })
+    if ($gone.Count) { $note += " Retaken earlier, but ``main`` has since changed what they show, so still out of date: $($gone -join ', ')." }
     $failed = @($Results | Where-Object { $_['status'] -eq 'failed' } | ForEach-Object { "``$($_['port'])``" })
     if ($failed.Count) { $note += " Failed this run, so still stale: $($failed -join ', ')." }
     if ($RunUrl) { $note += " From [this run]($RunUrl)." }
     return $note
+}
+
+function ConvertTo-PlanSummary {
+    <#
+    .SYNOPSIS
+        The plan's part of the run summary: what the run shoots, and always the
+        ports that are out of date and not shot, with how to ask for them.
+    .DESCRIPTION
+        Targets as from Get-ShotTargets. Choice (Read-ReshootChoice) is what the
+        pull request's body asks for: on a push the run follows it, and with
+        -Merging (a pull request run) the run on main will. -NoBase says that
+        what the push changed could not be worked out.
+    #>
+    param([Parameter(Mandatory)]$Targets, $Choice, [switch]$Merging, [switch]$NoBase)
+    $list = { param($names) @($names | ForEach-Object { "``$_``" }) -join ', ' }
+    $lines = [System.Collections.Generic.List[string]]::new()
+    $shoot = @($Targets.Shoot | ForEach-Object { $_['port'] } | Select-Object -Unique)
+    $lines.Add("### Shooting $($shoot.Count) port$(if ($shoot.Count -ne 1) { 's' })"); $lines.Add('')
+    if ($shoot.Count) { $lines.Add((& $list $shoot)); $lines.Add('') }
+    if (@($Targets.Unnamed).Count) { $lines.Add("This push changed their own files, but the ``Reshoot:`` line does not name them: $(& $list $Targets.Unnamed)"); $lines.Add('') }
+    if ($NoBase) { $lines.Add('The commit `main` was at before this push is missing, so the run cannot tell which ports it changed. It shoots only what a `Reshoot:` line asks for.'); $lines.Add('') }
+    if ($Choice -and $Choice.Found -and -not $Choice.Problems.Count) {
+        $asked = if ($Choice.None) { 'nothing' } elseif ($Choice.All) { 'every port' }
+                 else { @(@(if ($Choice.Stale) { 'every stale port' }) + @($Choice.Ports | ForEach-Object { "``$_``" })) -join ', ' }
+        $lines.Add("The pull request's ``Reshoot:`` line asks for $asked$(if ($Merging) { '. The run on `main` after the merge follows it, this one does not' })."); $lines.Add('')
+    }
+    $open = @($Targets.Outdated | Where-Object { -not $_['waiting'] } | ForEach-Object { $_['port'] })
+    $waiting = @($Targets.Outdated | Where-Object { $_['waiting'] } | ForEach-Object { $_['port'] })
+    $lines.Add("### Out of date, not shot by this run: $($open.Count)"); $lines.Add('')
+    if ($open.Count) {
+        $lines.Add((& $list $open)); $lines.Add('')
+        $lines.Add('To shoot them, start this workflow with **Run workflow**: a comma-separated list of ports, or nothing for every stale port. Or put a line in the body of a pull request before it merges: `Reshoot: <port>, <port>`, or `Reshoot: stale`.'); $lines.Add('')
+    }
+    if ($waiting.Count) { $lines.Add("Already retaken, waiting in the rolling pull request: $(& $list $waiting)"); $lines.Add('') }
+    if (@($Targets.Manual).Count) { $lines.Add("Out of date and shot by hand, each with its own issue: $(& $list @($Targets.Manual | ForEach-Object { $_['port'] }))"); $lines.Add('') }
+    return ($lines -join "`n")
 }
 
 function ConvertTo-ShotSummary {
@@ -553,4 +886,4 @@ function Get-ManualIssueActions {
     return $actions.ToArray()
 }
 
-Export-ModuleMember -Function Get-ShotTargets, Read-ShotResults, Copy-ShotDelivery, New-DeliveryBody, New-DeliveryNote, ConvertTo-ShotSummary, Get-ManualIssueActions
+Export-ModuleMember -Function Get-ShotTargets, Get-StalePorts, Read-ReshootChoice, Resolve-ShotPorts, ConvertTo-PlanSummary, Read-ShotResults, Copy-ShotDelivery, New-DeliveryBody, New-DeliveryNote, ConvertTo-ShotSummary, Get-ManualIssueActions

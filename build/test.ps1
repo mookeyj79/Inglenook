@@ -20,6 +20,12 @@ param()
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+# The pre-commit hook runs this with GIT_DIR and more set, which would send the
+# git commands of the workflow tests to this repo and not their own.
+foreach ($k in 'GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_COMMON_DIR', 'GIT_OBJECT_DIRECTORY', 'GIT_PREFIX', 'GIT_CONFIG', 'GIT_CONFIG_PARAMETERS', 'GIT_CONFIG_COUNT') {
+    Remove-Item -LiteralPath "Env:$k" -ErrorAction Ignore
+}
+
 foreach ($m in 'Palette', 'Placeholders', 'Shell', 'Build', 'Catalog', 'Guide', 'Privacy', 'Wallpaper', 'Png', 'Photographer', 'ScreenshotRun') {
     Import-Module (Join-Path $PSScriptRoot 'lib' "$m.psm1") -Force
 }
@@ -2043,6 +2049,139 @@ Test 'Run: the preview''s shot list is shot on the Linux runner when stale, chos
     Assert-Equal @('preview@ubuntu-24.04') (Get-TargetNames (Get-ShotTargets -RepoRoot $base)) 'stale'
 }
 
+function Copy-TestRepo([string]$From) { $r = Join-Path $Tmp ('copy-' + [guid]::NewGuid().ToString('N')); Copy-Item -Path $From -Destination $r -Recurse; $r }
+function Get-OutdatedNames($Targets) { @($Targets.Outdated | ForEach-Object { "$($_['port'])$(if ($_['waiting']) { '+' })" }) }
+function Set-TestShots([string]$Root, [string]$Port, $Pixels) {
+    # New images of a port, stamped with its current fingerprint: what a delivery commits.
+    $f = Get-PortFingerprint $Root $Port
+    foreach ($v in 'day', 'night') { New-TestPng (Join-Path $Root "Ports/$Port/screenshots/$v.png") 2 $Pixels -Stamp @{ fingerprint = $f.Fingerprint } | Out-Null }
+}
+
+Test 'Run: a push shoots only the stale ports whose own files it changed, and lists the rest' {
+    $base = New-ShotRepo
+    Set-TestRunners $base @{ linux = 'ubuntu-24.04' }
+    Add-Content (Join-Path $base 'Ports/editor/dist/day/theme.json') 'stale before the push'
+    $head = Copy-TestRepo $base
+    Add-Content (Join-Path $head 'Ports/term/dist/day/install.sh') 'changed'
+    $t = Get-ShotTargets -RepoRoot $head -BaseRoot $base -Push
+    Assert-Equal @('term@ubuntu-24.04') (Get-TargetNames $t) 'own change only'
+    Assert-Equal @('editor', 'icons', 'prompt') (Get-OutdatedNames $t) 'stale before, or through its host'
+    $t = Get-ShotTargets -RepoRoot $head -Push
+    Assert-Equal @() (Get-TargetNames $t) 'no commit to compare with: nothing'
+    Assert-Equal @('editor', 'icons', 'prompt', 'term') (Get-OutdatedNames $t) 'and all listed'
+    # The shots came with the change, as in a merged pull request that has them.
+    Set-TestShots $head 'term' $ShotB
+    Assert-Equal @() (Get-TargetNames (Get-ShotTargets -RepoRoot $head -BaseRoot $base -Push)) 'already fresh'
+    # A shared change, and then the merge of shots it made stale.
+    $head = Copy-TestRepo $base
+    Add-Content (Join-Path $head 'build/photograph.ps1') '# changed'
+    $t = Get-ShotTargets -RepoRoot $head -BaseRoot $base -Push
+    Assert-Equal @() (Get-TargetNames $t) 'a shared change shoots nothing'
+    Assert-Equal @('editor', 'icons', 'prompt', 'term') (Get-OutdatedNames $t) 'every port listed'
+    $merged = Copy-TestRepo $head
+    Write-ShotStamp -Path (Join-Path $merged 'Ports/term/screenshots/day.png') -Stamp @{ fingerprint = 'older' }
+    Assert-Equal @() (Get-TargetNames (Get-ShotTargets -RepoRoot $merged -BaseRoot $head -Push)) 'new committed shots alone shoot nothing'
+    # Shots waiting on the rolling branch.
+    $rolling = Copy-TestRepo $head
+    Set-TestShots $rolling 'term' $ShotB
+    Assert-Equal @('editor', 'icons', 'prompt', 'term+') (Get-OutdatedNames (Get-ShotTargets -RepoRoot $head -BaseRoot $base -Push -Rolling $rolling)) 'waiting'
+}
+
+Test 'Run: on a push the preview is shot for its own files, not for the Photographer or a wallpaper' {
+    $base = New-PreviewRepo
+    Set-TestRunners $base @{ linux = 'ubuntu-24.04' }
+    $f = Get-PreviewFingerprint -RepoRoot $base -Port 'preview'
+    foreach ($n in 'day', 'night', 'roles') { Write-ShotStamp -Path (Join-Path $base "Ports/preview/screenshots/$n.png") -Stamp @{ fingerprint = $f.Fingerprint } }
+    foreach ($path in 'build/photograph.ps1', 'wallpapers/web/night.jpg') {
+        $head = Copy-TestRepo $base
+        Add-Content (Join-Path $head $path) 'changed'
+        $t = Get-ShotTargets -RepoRoot $head -BaseRoot $base -Push
+        Assert-Equal @() (Get-TargetNames $t) $path
+        Assert-True ((Get-OutdatedNames $t) -contains 'preview') "$path`: listed"
+    }
+    $head = Copy-TestRepo $base
+    Add-Content (Join-Path $head 'Ports/preview/assets/fonts/a.woff2') 'changed'
+    Assert-Equal @('preview@ubuntu-24.04') (Get-TargetNames (Get-ShotTargets -RepoRoot $head -BaseRoot $base -Push)) 'its own asset'
+}
+
+Test 'Run: the Reshoot line of a pull request''s body is read as written, and problems are named' {
+    $root = New-ShotRepo
+    New-Item -ItemType Directory -Path (Join-Path $root 'Ports/paid') | Out-Null
+    Set-Recipe (Join-Path $root 'Ports') 'paid' ([ordered]@{ kind = 'document'; platform = 'windows'; manual = 'Needs a license.' })
+    $f = '```'
+    $cases = [ordered]@{
+        '' = ''
+        "Fixes a color.`n`nNo line here, but reshoot: term is mentioned." = ''
+        'Reshoot: term, prompt' = 'term prompt'
+        "Text`r`n`r`nReshoot: term`r`n`r`nMore" = 'term'
+        "  rEsHoOt :   TERM ,prompt,, term  " = 'term prompt'
+        '**Reshoot:** `term` editor' = 'term editor'
+        '- Reshoot: term' = 'term'
+        "Reshoot: term`nReshoot: prompt" = 'term prompt'
+        'Reshoot: stale' = 'stale'
+        'Reshoot: Stale, term' = 'stale term'
+        'Reshoot: ALL' = 'all'
+        'Reshoot: none' = 'none'
+        'Reshoot:' = ''
+        "$f`nReshoot: all`n$f" = ''
+        "$f`nReshoot: all`n$f`nReshoot: term" = 'term'
+        "~~~~ text`r`nReshoot: all`r`n~~~`r`n$f`r`n~~~~`r`nReshoot: term" = 'term'
+        "$f`nnever closed`nReshoot: all" = ''
+        '    Reshoot: all' = ''
+        '> Reshoot: all' = ''
+        '<!-- Reshoot: all -->' = ''
+        "<!-- a hint:`r`nReshoot: all`r`n-->`r`nReshoot: term" = 'term'
+        "<!-- a`n$f`n-->`nReshoot: term <!-- why -->" = 'term'
+        "Use ``<!--`` for a hint.`nReshoot: term" = 'term'
+    }
+    foreach ($text in $cases.Keys) {
+        $c = Read-ReshootChoice -RepoRoot $root -Text $text
+        $got = (@(if ($c.All) { 'all' }; if ($c.Stale) { 'stale' }; if ($c.None) { 'none' }) + @($c.Ports)) -join ' '
+        Assert-Equal $cases[$text] $got "body [$text]"
+        Assert-Equal 0 $c.Problems.Count "problems in [$text]: $($c.Problems -join '; ')"
+        Assert-Equal ($cases[$text] -ne '') $c.Found "found in [$text]"
+    }
+    $bad = [ordered]@{
+        'Reshoot: term, ghost' = "*'ghost' is not a port*"
+        'Reshoot: paid' = '*paid is shot by hand*'
+        'Reshoot: none, term' = "*'none' cannot be combined*"
+        'Reshoot: ::error::$(id)`x`<b>' = "*'erroridxb' is not a port*"
+    }
+    foreach ($text in $bad.Keys) {
+        $c = Read-ReshootChoice -RepoRoot $root -Text $text
+        Assert-True ($c.Problems.Count -eq 1 -and $c.Problems[0] -like $bad[$text]) "[$text]: $($c.Problems -join '; ')"
+    }
+    Assert-Equal @('editor', 'term') (Resolve-ShotPorts -RepoRoot $root -Names 'Editor, term,').Ports 'Run workflow''s list'
+}
+
+Test 'Run: the Reshoot line decides what a push shoots' {
+    $base = New-ShotRepo
+    Set-TestRunners $base @{ linux = 'ubuntu-24.04' }
+    Add-Content (Join-Path $base 'Ports/editor/dist/day/theme.json') 'stale before the push'
+    $head = Copy-TestRepo $base
+    Add-Content (Join-Path $head 'Ports/prompt/dist/day/prompt.toml') 'changed'
+    $cases = [ordered]@{
+        '' = @('prompt'), @('editor', 'icons')
+        'Reshoot: term' = @('term'), @('editor', 'icons', 'prompt')
+        'Reshoot: term, prompt' = @('prompt', 'term'), @('editor', 'icons')
+        'Reshoot: stale' = @('editor', 'icons', 'prompt'), @()
+        'Reshoot: all' = @('editor', 'icons', 'prompt', 'term'), @()
+        'Reshoot: none' = @(), @('editor', 'icons', 'prompt')
+    }
+    foreach ($text in $cases.Keys) {
+        $choice = Read-ReshootChoice -RepoRoot $head -Text $text
+        $t = Get-ShotTargets -RepoRoot $head -BaseRoot $base -Push -Choice $choice
+        Assert-Equal $cases[$text][0] @($t.Shoot | ForEach-Object port) "[$text] shot"
+        Assert-Equal $cases[$text][1] (Get-OutdatedNames $t) "[$text] left out of date"
+        $summary = ConvertTo-PlanSummary -Targets $t -Choice $choice
+        Assert-True ($summary -like "*Out of date, not shot by this run: $($cases[$text][1].Count)*") "[$text] summary: $summary"
+        Assert-Equal ($text -in 'Reshoot: term', 'Reshoot: none') ($summary -like '*does not name them: ``prompt``*') "[$text] the changed port it does not name: $summary"
+    }
+    Assert-Equal @('editor@ubuntu-24.04', 'term@ubuntu-24.04') (Get-TargetNames (Get-ShotTargets -RepoRoot $head -Port 'editor', 'term')) 'a list of ports'
+    $summary = ConvertTo-PlanSummary -Targets (Get-ShotTargets -RepoRoot $head -Push -Choice (Read-ReshootChoice -RepoRoot $head -Text 'Reshoot: term')) -Choice (Read-ReshootChoice -RepoRoot $head -Text 'Reshoot: term') -NoBase
+    foreach ($want in '*``editor``, ``icons``, ``prompt``*', '*Run workflow*', '*``Reshoot: stale``*', '*line asks for ``term``*', '*before this push is missing*') { Assert-True ($summary -like $want) "summary lacks $want`:`n$summary" }
+}
+
 # What photograph.ps1 -Report leaves for one port: result.json and the last take of each variant.
 function New-TestResult([string]$Dir, [string]$Port, [string]$Status, [hashtable]$Verdicts = @{}, [string]$Why = '', [string]$Failure = '') {
     $d = Join-Path $Dir $Port
@@ -2091,6 +2230,54 @@ Test 'Run: new stamps alone do not open or update the rolling pull request' {
     Assert-Equal 0 @($d.Images).Count 'no image changed'
     Assert-Equal 0 @($d.Tables).Count 'no table added'
     Assert-True (-not $d.PullRequest) 'stamps alone leave the pull request alone'
+}
+
+Test 'Run: delivery keeps the rolling pull request''s shots that are still right, and drops the others' {
+    $before = New-ShotRepo
+    $rolling = Copy-TestRepo $before
+    # Earlier runs delivered term, prompt and icons (its night a new stamp only) and retook editor.
+    foreach ($p in 'term', 'prompt', 'editor') { Set-TestShots $rolling $p $ShotB }
+    $main = Copy-TestRepo $before
+    foreach ($p in 'term', 'prompt', 'editor') { foreach ($r in $before, $main) { foreach ($v in 'day', 'night') { New-TestPng (Join-Path $r "Ports/$p/screenshots/$v.png") 2 $ShotA -Stamp @{ fingerprint = 'old' } | Out-Null } } }
+    $f = Get-PortFingerprint $before 'icons'
+    foreach ($r in $before, $main) { foreach ($v in 'day', 'night') { New-TestPng (Join-Path $r "Ports/icons/screenshots/$v.png") 2 $ShotA -Stamp @{ fingerprint = 'old' } | Out-Null } }
+    New-TestPng (Join-Path $rolling 'Ports/icons/screenshots/day.png') 2 $ShotB -Stamp @{ fingerprint = $f.Fingerprint } | Out-Null
+    New-TestPng (Join-Path $rolling 'Ports/icons/screenshots/night.png') 2 $ShotA -Stamp @{ fingerprint = $f.Fingerprint } | Out-Null
+    Add-Content (Join-Path $main 'Ports/prompt/dist/day/prompt.toml') 'changed after its shot'
+    $results = Join-Path $Tmp ('results-' + [guid]::NewGuid().ToString('N'))
+    New-TestResult $results 'editor' 'unchanged' @{ day = 'unchanged'; night = 'unchanged' }
+    New-TestResult $results 'term' 'failed' @{} '' 'apply step 1 failed'
+    foreach ($p in 'term', 'prompt', 'icons', 'editor') { Set-Content (Join-Path $main "Ports/$p/README.md") "# P`n`n| Day | Night |`n|---|---|`n| ![Day](screenshots/day.png) | ![Night](screenshots/night.png) |" }
+    $d = Copy-ShotDelivery -RepoRoot $main -Results $results -DayName 'Day' -NightName 'Night' -Rolling $rolling -RollingBase $before -Open
+    Assert-Equal @('icons', 'term') @($d.Carried | ForEach-Object { $_['port'] }) 'kept, and a failed retake keeps the earlier shot'
+    Assert-Equal @('prompt') @($d.Dropped) 'out of date'
+    Assert-Equal @() @($d.Images) 'this run changed no pixel'
+    Assert-True $d.PullRequest 'the kept shots keep the pull request'
+    Assert-Equal @('Ports/icons/screenshots/night.png') @($d.Carried[0]['restamped']) 'stamp only'
+    Assert-True (Compare-ShotPixels -Path (Join-Path $main 'Ports/term/screenshots/day.png') -Other (Join-Path $rolling 'Ports/term/screenshots/day.png')).Same 'kept image in place'
+    foreach ($p in 'prompt', 'editor') { Assert-True (Compare-ShotPixels -Path (Join-Path $main "Ports/$p/screenshots/day.png") -Other (Join-Path $before "Ports/$p/screenshots/day.png")).Same "$p keeps main's image" }
+    $body = New-DeliveryBody -Results @($d.Results) -Carried @($d.Carried) -Dropped @($d.Dropped) -Repo 'o/r' -Base 'aaa111' -Commit 'bbb222'
+    foreach ($want in '*## term*Taken by an earlier run, not this one*aaa111/Ports/term/screenshots/day.png*bbb222/Ports/term/screenshots/day.png*', '*## Left out*- ``prompt``*', '*## Stamp only*icons/screenshots/night.png*', '*## Failed*term*') {
+        Assert-True ($body -like $want) "body lacks $want`:`n$body"
+    }
+    # Shots main has since replaced with current ones are not brought back.
+    $main = Copy-TestRepo $before
+    Set-TestShots $main 'term' $ShotC
+    $d = Copy-ShotDelivery -RepoRoot $main -Results (Join-Path $Tmp 'no-results') -DayName 'Day' -NightName 'Night' -Rolling $rolling -RollingBase $before -Open
+    Assert-True (@($d.Carried | ForEach-Object { $_['port'] }) -notcontains 'term' -and @($d.Dropped) -notcontains 'term') 'superseded'
+}
+
+Test 'Run: a run that finishes after main moved on delivers only what still matches' {
+    $shotFrom = New-ShotRepo
+    $main = Copy-TestRepo $shotFrom
+    Add-Content (Join-Path $main 'Ports/term/dist/day/install.sh') 'moved on'
+    Set-TestShots $main 'icons' $ShotC
+    $results = Join-Path $Tmp ('results-' + [guid]::NewGuid().ToString('N'))
+    foreach ($p in 'term', 'editor', 'icons') { New-TestResult $results $p 'changed' @{ day = 'changed'; night = 'changed' } 'port files changed' }
+    $d = Copy-ShotDelivery -RepoRoot $main -Results $results -DayName 'Day' -NightName 'Night' -ShotFrom $shotFrom
+    Assert-Equal @('term') @($d.Late) 'late'
+    Assert-Equal @('Ports/editor/screenshots/day.png', 'Ports/editor/screenshots/night.png') @($d.Images) 'delivered; main''s newer icons stay'
+    Assert-True ((New-DeliveryNote -Late @($d.Late)) -like '*still out of date: ``term``*') 'note'
 }
 
 Test 'Run: delivery and the run summary cover every image of a shot list' {
@@ -2711,6 +2898,247 @@ Test 'Entry: photograph.ps1 -Port on a manual recipe stamps the hand-taken shots
     $r = & $run
     Assert-True ($r.Exit -eq 0 -and $r.Text -like '*already stamped*') "again: $($r.Exit)`n$($r.Text)"
     Assert-Equal $readme (Get-Content -Raw (Join-Path $root 'Ports/paid/README.md')) 'table added once'
+}
+
+# --- The screenshots workflow's shell, run as it is written in the YAML ---------------
+
+function Get-WorkflowScript([string]$StepName) {
+    # The run block of one step of screenshots.yml.
+    $lines = @(Get-Content (Join-Path $PSScriptRoot '../.github/workflows/screenshots.yml'))
+    $at = [array]::IndexOf($lines, "      - name: $StepName")
+    if ($at -lt 0) { throw "screenshots.yml has no step '$StepName'." }
+    while ($lines[$at] -ne '        run: |') { $at++ }
+    $block = @(for ($i = $at + 1; $i -lt $lines.Count -and ($lines[$i] -match '^ {10}' -or -not $lines[$i]); $i++) { $lines[$i] -replace '^ {10}', '' })
+    if (($block -join "`n") -match '\$\{\{') { throw "'$StepName' puts an expression in its script." }
+    return ($block -join "`n") + "`n"
+}
+function Invoke-TestGit([string]$Dir, [string[]]$Arguments) {
+    $out = & git -C $Dir -c user.name=test -c user.email=test@example.invalid -c commit.gpgsign=false @Arguments 2>&1
+    if ($LASTEXITCODE) { throw "git $($Arguments -join ' '): $out" }
+    return ($out -join "`n")
+}
+$GhStub = @'
+#!/usr/bin/env bash
+# gh, as far as the workflow uses it: pull requests are a JSON list in $GH_STATE/prs.json.
+set -euo pipefail
+echo "$*" >> "$GH_STATE/calls"
+prs="$GH_STATE/prs.json"
+arg() { local want=$1; shift; while [ $# -gt 0 ]; do if [ "$1" = "$want" ]; then echo "$2"; return; fi; shift; done; }
+save() { jq "$@" "$prs" > "$prs.new"; mv "$prs.new" "$prs"; }
+head=$(git -C "$GH_ORIGIN" rev-parse -q --verify refs/heads/build/screenshots || true)
+save --arg h "$head" 'map(if .state == "OPEN" and (.isCrossRepository | not) then .headRefOid = $h else . end)'
+case "$1 $2" in
+  "pr list") jq --arg s "$(arg --state "$@")" 'map(select($s == "all" or .state == "OPEN"))' "$prs" | jq -r "$(arg --jq "$@")" ;;
+  "pr create") save --arg h "$head" '. + [{number: (length + 1), state: "OPEN", isCrossRepository: false, headRefOid: $h}]'; cp "$(arg --body-file "$@")" "$GH_STATE/body.md" ;;
+  "pr edit") cp "$(arg --body-file "$@")" "$GH_STATE/body.md" ;;
+  "pr close") save --argjson n "$3" 'map(if .number == $n then .state = "CLOSED" else . end)'; arg --comment "$@" > "$GH_STATE/note.md" ;;
+  "api "*) if [ -f "$GH_STATE/pulls.json" ]; then cat "$GH_STATE/pulls.json"; else echo 'HTTP 500' >&2; exit 1; fi ;;
+  *) echo "gh stub: $*" >&2; exit 2 ;;
+esac
+'@
+function New-WorkflowRepo {
+    # A bare origin whose main is a small shot repo with the real scripts, and a gh stub.
+    $root = New-ShotRepo
+    Remove-Item -Recurse (Join-Path $root 'build/lib')
+    Copy-Item -Recurse (Join-Path $PSScriptRoot 'lib') (Join-Path $root 'build/lib')
+    Copy-Item (Join-Path $PSScriptRoot 'screenshots.ps1') (Join-Path $root 'build/screenshots.ps1')
+    Set-TestRunners $root @{ linux = 'ubuntu-24.04' }
+    foreach ($p in 'editor', 'icons', 'prompt', 'term') {
+        Set-TestShots $root $p $ShotA
+        Set-Content (Join-Path $root "Ports/$p/README.md") "# P`n`n| Day | Night |`n|---|---|`n| ![Day](screenshots/day.png) | ![Night](screenshots/night.png) |"
+    }
+    $w = [pscustomobject]@{ Root = $root; Origin = "$root-origin.git"; State = "$root-gh"; Run = 0; Env = @{} }
+    New-Item -ItemType Directory -Path (Join-Path $w.State 'bin') | Out-Null
+    Set-Content (Join-Path $w.State 'bin/gh') $GhStub
+    & chmod +x (Join-Path $w.State 'bin/gh')
+    Set-Content (Join-Path $w.State 'prs.json') '[]'
+    Invoke-TestGit $Tmp @('init', '-q', '--bare', '-b', 'main', $w.Origin) | Out-Null
+    Invoke-TestGit $w.Origin @('config', 'uploadpack.allowAnySHA1InWant', 'true') | Out-Null
+    Invoke-TestGit $root @('init', '-q', '-b', 'main') | Out-Null
+    Invoke-TestGit $root @('remote', 'add', 'origin', $w.Origin) | Out-Null
+    Save-WorkflowMain $w | Out-Null
+    return $w
+}
+function Save-WorkflowMain($W) {
+    Invoke-TestGit $W.Root @('add', '-A') | Out-Null
+    Invoke-TestGit $W.Root @('commit', '-q', '-m', 'change') | Out-Null
+    Invoke-TestGit $W.Root @('push', '-q', 'origin', 'main') | Out-Null
+    return Invoke-TestGit $W.Root @('rev-parse', 'HEAD')
+}
+function New-WorkflowJob($W, [string]$Sha) {
+    # A job's checkout of one commit, and its temp folder.
+    $W.Run++
+    $job = [pscustomobject]@{ Dir = "$($W.Root)-job$($W.Run)"; Temp = "$($W.Root)-temp$($W.Run)"; Text = ''; Exit = 0; Summary = '' }
+    New-Item -ItemType Directory -Path $job.Temp | Out-Null
+    Invoke-TestGit $Tmp @('clone', '-q', $W.Origin, $job.Dir) | Out-Null
+    Invoke-TestGit $job.Dir @('checkout', '-q', '--detach', $(if ($Sha) { $Sha } else { 'origin/main' })) | Out-Null
+    Set-Content (Join-Path $job.Temp 'plan.json') '{"shoot":[],"manual":[],"manual_fresh":[],"skipped":[],"outdated":[]}'
+    return $job
+}
+function Invoke-WorkflowStep($W, $Job, [string]$StepName, [hashtable]$Env = @{}) {
+    $set = @{ RUNNER_TEMP = $Job.Temp; GH_STATE = $W.State; GH_ORIGIN = $W.Origin; GITHUB_STEP_SUMMARY = "$($Job.Temp)/summary.md"; GITHUB_OUTPUT = "$($Job.Temp)/output"
+              GITHUB_REPOSITORY = 'o/r'; BRANCH = 'build/screenshots'; RUN_URL = 'https://example.invalid/run'; RETRY_WAIT = '0'
+              PATH = "$($W.State)/bin$([System.IO.Path]::PathSeparator)$env:PATH" } + $Env
+    $old = @{}
+    foreach ($k in $set.Keys) { $old[$k] = [Environment]::GetEnvironmentVariable($k); [Environment]::SetEnvironmentVariable($k, $set[$k]) }
+    $script = Join-Path $Job.Temp 'step.sh'
+    Set-Content $script (Get-WorkflowScript $StepName) -NoNewline
+    Push-Location $Job.Dir
+    try { $Job.Text = (& bash --noprofile --norc -eo pipefail $script 2>&1 | Out-String); $Job.Exit = $LASTEXITCODE }
+    finally { Pop-Location; foreach ($k in $old.Keys) { if ($null -eq $old[$k]) { Remove-Item -LiteralPath "Env:$k" -ErrorAction Ignore } else { [Environment]::SetEnvironmentVariable($k, $old[$k]) } } }
+    $Job.Summary = if (Test-Path "$($Job.Temp)/summary.md") { Get-Content -Raw "$($Job.Temp)/summary.md" } else { '' }
+}
+function Invoke-Delivery($W, $Job, [string[]]$Ports) {
+    foreach ($p in $Ports) {
+        New-TestResult "$($Job.Temp)/shots" $p 'changed' @{ day = 'changed'; night = 'changed' } 'port files changed'
+        $f = Get-PortFingerprint $Job.Dir $p
+        foreach ($v in 'day', 'night') { Write-ShotStamp -Path "$($Job.Temp)/shots/$p/$v.png" -Stamp @{ fingerprint = $f.Fingerprint } }
+    }
+    Invoke-WorkflowStep $W $Job 'Open, update, or close the rolling pull request'
+    if ($Job.Exit) { throw "delivery exited $($Job.Exit):`n$($Job.Text)" }
+}
+function Get-RollingPorts($W) {
+    # The ports whose images differ between main and the rolling branch.
+    $files = (Invoke-TestGit $W.Origin @('diff', '--name-only', 'main', 'build/screenshots', '--', 'Ports')) -split "`n"
+    return @($files | Where-Object { $_ } | ForEach-Object { $_.Split('/')[1] } | Select-Object -Unique)
+}
+function Get-PrStates($W) { @(Get-Content -Raw (Join-Path $W.State 'prs.json') | ConvertFrom-Json | ForEach-Object { "$($_.number) $($_.state)" }) }
+
+$HasShell = -not $IsWindows -and -not @('bash', 'git', 'jq' | Where-Object { -not (Get-Command $_ -ErrorAction Ignore) })
+if (-not $HasShell) { Write-Host 'Skipped: the screenshots workflow''s shell tests need Linux or macOS with bash, git and jq.' }
+else {
+    Test 'Workflow: small runs add to the rolling pull request, outdated shots leave it, and it closes when none is left' {
+        $w = New-WorkflowRepo
+        $read = { Get-Content -Raw (Join-Path $w.State $args[0]) }
+        Invoke-Delivery $w (New-WorkflowJob $w) @('term')
+        Assert-Equal @('term') (Get-RollingPorts $w) 'first run'
+        Assert-Equal @('1 OPEN') (Get-PrStates $w) 'opened'
+        Invoke-Delivery $w (New-WorkflowJob $w) @('editor')
+        Assert-Equal @('editor', 'term') (Get-RollingPorts $w) 'second run adds'
+        Assert-Equal @('1 OPEN') (Get-PrStates $w) 'same pull request'
+        Assert-True ((& $read 'body.md') -like '*## EDITOR*## term*Taken by an earlier run*') "body:`n$(& $read 'body.md')"
+        $tip = Invoke-TestGit $w.Origin @('rev-parse', 'build/screenshots')
+        $job = New-WorkflowJob $w
+        Invoke-Delivery $w $job @()
+        Assert-Equal $tip (Invoke-TestGit $w.Origin @('rev-parse', 'build/screenshots')) "a run with nothing to add leaves it alone:`n$($job.Text)"
+        Assert-Equal @('1 OPEN') (Get-PrStates $w) 'and open'
+        # "Update branch" on GitHub: a merge of main on top of the delivery commit.
+        Set-Content (Join-Path $w.Root 'note.txt') 'x'; Save-WorkflowMain $w | Out-Null
+        $clone = (New-WorkflowJob $w).Dir
+        Invoke-TestGit $clone @('checkout', '-q', '-b', 'r', 'origin/build/screenshots') | Out-Null
+        Invoke-TestGit $clone @('merge', '-q', '--no-edit', 'origin/main') | Out-Null
+        Invoke-TestGit $clone @('push', '-q', 'origin', 'r:build/screenshots') | Out-Null
+        Add-Content (Join-Path $w.Root 'Ports/term/dist/day/install.sh') 'changed'; Save-WorkflowMain $w | Out-Null
+        Invoke-Delivery $w (New-WorkflowJob $w) @()
+        Assert-Equal @('editor') (Get-RollingPorts $w) 'term is out of date now, editor is kept'
+        Assert-Equal @('1 OPEN') (Get-PrStates $w) 'still open'
+        Assert-True ((& $read 'body.md') -like '*## Left out*``term``*') "body:`n$(& $read 'body.md')"
+        # A bad shot left out by hand, as CONTRIBUTING.md says, does not come back with a later run.
+        Invoke-Delivery $w (New-WorkflowJob $w) @('icons', 'prompt')
+        Assert-Equal @('editor', 'icons', 'prompt') (Get-RollingPorts $w) 'before leaving one out'
+        $clone = (New-WorkflowJob $w).Dir
+        $guide = [regex]::Match((Get-Content -Raw (Join-Path $PSScriptRoot '../CONTRIBUTING.md')), '(?s)```sh\r?\n([^`]*?Leave out <port>[^`]*?)```').Groups[1].Value
+        Assert-True ($guide -ne '') 'the guide has the commands'
+        $steps = ($guide -split "`n" | Where-Object { $_ -notmatch '^\s*gh ' }) -join "`n"
+        $steps = $steps.Replace('<port>', 'icons').Replace('<folder>', "$clone-rolling").Replace('commit -m', '-c user.name=t -c user.email=t@example.invalid commit -m')
+        Push-Location $clone
+        try { $text = & bash -ec $steps 2>&1 | Out-String; $exit = $LASTEXITCODE } finally { Pop-Location }
+        Assert-Equal 0 $exit "the guide's commands:`n$text"
+        Assert-Equal @('editor', 'prompt') (Get-RollingPorts $w) 'left out'
+        Set-Content (Join-Path $w.Root 'note.txt') 'y'; Save-WorkflowMain $w | Out-Null
+        Invoke-Delivery $w (New-WorkflowJob $w) @('term')
+        Assert-Equal @('editor', 'prompt', 'term') (Get-RollingPorts $w) 'a later run keeps the good ones only'
+        Assert-True ((& $read 'body.md') -notlike '*icons*') "body:`n$(& $read 'body.md')"
+        Add-Content (Join-Path $w.Root 'build/photograph.ps1') '# changed'; Save-WorkflowMain $w | Out-Null
+        Invoke-Delivery $w (New-WorkflowJob $w) @()
+        Assert-Equal @('1 CLOSED') (Get-PrStates $w) 'nothing right is left'
+        Assert-True ((& $read 'note.md') -like '*still out of date: ``editor``, ``prompt``, ``term``*') "note:`n$(& $read 'note.md')"
+        # The closed pull request's shots do not come back.
+        Invoke-Delivery $w (New-WorkflowJob $w) @('icons')
+        Assert-Equal @('icons') (Get-RollingPorts $w) 'a new pull request starts empty'
+        Assert-Equal @('1 CLOSED', '2 OPEN') (Get-PrStates $w) 'new one'
+    }
+
+    Test 'Workflow: runs that overlap lose no shot' {
+        $w = New-WorkflowRepo
+        $first = New-WorkflowJob $w
+        $second = New-WorkflowJob $w
+        # The second run delivers while the first one is pushing, and has not opened its pull request yet.
+        $rival = (New-WorkflowJob $w).Dir
+        Set-TestShots $rival 'icons' $ShotB
+        Invoke-TestGit $rival @('add', '-A') | Out-Null
+        Invoke-TestGit $rival @('commit', '-q', '-m', 'rival') | Out-Null
+        $hook = Join-Path $first.Dir '.git/hooks/pre-push'
+        New-Item -ItemType Directory -Force -Path (Split-Path $hook) | Out-Null
+        Set-Content $hook "#!/bin/sh`nrm `"`$0`"`nunset GIT_DIR`ngit -C '$rival' push -q origin HEAD:refs/heads/build/screenshots"
+        & chmod +x $hook
+        Invoke-Delivery $w $first @('term')
+        Assert-True ($first.Text -like '*starting over (try 1)*') "the push was refused once:`n$($first.Text)"
+        Assert-Equal @('icons', 'term') (Get-RollingPorts $w) 'both runs'' shots'
+        # The second run shot an older main: what moved on is left out, the rest is added.
+        Add-Content (Join-Path $w.Root 'Ports/prompt/dist/day/prompt.toml') 'changed'; Save-WorkflowMain $w | Out-Null
+        Invoke-Delivery $w $second @('editor', 'prompt')
+        Assert-Equal @('editor', 'icons', 'term') @(Get-RollingPorts $w | Where-Object { $_ }) 'an older run adds, and does not take main back'
+        Assert-Equal @('1 OPEN') (Get-PrStates $w) 'one pull request'
+    }
+
+    Test 'Workflow: a push plans the whole push and reads the merged pull request''s body as text' {
+        $w = New-WorkflowRepo
+        $before = Invoke-TestGit $w.Root @('rev-parse', 'HEAD')
+        $list = { (& pwsh -NoProfile -File (Join-Path $w.Root 'build/screenshots.ps1') stale 6>&1 | Out-String) }
+        Assert-True ((& $list) -like 'No port is out of date.*') 'stale: none'
+        Add-Content (Join-Path $w.Root 'Ports/term/dist/day/install.sh') 'changed'; Save-WorkflowMain $w | Out-Null
+        Add-Content (Join-Path $w.Root 'Ports/icons/dist/day/icons.json') ' '; $sha = Save-WorkflowMain $w
+        # The rolling branch has icons' current shots.
+        $clone = (New-WorkflowJob $w).Dir
+        Set-TestShots $clone 'icons' $ShotB
+        Invoke-TestGit $clone @('add', '-A') | Out-Null
+        Invoke-TestGit $clone @('commit', '-q', '-m', 'shots') | Out-Null
+        Invoke-TestGit $clone @('push', '-q', 'origin', 'HEAD:refs/heads/build/screenshots') | Out-Null
+        Invoke-TestGit $w.Root @('fetch', '-q', 'origin') | Out-Null
+        $text = & $list
+        Assert-True ($text -like '*icons: *fresh shot waiting on origin/build/screenshots*prompt: *term: *' -and $text -notlike '*editor*' -and $text -notlike '*term: *waiting*') "stale:`n$text"
+        $plan = { param($Before, $Body, [string]$Event = 'push', [hashtable]$More = @{})
+            $pulls = Join-Path $w.State 'pulls.json'
+            if ($null -eq $Body) { Remove-Item $pulls -ErrorAction Ignore }
+            else {
+                ConvertTo-Json -Depth 5 -InputObject @(
+                    @{ number = 6; merged_at = $null; merge_commit_sha = $sha; base = @{ ref = 'main' }; body = 'Reshoot: all' }
+                    @{ number = 7; merged_at = 'x'; merge_commit_sha = $sha; base = @{ ref = 'main' }; body = $Body }) | Set-Content $pulls
+            }
+            $job = New-WorkflowJob $w
+            $eventFile = "$($job.Temp)/event.json"
+            ConvertTo-Json @{ pull_request = @{ body = $Body } } | Set-Content $eventFile
+            $e = @{ GITHUB_EVENT_NAME = $Event; GITHUB_EVENT_PATH = $eventFile; GITHUB_SHA = $sha; BEFORE = $Before; PORT = ''; ALL = 'false' }
+            foreach ($k in $More.Keys) { $e[$k] = $More[$k] }
+            $steps = @(if ($Event -eq 'push') { 'Check out main as it was before the push' }; if ($Event -ne 'workflow_dispatch') { 'Read the pull request''s body' }; 'Check out the open rolling pull request'; 'Plan')
+            $text = ''
+            foreach ($s in $steps) { Invoke-WorkflowStep $w $job $s $e; $text += $job.Text; if ($job.Exit) { break } }
+            $job.Text = $text
+            $job
+        }
+        $shot = { param($Job) if ($Job.Exit) { "exit $($Job.Exit)" } else { @((Get-Content -Raw "$($Job.Temp)/plan.json" | ConvertFrom-Json).shoot | ForEach-Object port) -join ' ' } }
+        $j = & $plan $before "No line.`r`n"
+        Assert-Equal 'icons term' (& $shot $j) "both commits of the push:`n$($j.Text)"
+        Assert-True ($j.Summary -like '*Out of date, not shot by this run: 1*``prompt``*') "summary:`n$($j.Summary)"
+        $j = & $plan $before "Hi `$(touch $($w.State)/pwned) ``touch $($w.State)/pwned```r`nReshoot: Editor`r`n"
+        Assert-Equal 'editor' (& $shot $j) "the line decides:`n$($j.Text)"
+        Assert-True (-not (Test-Path (Join-Path $w.State 'pwned'))) 'the body is never run'
+        Assert-Equal 'icons term' (& $shot (& $plan $before $null)) 'a failed lookup is no line'
+        foreach ($b in ('0' * 40), '', ('a' * 40)) {
+            $j = & $plan $b ''
+            Assert-Equal '' (& $shot $j) "before '$b': nothing"
+            Assert-True ($j.Summary -like '*is missing*not shot by this run: 3*') "before '$b':`n$($j.Summary)"
+        }
+        $j = & $plan $before 'Reshoot: ghost'
+        Assert-Equal 'exit 1' (& $shot $j) 'an unknown name fails'
+        Assert-True ($j.Text -like "*'ghost' is not a port*" -and $j.Summary -like "*'ghost' is not a port*not shot by this run: 3*") "says so:`n$($j.Text)`n$($j.Summary)"
+        Assert-Equal 'exit 1' (& $shot (& $plan '' 'Reshoot: ghost' 'pull_request')) 'already on the pull request'
+        Assert-Equal 'editor term' (& $shot (& $plan '' '' 'workflow_dispatch' @{ PORT = 'term, Editor' })) 'Run workflow with a list'
+        Assert-Equal 'exit 1' (& $shot (& $plan '' '' 'workflow_dispatch' @{ PORT = '-All' })) 'a list is never an option'
+        Assert-Equal 'icons prompt term' (& $shot (& $plan '' '' 'workflow_dispatch')) 'empty: every stale port'
+        Assert-Equal 'editor icons prompt term' (& $shot (& $plan '' '' 'workflow_dispatch' @{ ALL = 'true' })) 'all'
+    }
 }
 
 # --- Summary ------------------------------------------------------------------

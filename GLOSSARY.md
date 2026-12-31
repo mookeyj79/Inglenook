@@ -137,6 +137,10 @@ The preview's own list of screenshots of its page (`shots.json`), in place of a 
 Said of a port whose screenshots were made from inputs that have since changed, or that has no screenshots.
 _Avoid_: Outdated, dirty
 
+**Reshoot**:
+Taking a port's screenshots again because the ones it has no longer show how it looks.
+_Avoid_: Refresh, regenerate
+
 **Pin**:
 The exact version of an app, font or base that a port's screenshots are made with. It stays until someone moves it on purpose, which makes the ports that use it stale.
 _Avoid_: Lock, freeze

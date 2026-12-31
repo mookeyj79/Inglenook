@@ -180,7 +180,34 @@ The quickest way is [Claude Code](https://claude.com/claude-code): open the repo
 
    **How it stays current.** Each image carries a fingerprint of what it was made from: the port's `dist/` and recipe, its host's, its scene (the kind's shared files and its own folder), the Photographer (`build/photograph/`, `photograph.ps1` and its rules modules), and each variant's backdrop wallpaper. When one changes, the port is stale. `pwsh build/photograph.ps1` with no `-Port` retakes every stale Linux port. A take that differs from the committed shot is taken again to confirm it, and only images whose exact pixels changed are written. An image a take matches exactly keeps its pixels and gets the new fingerprint, so the port is fresh again. `check.ps1` never fails on a stale port.
 
-   The `screenshots` workflow does the same in GitHub Actions. On a pull request it shoots the ports whose own files the pull request changed, plus one port of each scene kind when it changed something they share, such as the font, attaches the images, and says in the run summary whether they match the ones you committed. It never blocks a merge. After a merge to `main` it retakes every stale port and puts the changed images in one pull request from `build/screenshots`, rebuilt from `main` on each run. Merge it when you choose. Fix a bad shot on `main`, never on that branch: hand edits to it are lost. **Run workflow** retakes one port, or every port with **all**.
+   The `screenshots` workflow does the same in GitHub Actions. On a pull request it shoots the ports whose own files the pull request changed, plus one port of each scene kind when it changed something they share, such as the font, attaches the images, and says in the run summary whether they match the ones you committed. It never blocks a merge. After a merge to `main` it retakes only the ports whose own files the merge changed. A change to something ports share (the Photographer, a pin, a scene's shared files, a host, the backdrop) retakes nothing by itself. The run summary always lists the ports that are out of date and were not shot.
+
+   To choose the ports yourself, put a line in the pull request's body before you merge it. It decides exactly what the run on `main` shoots:
+
+   | Line | Shoots |
+   |---|---|
+   | `Reshoot: fzf, btop` | These ports only, by their folder names under `Ports/` |
+   | `Reshoot: stale` | Every port that is out of date |
+   | `Reshoot: all` | Every port |
+   | `Reshoot: none` | Nothing |
+
+   A line in a code block or an HTML comment does not count. The pull request run fails on a port name it does not know. It checks the body as it was when the run started, so write the line before your last push. The line works only when the merge starts the workflow, which a change to docs alone does not. For anything else, use **Run workflow**: it takes a comma-separated list of ports, nothing for every stale port, or **all**.
+
+   The changed images arrive in one pull request from `build/screenshots`, rebuilt from the newest `main` on each run. A run adds to the shots already there. Those that `main` has made out of date are dropped. Merge it when you choose.
+
+   **Leave out a bad shot.** Fix a bad shot on `main`, in the port, its recipe or the Photographer. To merge the good ones without waiting for the fix, put that port's files on `build/screenshots` back to what `main` has. First check that no screenshots run is active, since one that shoots the port would deliver it again:
+
+   ```sh
+   gh run list --workflow screenshots.yml --limit 10
+   git fetch origin main build/screenshots
+   git worktree add --detach <folder> origin/build/screenshots
+   git -C <folder> restore --source=origin/main --staged --worktree -- Ports/<port>/screenshots Ports/<port>/README.md
+   git -C <folder> commit -m "Leave out <port>"
+   git -C <folder> push origin HEAD:refs/heads/build/screenshots
+   git worktree remove <folder>
+   ```
+
+   The port keeps its old picture and stays out of date. Later runs do not bring the bad shot back, but one that shoots the port takes a new one. Any other hand edit to that branch is lost.
 8. **List the port** on the ports page by adding `Ports/<app_name>/port.json`:
 
    ```json
@@ -312,14 +339,14 @@ If something slips through, do not only delete it in a new commit. Change any pa
 2. Bump `meta.version`: patch for a tuned value, minor for a new role or named color, major for a role whose meaning changed or a color that was removed.
 3. Run the build and the checks. Every port rebuilds, and the build prints one line per port: `changed`, `version stamp only`, or `unchanged`. Read the contrast table and any gamut warnings.
 4. For a new role or a changed meaning, add an ADR in [`docs/adr/`](docs/adr/) explaining why.
-5. The preview screenshots show the palette. Retake them with `pwsh build/photograph.ps1 -Port preview` and commit them with the change, or merge the rolling screenshots pull request after it.
+5. The preview screenshots show the palette. Retake them with `pwsh build/photograph.ps1 -Port preview` and commit them with the change, or add `preview` to the pull request's `Reshoot:` line and merge the rolling screenshots pull request after it.
 
 ## Move a pin
 
 A pin is the exact version of an app, font, base image, or runner that screenshots are made with: a recipe's `version`, or an entry in `build/photograph/pins.json`. Pins move by hand, never on a schedule. Good times are a port's first recipe, an app update that changes or breaks a port, and before a palette major version.
 
 1. Move one pin in its own pull request. The one exception: a port fix that needs a newer app moves that app's pin in the same pull request.
-2. Every port that uses the pin goes stale. Look at the new shots on the pull request run, which shoots one port of each scene kind for a shared pin, and at the rest in the rolling screenshots pull request after the merge. If an app version moved, update that port's **Tested with** line.
+2. Every port that uses the pin goes stale. Look at the new shots on the pull request run, which shoots one port of each scene kind for a shared pin, and at the rest in the rolling screenshots pull request after the merge. The merge does not retake them by itself: add a `Reshoot:` line to the pull request ("How it stays current" in step 7 of [Add a port](#add-a-port)). If an app version moved, update that port's **Tested with** line.
 
 ## Add a wallpaper
 
