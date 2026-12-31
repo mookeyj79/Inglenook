@@ -53,6 +53,12 @@ Gimp.file_save(Gimp.RunMode.NONINTERACTIVE, img, Gio.File.new_for_path(dst), Non
 img.delete()
 EOF
 
+# babl, GIMP's color library, times several ways to convert each pair of color formats and
+# keeps the fastest, and they round differently: a few pixels came out one level apart from
+# take to take. At tolerance 0 it uses only exact conversions, else its slow reference one.
+# The recipe's launch sets it too.
+export BABL_TOLERANCE=0
+
 SCENE_SRC="$PWD/wallpapers/cabin-porch-view.jpg" SCENE_DST="$HOME/gimp-demo/porch.xcf" \
   timeout 300 gimp-console -i --quit --batch-interpreter=python-fu-eval \
   -b "exec(open('$HOME/gimp-demo/make.py').read())" \
