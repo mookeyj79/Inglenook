@@ -128,6 +128,7 @@ The file carries every key of KiCad 7.0 and of 9.0 (the union). Each version ign
 ## Screenshot recipe
 
 - KiCad is free software (GPL-3.0) and needs no login or license ([license](https://www.kicad.org/about/licenses/)).
-- `screenshot.json` shoots the PCB Editor in Ubuntu noble's `kicad` package, `7.0.11+dfsg-1build4`, on the `pic_programmer` demo board from the `kicad-demos` package of the same version (GPL-2+, KiCad developers, per the package's copyright file). The board is copied at stage time; no demo file is kept in this repo.
+- `screenshot.json` shoots the PCB Editor in Ubuntu resolute's `kicad` package, `9.0.8+dfsg-1`, on the `pic_programmer` demo board from the `kicad-demos` package of the same version (GPL-2+, KiCad developers, per the package's copyright file). The board is copied at stage time; no demo file is kept in this repo.
 - **apply** runs the README's copy commands for both files, then writes `appearance.color_theme` into `pcbnew.json`, `footprint_editor.json`, `eeschema.json`, and `gerbview.json`. That stands in for **Pick the theme in KiCad** in the README: not tested by hand.
-- **stage** runs `build/photograph/scenes/app/kicad/stage.sh`: it copies the demo, writes an empty `kicad_common.json` and empty global library tables so KiCad 7 skips its first-run dialogs, and sets a fixed PCB Editor window size. No color changes.
+- **stage** runs `build/photograph/scenes/app/kicad/stage.sh`: it copies the demo, writes an empty `kicad_common.json` and empty global library tables so KiCad 9 skips its first-run dialogs, and sets a fixed PCB Editor window size. No color changes. KiCad keeps its settings in a folder per version, so a move to another KiCad series changes `9.0` in both the recipe and `stage.sh`.
+- The window is found by its title, not its class: a 1x1 window and the **Loading PCB** dialog have the class `pcbnew` too, and a take that picks one of them fails when it closes.
