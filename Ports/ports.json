@@ -87,5 +87,13 @@
   "unlisted": [
     "preview"
   ],
-  "planned": []
+  "planned": [
+    {
+      "folder": "amethyst-mod-manager",
+      "name": "Amethyst Mod Manager",
+      "category": "app",
+      "tier": 1,
+      "platforms": ["linux"]
+    }
+  ]
 }
