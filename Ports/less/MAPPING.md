@@ -33,6 +33,7 @@ A slot letter stands for one ANSI slot (ADR 0005). Neutral slots flip between th
 - No wash: less draws a search match with a solid background slot. less has no current match, so every match looks the same.
 - No background: less draws on the terminal's background.
 - The `~` filler lines after the end of a file are bold, so they take the bold color.
+- less 668, in Ubuntu 26.04, draws the `-DN` line numbers bold. The color is the same.
 - Windows: lowercase selectors (`d`, `u`) also recolor bold and underlined text that came in as ANSI codes with `-R` (README, Known limits).
 - The prompt bar is `raised`, which sits close to `base` in Day, so the bar reads as a faint strip there and clearer in Night.
 - The screenshots cannot show errors (`E`), marks (`M`), binary and control characters (`B`, `C`), rscroll (`R`) or the unread line (`W`): one still screen shows the page, a search and the prompt.

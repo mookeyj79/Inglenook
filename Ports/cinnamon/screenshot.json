@@ -3,7 +3,8 @@
   "platform": "linux",
   "version": "6.8.7+mint27",
   "install": [
-    "apt-get install -y --no-install-recommends cinnamon=$INGLENOOK_VERSION cinnamon-common=$INGLENOOK_VERSION nemo=6.8.7+mint27"
+    "apt-get install -y --no-install-recommends cinnamon=$INGLENOOK_VERSION cinnamon-common=$INGLENOOK_VERSION nemo=6.8.7+mint27",
+    "apt-get purge -y alacritty"
   ],
   "apply": [
     "mkdir -p ~/.themes",

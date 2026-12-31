@@ -74,7 +74,7 @@ When OBS is recording or live, Yami marks the Start Recording and Start Streamin
 ## Screenshot recipe
 
 - OBS Studio is free software (GPL 2.0) and needs no login or license. Its streaming services ask for a login only when you connect an account, which the scene does not.
-- The recipe installs the exact PPA build, `32.2.0-0obsproject1~noble`, from Launchpad's file store (`+files/`), which keeps superseded builds, and checks its SHA-256.
+- The recipe installs the exact PPA build, `33.0.2-0obsproject1~resolute`, from Launchpad's file store (`+files/`), which keeps superseded builds, and checks its SHA-256. It also installs `qt6-svg-plugins`: Ubuntu 26.04 split Qt's SVG icon support into that package, and without it OBS shows no icons.
 - The scene lives in `build/photograph/scenes/app/obs-studio/` under a new scene kind, `app`, for desktop app windows.
 - Choosing the style in Settings > Appearance is done by writing `Theme=` under `[Appearance]` in `user.ini`: not tested by hand.
 - The first-run wizard is skipped by `FirstRun=true` in `user.ini` and `LastVersion` in `global.ini`, as after a previous run. Linux builds have no updater; `--disable-updater` is passed anyway.

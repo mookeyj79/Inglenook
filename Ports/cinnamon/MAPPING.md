@@ -74,7 +74,7 @@ Assets (`assets/`) are redrawn as plain shapes with the same placeholders: check
 ## Screenshot recipe
 
 - Cinnamon needs no login or license (GPL-2.0-or-later).
-- `screenshot.json` installs Cinnamon 6.6.9 and Nemo 6.6.3, the Linux Mint 22.3 packages, and shoots the desktop scene: the panel and the open menu, over the file manager.
+- `screenshot.json` installs Cinnamon 6.8.7 and Nemo 6.8.7, the Linux Mint 27 packages, removes the Alacritty that Mint's Docker image comes with (an installed Mint doesn't have it), and shoots the desktop scene: the panel and the open menu, over the file manager.
 - `desktop.sh` leaves `GTK_THEME` unset, because it would beat the **Applications** theme the recipe picks.
 - **apply** is the README's terminal install for the shot's variant.
 - **stage** sets one keyboard layout. With none set, Cinnamon asks the system bus (`org.freedesktop.locale1`) for one, and the Photographer's container has no system bus, so Cinnamon stopped before drawing its panel. A real session sets this on first login. No color changes; not something a reader does.
