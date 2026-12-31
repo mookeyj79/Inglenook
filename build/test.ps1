@@ -2794,6 +2794,8 @@ Test 'Packs: a group heading and a variant mark decide the pack, and Both is in 
     $t = New-TestPacks
     Assert-Equal @('Test Photos Day: tea.jpg dusk.jpg', 'Test Photos Night: dusk.jpg', 'Test Illustrated Rooms Night: den.jpg') @($t.Packs | ForEach-Object { "$($_.Name): $($_.Files)" }) 'packs'
     Assert-Equal 'test-illustrated-rooms-night' $t.Packs[2].Slug 'slug'
+    # Cinnamon's list shows a folder's name and cuts it at about 20 characters.
+    Assert-Equal @('Day Photos', 'Night Photos', 'Night Illustrated Rooms') @($t.Packs.Folder) 'folders start with the variant'
 }
 
 Test 'Packs: credits name the license, what changed and any limit' {
@@ -2816,7 +2818,7 @@ Test 'Packs: the XML escapes names and points beside itself' {
     $t = New-TestPacks
     $xml = [xml](New-PackBackgroundXml -Pack $t.Packs[0] -Credits $t.Credits)
     Assert-Equal @('Tea & Cake', 'Dusk') @($xml.DocumentElement.wallpaper.name) 'names'
-    Assert-Equal '../backgrounds/Test Photos Day/tea.jpg' $xml.DocumentElement.wallpaper[0].filename 'file'
+    Assert-Equal '../backgrounds/Day Photos/tea.jpg' $xml.DocumentElement.wallpaper[0].filename 'file'
 }
 
 Test 'Packs: uninstall removes only what install added' {
@@ -2830,7 +2832,7 @@ Test 'Packs: uninstall removes only what install added' {
     $old = @{ HOME = $env:HOME; XDG_DATA_HOME = $env:XDG_DATA_HOME; XDG_CONFIG_HOME = $env:XDG_CONFIG_HOME }
     try {
         $env:HOME = $root; $env:XDG_DATA_HOME = Join-Path $root 'data'; $env:XDG_CONFIG_HOME = Join-Path $root 'config'
-        $folder = Join-Path $root 'data/backgrounds/Test Photos Day'
+        $folder = Join-Path $root 'data/backgrounds/Day Photos'
         foreach ($i in 1, 2) { $null = & sh (Join-Path $src 'install.sh'); Assert-Equal 0 $LASTEXITCODE 'install' }
         Assert-Equal @('/home/me/Pictures', $folder) @(Get-Content $list) 'listed once'
         Set-Content (Join-Path $folder 'mine.jpg') 'x'

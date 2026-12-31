@@ -23,7 +23,9 @@ function Get-WallpaperPack {
     <#
     .SYNOPSIS
         Every pack that has an image: each group in Day and in Night. An image
-        marked Both is in both. Returns @{ Group; Variant; Name; Slug; Files }.
+        marked Both is in both. Returns @{ Group; Variant; Name; Slug; Folder; Files }.
+        Folder is the pack's folder on Linux. Cinnamon's list shows that name and
+        cuts it at about 20 characters, so what tells two packs apart comes first.
     .PARAMETER Credits
         Read-WallpaperCredit's result.
     .PARAMETER ThemeName
@@ -35,7 +37,7 @@ function Get-WallpaperPack {
             $files = @($Credits.Keys | Where-Object { $Credits[$_].Group -ceq $group -and $Credits[$_].Mark -in $variant, 'both' })
             if (-not $files) { continue }
             $name = "$ThemeName $group $variant"
-            [pscustomobject]@{ Group = $group; Variant = $variant; Name = $name; Slug = $name.ToLowerInvariant() -replace ' ', '-'; Files = $files }
+            [pscustomobject]@{ Group = $group; Variant = $variant; Name = $name; Slug = $name.ToLowerInvariant() -replace ' ', '-'; Folder = "$variant $group"; Files = $files }
         }
     }
 }
@@ -91,7 +93,7 @@ function New-PackBackgroundXml {
     $lines = @('<?xml version="1.0" encoding="UTF-8"?>', '<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">', '<wallpapers>')
     foreach ($n in $Pack.Files) {
         $lines += '  <wallpaper deleted="false">', "    <name>$(& $x $Credits[$n].Title)</name>",
-            "    <filename>../backgrounds/$(& $x $Pack.Name)/$n</filename>", '    <options>zoom</options>', '  </wallpaper>'
+            "    <filename>../backgrounds/$(& $x $Pack.Folder)/$n</filename>", '    <options>zoom</options>', '  </wallpaper>'
     }
     return (($lines + '</wallpapers>') -join "`n") + "`n"
 }
@@ -101,9 +103,10 @@ $Common = @'
 # @WHAT@ @NAME@ for the current user. No root needed.
 set -eu
 name='@NAME@'
+folder='@FOLDER@'
 slug='@SLUG@'
 data="${XDG_DATA_HOME:-${HOME:?}/.local/share}"
-pictures="$data/backgrounds/$name"
+pictures="$data/backgrounds/$folder"
 xml="$data/gnome-background-properties/$slug.xml"
 folders="${XDG_CONFIG_HOME:-$HOME/.config}/cinnamon/backgrounds/user-folders.lst"
 files='@FILES@'
@@ -158,7 +161,7 @@ function New-PackScript {
     param([Parameter(Mandatory)]$Pack, [Parameter(Mandatory)][ValidateSet('install', 'uninstall')][string]$Kind)
     $body = if ($Kind -eq 'install') { $Install } else { $Uninstall }
     $what = if ($Kind -eq 'install') { 'Installs' } else { 'Removes' }
-    $text = $Common.Replace('@WHAT@', $what).Replace('@NAME@', $Pack.Name).Replace('@SLUG@', $Pack.Slug).Replace('@FILES@', ($Pack.Files -join ' ')) + "`n" + $body
+    $text = $Common.Replace('@WHAT@', $what).Replace('@NAME@', $Pack.Name).Replace('@SLUG@', $Pack.Slug).Replace('@FOLDER@', $Pack.Folder).Replace('@FILES@', ($Pack.Files -join ' ')) + "`n" + $body
     return $text.Replace("`r`n", "`n").TrimEnd() + "`n"
 }
 
@@ -173,16 +176,16 @@ Install, for your user only:
   1. Close the background settings if they are open.
   2. In this folder, run: sh install.sh
   3. Pick a picture:
-     Cinnamon: System Settings > Backgrounds, then "$($Pack.Name)" in the list on the left.
+     Cinnamon: System Settings > Backgrounds, then "$($Pack.Folder)" in the list on the left.
      GNOME:    Settings > Appearance. The pictures are among the backgrounds.
      KDE:      Configure Desktop and Wallpaper > Wallpaper type: Slideshow, then add the folder below.
      Xfce:     Desktop settings > Background > Folder, then choose the folder below.
 
-The pictures go in ~/.local/share/backgrounds/$($Pack.Name).
+The pictures go in ~/.local/share/backgrounds/$($Pack.Folder).
 
 Remove: pick another background first, close the settings, then run
 
-  sh ~/.local/share/backgrounds/"$($Pack.Name)"/uninstall.sh
+  sh ~/.local/share/backgrounds/"$($Pack.Folder)"/uninstall.sh
 
 Credits and licenses are in CREDITS.txt.
 "@.Replace("`r`n", "`n") + "`n"
