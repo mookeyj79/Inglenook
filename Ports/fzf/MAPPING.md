@@ -38,6 +38,6 @@ One `--color` option in `FZF_DEFAULT_OPTS`, built from `template/fzf.env` into `
 
 - fzf and zoxide need no login or license (MIT).
 - fzf 0.44.1 and xterm come from the pinned Ubuntu snapshot, so the recipe has no `version`.
-- The scene (`build/photograph/scenes/cli/fzf/stage.sh`) runs fzf from an interactive bash, so `~/.bashrc` loads the theme as the README says. The query, two marked lines, and the preview are set by fzf options and a `start` binding, standing in for typing: not tested by hand.
+- The scene (`build/photograph/scenes/cli/fzf/stage.sh`) runs fzf from an interactive bash, so `~/.bashrc` loads the theme as the README says. The query, two marked lines, and the preview are set by fzf options and a `load` binding, standing in for typing: not tested by hand.
 - xterm draws box characters itself (`forceBoxChars`); with font glyphs the borders showed gaps between rows.
-- Two takes sometimes differ and a third decides. Cause not found yet.
+- The marks are set on `load`, not `start`. fzf reads its list in the background, so `start` can fire before there is a line to mark, and shots used to come out with no marks and a count of (0). `load` waits for the whole list ([fzf 0.44.1 man page](https://github.com/junegunn/fzf/blob/0.44.1/man/man1/fzf.1)).
