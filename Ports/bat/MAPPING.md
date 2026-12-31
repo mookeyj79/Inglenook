@@ -59,4 +59,4 @@ bat reads three global settings of a `.tmTheme`: `foreground`, `gutterForeground
 
 - bat needs no login and no license (MIT or Apache 2.0).
 - Shot in GNOME Terminal (stock colors until #6), in the CLI scene: `build/photograph/scenes/cli/bat/stage.sh` prints the editor scene's `Contrast.psm1` with one changed, added and removed line, and highlights line 23.
-- The apply steps are the README's install steps for Linux, with the config lines appended by `printf` instead of an editor: not tested by hand.
+- The apply steps are the README's install steps for Linux, with the config lines appended by a shorter `printf`: not tested by hand.

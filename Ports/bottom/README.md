@@ -29,22 +29,149 @@
 
 ## Install
 
-bottom keeps its colors in the `[styles]` section of its config file, `bottom.toml`.
+bottom keeps its colors in the `[styles]` section of its config file, `bottom.toml`. The theme is a set of those sections, added to the end of the file.
 
-1. Pick the theme file: [`dist/day/inglenook-day.toml`](dist/day/inglenook-day.toml) for Inglenook Day, [`dist/night/inglenook-night.toml`](dist/night/inglenook-night.toml) for Inglenook Night.
-2. Run `btm` once and quit with `q`. bottom writes a default `bottom.toml` the first time it runs.
-3. Open `bottom.toml` in a text editor:
-   - Windows: `%APPDATA%\bottom\bottom.toml`
-   - Linux: `~/.config/bottom/bottom.toml`
-   - macOS: `~/Library/Application Support/bottom/bottom.toml`
-4. If the file has a `[styles]` section, or lines starting with `[styles.`, delete them, with the settings under them.
-5. Paste the whole theme file at the end of `bottom.toml` and save it.
-6. Start `btm`.
+### Linux
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Start bottom once, and quit with `q`. It writes a default `bottom.toml` the first time it runs.
+
+   ```sh
+   btm
+   ```
+
+3. Look for colors you already have in `~/.config/bottom/bottom.toml`:
+
+   ```sh
+   grep -n '^\[styles' ~/.config/bottom/bottom.toml
+   ```
+
+   If this prints nothing, go on to step 4. If it lists lines, open the file, delete each of those sections with the settings under it, and save:
+
+   ```sh
+   nano ~/.config/bottom/bottom.toml
+   ```
+
+4. Add the theme to the end of the file. It does nothing if there is still a `[styles` section. For Day:
+
+   ```sh
+   grep -q '^\[styles' ~/.config/bottom/bottom.toml || { echo; cat Ports/bottom/dist/day/inglenook-day.toml; } >> ~/.config/bottom/bottom.toml
+   ```
+
+   For Night:
+
+   ```sh
+   grep -q '^\[styles' ~/.config/bottom/bottom.toml || { echo; cat Ports/bottom/dist/night/inglenook-night.toml; } >> ~/.config/bottom/bottom.toml
+   ```
+
+5. Start bottom again:
+
+   ```sh
+   btm
+   ```
+
+### macOS
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Start bottom once, and quit with `q`. It writes a default `bottom.toml` the first time it runs.
+
+   ```sh
+   btm
+   ```
+
+3. Look for colors you already have in `~/Library/Application Support/bottom/bottom.toml`:
+
+   ```sh
+   grep -n '^\[styles' "$HOME/Library/Application Support/bottom/bottom.toml"
+   ```
+
+   If this prints nothing, go on to step 4. If it lists lines, open the file, delete each of those sections with the settings under it, and save:
+
+   ```sh
+   nano "$HOME/Library/Application Support/bottom/bottom.toml"
+   ```
+
+4. Add the theme to the end of the file. It does nothing if there is still a `[styles` section. For Day:
+
+   ```sh
+   grep -q '^\[styles' "$HOME/Library/Application Support/bottom/bottom.toml" || { echo; cat Ports/bottom/dist/day/inglenook-day.toml; } >> "$HOME/Library/Application Support/bottom/bottom.toml"
+   ```
+
+   For Night:
+
+   ```sh
+   grep -q '^\[styles' "$HOME/Library/Application Support/bottom/bottom.toml" || { echo; cat Ports/bottom/dist/night/inglenook-night.toml; } >> "$HOME/Library/Application Support/bottom/bottom.toml"
+   ```
+
+5. Start bottom again:
+
+   ```sh
+   btm
+   ```
+
+### Windows
+
+Run these in PowerShell.
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Start bottom once, and quit with `q`. It writes a default `bottom.toml` the first time it runs.
+
+   ```powershell
+   btm
+   ```
+
+3. Look for colors you already have in `%APPDATA%\bottom\bottom.toml`:
+
+   ```powershell
+   Select-String -Path "$env:APPDATA\bottom\bottom.toml" -Pattern '^\[styles'
+   ```
+
+   If this prints nothing, go on to step 4. If it lists lines, open the file, delete each of those sections with the settings under it, and save:
+
+   ```powershell
+   notepad "$env:APPDATA\bottom\bottom.toml"
+   ```
+
+4. Add the theme to the end of the file. It does nothing if there is still a `[styles` section. For Day:
+
+   ```powershell
+   if (-not (Select-String -Path "$env:APPDATA\bottom\bottom.toml" -Pattern '^\[styles' -Quiet)) { Add-Content "$env:APPDATA\bottom\bottom.toml" '', (Get-Content Ports\bottom\dist\day\inglenook-day.toml) }
+   ```
+
+   For Night:
+
+   ```powershell
+   if (-not (Select-String -Path "$env:APPDATA\bottom\bottom.toml" -Pattern '^\[styles' -Quiet)) { Add-Content "$env:APPDATA\bottom\bottom.toml" '', (Get-Content Ports\bottom\dist\night\inglenook-night.toml) }
+   ```
+
+5. Start bottom again:
+
+   ```powershell
+   btm
+   ```
 
 Files to use:
 
-- Inglenook Day: `dist/day/inglenook-day.toml`
-- Inglenook Night: `dist/night/inglenook-night.toml`
+- Inglenook Day: [`dist/day/inglenook-day.toml`](dist/day/inglenook-day.toml)
+- Inglenook Night: [`dist/night/inglenook-night.toml`](dist/night/inglenook-night.toml)
 
 ## Set the font
 
@@ -61,8 +188,28 @@ The background turns the theme's soft neutral, the borders are quiet lines, and 
 
 ## Switch between Day and Night
 
-1. Open `bottom.toml` and delete the theme's lines, from the first `[styles.` line to the end of the theme.
-2. Paste the other theme file in their place and save.
+1. Take the theme out of `bottom.toml`. On Linux and macOS, this saves a copy next to it first, as `bottom.toml.inglenook.bak`. On Linux:
+
+   ```sh
+   cp ~/.config/bottom/bottom.toml ~/.config/bottom/bottom.toml.inglenook.bak &&
+   sed '/^# Inglenook .* for bottom/,/^low_battery_color/d' ~/.config/bottom/bottom.toml.inglenook.bak > ~/.config/bottom/bottom.toml
+   ```
+
+   On macOS:
+
+   ```sh
+   cp "$HOME/Library/Application Support/bottom/bottom.toml" "$HOME/Library/Application Support/bottom/bottom.toml.inglenook.bak" &&
+   sed '/^# Inglenook .* for bottom/,/^low_battery_color/d' "$HOME/Library/Application Support/bottom/bottom.toml.inglenook.bak" > "$HOME/Library/Application Support/bottom/bottom.toml"
+   ```
+
+   On Windows, open the file, delete everything from the `# Inglenook` line to the `low_battery_color` line, and save:
+
+   ```powershell
+   notepad "$env:APPDATA\bottom\bottom.toml"
+   ```
+
+2. Add the other variant: run its command from step 4 of [Install](#install), from the `Inglenook` folder you cloned.
+
 3. Restart `btm`.
 
 ## Switch automatically
@@ -73,7 +220,26 @@ The background turns the theme's soft neutral, the borders are quiet lines, and 
 
 ## Uninstall
 
-1. Delete the theme's `[styles.` sections from `bottom.toml`.
+1. Take the theme out of `bottom.toml`. On Linux and macOS, this saves a copy next to it first, as `bottom.toml.inglenook.bak`. On Linux:
+
+   ```sh
+   cp ~/.config/bottom/bottom.toml ~/.config/bottom/bottom.toml.inglenook.bak &&
+   sed '/^# Inglenook .* for bottom/,/^low_battery_color/d' ~/.config/bottom/bottom.toml.inglenook.bak > ~/.config/bottom/bottom.toml
+   ```
+
+   On macOS:
+
+   ```sh
+   cp "$HOME/Library/Application Support/bottom/bottom.toml" "$HOME/Library/Application Support/bottom/bottom.toml.inglenook.bak" &&
+   sed '/^# Inglenook .* for bottom/,/^low_battery_color/d' "$HOME/Library/Application Support/bottom/bottom.toml.inglenook.bak" > "$HOME/Library/Application Support/bottom/bottom.toml"
+   ```
+
+   On Windows, open the file, delete everything from the `# Inglenook` line to the `low_battery_color` line, and save:
+
+   ```powershell
+   notepad "$env:APPDATA\bottom\bottom.toml"
+   ```
+
 2. Restart `btm`. It goes back to its default colors.
 
 ## Troubleshooting

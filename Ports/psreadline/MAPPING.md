@@ -47,5 +47,5 @@ One `Set-PSReadLineOption -Colors` call in `template/psreadline.ps1`, a PowerShe
 
 - PowerShell and PSReadLine need no login or license (MIT: [PowerShell](https://github.com/PowerShell/PowerShell/blob/master/LICENSE.txt), [PSReadLine](https://github.com/PowerShell/PSReadLine/blob/master/License.txt)).
 - PowerShell 7.6.10 (with PSReadLine 2.4.5) is installed from its GitHub release `.deb`, checked against its SHA-256. It runs in the GNOME Terminal port, the host.
-- **apply** is the README's steps 1, 2, 4 and 5 for Linux. Step 3 is Windows only.
+- **apply** is the README's steps 2 and 3.
 - **stage** seeds the PSReadLine history the list view suggests from, and turns off PowerShell's update check. The scene (`build/photograph/scenes/cli/psreadline/`) types each command line for PSReadLine when it first waits for a key (`PowerShell.OnIdle` and `PSConsoleReadLine::Insert`), standing in for typing: not tested by hand. Each past line is drawn by its own PowerShell, which then exits; the command's output is fixed text. The prompt and the list view (`-PredictionViewStyle ListView`) are set by the scene, not by the theme.

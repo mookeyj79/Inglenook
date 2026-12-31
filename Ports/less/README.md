@@ -31,24 +31,75 @@
 
 ### Zsh or Bash (Linux, macOS, WSL)
 
-1. Create the folder `~/.config/inglenook/`.
-2. Save `dist/day/less.sh` (or `dist/night/less.sh`) into it as `~/.config/inglenook/less.sh`.
-3. Open `~/.zshrc` (or `~/.bashrc`) and add this line at the end, after anything that sets `LESS`:
+1. Get the theme files:
 
    ```sh
-   source ~/.config/inglenook/less.sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Copy the file for your variant into `~/.config/inglenook/`.
+
+   For Day:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/less/dist/day/less.sh ~/.config/inglenook/less.sh
+   ```
+
+   For Night:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/less/dist/night/less.sh ~/.config/inglenook/less.sh
+   ```
+
+3. Load it from your shell's startup file. This adds the line once, at the end, after anything that sets `LESS`.
+
+   For Zsh:
+
+   ```sh
+   grep -qsxF 'source ~/.config/inglenook/less.sh' ~/.zshrc || printf '\n%s\n' 'source ~/.config/inglenook/less.sh' >> ~/.zshrc
+   ```
+
+   For Bash:
+
+   ```sh
+   grep -qsxF 'source ~/.config/inglenook/less.sh' ~/.bashrc || printf '\n%s\n' 'source ~/.config/inglenook/less.sh' >> ~/.bashrc
    ```
 
 4. Open a new terminal.
 
 ### PowerShell (Windows, macOS, Linux)
 
-1. Create the folder `~/.config/inglenook/` (on Windows, `%USERPROFILE%\.config\inglenook\`).
-2. Save `dist/day/less.ps1` (or `dist/night/less.ps1`) into it as `less.ps1`.
-3. Run `notepad $PROFILE` (or open `$PROFILE` in any editor) and add this line at the end, after anything that sets `LESS`:
+1. Get the theme files:
 
    ```powershell
-   . ~/.config/inglenook/less.ps1
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Copy the file for your variant into `~/.config/inglenook/`.
+
+   For Day:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.config/inglenook
+   Copy-Item Ports/less/dist/day/less.ps1 ~/.config/inglenook/less.ps1
+   ```
+
+   For Night:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.config/inglenook
+   Copy-Item Ports/less/dist/night/less.ps1 ~/.config/inglenook/less.ps1
+   ```
+
+3. Load it from your PowerShell profile. This creates the profile if you have none, and adds the line once, at the end, after anything that sets `LESS`:
+
+   ```powershell
+   if (-not (Test-Path $PROFILE)) { New-Item -ItemType File -Force $PROFILE }
+   if (-not (Select-String -Path $PROFILE -SimpleMatch 'inglenook/less.ps1' -Quiet)) { Add-Content $PROFILE "`n. ~/.config/inglenook/less.ps1" }
    ```
 
 4. Open a new PowerShell window.
@@ -76,8 +127,34 @@ less uses the terminal's font. Set [FiraCode Nerd Font](https://www.nerdfonts.co
 
 ## Switch between Day and Night
 
-1. Replace `~/.config/inglenook/less.sh` (or `less.ps1`) with the file of the other variant.
+1. Go to the `Inglenook` folder you cloned, and copy the other variant over the one you have.
+
+   Zsh or Bash, to Day:
+
+   ```sh
+   cp Ports/less/dist/day/less.sh ~/.config/inglenook/less.sh
+   ```
+
+   Zsh or Bash, to Night:
+
+   ```sh
+   cp Ports/less/dist/night/less.sh ~/.config/inglenook/less.sh
+   ```
+
+   PowerShell, to Day:
+
+   ```powershell
+   Copy-Item Ports/less/dist/day/less.ps1 ~/.config/inglenook/less.ps1
+   ```
+
+   PowerShell, to Night:
+
+   ```powershell
+   Copy-Item Ports/less/dist/night/less.ps1 ~/.config/inglenook/less.ps1
+   ```
+
 2. Switch your terminal to the same variant.
+
 3. Open a new terminal.
 
 ## Switch automatically
@@ -88,15 +165,57 @@ less uses the terminal's font. Set [FiraCode Nerd Font](https://www.nerdfonts.co
 
 ## Uninstall
 
-1. Delete the source line from `~/.zshrc`, `~/.bashrc` or `$PROFILE`.
-2. Delete `~/.config/inglenook/less.sh` and `less.ps1`.
-3. Open a new terminal.
+### Zsh or Bash
+
+1. Remove the theme's line from your shell's startup file. The command saves a copy of the file first, ending in `.inglenook-bak`.
+
+   For Zsh:
+
+   ```sh
+   cp ~/.zshrc ~/.zshrc.inglenook-bak &&
+     grep -vxF 'source ~/.config/inglenook/less.sh' ~/.zshrc.inglenook-bak > ~/.zshrc
+   ```
+
+   For Bash:
+
+   ```sh
+   cp ~/.bashrc ~/.bashrc.inglenook-bak &&
+     grep -vxF 'source ~/.config/inglenook/less.sh' ~/.bashrc.inglenook-bak > ~/.bashrc
+   ```
+
+2. Delete the theme file:
+
+   ```sh
+   rm -f ~/.config/inglenook/less.sh
+   ```
+
+3. Open a new terminal. less is back to its own look.
+
+### PowerShell
+
+1. Remove the theme's line from your profile. The command saves a copy of your profile first, ending in `.inglenook-bak`.
+
+   ```powershell
+   if (Test-Path $PROFILE) {
+       Copy-Item $PROFILE "$PROFILE.inglenook-bak"
+       Get-Content "$PROFILE.inglenook-bak" | Where-Object { $_ -ne '. ~/.config/inglenook/less.ps1' } | Set-Content -Encoding UTF8 $PROFILE
+   }
+   ```
+
+2. Delete the theme file:
+
+   ```powershell
+   Remove-Item ~/.config/inglenook/less.ps1 -ErrorAction Ignore
+   ```
+
+3. Open a new PowerShell window. less is back to its own look.
 
 ## Troubleshooting
 
 - **less says "Invalid color string"**: an option before the Inglenook ones in `LESS` takes a string and does not end with `$`. Add `$` after it.
 - **Raw codes such as `ESC[31m` show in git or man output**: `LESS` lost `-R`. Add `-R` to the start of `LESS`.
 - **Colors look wrong**: the terminal is not set to Inglenook, or not to the same variant.
+- **"running scripts is disabled on this system"**: Windows PowerShell does not run profiles until you allow it. Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then open a new window.
 
 ## Known limits
 

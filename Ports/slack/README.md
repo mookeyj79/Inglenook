@@ -25,26 +25,42 @@ Slack's custom themes are four colors pasted as one line. Each variant is a file
 
 ## Install
 
-1. Open the file for the variant you want and copy its one line:
-   - Inglenook Day: `dist/day/slack-theme.txt`
-   - Inglenook Night: `dist/night/slack-theme.txt`
-2. In the Slack desktop app, click your profile picture in the sidebar.
-3. Select **Preferences**.
-4. Click **Appearance**.
-5. Under **Color Mode**, pick **Light** for Inglenook Day or **Dark** for Inglenook Night.
-6. Select **Custom theme**.
-7. Next to **Theme Colors**, click **Import theme**.
-8. Paste the line you copied and click **Apply**. The four color swatches change to the theme's colors.
-9. Untick **Window gradient**, so the window is one solid color.
-10. For Inglenook Day, untick **Darker sidebars**. For Inglenook Night, leave it as it is.
-11. Click **Save changes**.
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Print the line for the variant you want, and copy it. For Day:
+
+   ```sh
+   cat Ports/slack/dist/day/slack-theme.txt
+   ```
+
+   For Night:
+
+   ```sh
+   cat Ports/slack/dist/night/slack-theme.txt
+   ```
+
+3. In the Slack desktop app, click your profile picture in the sidebar.
+4. Select **Preferences**.
+5. Click **Appearance**.
+6. Under **Color Mode**, pick **Light** for Inglenook Day or **Dark** for Inglenook Night.
+7. Select **Custom theme**.
+8. Next to **Theme Colors**, click **Import theme**.
+9. Paste the line you copied and click **Apply**. The four color swatches change to the theme's colors.
+10. Untick **Window gradient**, so the window is one solid color.
+11. For Inglenook Day, untick **Darker sidebars**. For Inglenook Night, leave it as it is.
+12. Click **Save changes**.
 
 Slack keeps a theme per workspace. Repeat these steps in each workspace you want themed.
 
-Files to use:
+Files to use, if you would rather open one and copy the line from it:
 
-- Inglenook Day: `dist/day/slack-theme.txt`
-- Inglenook Night: `dist/night/slack-theme.txt`
+- Inglenook Day: [`dist/day/slack-theme.txt`](dist/day/slack-theme.txt)
+- Inglenook Night: [`dist/night/slack-theme.txt`](dist/night/slack-theme.txt)
 
 ## Check that it worked
 
@@ -54,7 +70,7 @@ The sidebar and window frame take the theme's warm, quiet background, and the ch
 
 1. Open **Preferences** > **Appearance**.
 2. Change **Color Mode** to **Light** or **Dark** to match the variant.
-3. Under **Custom theme**, click **Import theme** and paste the other variant's line, then click **Apply** and **Save changes**.
+3. Under **Custom theme**, click **Import theme** and paste the other variant's line (step 2 of [Install](#install) prints it), then click **Apply** and **Save changes**.
 
 ## Uninstall
 

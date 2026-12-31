@@ -31,16 +31,48 @@ This port is a color scheme for xed, the Text Editor in Linux Mint: the text, sy
 
 ## Install
 
-1. Download [`dist/day/inglenook-day.xml`](dist/day/inglenook-day.xml) and [`dist/night/inglenook-night.xml`](dist/night/inglenook-night.xml).
-2. Open the folder `~/.local/share/xed/styles/`, and create it if it does not exist.
-3. Save both files in that folder.
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create xed's styles folder, if it is not there yet:
+
+   ```sh
+   mkdir -p ~/.local/share/xed/styles
+   ```
+
+3. Copy both variants into it:
+
+   ```sh
+   cp Ports/xed/dist/day/inglenook-day.xml Ports/xed/dist/night/inglenook-night.xml ~/.local/share/xed/styles/
+   ```
+
 4. Close every xed window, then start xed again.
-5. Open **Edit** > **Preferences** and go to the **Theme** tab.
-6. Under **Style scheme**, choose **Inglenook Day** or **Inglenook Night**.
-7. For Inglenook Night, turn on **Use dark theme variant (if available)** under **Dark theme**. For Inglenook Day, turn it off.
-8. Close the Preferences window.
+5. Pick the scheme, and the light or dark window around it. For Day:
+
+   ```sh
+   gsettings set org.x.editor.preferences.editor scheme "inglenook-day"
+   gsettings set org.x.editor.preferences.editor prefer-dark-theme false
+   ```
+
+   For Night:
+
+   ```sh
+   gsettings set org.x.editor.preferences.editor scheme "inglenook-night"
+   gsettings set org.x.editor.preferences.editor prefer-dark-theme true
+   ```
+
+   Or in xed: open **Edit** > **Preferences** and go to the **Theme** tab. Under **Style scheme**, choose **Inglenook Day** or **Inglenook Night**. Under **Dark theme**, turn **Use dark theme variant (if available)** on for Night or off for Day.
 
 The **+** button under the scheme list (**Install scheme**) does steps 2 and 3 for you, one file at a time.
+
+Files to use:
+
+- Inglenook Day: [`dist/day/inglenook-day.xml`](dist/day/inglenook-day.xml)
+- Inglenook Night: [`dist/night/inglenook-night.xml`](dist/night/inglenook-night.xml)
 
 ## Set the font
 
@@ -48,6 +80,13 @@ Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in
 
 1. In **Edit** > **Preferences**, on the **Editor** tab, turn off **Use the system fixed width font** under **Font**.
 2. Click the font button that appears and pick **FiraCode Nerd Font Mono**.
+
+Or set it from a terminal. The number is the size:
+
+```sh
+gsettings set org.x.editor.preferences.editor use-default-font false
+gsettings set org.x.editor.preferences.editor editor-font "FiraCode Nerd Font Mono 12"
+```
 
 ## Check that it worked
 
@@ -58,6 +97,20 @@ Open a source file. The background matches the variant, keywords and strings tak
 1. In **Edit** > **Preferences**, on the **Theme** tab, choose the other scheme under **Style scheme**.
 2. Turn **Use dark theme variant (if available)** on for Night or off for Day.
 
+Or from a terminal. For Day:
+
+```sh
+gsettings set org.x.editor.preferences.editor scheme "inglenook-day"
+gsettings set org.x.editor.preferences.editor prefer-dark-theme false
+```
+
+For Night:
+
+```sh
+gsettings set org.x.editor.preferences.editor scheme "inglenook-night"
+gsettings set org.x.editor.preferences.editor prefer-dark-theme true
+```
+
 ## Switch automatically
 
 ### Linux
@@ -66,8 +119,20 @@ Open a source file. The background matches the variant, keywords and strings tak
 
 ## Uninstall
 
-1. In **Edit** > **Preferences**, on the **Theme** tab, choose another scheme, such as **Xed**.
-2. Select **Inglenook Day** and click the **-** button (**Remove scheme**), then do the same for **Inglenook Night**. Or delete both files from `~/.local/share/xed/styles/`.
+1. In **Edit** > **Preferences**, on the **Theme** tab, choose another scheme, such as **Xed**. Or put the scheme and the window back to their defaults from a terminal:
+
+   ```sh
+   gsettings reset org.x.editor.preferences.editor scheme
+   gsettings reset org.x.editor.preferences.editor prefer-dark-theme
+   ```
+
+2. Delete both files:
+
+   ```sh
+   rm -f ~/.local/share/xed/styles/inglenook-day.xml ~/.local/share/xed/styles/inglenook-night.xml
+   ```
+
+   Or, on the **Theme** tab, select **Inglenook Day** and click the **-** button (**Remove scheme**), then do the same for **Inglenook Night**.
 
 ## Troubleshooting
 

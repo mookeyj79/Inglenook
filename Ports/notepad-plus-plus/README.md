@@ -31,18 +31,47 @@ The port is two Style Configurator themes. They color the editor: the text and i
 
 ## Install
 
-1. Download or clone this repo.
-2. Open File Explorer, click the address bar, type `%AppData%\Notepad++\themes`, and press **Enter**. If the folder does not exist, create it.
+Run the commands in PowerShell.
 
-   With the portable version of Notepad++, or if you chose not to use `%AppData%` when you installed it, use the `themes` folder next to `notepad++.exe` instead.
-3. Copy these two files into it:
-   - `Ports/notepad-plus-plus/dist/day/Inglenook Day.xml`
-   - `Ports/notepad-plus-plus/dist/night/Inglenook Night.xml`
-4. Close Notepad++ and open it again. Themes are read at startup.
-5. Open **Settings** > **Preferences** > **Dark Mode** and pick **Light mode**. Click **Close**.
-6. Open **Settings** > **Style Configurator**. In **Select theme**, pick **Inglenook Day**, then click **Save & Close**.
-7. Open **Settings** > **Preferences** > **Dark Mode** and pick **Dark mode**. Click **Close**.
-8. Open **Settings** > **Style Configurator**. In **Select theme**, pick **Inglenook Night**, then click **Save & Close**.
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Set the themes folder. This is the usual one:
+
+   ```powershell
+   $themes = "$env:APPDATA\Notepad++\themes"
+   ```
+
+   With the portable version of Notepad++, or if you chose not to use `%AppData%` when you installed it, the folder is `themes` next to `notepad++.exe`. Put its path in instead:
+
+   ```powershell
+   $themes = "<Notepad++ folder>\themes"
+   ```
+
+   If that folder is under `C:\Program Files`, you need administrator rights: right-click **PowerShell** in the Start menu, click **Run as administrator**, go back to the `Inglenook` folder with `cd`, and run this step there.
+
+3. Create the folder, if it is not there yet:
+
+   ```powershell
+   New-Item -ItemType Directory -Force $themes
+   ```
+
+4. Copy the Day and Night themes into it:
+
+   ```powershell
+   Copy-Item "Ports/notepad-plus-plus/dist/day/Inglenook Day.xml" $themes
+   Copy-Item "Ports/notepad-plus-plus/dist/night/Inglenook Night.xml" $themes
+   ```
+
+5. Close Notepad++ and open it again. Themes are read at startup.
+6. Open **Settings** > **Preferences** > **Dark Mode** and pick **Light mode**. Click **Close**.
+7. Open **Settings** > **Style Configurator**. In **Select theme**, pick **Inglenook Day**, then click **Save & Close**.
+8. Open **Settings** > **Preferences** > **Dark Mode** and pick **Dark mode**. Click **Close**.
+9. Open **Settings** > **Style Configurator**. In **Select theme**, pick **Inglenook Night**, then click **Save & Close**.
 
 Notepad++ now remembers Inglenook Day for Light Mode and Inglenook Night for Dark Mode.
 
@@ -86,12 +115,17 @@ In Dark Mode, Notepad++ draws its menu bar, toolbar, and panels in its own dark 
 
 1. Open **Settings** > **Style Configurator**, pick **Default (stylers.xml)** in **Select theme**, and click **Save & Close**. In Dark Mode, pick **DarkModeDefault** instead.
 2. Close Notepad++.
-3. Delete `Inglenook Day.xml` and `Inglenook Night.xml` from the `themes` folder in step 2 of Install.
+3. In PowerShell, delete the two theme files. If you used another folder in step 2 of [Install](#install), put it in the first line:
+
+   ```powershell
+   $themes = "$env:APPDATA\Notepad++\themes"
+   Remove-Item "$themes\Inglenook Day.xml", "$themes\Inglenook Night.xml" -ErrorAction Ignore
+   ```
 
 ## Troubleshooting
 
-- **Inglenook is missing from Select theme**: check that the files are in the folder from step 2, then restart Notepad++. If you use the portable version, they go in the `themes` folder next to `notepad++.exe`.
-- **The theme changes when you switch modes**: that is how Notepad++ works. Set the theme for each mode (steps 5 to 8).
+- **Inglenook is missing from Select theme**: check that the files are in the folder from step 2 of [Install](#install), then restart Notepad++. If you use the portable version, they go in the `themes` folder next to `notepad++.exe`.
+- **The theme changes when you switch modes**: that is how Notepad++ works. Set the theme for each mode (steps 6 to 9 of [Install](#install)).
 - **Text shows in another font**: FiraCode Nerd Font Mono is not installed. Install it, or pick another font (see Set the font).
 - **A language you use has no syntax colors**: the themes color the common languages. Others show in the plain text color until you set them in **Style Configurator**.
 

@@ -31,33 +31,42 @@ Cinnamon is the desktop of Linux Mint. Its **desktop theme** draws the panel, th
 
 ## Install
 
-1. Download or clone this repo.
-2. Open your home folder in the file manager and press **Ctrl+H** to show hidden folders.
-3. Create a folder named `.themes` if there is none.
-4. Copy the folder `Inglenook Day` from `Ports/cinnamon/dist/day/` into `.themes`. For Night, copy `Inglenook Night` from `Ports/cinnamon/dist/night/`. You can copy both.
-5. Open **System Settings** > **Themes**.
-6. If you see a short page with an **Advanced settings...** button, click that button.
-7. Click **Applications** and pick **Inglenook Day** or **Inglenook Night**. This also sets the window borders.
-8. Click **Desktop** and pick the same one.
-9. Close and reopen any app that still shows its old colors.
+1. Get the theme files:
 
-Or from a terminal in the repo folder. For Day:
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
 
-```sh
-mkdir -p ~/.themes
-cp -r "Ports/cinnamon/dist/day/Inglenook Day" ~/.themes/
-gsettings set org.cinnamon.desktop.interface gtk-theme "Inglenook Day"
-gsettings set org.cinnamon.theme name "Inglenook Day"
-```
+2. Create the themes folder in your home folder, if it is not there yet:
 
-For Night:
+   ```sh
+   mkdir -p ~/.themes
+   ```
 
-```sh
-mkdir -p ~/.themes
-cp -r "Ports/cinnamon/dist/night/Inglenook Night" ~/.themes/
-gsettings set org.cinnamon.desktop.interface gtk-theme "Inglenook Night"
-gsettings set org.cinnamon.theme name "Inglenook Night"
-```
+3. Copy both variants into it:
+
+   ```sh
+   cp -r "Ports/cinnamon/dist/day/Inglenook Day" "Ports/cinnamon/dist/night/Inglenook Night" ~/.themes/
+   ```
+
+4. Set the applications theme, which also sets the window borders, and the desktop theme. For Day:
+
+   ```sh
+   gsettings set org.cinnamon.desktop.interface gtk-theme "Inglenook Day"
+   gsettings set org.cinnamon.theme name "Inglenook Day"
+   ```
+
+   For Night:
+
+   ```sh
+   gsettings set org.cinnamon.desktop.interface gtk-theme "Inglenook Night"
+   gsettings set org.cinnamon.theme name "Inglenook Night"
+   ```
+
+   Or pick them by hand: open **System Settings** > **Themes**. If you see a short page with an **Advanced settings...** button, click it. Click **Applications** and pick **Inglenook Day** or **Inglenook Night**, then click **Desktop** and pick the same one.
+
+5. Close and reopen any app that still shows its old colors.
 
 Files to use:
 
@@ -83,6 +92,16 @@ The theme does not change your fonts. To set them:
 2. Set **Default font**, **Desktop font**, **Document font** and **Window title font** to **Ubuntu Sans**.
 3. Set **Monospace font** to **Ubuntu Sans Mono**.
 
+Or set the same five fonts from a terminal. The number at the end of each line is the size, so change it if you use another:
+
+```sh
+gsettings set org.cinnamon.desktop.interface font-name "Ubuntu Sans 10"
+gsettings set org.nemo.desktop font "Ubuntu Sans 10"
+gsettings set org.gnome.desktop.interface document-font-name "Ubuntu Sans 10"
+gsettings set org.cinnamon.desktop.wm.preferences titlebar-font "Ubuntu Sans 10"
+gsettings set org.gnome.desktop.interface monospace-font-name "Ubuntu Sans Mono 10"
+```
+
 Terminals have their own font: see the guide of yours, such as [GNOME Terminal](../gnome-terminal/README.md#set-the-font).
 
 ## Check that it worked
@@ -95,6 +114,20 @@ The panel turns a soft green-gray in Day, or a dark walnut brown in Night. Open 
 2. Click **Applications** and pick the other variant.
 3. Click **Desktop** and pick the same one.
 
+Or from a terminal. For Day:
+
+```sh
+gsettings set org.cinnamon.desktop.interface gtk-theme "Inglenook Day"
+gsettings set org.cinnamon.theme name "Inglenook Day"
+```
+
+For Night:
+
+```sh
+gsettings set org.cinnamon.desktop.interface gtk-theme "Inglenook Night"
+gsettings set org.cinnamon.theme name "Inglenook Night"
+```
+
 The change shows at once in the desktop and in most open apps. Reopen an app that keeps its old colors. Each variant is its own theme, so switching means picking the other one.
 
 ## Switch automatically
@@ -103,7 +136,7 @@ The change shows at once in the desktop and in most open apps. Reopen an app tha
 
 **Switches with the Cinnamon applet.** Cinnamon has no schedule for light and dark. **Automatic dark/light themes** is an applet by another author that switches at sunrise and sunset, or when you click it.
 
-1. Copy both variants into `.themes`, as in [Install](#install).
+1. Copy both variants into `~/.themes`, as in steps 1 to 3 of [Install](#install).
 2. The applet needs `make` and `g++`. On Linux Mint, install them from a terminal:
 
    ```sh
@@ -170,8 +203,18 @@ The command runs when the applet switches modes, not when you change the theme i
 
 If you set up automatic switching, remove the applet from the panel first, or it puts the theme back. Its command goes with it.
 
-1. Open **System Settings** > **Themes**, and pick **Mint-Y** (or your previous theme) under both **Applications** and **Desktop**.
-2. Delete `Inglenook Day` and `Inglenook Night` from `~/.themes`.
+1. Open **System Settings** > **Themes**, and pick **Mint-Y** (or your previous theme) under both **Applications** and **Desktop**. Or put both back to your system's default from a terminal:
+
+   ```sh
+   gsettings reset org.cinnamon.desktop.interface gtk-theme
+   gsettings reset org.cinnamon.theme name
+   ```
+
+2. Delete both theme folders:
+
+   ```sh
+   rm -rf ~/.themes/"Inglenook Day" ~/.themes/"Inglenook Night"
+   ```
 
 ## Troubleshooting
 

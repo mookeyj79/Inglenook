@@ -54,5 +54,5 @@ The stylesheet starts from the GTK port's GTK 3 stylesheet (`Ports/gtk/template/
 
 - No login or license: GIMP is free software (GPL 3).
 - The recipe installs GIMP's official AppImage (`download.gimp.org`, checked against its SHA256SUMS), extracted, because the Photographer's container cannot run Flatpak. Mint 22.3's own `gimp` package is 2.10, which has a different theme format. The theme files are the same for every GIMP 3.2 build.
-- The apply step copies both dist folders into `~/.config/GIMP/3.2/themes/` (the README's steps 1 to 4) and writes `theme` and `theme-color-scheme` to `gimprc`, which stands in for picking the theme and color scheme in **Preferences** (steps 6 to 9). Not tested by hand.
+- The apply step copies both dist folders into `~/.config/GIMP/3.2/themes/` (the README's copy commands) and writes `theme` and `theme-color-scheme` to `gimprc`, which stands in for picking the theme and color scheme in **Preferences** (**Pick the theme in GIMP** in the README). Not tested by hand.
 - The stage step (`build/photograph/scenes/app/gimp/stage.sh`) turns off the welcome dialog, tips and update checks, sizes the single window, and builds a three-layer `porch.xcf` from a repo wallpaper in a batch run, which also fills GIMP's plug-in cache before the shot.

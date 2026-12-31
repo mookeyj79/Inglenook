@@ -33,24 +33,75 @@ The same file also colors the interactive picker of [zoxide](https://github.com/
 
 ### Zsh or Bash (Linux, macOS, WSL)
 
-1. Make the folder: `mkdir -p ~/.config/inglenook`
-2. Download [`dist/day/fzf.sh`](dist/day/fzf.sh) (or [`dist/night/fzf.sh`](dist/night/fzf.sh)) and save it as `~/.config/inglenook/fzf.sh`.
-3. Open `~/.zshrc` (Zsh) or `~/.bashrc` (Bash) and add this line near the end, after any line that sets `FZF_DEFAULT_OPTS`:
+1. Get the theme files:
 
    ```sh
-   source ~/.config/inglenook/fzf.sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Copy the file for your variant into `~/.config/inglenook/`.
+
+   For Day:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/fzf/dist/day/fzf.sh ~/.config/inglenook/fzf.sh
+   ```
+
+   For Night:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/fzf/dist/night/fzf.sh ~/.config/inglenook/fzf.sh
+   ```
+
+3. Load it from your shell's startup file. This adds the line once, at the end, after any line that sets `FZF_DEFAULT_OPTS`.
+
+   For Zsh:
+
+   ```sh
+   grep -qsxF 'source ~/.config/inglenook/fzf.sh' ~/.zshrc || printf '\n%s\n' 'source ~/.config/inglenook/fzf.sh' >> ~/.zshrc
+   ```
+
+   For Bash:
+
+   ```sh
+   grep -qsxF 'source ~/.config/inglenook/fzf.sh' ~/.bashrc || printf '\n%s\n' 'source ~/.config/inglenook/fzf.sh' >> ~/.bashrc
    ```
 
 4. Open a new terminal.
 
 ### PowerShell (Windows, macOS, Linux)
 
-1. Make the folder: `New-Item -ItemType Directory -Force ~/.config/inglenook`
-2. Download [`dist/day/fzf.ps1`](dist/day/fzf.ps1) (or [`dist/night/fzf.ps1`](dist/night/fzf.ps1)) and save it as `~/.config/inglenook/fzf.ps1`.
-3. Run `notepad $PROFILE` (or open `$PROFILE` in any editor) and add this line near the end, after any line that sets `FZF_DEFAULT_OPTS`:
+1. Get the theme files:
 
    ```powershell
-   . ~/.config/inglenook/fzf.ps1
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Copy the file for your variant into `~/.config/inglenook/`.
+
+   For Day:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.config/inglenook
+   Copy-Item Ports/fzf/dist/day/fzf.ps1 ~/.config/inglenook/fzf.ps1
+   ```
+
+   For Night:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.config/inglenook
+   Copy-Item Ports/fzf/dist/night/fzf.ps1 ~/.config/inglenook/fzf.ps1
+   ```
+
+3. Load it from your PowerShell profile. This creates the profile if you have none, and adds the line once, at the end, after any line that sets `FZF_DEFAULT_OPTS`:
+
+   ```powershell
+   if (-not (Test-Path $PROFILE)) { New-Item -ItemType File -Force $PROFILE }
+   if (-not (Select-String -Path $PROFILE -SimpleMatch 'inglenook/fzf.ps1' -Quiet)) { Add-Content $PROFILE "`n. ~/.config/inglenook/fzf.ps1" }
    ```
 
 4. Open a new PowerShell window.
@@ -74,7 +125,32 @@ Run `ls | fzf`. The list sits on the theme's background, the line under the poin
 
 ## Switch between Day and Night
 
-1. Replace `~/.config/inglenook/fzf.sh` (or `fzf.ps1`) with the file from the other variant.
+1. Go to the `Inglenook` folder you cloned, and copy the other variant over the one you have.
+
+   Zsh or Bash, to Day:
+
+   ```sh
+   cp Ports/fzf/dist/day/fzf.sh ~/.config/inglenook/fzf.sh
+   ```
+
+   Zsh or Bash, to Night:
+
+   ```sh
+   cp Ports/fzf/dist/night/fzf.sh ~/.config/inglenook/fzf.sh
+   ```
+
+   PowerShell, to Day:
+
+   ```powershell
+   Copy-Item Ports/fzf/dist/day/fzf.ps1 ~/.config/inglenook/fzf.ps1
+   ```
+
+   PowerShell, to Night:
+
+   ```powershell
+   Copy-Item Ports/fzf/dist/night/fzf.ps1 ~/.config/inglenook/fzf.ps1
+   ```
+
 2. Open a new terminal.
 
 ## Switch automatically
@@ -85,9 +161,50 @@ Run `ls | fzf`. The list sits on the theme's background, the line under the poin
 
 ## Uninstall
 
-1. Delete the `source` (or `.`) line from your profile.
-2. Delete `~/.config/inglenook/fzf.sh` (or `fzf.ps1`).
-3. Open a new terminal.
+### Zsh or Bash
+
+1. Remove the theme's line from your shell's startup file. The command saves a copy of the file first, ending in `.inglenook-bak`.
+
+   For Zsh:
+
+   ```sh
+   cp ~/.zshrc ~/.zshrc.inglenook-bak &&
+     grep -vxF 'source ~/.config/inglenook/fzf.sh' ~/.zshrc.inglenook-bak > ~/.zshrc
+   ```
+
+   For Bash:
+
+   ```sh
+   cp ~/.bashrc ~/.bashrc.inglenook-bak &&
+     grep -vxF 'source ~/.config/inglenook/fzf.sh' ~/.bashrc.inglenook-bak > ~/.bashrc
+   ```
+
+2. Delete the theme file:
+
+   ```sh
+   rm -f ~/.config/inglenook/fzf.sh
+   ```
+
+3. Open a new terminal. fzf is back to its own colors.
+
+### PowerShell
+
+1. Remove the theme's line from your profile. The command saves a copy of your profile first, ending in `.inglenook-bak`.
+
+   ```powershell
+   if (Test-Path $PROFILE) {
+       Copy-Item $PROFILE "$PROFILE.inglenook-bak"
+       Get-Content "$PROFILE.inglenook-bak" | Where-Object { $_ -ne '. ~/.config/inglenook/fzf.ps1' } | Set-Content -Encoding UTF8 $PROFILE
+   }
+   ```
+
+2. Delete the theme file:
+
+   ```powershell
+   Remove-Item ~/.config/inglenook/fzf.ps1 -ErrorAction Ignore
+   ```
+
+3. Open a new PowerShell window. fzf is back to its own colors.
 
 ## Troubleshooting
 
@@ -95,6 +212,7 @@ Run `ls | fzf`. The list sits on the theme's background, the line under the poin
 - **zoxide's picker is not themed**: if you set `_ZO_FZF_OPTS`, zoxide hands fzf that instead of `FZF_DEFAULT_OPTS`. Start it with the theme's value: `export _ZO_FZF_OPTS="$FZF_DEFAULT_OPTS --height=45%"`.
 - **fzf says "invalid color specification"**: your fzf is older than 0.41. Update it.
 - **Colors look wrong or banded**: your terminal shows only 256 colors. Turn on 24-bit color in the terminal, or use one that has it.
+- **"running scripts is disabled on this system"**: Windows PowerShell does not run profiles until you allow it. Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then open a new window.
 
 ## Known limits
 

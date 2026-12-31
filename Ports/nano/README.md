@@ -29,12 +29,54 @@
 
 ## Install
 
-nano reads its interface colors only from your own nanorc file, so the theme is a few lines for that file.
+nano reads its interface colors only from your own nanorc file, so the theme is a few lines for that file. nano uses `~/.nanorc` if it exists, otherwise `~/.config/nano/nanorc`. The commands below pick the right one, and keep the settings you have.
 
-1. Find your nanorc. nano uses `~/.nanorc` if it exists, otherwise `~/.config/nano/nanorc`.
-2. If you have neither, create the folder `~/.config/nano/` and save `dist/day/nanorc` (or `dist/night/nanorc`) into it as `~/.config/nano/nanorc`. Skip to step 4.
-3. If you have one, open it and paste the lines of `dist/day/nanorc` (or `dist/night/nanorc`) at the end. Delete any older `set ...color` lines of your own, such as `set titlecolor`, so they do not fight with the theme.
-4. Start nano.
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create nano's config folder, if it is not there yet:
+
+   ```sh
+   mkdir -p ~/.config/nano
+   ```
+
+3. Add the theme to the end of your nanorc, or start one if you have none. It does nothing if an Inglenook theme is already in there. For Day:
+
+   ```sh
+   nanorc=~/.config/nano/nanorc
+   [ ! -e ~/.nanorc ] || nanorc=~/.nanorc
+   grep -qs '^# Inglenook .* for nano' "$nanorc" || { echo; cat Ports/nano/dist/day/nanorc; } >> "$nanorc"
+   ```
+
+   For Night:
+
+   ```sh
+   nanorc=~/.config/nano/nanorc
+   [ ! -e ~/.nanorc ] || nanorc=~/.nanorc
+   grep -qs '^# Inglenook .* for nano' "$nanorc" || { echo; cat Ports/nano/dist/night/nanorc; } >> "$nanorc"
+   ```
+
+4. Look for older color lines of your own:
+
+   ```sh
+   nanorc=~/.config/nano/nanorc
+   [ ! -e ~/.nanorc ] || nanorc=~/.nanorc
+   grep -nE '^# Inglenook|^set .*color' "$nanorc"
+   ```
+
+   If it lists any `set ...color` lines above the `# Inglenook` line, such as `set titlecolor`, open the file, delete them so they do not fight with the theme, and save:
+
+   ```sh
+   nanorc=~/.config/nano/nanorc
+   [ ! -e ~/.nanorc ] || nanorc=~/.nanorc
+   nano "$nanorc"
+   ```
+
+5. Start nano.
 
 Files to use:
 
@@ -53,9 +95,34 @@ nano uses the terminal's font. Set FiraCode Nerd Font Mono in your terminal, as 
 
 ## Switch between Day and Night
 
-1. Replace the Inglenook lines in your nanorc with the lines of the other variant.
-2. Switch your terminal to the same variant.
-3. Start nano again.
+1. Take the Inglenook lines out of your nanorc. This saves a copy next to it first, with `.inglenook.bak` at the end of its name.
+
+   ```sh
+   nanorc=~/.config/nano/nanorc
+   [ ! -e ~/.nanorc ] || nanorc=~/.nanorc
+   cp "$nanorc" "$nanorc.inglenook.bak" &&
+   sed '/^# Inglenook .* for nano/,/^set scrollercolor/d' "$nanorc.inglenook.bak" > "$nanorc"
+   ```
+
+2. Add the other variant, from the `Inglenook` folder you cloned. For Night:
+
+   ```sh
+   nanorc=~/.config/nano/nanorc
+   [ ! -e ~/.nanorc ] || nanorc=~/.nanorc
+   grep -qs '^# Inglenook .* for nano' "$nanorc" || { echo; cat Ports/nano/dist/night/nanorc; } >> "$nanorc"
+   ```
+
+   For Day:
+
+   ```sh
+   nanorc=~/.config/nano/nanorc
+   [ ! -e ~/.nanorc ] || nanorc=~/.nanorc
+   grep -qs '^# Inglenook .* for nano' "$nanorc" || { echo; cat Ports/nano/dist/day/nanorc; } >> "$nanorc"
+   ```
+
+3. Switch your terminal to the same variant.
+
+4. Start nano again.
 
 ## Switch automatically
 
@@ -65,7 +132,15 @@ nano uses the terminal's font. Set FiraCode Nerd Font Mono in your terminal, as 
 
 ## Uninstall
 
-1. Delete the Inglenook lines from your nanorc, or delete `~/.config/nano/nanorc` if the theme was all it held.
+1. Take the Inglenook lines out of your nanorc. This saves a copy next to it first, with `.inglenook.bak` at the end of its name.
+
+   ```sh
+   nanorc=~/.config/nano/nanorc
+   [ ! -e ~/.nanorc ] || nanorc=~/.nanorc
+   cp "$nanorc" "$nanorc.inglenook.bak" &&
+   sed '/^# Inglenook .* for nano/,/^set scrollercolor/d' "$nanorc.inglenook.bak" > "$nanorc"
+   ```
+
 2. Start nano again.
 
 ## Troubleshooting

@@ -29,18 +29,69 @@
 
 ## Install
 
-The same steps work in PowerShell, Zsh, and Bash.
+### Linux and macOS
 
-1. Pick a variant: `dist/day/gitconfig` for Inglenook Day, or `dist/night/gitconfig` for Inglenook Night.
-2. Make the folder `~/.config/inglenook/`. On Windows that is `%USERPROFILE%\.config\inglenook\`.
-3. Save the file there as `gitconfig`, so its path is `~/.config/inglenook/gitconfig`.
-4. Open a terminal and add it to your Git config:
+1. Get the theme files:
 
    ```sh
-   git config --global --add include.path '~/.config/inglenook/gitconfig'
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
    ```
 
-   This adds an `[include]` section to `~/.gitconfig` (`%USERPROFILE%\.gitconfig` on Windows). Git reads `~` as your home folder on every platform.
+2. Copy the file for your variant into `~/.config/inglenook/`. For Day:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/git/dist/day/gitconfig ~/.config/inglenook/gitconfig
+   ```
+
+   For Night:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/git/dist/night/gitconfig ~/.config/inglenook/gitconfig
+   ```
+
+3. Add it to your Git config, unless it is already there:
+
+   ```sh
+   git config --global --get-all include.path inglenook/gitconfig || git config --global --add include.path '~/.config/inglenook/gitconfig'
+   ```
+
+   This adds an `[include]` section to `~/.gitconfig`. Git reads `~` as your home folder.
+
+### Windows
+
+Run these in PowerShell.
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Copy the file for your variant into `~/.config/inglenook/` (`%USERPROFILE%\.config\inglenook\`). For Day:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.config/inglenook
+   Copy-Item Ports\git\dist\day\gitconfig ~/.config/inglenook/gitconfig
+   ```
+
+   For Night:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.config/inglenook
+   Copy-Item Ports\git\dist\night\gitconfig ~/.config/inglenook/gitconfig
+   ```
+
+3. Add it to your Git config, unless it is already there:
+
+   ```powershell
+   if (-not (git config --global --get-all include.path inglenook/gitconfig)) { git config --global --add include.path '~/.config/inglenook/gitconfig' }
+   ```
+
+   This adds an `[include]` section to `%USERPROFILE%\.gitconfig`. Git reads `~` as your home folder on Windows too.
 
 Files to use:
 
@@ -57,7 +108,29 @@ Run `git status` in any repository. The current branch name is orange and bold, 
 
 ## Switch between Day and Night
 
-1. Save the other variant's `gitconfig` over `~/.config/inglenook/gitconfig`.
+1. Copy the other variant's file over the one you have, from the `Inglenook` folder you cloned. On Linux and macOS, for Night:
+
+   ```sh
+   cp Ports/git/dist/night/gitconfig ~/.config/inglenook/gitconfig
+   ```
+
+   For Day:
+
+   ```sh
+   cp Ports/git/dist/day/gitconfig ~/.config/inglenook/gitconfig
+   ```
+
+   On Windows, for Night:
+
+   ```powershell
+   Copy-Item Ports\git\dist\night\gitconfig ~/.config/inglenook/gitconfig
+   ```
+
+   For Day:
+
+   ```powershell
+   Copy-Item Ports\git\dist\day\gitconfig ~/.config/inglenook/gitconfig
+   ```
 
 The next Git command uses the new colors.
 
@@ -72,10 +145,20 @@ The next Git command uses the new colors.
 1. Remove the include line:
 
    ```sh
-   git config --global --unset include.path inglenook/gitconfig
+   git config --global --unset-all include.path inglenook/gitconfig
    ```
 
-2. Delete `~/.config/inglenook/gitconfig`.
+2. Delete the file. On Linux and macOS:
+
+   ```sh
+   rm -f ~/.config/inglenook/gitconfig
+   ```
+
+   On Windows:
+
+   ```powershell
+   if (Test-Path ~/.config/inglenook/gitconfig) { Remove-Item ~/.config/inglenook/gitconfig }
+   ```
 
 ## Troubleshooting
 

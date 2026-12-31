@@ -30,19 +30,114 @@
 
 ## Install
 
-1. Run `bat --config-dir` to see bat's settings folder. On Windows it is usually `%APPDATA%\bat`; on Linux and macOS, `~/.config/bat`.
-2. Make a folder named `themes` inside it. In a shell: `mkdir -p "$(bat --config-dir)/themes"`. In PowerShell: `New-Item -ItemType Directory -Force "$(bat --config-dir)\themes"`.
-3. Copy both theme files into that `themes` folder. Keep their names: bat names a theme after its file.
-4. Run `bat cache --build`. It ends with `okay` lines.
-5. Run `bat --config-file` to see where bat's config file goes. If the file does not exist yet, run `bat --generate-config-file`.
-6. Open the config file and add these two lines at the end:
+bat keeps its themes in a `themes` folder inside its settings folder. That is usually `~/.config/bat` on Linux and macOS, and `%APPDATA%\bat` on Windows. The commands ask bat for the right place, with `bat --config-dir` and `bat --config-file`.
 
-   ```
-   --theme-light="Inglenook Day"
-   --theme-dark="Inglenook Night"
+### Linux and macOS
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
    ```
 
-7. If the file has a `--theme=` line, delete it or put a `#` in front of it. It would override the two lines above.
+2. Create the `themes` folder, if it is not there yet:
+
+   ```sh
+   mkdir -p "$(bat --config-dir)/themes"
+   ```
+
+3. Copy both theme files into it. Keep their names: bat names a theme after its file.
+
+   ```sh
+   cp "Ports/bat/dist/day/Inglenook Day.tmTheme" "Ports/bat/dist/night/Inglenook Night.tmTheme" "$(bat --config-dir)/themes/"
+   ```
+
+4. Have bat read the new themes. It ends with `okay` lines.
+
+   ```sh
+   bat cache --build
+   ```
+
+5. Create bat's config file, if you have none yet:
+
+   ```sh
+   [ -e "$(bat --config-file)" ] || bat --generate-config-file
+   ```
+
+6. Tell bat which theme to use on a light and on a dark terminal. This adds two lines to the end of the config file, unless they are already there:
+
+   ```sh
+   grep -qxF -- '--theme-light="Inglenook Day"' "$(bat --config-file)" || printf '\n%s\n' '--theme-light="Inglenook Day"' >> "$(bat --config-file)"
+   grep -qxF -- '--theme-dark="Inglenook Night"' "$(bat --config-file)" || printf '%s\n' '--theme-dark="Inglenook Night"' >> "$(bat --config-file)"
+   ```
+
+7. Look for older theme lines:
+
+   ```sh
+   grep -n -- '^--theme=' "$(bat --config-file)"
+   ```
+
+   If this prints a line, open the file, delete that line or put a `#` in front of it, and save. It would override the two lines above.
+
+   ```sh
+   nano "$(bat --config-file)"
+   ```
+
+### Windows
+
+Run these in PowerShell.
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create the `themes` folder, if it is not there yet:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$(bat --config-dir)\themes"
+   ```
+
+3. Copy both theme files into it. Keep their names: bat names a theme after its file.
+
+   ```powershell
+   Copy-Item "Ports\bat\dist\day\Inglenook Day.tmTheme", "Ports\bat\dist\night\Inglenook Night.tmTheme" "$(bat --config-dir)\themes"
+   ```
+
+4. Have bat read the new themes. It ends with `okay` lines.
+
+   ```powershell
+   bat cache --build
+   ```
+
+5. Create bat's config file, if you have none yet:
+
+   ```powershell
+   if (-not (Test-Path (bat --config-file))) { bat --generate-config-file }
+   ```
+
+6. Tell bat which theme to use on a light and on a dark terminal. This adds two lines to the end of the config file, unless they are already there:
+
+   ```powershell
+   $config = bat --config-file
+   if (-not (Select-String -Path $config -SimpleMatch '--theme-light="Inglenook Day"' -Quiet)) { Add-Content $config '', '--theme-light="Inglenook Day"' }
+   if (-not (Select-String -Path $config -SimpleMatch '--theme-dark="Inglenook Night"' -Quiet)) { Add-Content $config '--theme-dark="Inglenook Night"' }
+   ```
+
+7. Look for older theme lines:
+
+   ```powershell
+   Select-String -Path (bat --config-file) -Pattern '^--theme='
+   ```
+
+   If this prints a line, open the file, delete that line or put a `#` in front of it, and save. It would override the two lines above.
+
+   ```powershell
+   notepad (bat --config-file)
+   ```
 
 Files to use:
 
@@ -64,13 +159,53 @@ bat prints into your terminal, so it uses the terminal's font. Set **FiraCode Ne
 
 Switch your terminal to Inglenook Day or Night, and bat follows.
 
-To always use one variant, put one line in the config file instead of the two from the install steps:
+To always use one variant, open the config file and put one line in it instead of the two from the install steps. On Linux and macOS:
+
+```sh
+nano "$(bat --config-file)"
+```
+
+On Windows:
+
+```powershell
+notepad (bat --config-file)
+```
+
+The line for Day:
+
+```
+--theme="Inglenook Day"
+```
+
+The line for Night:
 
 ```
 --theme="Inglenook Night"
 ```
 
-You can also set it for one shell with the `BAT_THEME` environment variable, such as `export BAT_THEME="Inglenook Day"` or `$env:BAT_THEME = 'Inglenook Day'`. bat 0.24 and older only take this way.
+You can also set it for one shell with the `BAT_THEME` environment variable. bat 0.24 and older only take one of these two ways. In Zsh or Bash, for Day:
+
+```sh
+export BAT_THEME="Inglenook Day"
+```
+
+For Night:
+
+```sh
+export BAT_THEME="Inglenook Night"
+```
+
+In PowerShell, for Day:
+
+```powershell
+$env:BAT_THEME = 'Inglenook Day'
+```
+
+For Night:
+
+```powershell
+$env:BAT_THEME = 'Inglenook Night'
+```
 
 ## Switch automatically
 
@@ -80,9 +215,41 @@ You can also set it for one shell with the `BAT_THEME` environment variable, suc
 
 ## Uninstall
 
-1. Delete `Inglenook Day.tmTheme` and `Inglenook Night.tmTheme` from the `themes` folder.
-2. Delete the `--theme-light` and `--theme-dark` lines, or the `--theme` line, from the config file.
-3. Run `bat cache --build`. If the `themes` folder is now empty, run `bat cache --clear` instead.
+1. Delete both theme files. On Linux and macOS:
+
+   ```sh
+   rm -f "$(bat --config-dir)/themes/Inglenook Day.tmTheme" "$(bat --config-dir)/themes/Inglenook Night.tmTheme"
+   ```
+
+   On Windows:
+
+   ```powershell
+   Get-ChildItem "$(bat --config-dir)\themes" -Filter 'Inglenook *.tmTheme' | Remove-Item
+   ```
+
+2. Open the config file, delete the `--theme-light` and `--theme-dark` lines, or the `--theme` line, and save. On Linux and macOS:
+
+   ```sh
+   nano "$(bat --config-file)"
+   ```
+
+   On Windows:
+
+   ```powershell
+   notepad (bat --config-file)
+   ```
+
+3. Have bat forget the themes:
+
+   ```sh
+   bat cache --build
+   ```
+
+   If the `themes` folder is now empty, run this instead:
+
+   ```sh
+   bat cache --clear
+   ```
 
 ## Troubleshooting
 

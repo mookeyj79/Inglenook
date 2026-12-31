@@ -32,17 +32,31 @@ GNOME Terminal is the default terminal in Linux Mint Cinnamon, Ubuntu, Fedora Wo
 
 ## Install
 
-1. Download or clone this repo.
-2. Open GNOME Terminal and `cd` into the repo folder.
-3. Add both profiles and make Inglenook Night the default:
+Run these in GNOME Terminal.
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Add both profiles, and make one the default for new windows. To start with Day:
+
+   ```sh
+   bash Ports/gnome-terminal/dist/night/install.sh
+   bash Ports/gnome-terminal/dist/day/install.sh --default
+   ```
+
+   To start with Night:
 
    ```sh
    bash Ports/gnome-terminal/dist/day/install.sh
    bash Ports/gnome-terminal/dist/night/install.sh --default
    ```
 
-   Each script prints a line such as `Inglenook Night is installed and is now the default profile.` Use `--default` on the variant you want new windows to open with.
-4. Close the window and open a new one. It opens with the default profile.
+   Each script prints a line such as `Inglenook Night is installed and is now the default profile.`
+3. Close the window and open a new one. It opens with the default profile.
 
 The scripts take these options:
 
@@ -93,7 +107,17 @@ To change the default for new windows:
 2. In the sidebar, select **Inglenook Day** or **Inglenook Night**.
 3. Click the arrow next to the profile name and pick **Set as default**.
 
-Or from the command line, run the variant's script again with `--default`.
+Or change the default from a terminal, in the `Inglenook` folder. For Day:
+
+```sh
+bash Ports/gnome-terminal/dist/day/install.sh --default
+```
+
+For Night:
+
+```sh
+bash Ports/gnome-terminal/dist/night/install.sh --default
+```
 
 The window frame and tab bar follow your desktop theme. To match them to the variant, open **Edit** > **Preferences** > **General** and set **Theme variant** to **Light** for Day or **Dark** for Night.
 
@@ -103,14 +127,20 @@ The window frame and tab bar follow your desktop theme. To match them to the var
 
 **Switches with a command.** The Cinnamon applet runs it for you. It changes the colors of one shared profile, named `Inglenook`, so every open tab that uses that profile changes at once.
 
-1. In the repo folder, copy the two scripts to a place that stays put:
+1. In the `Inglenook` folder, copy the two scripts to a place that stays put:
 
    ```sh
    mkdir -p ~/.local/share/inglenook/gnome-terminal
    cp Ports/gnome-terminal/dist/day/day.sh Ports/gnome-terminal/dist/night/night.sh ~/.local/share/inglenook/gnome-terminal/
    ```
 
-2. Add the shared profile and make it the default. Use `day.sh` instead to start with Day:
+2. Add the shared profile and make it the default. To start with Day:
+
+   ```sh
+   bash ~/.local/share/inglenook/gnome-terminal/day.sh --default
+   ```
+
+   To start with Night:
 
    ```sh
    bash ~/.local/share/inglenook/gnome-terminal/night.sh --default
@@ -139,7 +169,7 @@ Upstream GNOME and Debian builds do not have this setting.
 
 ## Uninstall
 
-1. Open GNOME Terminal and `cd` into the repo folder.
+1. Open GNOME Terminal in the `Inglenook` folder you cloned.
 2. Run the uninstall script for each variant you installed:
 
    ```sh
@@ -153,7 +183,7 @@ Upstream GNOME and Debian builds do not have this setting.
 If you set up automatic switching, remove the copied scripts first, or the next switch adds the profile again. Then remove the shared profile:
 
 ```sh
-rm -r ~/.local/share/inglenook/gnome-terminal
+rm -rf ~/.local/share/inglenook/gnome-terminal
 bash Ports/gnome-terminal/dist/night/uninstall.sh --shared
 ```
 

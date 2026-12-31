@@ -35,24 +35,69 @@ Docker reads these colors from one environment variable, `BUILDKIT_COLORS`. The 
 
 ### Zsh or Bash (Linux, macOS, WSL)
 
-1. Create the folder `~/.config/inglenook/`.
-2. Save [`dist/day/docker.sh`](dist/day/docker.sh) or [`dist/night/docker.sh`](dist/night/docker.sh) there as `docker.sh`.
-3. Add this line to the end of `~/.zshrc` (Zsh) or `~/.bashrc` (Bash):
+1. Get the theme files:
 
    ```sh
-   source ~/.config/inglenook/docker.sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Make the folder `~/.config/inglenook/` and copy the file for your variant into it. For Day:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/docker/dist/day/docker.sh ~/.config/inglenook/docker.sh
+   ```
+
+   For Night:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/docker/dist/night/docker.sh ~/.config/inglenook/docker.sh
+   ```
+
+3. Load it when your shell starts. This adds one line to the end of your startup file, unless the line is already there. For Zsh:
+
+   ```sh
+   grep -qsxF 'source ~/.config/inglenook/docker.sh' ~/.zshrc || printf '\n%s\n' 'source ~/.config/inglenook/docker.sh' >> ~/.zshrc
+   ```
+
+   For Bash:
+
+   ```sh
+   grep -qsxF 'source ~/.config/inglenook/docker.sh' ~/.bashrc || printf '\n%s\n' 'source ~/.config/inglenook/docker.sh' >> ~/.bashrc
    ```
 
 4. Open a new terminal.
 
 ### PowerShell (Windows, macOS, Linux)
 
-1. Create the folder `~/.config/inglenook/` (on Windows, `%USERPROFILE%\.config\inglenook\`).
-2. Save [`dist/day/docker.ps1`](dist/day/docker.ps1) or [`dist/night/docker.ps1`](dist/night/docker.ps1) there as `docker.ps1`.
-3. Run `notepad $PROFILE` (or open `$PROFILE` in any editor) and add this line to the end:
+1. Get the theme files:
 
    ```powershell
-   . ~/.config/inglenook/docker.ps1
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Make the folder `~/.config/inglenook/` (on Windows, `%USERPROFILE%\.config\inglenook\`) and copy the file for your variant into it. For Day:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.config/inglenook
+   Copy-Item Ports/docker/dist/day/docker.ps1 ~/.config/inglenook/docker.ps1
+   ```
+
+   For Night:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.config/inglenook
+   Copy-Item Ports/docker/dist/night/docker.ps1 ~/.config/inglenook/docker.ps1
+   ```
+
+3. Load it when PowerShell starts. This creates your profile if you have none, and adds one line to the end of it, unless the line is already there:
+
+   ```powershell
+   if (-not (Test-Path $PROFILE)) { New-Item -ItemType File -Force $PROFILE }
+   if (-not (Select-String -Path $PROFILE -SimpleMatch 'inglenook/docker.ps1' -Quiet)) { Add-Content $PROFILE '', '. ~/.config/inglenook/docker.ps1' }
    ```
 
 4. Open a new PowerShell window.
@@ -75,8 +120,31 @@ Run `docker build .` in a folder with a `Dockerfile`. Each step turns green when
 
 ## Switch between Day and Night
 
-1. Switch your terminal to the other variant. The Docker file is the same for both, so nothing else changes.
-2. To keep the files matching, save the other variant's file over `~/.config/inglenook/docker.sh` (or `docker.ps1`).
+1. Switch your terminal to the other variant. The Docker colors are the same for both, so nothing else has to change.
+
+2. To keep the files matching, copy the other variant's file over the one you have. Run this from the `Inglenook` folder you cloned. In Zsh or Bash, for Night:
+
+   ```sh
+   cp Ports/docker/dist/night/docker.sh ~/.config/inglenook/docker.sh
+   ```
+
+   For Day:
+
+   ```sh
+   cp Ports/docker/dist/day/docker.sh ~/.config/inglenook/docker.sh
+   ```
+
+   In PowerShell, for Night:
+
+   ```powershell
+   Copy-Item Ports/docker/dist/night/docker.ps1 ~/.config/inglenook/docker.ps1
+   ```
+
+   For Day:
+
+   ```powershell
+   Copy-Item Ports/docker/dist/day/docker.ps1 ~/.config/inglenook/docker.ps1
+   ```
 
 ## Switch automatically
 
@@ -86,8 +154,38 @@ Run `docker build .` in a folder with a `Dockerfile`. Each step turns green when
 
 ## Uninstall
 
-1. Remove the `source ~/.config/inglenook/docker.sh` line (or the `. ~/.config/inglenook/docker.ps1` line) from your profile.
-2. Delete the file from `~/.config/inglenook/`.
+1. Remove the line from your startup file. In Zsh or Bash, this saves a copy of the file first, with `.inglenook.bak` at the end of its name. For Zsh:
+
+   ```sh
+   cp ~/.zshrc ~/.zshrc.inglenook.bak &&
+   grep -vxF 'source ~/.config/inglenook/docker.sh' ~/.zshrc.inglenook.bak > ~/.zshrc
+   ```
+
+   For Bash:
+
+   ```sh
+   cp ~/.bashrc ~/.bashrc.inglenook.bak &&
+   grep -vxF 'source ~/.config/inglenook/docker.sh' ~/.bashrc.inglenook.bak > ~/.bashrc
+   ```
+
+   In PowerShell, open your profile (on macOS and Linux, open `$PROFILE` in any editor), delete the `. ~/.config/inglenook/docker.ps1` line, and save:
+
+   ```powershell
+   notepad $PROFILE
+   ```
+
+2. Delete the theme from `~/.config/inglenook/`. In Zsh or Bash:
+
+   ```sh
+   rm -f ~/.config/inglenook/docker.sh
+   ```
+
+   In PowerShell:
+
+   ```powershell
+   if (Test-Path ~/.config/inglenook/docker.ps1) { Remove-Item ~/.config/inglenook/docker.ps1 }
+   ```
+
 3. Open a new terminal. Finished steps are back to Docker's own blue (cyan on Windows).
 
 ## Troubleshooting
@@ -95,6 +193,7 @@ Run `docker build .` in a folder with a `Dockerfile`. Each step turns green when
 - **The colors did not change**: the build is not drawing its live step list. Docker only colors it in a terminal; with `--progress=plain`, or when the output goes to a file or a pipe, there are no colors. Use `--progress=tty` to force the live list.
 - **No colors at all**: the `NO_COLOR` variable is set. Docker turns colors off whenever it is.
 - **The colors look nothing like Inglenook**: your terminal is not set to Inglenook. Docker uses the terminal's own green, yellow and red.
+- **"running scripts is disabled on this system"**: Windows PowerShell does not run profiles until you allow it. Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then open a new window.
 
 ## Known limits
 

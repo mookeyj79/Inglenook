@@ -35,7 +35,15 @@ There are two ways in. The browser method is quickest and themes the app in one 
 
 ### In your browser (Stylus)
 
-1. Download or clone this repo.
+The commands work in PowerShell and in a macOS or Linux terminal.
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
 2. Open the app in your browser.
 3. Click the Stylus icon, then **Write style for:** and the app's address.
 4. On the first line, import the app's base stylesheet. Put the app's name where `<app>` is, as it appears in theme.park's addresses, such as `sonarr` or `filebrowser`:
@@ -44,22 +52,61 @@ There are two ways in. The browser method is quickest and themes the app in one 
    @import "https://theme-park.dev/css/base/<app>/<app>-base.css";
    ```
 
-5. Below it, paste the whole contents of `Ports/theme-park/dist/night/inglenook-night.css` (or `dist/day/inglenook-day.css` for Day).
+5. Show the theme file, copy all of it, and paste it below that line. For Day:
+
+   ```sh
+   cat Ports/theme-park/dist/day/inglenook-day.css
+   ```
+
+   For Night:
+
+   ```sh
+   cat Ports/theme-park/dist/night/inglenook-night.css
+   ```
+
 6. Name the style, such as `Inglenook for Sonarr`, and click **Save**.
 
 ### On your server (self-hosted theme.park)
 
-1. Run theme.park's own image, as in its [Docker setup](https://docs.theme-park.dev/setup/#docker). Put a folder on your server where `<theme-park-folder>` is:
+Run these on the server, in a Linux terminal. If your user may not run Docker, put `sudo` before each `docker` command.
+
+1. Get the theme files:
 
    ```sh
-   docker run -d --name theme-park -p 8085:80 -v <theme-park-folder>:/config ghcr.io/themepark-dev/theme.park
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
    ```
 
-2. Copy `Ports/theme-park/dist/day/inglenook-day.css` and `Ports/theme-park/dist/night/inglenook-night.css` into `<theme-park-folder>/www/css/theme-options/`.
-3. Restart the container: `docker restart theme-park`. It makes an `inglenook-day.css` and `inglenook-night.css` for every app.
-4. Open `http://<your-server>:8085/css/base/sonarr/inglenook-night.css` in a browser. You should see a short stylesheet, not an error page.
-5. Point your app at it, in one of theme.park's usual ways:
-   - **Docker mod** (linuxserver.io and hotio images): add these to the app's container, then recreate it:
+2. Run theme.park's own image, as in its [Docker setup](https://docs.theme-park.dev/setup/#docker). It keeps its files in `~/theme-park`, owned by you:
+
+   ```sh
+   mkdir -p ~/theme-park
+   docker run -d --name theme-park -e PUID=$(id -u) -e PGID=$(id -g) -p 8085:80 -v ~/theme-park:/config ghcr.io/themepark-dev/theme.park
+   ```
+
+   If you already run theme.park, skip this step and use your own folder and container name below.
+
+3. Copy the Day and Night themes into theme.park's theme folder. The container makes that folder when it first starts, so wait a moment if it is not there yet:
+
+   ```sh
+   cp Ports/theme-park/dist/day/inglenook-day.css ~/theme-park/www/css/theme-options/
+   cp Ports/theme-park/dist/night/inglenook-night.css ~/theme-park/www/css/theme-options/
+   ```
+
+4. Restart the container. It makes an `inglenook-day.css` and `inglenook-night.css` for every app:
+
+   ```sh
+   docker restart theme-park
+   ```
+
+5. Check that it serves the theme. You should see a short stylesheet, not an error page:
+
+   ```sh
+   curl http://localhost:8085/css/base/sonarr/inglenook-night.css
+   ```
+
+6. Point your app at it, in one of theme.park's usual ways. These show Night; for Day, write `inglenook-day` in place of `inglenook-night`.
+   - **Docker mod** (linuxserver.io images): add these to the app's container, then recreate it:
 
      ```sh
      DOCKER_MODS=ghcr.io/themepark-dev/theme.park:<app>
@@ -67,6 +114,14 @@ There are two ways in. The browser method is quickest and themes the app in one 
      TP_SCHEME=http
      TP_THEME=inglenook-night
      ```
+
+     With Docker Compose, this recreates it, run from the folder of the app's compose file:
+
+     ```sh
+     docker compose up -d
+     ```
+
+     `DOCKER_MODS` does not work on hotio images. Use one of the other two ways, or [mount theme.park's script](https://docs.theme-park.dev/setup/#hotio-containers-s6-overlay-v3-images) into the container.
 
    - **Nginx or SWAG**: inside the app's `location` block, before any rewrites:
 
@@ -76,7 +131,17 @@ There are two ways in. The browser method is quickest and themes the app in one 
      sub_filter_once on;
      ```
 
-   - **Stylus**: a style with one line, `@import "http://<your-server>:8085/css/base/<app>/inglenook-night.css";`.
+     Then reload Nginx. For SWAG, restart its container instead:
+
+     ```sh
+     sudo nginx -s reload
+     ```
+
+   - **Stylus**: a style for the app's address with this one line:
+
+     ```css
+     @import "http://<your-server>:8085/css/base/<app>/inglenook-night.css";
+     ```
 
 Files to use:
 
@@ -107,7 +172,12 @@ Reload the app. Its background turns warm walnut (Night) or soft green-gray (Day
 1. Stylus: delete the style.
 2. Docker mod: remove the `DOCKER_MODS` and `TP_` variables and recreate the container.
 3. Nginx or SWAG: remove the three lines you added and reload Nginx.
-4. Delete the two files from `www/css/theme-options/` and restart the theme.park container.
+4. Delete the two theme files from theme.park and restart its container:
+
+   ```sh
+   rm -f ~/theme-park/www/css/theme-options/inglenook-day.css ~/theme-park/www/css/theme-options/inglenook-night.css
+   docker restart theme-park
+   ```
 
 ## Troubleshooting
 

@@ -31,12 +31,33 @@
 
 zsh-autosuggestions reads its color from a shell variable. The theme is a file that sets it, which Zsh loads when it starts.
 
-1. Create the folder `~/.config/inglenook/`.
-2. Save [`dist/day/zsh-autosuggestions.zsh`](dist/day/zsh-autosuggestions.zsh) or [`dist/night/zsh-autosuggestions.zsh`](dist/night/zsh-autosuggestions.zsh) there as `zsh-autosuggestions.zsh`.
-3. Add this line to `~/.zshrc`, below the line that loads zsh-autosuggestions:
+1. Get the theme files:
 
    ```sh
-   source ~/.config/inglenook/zsh-autosuggestions.zsh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Copy the file for your variant into `~/.config/inglenook/`.
+
+   For Day:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/zsh-autosuggestions/dist/day/zsh-autosuggestions.zsh ~/.config/inglenook/zsh-autosuggestions.zsh
+   ```
+
+   For Night:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/zsh-autosuggestions/dist/night/zsh-autosuggestions.zsh ~/.config/inglenook/zsh-autosuggestions.zsh
+   ```
+
+3. Load it from `~/.zshrc`. This adds the line once, at the end, below the line that loads zsh-autosuggestions:
+
+   ```sh
+   grep -qsxF 'source ~/.config/inglenook/zsh-autosuggestions.zsh' ~/.zshrc || printf '\n%s\n' 'source ~/.config/inglenook/zsh-autosuggestions.zsh' >> ~/.zshrc
    ```
 
 4. Open a new terminal.
@@ -62,7 +83,20 @@ Type the first letters of a command you ran before. The rest of it shows after t
 
 ## Switch between Day and Night
 
-1. Save the other variant's file over `~/.config/inglenook/zsh-autosuggestions.zsh`.
+1. Go to the `Inglenook` folder you cloned, and copy the other variant over the one you have.
+
+   To Day:
+
+   ```sh
+   cp Ports/zsh-autosuggestions/dist/day/zsh-autosuggestions.zsh ~/.config/inglenook/zsh-autosuggestions.zsh
+   ```
+
+   To Night:
+
+   ```sh
+   cp Ports/zsh-autosuggestions/dist/night/zsh-autosuggestions.zsh ~/.config/inglenook/zsh-autosuggestions.zsh
+   ```
+
 2. Open a new terminal.
 
 ## Switch automatically
@@ -73,8 +107,19 @@ Type the first letters of a command you ran before. The rest of it shows after t
 
 ## Uninstall
 
-1. Remove the `source ~/.config/inglenook/zsh-autosuggestions.zsh` line from `~/.zshrc`.
-2. Delete the file from `~/.config/inglenook/`.
+1. Remove the theme's line from `~/.zshrc`. The command saves a copy of the file first, ending in `.inglenook-bak`.
+
+   ```sh
+   cp ~/.zshrc ~/.zshrc.inglenook-bak &&
+     grep -vxF 'source ~/.config/inglenook/zsh-autosuggestions.zsh' ~/.zshrc.inglenook-bak > ~/.zshrc
+   ```
+
+2. Delete the theme file:
+
+   ```sh
+   rm -f ~/.config/inglenook/zsh-autosuggestions.zsh
+   ```
+
 3. Open a new terminal. Suggestions are back to the plugin's own gray.
 
 ## Troubleshooting

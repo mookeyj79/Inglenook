@@ -71,7 +71,7 @@
 3. Load it from your shell's startup file. For Zsh, use `~/.zshrc`; for Bash, `~/.bashrc`. <Say what the line must follow, if anything. If its place matters, have the reader paste the line there instead of using this command.>
 
    ```sh
-   grep -qxF 'source ~/.config/inglenook/<tool>.sh' ~/.zshrc || echo 'source ~/.config/inglenook/<tool>.sh' >> ~/.zshrc
+   grep -qxF 'source ~/.config/inglenook/<tool>.sh' ~/.zshrc || printf '\n%s\n' 'source ~/.config/inglenook/<tool>.sh' >> ~/.zshrc
    ```
 
 4. Open a new terminal.
@@ -98,7 +98,7 @@
 
    ```powershell
    if (-not (Test-Path $PROFILE)) { New-Item -ItemType File -Force $PROFILE }
-   if (-not (Select-String -Path $PROFILE -SimpleMatch 'inglenook/<tool>.ps1' -Quiet)) { Add-Content $PROFILE '. ~/.config/inglenook/<tool>.ps1' }
+   if (-not (Select-String -Path $PROFILE -SimpleMatch 'inglenook/<tool>.ps1' -Quiet)) { Add-Content $PROFILE "`n. ~/.config/inglenook/<tool>.ps1" }
    ```
 
 4. Open a new PowerShell window.

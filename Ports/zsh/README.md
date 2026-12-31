@@ -38,12 +38,33 @@ The theme colors two parts of Zsh itself:
 
 The theme is one file that your `~/.zshrc` loads when Zsh starts.
 
-1. Create the folder `~/.config/inglenook/`.
-2. Save [`dist/day/zsh.zsh`](dist/day/zsh.zsh) or [`dist/night/zsh.zsh`](dist/night/zsh.zsh) there as `zsh.zsh`.
-3. Add this line to the end of `~/.zshrc`, after any plugin manager or framework, so nothing changes these colors after it:
+1. Get the theme files:
 
    ```sh
-   source ~/.config/inglenook/zsh.zsh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Copy the file for your variant into `~/.config/inglenook/`.
+
+   For Day:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/zsh/dist/day/zsh.zsh ~/.config/inglenook/zsh.zsh
+   ```
+
+   For Night:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/zsh/dist/night/zsh.zsh ~/.config/inglenook/zsh.zsh
+   ```
+
+3. Load it from `~/.zshrc`. This adds the line once, at the end, so it comes after any plugin manager or framework and nothing changes these colors after it:
+
+   ```sh
+   grep -qsxF 'source ~/.config/inglenook/zsh.zsh' ~/.zshrc || printf '\n%s\n' 'source ~/.config/inglenook/zsh.zsh' >> ~/.zshrc
    ```
 
 4. Open a new terminal.
@@ -66,8 +87,25 @@ Zsh uses your terminal's font. Set it there, for example in GNOME Terminal under
 
 ## Switch between Day and Night
 
-1. Save the other variant's file over `~/.config/inglenook/zsh.zsh`.
-2. Open a new terminal, or run `source ~/.config/inglenook/zsh.zsh` in the one you have.
+1. Go to the `Inglenook` folder you cloned, and copy the other variant over the one you have.
+
+   To Day:
+
+   ```sh
+   cp Ports/zsh/dist/day/zsh.zsh ~/.config/inglenook/zsh.zsh
+   ```
+
+   To Night:
+
+   ```sh
+   cp Ports/zsh/dist/night/zsh.zsh ~/.config/inglenook/zsh.zsh
+   ```
+
+2. Open a new terminal, or run this in the one you have:
+
+   ```sh
+   source ~/.config/inglenook/zsh.zsh
+   ```
 
 ## Switch automatically
 
@@ -77,8 +115,19 @@ Zsh uses your terminal's font. Set it there, for example in GNOME Terminal under
 
 ## Uninstall
 
-1. Remove the `source ~/.config/inglenook/zsh.zsh` line from `~/.zshrc`.
-2. Delete `~/.config/inglenook/zsh.zsh`.
+1. Remove the theme's line from `~/.zshrc`. The command saves a copy of the file first, ending in `.inglenook-bak`.
+
+   ```sh
+   cp ~/.zshrc ~/.zshrc.inglenook-bak &&
+     grep -vxF 'source ~/.config/inglenook/zsh.zsh' ~/.zshrc.inglenook-bak > ~/.zshrc
+   ```
+
+2. Delete the theme file:
+
+   ```sh
+   rm -f ~/.config/inglenook/zsh.zsh
+   ```
+
 3. Open a new terminal. Selected text is back to inverse video, and the completion list is back to its own colors.
 
 ## Troubleshooting

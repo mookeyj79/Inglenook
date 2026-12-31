@@ -29,15 +29,40 @@
 
 ## Install
 
-1. Create the folder `~/.config/inglenook/`.
-2. Save `dist/day/screenrc` (or `dist/night/screenrc`) into it as `~/.config/inglenook/screenrc`.
-3. Open `~/.screenrc` (create it if it does not exist) and add this line at the end, after any `hardstatus`, `caption` or `sorendition` lines of your own:
+1. Get the theme files:
 
-   ```
-   source ~/.config/inglenook/screenrc
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
    ```
 
-4. Start a new Screen session with `screen`. A session that is already running picks the theme up when you press `Ctrl+A` then `:` and type `source ~/.screenrc`.
+2. Copy the file for your variant into `~/.config/inglenook/`. For Day:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/screen/dist/day/screenrc ~/.config/inglenook/screenrc
+   ```
+
+   For Night:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/screen/dist/night/screenrc ~/.config/inglenook/screenrc
+   ```
+
+3. Load it from `~/.screenrc`. This adds one line to the end of the file, after any `hardstatus`, `caption` or `sorendition` lines of your own, unless the line is already there. It creates the file if you have none.
+
+   ```sh
+   grep -qsxF 'source ~/.config/inglenook/screenrc' ~/.screenrc || printf '\n%s\n' 'source ~/.config/inglenook/screenrc' >> ~/.screenrc
+   ```
+
+4. Start a new Screen session:
+
+   ```sh
+   screen
+   ```
+
+   A session that is already running picks the theme up when you press `Ctrl+A` then `:` and type `source ~/.screenrc`.
 
 Files to use:
 
@@ -59,8 +84,20 @@ Screen uses the terminal's font. Set FiraCode Nerd Font Mono in your terminal, a
 
 ## Switch between Day and Night
 
-1. Save the other variant's file over `~/.config/inglenook/screenrc`.
+1. Copy the other variant's file over the one you have, from the `Inglenook` folder you cloned. For Night:
+
+   ```sh
+   cp Ports/screen/dist/night/screenrc ~/.config/inglenook/screenrc
+   ```
+
+   For Day:
+
+   ```sh
+   cp Ports/screen/dist/day/screenrc ~/.config/inglenook/screenrc
+   ```
+
 2. Switch your terminal to the same variant.
+
 3. In each running session, press `Ctrl+A` then `:` and type `source ~/.screenrc`, or start a new session.
 
 ## Switch automatically
@@ -71,8 +108,19 @@ Screen uses the terminal's font. Set FiraCode Nerd Font Mono in your terminal, a
 
 ## Uninstall
 
-1. Delete the `source ~/.config/inglenook/screenrc` line from `~/.screenrc`.
-2. Delete `~/.config/inglenook/screenrc`.
+1. Remove the line from `~/.screenrc`. This saves a copy of the file first, as `~/.screenrc.inglenook.bak`.
+
+   ```sh
+   cp ~/.screenrc ~/.screenrc.inglenook.bak &&
+   grep -vxF 'source ~/.config/inglenook/screenrc' ~/.screenrc.inglenook.bak > ~/.screenrc
+   ```
+
+2. Delete the theme file:
+
+   ```sh
+   rm -f ~/.config/inglenook/screenrc
+   ```
+
 3. Start a new Screen session.
 
 ## Troubleshooting

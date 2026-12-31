@@ -33,10 +33,27 @@ This is for DBeaver Community. Keep the archive as it is: DBeaver imports the ZI
 
 ## Install
 
-1. Download [`dist/day/inglenook-day.zip`](dist/day/inglenook-day.zip) for Day or [`dist/night/inglenook-night.zip`](dist/night/inglenook-night.zip) for Night.
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
 2. In DBeaver, open **File** > **Import**.
 3. Open **DBeaver**, select **Preferences**, and click **Next**.
-4. Next to **Preferences Archive**, pick the ZIP file you downloaded.
+4. Next to **Preferences Archive**, pick the ZIP file of the variant you want. It is inside the `Inglenook` folder you just made. For Day:
+
+   ```text
+   Ports/dbeaver/dist/day/inglenook-day.zip
+   ```
+
+   For Night:
+
+   ```text
+   Ports/dbeaver/dist/night/inglenook-night.zip
+   ```
+
 5. Click **Finish**.
 6. When DBeaver asks to restart, click **Yes**.
 

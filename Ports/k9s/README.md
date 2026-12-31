@@ -27,12 +27,45 @@
 
 ## Install
 
-1. Find K9s's folders: run `k9s info` and note the **Config** and **Skins dir** lines. By default they are:
-   - Windows: `%LOCALAPPDATA%\k9s\config.yaml` and `%LOCALAPPDATA%\k9s\skins\`
-   - macOS: `~/Library/Application Support/k9s/config.yaml` and `~/Library/Application Support/k9s/skins/`
-   - Linux: `~/.config/k9s/config.yaml` and `~/.config/k9s/skins/`
-2. Save `inglenook-day.yaml` or `inglenook-night.yaml` (or both) into the skins folder. Make the folder if it does not exist.
-3. Open `config.yaml` and set the skin under `k9s`, `ui`, using the file name without `.yaml`:
+### Linux
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Show where K9s keeps its files:
+
+   ```sh
+   k9s info
+   ```
+
+   The **Skins dir** line normally says `~/.config/k9s/skins/`, and the **Config** line `~/.config/k9s/config.yaml`. If yours differ, use your folders in the next steps.
+
+3. Create the skins folder, if it is not there yet, and copy both variants into it:
+
+   ```sh
+   mkdir -p ~/.config/k9s/skins
+   cp Ports/k9s/dist/day/inglenook-day.yaml Ports/k9s/dist/night/inglenook-night.yaml ~/.config/k9s/skins/
+   ```
+
+4. Open `config.yaml`:
+
+   ```sh
+   nano ~/.config/k9s/config.yaml
+   ```
+
+5. Set the skin under `k9s`, `ui`, and save. The name is the file name without `.yaml`. For Day:
+
+   ```yaml
+   k9s:
+     ui:
+       skin: inglenook-day
+   ```
+
+   For Night:
 
    ```yaml
    k9s:
@@ -40,15 +73,131 @@
        skin: inglenook-night
    ```
 
-   If `config.yaml` already has a `k9s:` and a `ui:` section, add only the `skin:` line inside `ui:`.
-4. Restart K9s.
+   If the file already has a `k9s:` and a `ui:` section, add only the `skin:` line inside `ui:`.
+
+6. Restart K9s.
+
+### macOS
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Show where K9s keeps its files:
+
+   ```sh
+   k9s info
+   ```
+
+   The **Skins dir** line normally says `~/Library/Application Support/k9s/skins/`, and the **Config** line `~/Library/Application Support/k9s/config.yaml`. If yours differ, use your folders in the next steps.
+
+3. Create the skins folder, if it is not there yet, and copy both variants into it:
+
+   ```sh
+   mkdir -p "$HOME/Library/Application Support/k9s/skins"
+   cp Ports/k9s/dist/day/inglenook-day.yaml Ports/k9s/dist/night/inglenook-night.yaml "$HOME/Library/Application Support/k9s/skins/"
+   ```
+
+4. Open `config.yaml`:
+
+   ```sh
+   nano "$HOME/Library/Application Support/k9s/config.yaml"
+   ```
+
+5. Set the skin under `k9s`, `ui`, and save. The name is the file name without `.yaml`. For Day:
+
+   ```yaml
+   k9s:
+     ui:
+       skin: inglenook-day
+   ```
+
+   For Night:
+
+   ```yaml
+   k9s:
+     ui:
+       skin: inglenook-night
+   ```
+
+   If the file already has a `k9s:` and a `ui:` section, add only the `skin:` line inside `ui:`.
+
+6. Restart K9s.
+
+### Windows
+
+Run these in PowerShell.
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Show where K9s keeps its files:
+
+   ```powershell
+   k9s info
+   ```
+
+   The **Skins dir** line normally says `%LOCALAPPDATA%\k9s\skins\`, and the **Config** line `%LOCALAPPDATA%\k9s\config.yaml`. If yours differ, use your folders in the next steps.
+
+3. Create the skins folder, if it is not there yet, and copy both variants into it:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\k9s\skins"
+   Copy-Item Ports\k9s\dist\day\inglenook-day.yaml, Ports\k9s\dist\night\inglenook-night.yaml "$env:LOCALAPPDATA\k9s\skins"
+   ```
+
+4. Open `config.yaml`:
+
+   ```powershell
+   notepad "$env:LOCALAPPDATA\k9s\config.yaml"
+   ```
+
+5. Set the skin under `k9s`, `ui`, and save. The name is the file name without `.yaml`. For Day:
+
+   ```yaml
+   k9s:
+     ui:
+       skin: inglenook-day
+   ```
+
+   For Night:
+
+   ```yaml
+   k9s:
+     ui:
+       skin: inglenook-night
+   ```
+
+   If the file already has a `k9s:` and a `ui:` section, add only the `skin:` line inside `ui:`.
+
+6. Restart K9s.
+
+### Try a skin first
+
+To try a skin without editing `config.yaml`, copy the files as above, then start K9s with the `K9S_SKIN` environment variable. Use `inglenook-night` for Night. On Linux and macOS:
+
+```sh
+K9S_SKIN=inglenook-day k9s
+```
+
+On Windows, where it lasts until you close the PowerShell window:
+
+```powershell
+$env:K9S_SKIN = 'inglenook-day'
+k9s
+```
 
 Files to use:
 
 - Inglenook Day: `dist/day/inglenook-day.yaml`
 - Inglenook Night: `dist/night/inglenook-night.yaml`
-
-To try a skin without editing `config.yaml`, start K9s with the `K9S_SKIN` environment variable, such as `K9S_SKIN=inglenook-day k9s`.
 
 ## Set the font
 
@@ -65,9 +214,27 @@ The background turns the theme's soft neutral, the selected row has a warm amber
 
 ## Switch between Day and Night
 
-1. Save both skin files in the skins folder.
-2. Change `skin:` in `config.yaml` to `inglenook-day` or `inglenook-night`.
-3. Restart K9s.
+1. Open `config.yaml`, change `skin:` to `inglenook-day` or `inglenook-night`, and save. Both skins are in place, because the install steps copy both.
+
+   On Linux:
+
+   ```sh
+   nano ~/.config/k9s/config.yaml
+   ```
+
+   On macOS:
+
+   ```sh
+   nano "$HOME/Library/Application Support/k9s/config.yaml"
+   ```
+
+   On Windows:
+
+   ```powershell
+   notepad "$env:LOCALAPPDATA\k9s\config.yaml"
+   ```
+
+2. Restart K9s.
 
 ## Switch automatically
 
@@ -90,8 +257,44 @@ The theme draws its own background. To let your terminal's background show throu
 
 ## Uninstall
 
-1. Remove the `skin:` line from `config.yaml`.
-2. Delete the Inglenook files from the skins folder.
+1. Open `config.yaml`, remove the `skin:` line, and save.
+
+   On Linux:
+
+   ```sh
+   nano ~/.config/k9s/config.yaml
+   ```
+
+   On macOS:
+
+   ```sh
+   nano "$HOME/Library/Application Support/k9s/config.yaml"
+   ```
+
+   On Windows:
+
+   ```powershell
+   notepad "$env:LOCALAPPDATA\k9s\config.yaml"
+   ```
+
+2. Delete the skin files. On Linux:
+
+   ```sh
+   rm -f ~/.config/k9s/skins/inglenook-day.yaml ~/.config/k9s/skins/inglenook-night.yaml
+   ```
+
+   On macOS:
+
+   ```sh
+   rm -f "$HOME/Library/Application Support/k9s/skins/inglenook-day.yaml" "$HOME/Library/Application Support/k9s/skins/inglenook-night.yaml"
+   ```
+
+   On Windows:
+
+   ```powershell
+   Get-ChildItem "$env:LOCALAPPDATA\k9s\skins" -Filter 'inglenook-*.yaml' | Remove-Item
+   ```
+
 3. Restart K9s.
 
 ## Troubleshooting

@@ -31,20 +31,97 @@ Each variant is a FreeCAD theme (a preference pack): `dist/day/inglenook-day/` i
 
 ## Install
 
-1. Download or clone this repo.
-2. Open FreeCAD.
-3. Open **View** > **Panels** > **Python console**.
-4. Type `App.getUserAppDataDir()` in the console and press **Enter**. It prints FreeCAD's user data folder, such as:
-   - Windows: `C:\Users\<you>\AppData\Roaming\FreeCAD\v1-1\`
-   - Linux: `~/.local/share/FreeCAD/v1-1/`, or for the Flatpak, `~/.var/app/org.freecad.FreeCAD/data/FreeCAD/v1-1/`
-   - macOS: `~/Library/Application Support/FreeCAD/v1-1/`
-5. Open that folder in your file manager and make a folder named `Mod` in it, if there is none.
-6. Copy the folder `Ports/freecad/dist/day/inglenook-day` into `Mod`.
-7. Copy the folder `Ports/freecad/dist/night/inglenook-night` into `Mod`.
-8. Close FreeCAD completely, then open it again. FreeCAD finds new themes only when it starts.
-9. Open **Edit** > **Preferences** (on macOS, **FreeCAD** > **Settings**) and select **General**.
-10. Under **Application**, set **Theme** to **Inglenook Day** or **Inglenook Night**.
-11. Click **Apply**, then **OK**.
+Find FreeCAD's folder, follow the part for your system, then pick the theme in FreeCAD.
+
+### Find FreeCAD's folder
+
+FreeCAD keeps your settings and add-ons in a folder named after its version, such as `v1-1`.
+
+1. Open FreeCAD.
+2. Open **View** > **Panels** > **Python console**.
+3. Type this in the console and press **Enter**. It prints the folder:
+
+   ```python
+   print(App.getUserAppDataDir())
+   ```
+
+4. Copy the folder it prints. You need it below.
+5. Close FreeCAD completely. It finds new themes only when it starts.
+
+### Windows
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Change the first line to the folder FreeCAD printed, then run this. It makes the `Mod` folder, if it is not there yet, and copies both variants into it:
+
+   ```powershell
+   $freecad = "$env:APPDATA\FreeCAD\v1-1"
+   New-Item -ItemType Directory -Force "$freecad\Mod"
+   Copy-Item -Recurse -Force Ports/freecad/dist/day/inglenook-day, Ports/freecad/dist/night/inglenook-night "$freecad\Mod"
+   ```
+
+### Linux
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Change the first line to the folder FreeCAD printed, then run this. It makes the `Mod` folder, if it is not there yet, and copies both variants into it:
+
+   ```sh
+   freecad="$HOME/.local/share/FreeCAD/v1-1"
+   mkdir -p "$freecad/Mod"
+   cp -R Ports/freecad/dist/day/inglenook-day Ports/freecad/dist/night/inglenook-night "$freecad/Mod/"
+   ```
+
+### Linux, FreeCAD from Flathub
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Change the first line to the folder FreeCAD printed, then run this. It makes the `Mod` folder, if it is not there yet, and copies both variants into it:
+
+   ```sh
+   freecad="$HOME/.var/app/org.freecad.FreeCAD/data/FreeCAD/v1-1"
+   mkdir -p "$freecad/Mod"
+   cp -R Ports/freecad/dist/day/inglenook-day Ports/freecad/dist/night/inglenook-night "$freecad/Mod/"
+   ```
+
+### macOS
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Change the first line to the folder FreeCAD printed, then run this. It makes the `Mod` folder, if it is not there yet, and copies both variants into it:
+
+   ```sh
+   freecad="$HOME/Library/Application Support/FreeCAD/v1-1"
+   mkdir -p "$freecad/Mod"
+   cp -R Ports/freecad/dist/day/inglenook-day Ports/freecad/dist/night/inglenook-night "$freecad/Mod/"
+   ```
+
+### Pick the theme in FreeCAD
+
+1. Open FreeCAD.
+2. Open **Edit** > **Preferences** (on macOS, **FreeCAD** > **Settings**) and select **General**.
+3. Under **Application**, set **Theme** to **Inglenook Day** or **Inglenook Night**.
+4. Click **Apply**, then **OK**.
 
 Files to use:
 
@@ -82,11 +159,37 @@ In Inglenook Night the panels turn a warm dark brown and the 3D view behind your
 1. Open **Edit** > **Preferences** and select **General**.
 2. Set **Theme** to **FreeCAD Light**, **FreeCAD Dark** or **FreeCAD Classic**, and click **OK**.
 3. Close FreeCAD.
-4. Delete the folders `inglenook-day` and `inglenook-night` from the `Mod` folder of step 5 of the install.
+4. Delete both theme folders. Change the first line to the folder you found in [Find FreeCAD's folder](#find-freecads-folder). On Windows:
+
+   ```powershell
+   $freecad = "$env:APPDATA\FreeCAD\v1-1"
+   Remove-Item -Recurse -Force "$freecad\Mod\inglenook-day", "$freecad\Mod\inglenook-night" -ErrorAction SilentlyContinue
+   ```
+
+   On Linux:
+
+   ```sh
+   freecad="$HOME/.local/share/FreeCAD/v1-1"
+   rm -rf "$freecad/Mod/inglenook-day" "$freecad/Mod/inglenook-night"
+   ```
+
+   On Linux, FreeCAD from Flathub:
+
+   ```sh
+   freecad="$HOME/.var/app/org.freecad.FreeCAD/data/FreeCAD/v1-1"
+   rm -rf "$freecad/Mod/inglenook-day" "$freecad/Mod/inglenook-night"
+   ```
+
+   On macOS:
+
+   ```sh
+   freecad="$HOME/Library/Application Support/FreeCAD/v1-1"
+   rm -rf "$freecad/Mod/inglenook-day" "$freecad/Mod/inglenook-night"
+   ```
 
 ## Troubleshooting
 
-- **The theme is not in the list**: check that each folder sits right inside `Mod`, with its `package.xml` at the top (`Mod/inglenook-day/package.xml`), and that `Mod` is in the folder FreeCAD printed in step 4. Then close FreeCAD and open it again.
+- **The theme is not in the list**: check that each folder sits right inside `Mod`, with its `package.xml` at the top (`Mod/inglenook-day/package.xml`), and that `Mod` is in the folder FreeCAD printed in [Find FreeCAD's folder](#find-freecads-folder). Then close FreeCAD and open it again.
 - **Some colors stay as they were**: FreeCAD applies a theme when you pick it in the list. If you picked it before you copied a newer version of the files, pick another theme, click **Apply**, then pick the Inglenook theme again.
 - **The 3D view has a gradient**: open **Edit** > **Preferences** > **Display** > **Colors** and pick **Simple color**. The theme sets it, but changing that page afterwards keeps your choice.
 

@@ -31,17 +31,81 @@ ImHex reads color themes as JSON files from its `themes` folder. Each variant he
 
 ## Install
 
-1. Find the `themes` folder. In ImHex, open **Help** > **About** and the **Directories** tab: it lists the folders ImHex reads, and the theme files go in a `themes` folder inside one of them. The usual one is:
-   - Windows: `%LOCALAPPDATA%\imhex\themes`, or the `themes` folder next to `imhex.exe` in the portable version
-   - Linux: `~/.local/share/imhex/themes`
-   - macOS: `~/Library/Application Support/imhex/themes`
+Follow the part for your system, then pick the theme in ImHex.
 
-   Create the `themes` folder if it is not there.
-2. Copy `inglenook-day.json` and `inglenook-night.json` into that folder.
-3. Close ImHex completely, then open it again. ImHex reads theme files only when it starts.
-4. Open **Extras** > **Settings** and select **Interface**.
-5. Under **Styling**, pick **Inglenook Night** (or **Inglenook Day**) in **Color theme**. ImHex switches at once.
-6. Close the settings window.
+### Windows
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Make the `themes` folder, if it is not there yet, and copy both variants into it:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\imhex\themes"
+   Copy-Item Ports/imhex/dist/day/inglenook-day.json, Ports/imhex/dist/night/inglenook-night.json "$env:LOCALAPPDATA\imhex\themes"
+   ```
+
+### Windows, portable version
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. The portable version reads the `themes` folder next to `imhex.exe`. Change the first line to the folder that holds your `imhex.exe`, then run this. It makes the `themes` folder, if it is not there yet, and copies both variants into it:
+
+   ```powershell
+   $imhex = "C:\Tools\ImHex"
+   New-Item -ItemType Directory -Force "$imhex\themes"
+   Copy-Item Ports/imhex/dist/day/inglenook-day.json, Ports/imhex/dist/night/inglenook-night.json "$imhex\themes"
+   ```
+
+### Linux
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Make the `themes` folder, if it is not there yet, and copy both variants into it:
+
+   ```sh
+   mkdir -p ~/.local/share/imhex/themes
+   cp Ports/imhex/dist/day/inglenook-day.json Ports/imhex/dist/night/inglenook-night.json ~/.local/share/imhex/themes/
+   ```
+
+### macOS
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Make the `themes` folder, if it is not there yet, and copy both variants into it:
+
+   ```sh
+   mkdir -p "$HOME/Library/Application Support/imhex/themes"
+   cp Ports/imhex/dist/day/inglenook-day.json Ports/imhex/dist/night/inglenook-night.json "$HOME/Library/Application Support/imhex/themes/"
+   ```
+
+### Pick the theme in ImHex
+
+1. Close ImHex completely, then open it again. ImHex reads theme files only when it starts.
+2. Open **Extras** > **Settings** and select **Interface**.
+3. Under **Styling**, pick **Inglenook Night** (or **Inglenook Day**) in **Color theme**. ImHex switches at once.
+4. Close the settings window.
+
+If the themes are not in the list, open **Help** > **About** and the **Directories** tab. It lists the folders ImHex reads; the theme files go in a `themes` folder inside one of them.
 
 Files to use:
 
@@ -77,7 +141,30 @@ ImHex can follow the system's light or dark setting only with its own **Native**
 ## Uninstall
 
 1. Open **Extras** > **Settings** > **Interface** and pick **Dark**, **Light** or **Classic** in **Color theme**.
-2. Delete `inglenook-day.json` and `inglenook-night.json` from the `themes` folder.
+2. Delete both theme files. On Windows:
+
+   ```powershell
+   Remove-Item "$env:LOCALAPPDATA\imhex\themes\inglenook-day.json", "$env:LOCALAPPDATA\imhex\themes\inglenook-night.json" -ErrorAction SilentlyContinue
+   ```
+
+   On Windows, portable version, with the folder that holds your `imhex.exe` in the first line:
+
+   ```powershell
+   $imhex = "C:\Tools\ImHex"
+   Remove-Item "$imhex\themes\inglenook-day.json", "$imhex\themes\inglenook-night.json" -ErrorAction SilentlyContinue
+   ```
+
+   On Linux:
+
+   ```sh
+   rm -f ~/.local/share/imhex/themes/inglenook-day.json ~/.local/share/imhex/themes/inglenook-night.json
+   ```
+
+   On macOS:
+
+   ```sh
+   rm -f "$HOME/Library/Application Support/imhex/themes/inglenook-day.json" "$HOME/Library/Application Support/imhex/themes/inglenook-night.json"
+   ```
 
 ## Troubleshooting
 

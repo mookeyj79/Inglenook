@@ -32,18 +32,93 @@ This is for the qBittorrent desktop app. The Web UI is not covered.
 
 ## Install
 
-1. Download or clone this repo.
-2. Open qBittorrent's settings folder:
-   - Windows: press **Win+R**, type `%APPDATA%\qBittorrent`, and press **Enter**.
-   - macOS and Linux: `~/.config/qBittorrent`.
-3. Make a folder named `themes` in it, if there is none.
-4. Copy the folder `Ports/qbittorrent/dist/day` into `themes` and rename the copy to `inglenook-day`.
-5. Copy `Ports/qbittorrent/dist/night` into `themes` the same way and rename it to `inglenook-night`.
-6. In qBittorrent, open **Tools** > **Options** (on macOS, **qBittorrent** > **Preferences**) and select **Behavior**.
-7. Under **Interface**, set **Style** to **Fusion**.
-8. Tick **Use custom UI Theme** and click the folder button next to it.
-9. Pick `config.json` in `themes/inglenook-day` for Day, or in `themes/inglenook-night` for Night.
-10. Click **OK**, then quit qBittorrent with **File** > **Exit** and start it again. A theme loads only at startup.
+### Windows
+
+Run the commands in PowerShell.
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Make a folder for Day in qBittorrent's settings folder, and copy the theme's two files into it:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:APPDATA\qBittorrent\themes\inglenook-day"
+   Copy-Item Ports/qbittorrent/dist/day/config.json, Ports/qbittorrent/dist/day/stylesheet.qss "$env:APPDATA\qBittorrent\themes\inglenook-day"
+   ```
+
+3. Do the same for Night:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:APPDATA\qBittorrent\themes\inglenook-night"
+   Copy-Item Ports/qbittorrent/dist/night/config.json, Ports/qbittorrent/dist/night/stylesheet.qss "$env:APPDATA\qBittorrent\themes\inglenook-night"
+   ```
+
+4. Print the full path of the variant you want, and copy it. For Day:
+
+   ```powershell
+   echo "$env:APPDATA\qBittorrent\themes\inglenook-day\config.json"
+   ```
+
+   For Night:
+
+   ```powershell
+   echo "$env:APPDATA\qBittorrent\themes\inglenook-night\config.json"
+   ```
+
+5. In qBittorrent, open **Tools** > **Options** and select **Behavior**.
+
+6. Under **Interface**, set **Style** to **Fusion**.
+
+7. Tick **Use custom UI Theme** and paste the path into the box next to it. You can also click the folder button and pick the file.
+
+8. Click **OK**, then quit qBittorrent with **File** > **Exit** and start it again. A theme loads only at startup.
+
+### macOS and Linux
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Make a folder for Day in qBittorrent's settings folder, and copy the theme's two files into it:
+
+   ```sh
+   mkdir -p "$HOME/.config/qBittorrent/themes/inglenook-day"
+   cp Ports/qbittorrent/dist/day/config.json Ports/qbittorrent/dist/day/stylesheet.qss "$HOME/.config/qBittorrent/themes/inglenook-day"
+   ```
+
+3. Do the same for Night:
+
+   ```sh
+   mkdir -p "$HOME/.config/qBittorrent/themes/inglenook-night"
+   cp Ports/qbittorrent/dist/night/config.json Ports/qbittorrent/dist/night/stylesheet.qss "$HOME/.config/qBittorrent/themes/inglenook-night"
+   ```
+
+4. Print the full path of the variant you want, and copy it. For Day:
+
+   ```sh
+   echo "$HOME/.config/qBittorrent/themes/inglenook-day/config.json"
+   ```
+
+   For Night:
+
+   ```sh
+   echo "$HOME/.config/qBittorrent/themes/inglenook-night/config.json"
+   ```
+
+5. In qBittorrent, open **Tools** > **Options** (on macOS, **qBittorrent** > **Preferences**) and select **Behavior**.
+
+6. Under **Interface**, set **Style** to **Fusion**.
+
+7. Tick **Use custom UI Theme** and paste the path into the box next to it. You can also click the folder button and pick the file.
+
+8. Click **OK**, then quit qBittorrent with **File** > **Exit** and start it again. A theme loads only at startup.
 
 Files to use:
 
@@ -57,7 +132,7 @@ Inglenook Day is a soft, faintly green off-white; Inglenook Night is a warm, dar
 ## Switch between Day and Night
 
 1. Open **Tools** > **Options** > **Behavior**.
-2. Next to **Use custom UI Theme**, pick the `config.json` of the other variant.
+2. Next to **Use custom UI Theme**, paste the path of the other variant's `config.json`. Step 4 of [Install](#install) prints it.
 3. Click **OK** and restart qBittorrent.
 
 ## Switch automatically
@@ -68,15 +143,38 @@ Inglenook Day is a soft, faintly green off-white; Inglenook Night is a warm, dar
 
 ## Uninstall
 
+### Windows
+
 1. Open **Tools** > **Options** > **Behavior**.
+
 2. Untick **Use custom UI Theme**. Set **Style** back to what it was, such as **System**.
+
 3. Click **OK** and restart qBittorrent.
-4. Delete the `inglenook-day` and `inglenook-night` folders from the `themes` folder.
+
+4. Remove the theme folders:
+
+   ```powershell
+   Remove-Item "$env:APPDATA\qBittorrent\themes\inglenook-day", "$env:APPDATA\qBittorrent\themes\inglenook-night" -Recurse -Force -ErrorAction SilentlyContinue
+   ```
+
+### macOS and Linux
+
+1. Open **Tools** > **Options** (on macOS, **qBittorrent** > **Preferences**) > **Behavior**.
+
+2. Untick **Use custom UI Theme**. Set **Style** back to what it was, such as **System**.
+
+3. Click **OK** and restart qBittorrent.
+
+4. Remove the theme folders:
+
+   ```sh
+   rm -rf "$HOME/.config/qBittorrent/themes/inglenook-day" "$HOME/.config/qBittorrent/themes/inglenook-night"
+   ```
 
 ## Troubleshooting
 
 - **Nothing changed**: qBittorrent loads a theme only when it starts. Quit it fully with **File** > **Exit** (closing the window may only hide it in the tray) and start it again.
-- **Only some parts changed, or the colors look washed out**: set **Style** to **Fusion** (step 7). Other styles, such as the macOS style, ignore part of the theme.
+- **Only some parts changed, or the colors look washed out**: set **Style** to **Fusion** (step 6 of [Install](#install)). Other styles, such as the macOS style, ignore part of the theme.
 - **qBittorrent says it failed to load the theme**: the path must end in `config.json`, and the folder must be the one copied from `dist/`. Open **View** > **Log** to see the message.
 
 ## Known limits

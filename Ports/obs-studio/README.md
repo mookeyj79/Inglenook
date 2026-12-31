@@ -30,18 +30,87 @@ Each variant is one style file for Yami, the theme OBS Studio ships with: `dist/
 
 ## Install
 
-1. Close OBS Studio.
-2. Open the OBS themes folder. Create the `themes` folder if it does not exist.
-   - Windows: press **Win+R**, type `%APPDATA%\obs-studio\themes`, and press **Enter**.
-   - macOS: in Finder, press **Cmd+Shift+G**, type `~/Library/Application Support/obs-studio/themes`, and press **Return**.
-   - Linux: `~/.config/obs-studio/themes`. For the Flatpak, `~/.var/app/com.obsproject.Studio/config/obs-studio/themes`.
-3. Copy `dist/day/inglenook-day.ovt` into that folder.
-4. Copy `dist/night/inglenook-night.ovt` into that folder.
-5. Open OBS Studio.
-6. Open **File** > **Settings** (on macOS, **OBS Studio** > **Settings**), then click **Appearance** in the list on the left.
-7. Set **Theme** to **Yami**.
-8. Set **Style** to **Inglenook Day** or **Inglenook Night**.
-9. Click **OK**.
+Follow the part for your system, then pick the style in OBS.
+
+### Windows
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Close OBS Studio.
+
+3. Make the `themes` folder, if it is not there yet, and copy both variants into it:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:APPDATA\obs-studio\themes"
+   Copy-Item Ports/obs-studio/dist/day/inglenook-day.ovt, Ports/obs-studio/dist/night/inglenook-night.ovt "$env:APPDATA\obs-studio\themes"
+   ```
+
+### macOS
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Close OBS Studio.
+
+3. Make the `themes` folder, if it is not there yet, and copy both variants into it:
+
+   ```sh
+   mkdir -p "$HOME/Library/Application Support/obs-studio/themes"
+   cp Ports/obs-studio/dist/day/inglenook-day.ovt Ports/obs-studio/dist/night/inglenook-night.ovt "$HOME/Library/Application Support/obs-studio/themes/"
+   ```
+
+### Linux
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Close OBS Studio.
+
+3. Make the `themes` folder, if it is not there yet, and copy both variants into it:
+
+   ```sh
+   mkdir -p ~/.config/obs-studio/themes
+   cp Ports/obs-studio/dist/day/inglenook-day.ovt Ports/obs-studio/dist/night/inglenook-night.ovt ~/.config/obs-studio/themes/
+   ```
+
+### Linux, OBS from Flathub
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Close OBS Studio.
+
+3. Make the `themes` folder, if it is not there yet, and copy both variants into it:
+
+   ```sh
+   mkdir -p ~/.var/app/com.obsproject.Studio/config/obs-studio/themes
+   cp Ports/obs-studio/dist/day/inglenook-day.ovt Ports/obs-studio/dist/night/inglenook-night.ovt ~/.var/app/com.obsproject.Studio/config/obs-studio/themes/
+   ```
+
+### Pick the style in OBS
+
+1. Open OBS Studio.
+2. Open **File** > **Settings** (on macOS, **OBS Studio** > **Settings**), then click **Appearance** in the list on the left.
+3. Set **Theme** to **Yami**.
+4. Set **Style** to **Inglenook Day** or **Inglenook Night**.
+5. Click **OK**.
 
 Files to use:
 
@@ -68,7 +137,29 @@ Inglenook Day is a soft, faintly green off-white; Inglenook Night is a warm, dar
 1. Open **File** > **Settings** > **Appearance**.
 2. Set **Style** to **Default** (or any other style) and click **OK**.
 3. Close OBS Studio.
-4. Delete `inglenook-day.ovt` and `inglenook-night.ovt` from the themes folder (step 2 of [Install](#install)).
+4. Delete both style files. On Windows:
+
+   ```powershell
+   Remove-Item "$env:APPDATA\obs-studio\themes\inglenook-day.ovt", "$env:APPDATA\obs-studio\themes\inglenook-night.ovt" -ErrorAction SilentlyContinue
+   ```
+
+   On macOS:
+
+   ```sh
+   rm -f "$HOME/Library/Application Support/obs-studio/themes/inglenook-day.ovt" "$HOME/Library/Application Support/obs-studio/themes/inglenook-night.ovt"
+   ```
+
+   On Linux:
+
+   ```sh
+   rm -f ~/.config/obs-studio/themes/inglenook-day.ovt ~/.config/obs-studio/themes/inglenook-night.ovt
+   ```
+
+   On Linux, OBS from Flathub:
+
+   ```sh
+   rm -f ~/.var/app/com.obsproject.Studio/config/obs-studio/themes/inglenook-day.ovt ~/.var/app/com.obsproject.Studio/config/obs-studio/themes/inglenook-night.ovt
+   ```
 
 ## Troubleshooting
 

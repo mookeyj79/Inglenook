@@ -32,22 +32,65 @@ Each variant is its own small Visual Studio extension, shipped as source: `dist/
 
 ## Install
 
-1. Download or clone this repo.
-2. Copy the folder `Ports/visual-studio/dist/day` to a folder of your own, such as `C:\Themes\inglenook-day`. Building writes `bin` and `obj` folders next to the files, so keep them out of the repo.
-3. Copy `Ports/visual-studio/dist/night` the same way, such as to `C:\Themes\inglenook-night`.
-4. In Visual Studio, choose **File** > **Open** > **Project/Solution** and open `C:\Themes\inglenook-day\inglenook-day.csproj`.
-5. Choose **Build** > **Build Solution**. The first build downloads one NuGet package, so it needs an internet connection. When it finishes, the Output window says "Build succeeded".
-6. Do the same for Night: open `C:\Themes\inglenook-night\inglenook-night.csproj` and choose **Build** > **Build Solution**.
-7. Close Visual Studio.
-8. In File Explorer, open `C:\Themes\inglenook-day\bin\Release` and double-click `inglenook-day.vsix`. The VSIX Installer opens. Follow its steps, then close it when it says the install is complete.
-9. Do the same with `C:\Themes\inglenook-night\bin\Release\inglenook-night.vsix`.
-10. Open Visual Studio. Choose **Tools** > **Theme** > **Inglenook Day** or **Inglenook Night**.
+Run the commands in **Developer PowerShell for VS**, which has the build tools. Open it from the Start menu.
 
-Steps 4 to 6 can also be done from **Developer PowerShell for VS**, in each folder:
+1. Get the theme files:
 
-```
-msbuild -restore -p:Configuration=Release inglenook-day.csproj
-```
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Copy the Day extension's files to a folder of your own. Building adds `bin` and `obj` folders next to them, so this keeps those out of the repo:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$HOME\Themes\inglenook-day"
+   Copy-Item -Recurse -Force Ports/visual-studio/dist/day/* "$HOME\Themes\inglenook-day"
+   ```
+
+3. Copy the Night extension's files to a folder of your own. Building adds `bin` and `obj` folders next to them, so this keeps those out of the repo:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$HOME\Themes\inglenook-night"
+   Copy-Item -Recurse -Force Ports/visual-studio/dist/night/* "$HOME\Themes\inglenook-night"
+   ```
+
+4. Build the Day extension. The first build downloads one NuGet package, so it needs an internet connection. When it finishes, it says "Build succeeded":
+
+   ```powershell
+   msbuild -restore -p:Configuration=Release "$HOME\Themes\inglenook-day\inglenook-day.csproj"
+   ```
+
+5. Build the Night extension:
+
+   ```powershell
+   msbuild -restore -p:Configuration=Release "$HOME\Themes\inglenook-night\inglenook-night.csproj"
+   ```
+
+6. Close every Visual Studio window.
+7. Install the Day extension. This opens the VSIX Installer. Follow its steps, then close it when it says the install is complete:
+
+   ```powershell
+   Invoke-Item "$HOME\Themes\inglenook-day\bin\Release\inglenook-day.vsix"
+   ```
+
+8. Install the Night extension the same way:
+
+   ```powershell
+   Invoke-Item "$HOME\Themes\inglenook-night\bin\Release\inglenook-night.vsix"
+   ```
+
+9. Open Visual Studio. Choose **Tools** > **Theme** > **Inglenook Day** or **Inglenook Night**.
+
+### Build in Visual Studio instead
+
+This replaces steps 4 and 5.
+
+1. In Visual Studio, choose **File** > **Open** > **Project/Solution** and open `inglenook-day.csproj` in the `Themes\inglenook-day` folder of your user folder.
+2. In the toolbar, set the configuration to **Release**.
+3. Choose **Build** > **Build Solution**. When it finishes, the Output window says "Build succeeded".
+4. Do the same for Night with `inglenook-night.csproj` in `Themes\inglenook-night`.
+5. Continue with step 6 above.
 
 Files to use:
 
@@ -83,6 +126,11 @@ The title bar, menus, and tool windows turn to the theme's warm neutrals, and in
 2. Choose **Extensions** > **Manage Extensions**, then open the **Installed** list.
 3. Find **Inglenook Day**, click **Uninstall**, and do the same for **Inglenook Night**.
 4. Close Visual Studio. The changes run when it closes; follow the installer's steps if it asks.
+5. In PowerShell, delete the folders you built the extensions in:
+
+   ```powershell
+   Remove-Item -Recurse -Force "$HOME\Themes\inglenook-day", "$HOME\Themes\inglenook-night" -ErrorAction Ignore
+   ```
 
 ## Troubleshooting
 

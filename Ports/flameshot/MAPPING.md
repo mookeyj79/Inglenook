@@ -39,6 +39,6 @@ One template, `template/flameshot.ini`, builds the `[General]` color keys of `fl
 
 - Flameshot is free software (GPL-3.0) and needs no login or license.
 - `screenshot.json` installs Ubuntu noble's `flameshot` package, pinned by the snapshot in `build/photograph/pins.json`.
-- **apply** copies the variant's file to `~/.config/flameshot/flameshot.ini` (Install step 3, a fresh install). The merge in steps 4 and 5 is not tested by hand.
+- **apply** copies the variant's file to `~/.config/flameshot/flameshot.ini` (Install step 4, a fresh install). The merge in steps 5 to 8 is not tested by hand.
 - **stage** runs `build/photograph/scenes/app/flameshot/stage.sh`: it adds settings to `[General]` that turn off the help text, tray icon, notifications and update checks, and sets the pen width. No color changes.
 - **launch** runs `run.sh`: `flameshot gui --region` opens the capture screen with a fixed area selected over the wallpaper, then `r` picks the rectangle tool and xdotool drags one rectangle in the pen color. The capture screen covers the whole screen, so the shot is the full screen.

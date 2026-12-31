@@ -29,28 +29,187 @@
 
 ## Install
 
-1. Find Halloy's configuration folder:
-   - Windows: `%AppData%\halloy`
-   - macOS: `~/Library/Application Support/halloy`
-   - Linux: `~/.config/halloy` (Flatpak: `~/.var/app/org.squidowl.halloy/config/halloy`)
-2. Make a folder named `themes` inside it, if there is none.
-3. Copy `inglenook-day.toml` and `inglenook-night.toml` into the `themes` folder. Keep their names: Halloy names a theme after its file.
-4. Open `config.toml` in the configuration folder.
-5. Add this line at the very top, above every line that starts with `[`:
+### Windows
+
+Run the commands in PowerShell.
+
+1. Get the theme files:
+
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create Halloy's themes folder, if it is not there yet:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:APPDATA\halloy\themes"
+   ```
+
+3. Copy both themes into it. Keep their names: Halloy names a theme after its file.
+
+   ```powershell
+   Copy-Item Ports/halloy/dist/day/inglenook-day.toml "$env:APPDATA\halloy\themes"
+   Copy-Item Ports/halloy/dist/night/inglenook-night.toml "$env:APPDATA\halloy\themes"
+   ```
+
+4. Open Halloy's `config.toml` in Notepad:
+
+   ```powershell
+   notepad "$env:APPDATA\halloy\config.toml"
+   ```
+
+5. Paste this line at the very top, above every line that starts with `[`. If the file already has a `theme =` line, replace it.
 
    ```toml
    theme = { light = "inglenook-day", dark = "inglenook-night" }
    ```
 
-   If the file already has a `theme =` line, replace it.
-6. Find the `[buffer.nickname]` section, or add one at the end of the file, and set its `color` so nicknames use the theme:
+6. Find the `[buffer.nickname]` section and set its `color` so nicknames use the theme. If there is no such section, paste this at the end of the file:
 
    ```toml
    [buffer.nickname]
    color = "solid"
    ```
 
-7. Save the file. In Halloy, open the user menu at the bottom of the sidebar and choose **Reload config**, or restart Halloy.
+7. Save the file and close the editor.
+
+8. In Halloy, open the user menu at the bottom of the sidebar and choose **Reload config**, or restart Halloy.
+
+### macOS
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create Halloy's themes folder, if it is not there yet:
+
+   ```sh
+   mkdir -p "$HOME/Library/Application Support/halloy/themes"
+   ```
+
+3. Copy both themes into it. Keep their names: Halloy names a theme after its file.
+
+   ```sh
+   cp Ports/halloy/dist/day/inglenook-day.toml "$HOME/Library/Application Support/halloy/themes"
+   cp Ports/halloy/dist/night/inglenook-night.toml "$HOME/Library/Application Support/halloy/themes"
+   ```
+
+4. Open Halloy's `config.toml` in a text editor, such as nano:
+
+   ```sh
+   nano "$HOME/Library/Application Support/halloy/config.toml"
+   ```
+
+5. Paste this line at the very top, above every line that starts with `[`. If the file already has a `theme =` line, replace it.
+
+   ```toml
+   theme = { light = "inglenook-day", dark = "inglenook-night" }
+   ```
+
+6. Find the `[buffer.nickname]` section and set its `color` so nicknames use the theme. If there is no such section, paste this at the end of the file:
+
+   ```toml
+   [buffer.nickname]
+   color = "solid"
+   ```
+
+7. Save the file and close the editor. In nano, press **Ctrl+O**, **Enter**, then **Ctrl+X**.
+
+8. In Halloy, open the user menu at the bottom of the sidebar and choose **Reload config**, or restart Halloy.
+
+### Linux
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create Halloy's themes folder, if it is not there yet:
+
+   ```sh
+   mkdir -p "$HOME/.config/halloy/themes"
+   ```
+
+3. Copy both themes into it. Keep their names: Halloy names a theme after its file.
+
+   ```sh
+   cp Ports/halloy/dist/day/inglenook-day.toml "$HOME/.config/halloy/themes"
+   cp Ports/halloy/dist/night/inglenook-night.toml "$HOME/.config/halloy/themes"
+   ```
+
+4. Open Halloy's `config.toml` in a text editor, such as nano:
+
+   ```sh
+   nano "$HOME/.config/halloy/config.toml"
+   ```
+
+5. Paste this line at the very top, above every line that starts with `[`. If the file already has a `theme =` line, replace it.
+
+   ```toml
+   theme = { light = "inglenook-day", dark = "inglenook-night" }
+   ```
+
+6. Find the `[buffer.nickname]` section and set its `color` so nicknames use the theme. If there is no such section, paste this at the end of the file:
+
+   ```toml
+   [buffer.nickname]
+   color = "solid"
+   ```
+
+7. Save the file and close the editor. In nano, press **Ctrl+O**, **Enter**, then **Ctrl+X**.
+
+8. In Halloy, open the user menu at the bottom of the sidebar and choose **Reload config**, or restart Halloy.
+
+### Linux (Flatpak)
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create Halloy's themes folder, if it is not there yet:
+
+   ```sh
+   mkdir -p "$HOME/.var/app/org.squidowl.halloy/config/halloy/themes"
+   ```
+
+3. Copy both themes into it. Keep their names: Halloy names a theme after its file.
+
+   ```sh
+   cp Ports/halloy/dist/day/inglenook-day.toml "$HOME/.var/app/org.squidowl.halloy/config/halloy/themes"
+   cp Ports/halloy/dist/night/inglenook-night.toml "$HOME/.var/app/org.squidowl.halloy/config/halloy/themes"
+   ```
+
+4. Open Halloy's `config.toml` in a text editor, such as nano:
+
+   ```sh
+   nano "$HOME/.var/app/org.squidowl.halloy/config/halloy/config.toml"
+   ```
+
+5. Paste this line at the very top, above every line that starts with `[`. If the file already has a `theme =` line, replace it.
+
+   ```toml
+   theme = { light = "inglenook-day", dark = "inglenook-night" }
+   ```
+
+6. Find the `[buffer.nickname]` section and set its `color` so nicknames use the theme. If there is no such section, paste this at the end of the file:
+
+   ```toml
+   [buffer.nickname]
+   color = "solid"
+   ```
+
+7. Save the file and close the editor. In nano, press **Ctrl+O**, **Enter**, then **Ctrl+X**.
+
+8. In Halloy, open the user menu at the bottom of the sidebar and choose **Reload config**, or restart Halloy.
 
 Files to use:
 
@@ -61,9 +220,23 @@ Files to use:
 
 With `color = "solid"` every nickname has the same color, and it follows Day and Night. To give each person their own color instead, use one variant only (see [Switch between Day and Night](#switch-between-day-and-night)), then:
 
-1. Open `nicknames.toml` for that variant: `dist/day/nicknames.toml` or `dist/night/nicknames.toml`.
-2. In `config.toml`, replace the `color = "solid"` line under `[buffer.nickname]` with the `color = { palette = [...] }` line from that file.
-3. Reload config.
+1. In the `Inglenook` folder, print the nickname colors for your variant. For Day:
+
+   ```sh
+   cat Ports/halloy/dist/day/nicknames.toml
+   ```
+
+   For Night:
+
+   ```sh
+   cat Ports/halloy/dist/night/nicknames.toml
+   ```
+
+2. Copy the `color = { palette = [...] }` line it prints.
+
+3. Open `config.toml` with the command in step 4 of [Install](#install), and paste the line in place of `color = "solid"` under `[buffer.nickname]`.
+
+4. Save the file and choose **Reload config** in Halloy.
 
 Each person keeps the same color every time. The colors are made for one variant, so change this line back to `color = "solid"` if you go back to following your system.
 
@@ -71,8 +244,8 @@ Each person keeps the same color every time. The colors are made for one variant
 
 Inglenook uses [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads) in terminals and for code. If it is not installed yet, follow [Font](../../README.md#font) in the main README.
 
-1. Open `config.toml`.
-2. Add a `[font]` section at the end, or find the one already there, and set `family`:
+1. Open `config.toml` with the command in step 4 of [Install](#install).
+2. Find the `[font]` section and set its `family`. If there is no such section, paste this at the end of the file:
 
    ```toml
    [font]
@@ -87,13 +260,23 @@ The sidebar and pane title bars are a soft, slightly deeper shade than the chat.
 
 ## Switch between Day and Night
 
-Halloy follows your system once it is set up as in [Install](#install). To always use one variant, use one name in the `theme` line instead:
+Halloy follows your system once it is set up as in [Install](#install). To always use one variant instead:
 
-```toml
-theme = "inglenook-night"
-```
+1. Open `config.toml` with the command in step 4 of [Install](#install).
 
-Reload config after each change.
+2. Replace the `theme =` line at the top. For Day:
+
+   ```toml
+   theme = "inglenook-day"
+   ```
+
+   For Night:
+
+   ```toml
+   theme = "inglenook-night"
+   ```
+
+3. Save the file and choose **Reload config** in Halloy.
 
 ## Switch automatically
 
@@ -103,10 +286,117 @@ Reload config after each change.
 
 ## Uninstall
 
-1. Delete the `theme =` line from `config.toml`, or set it back to `theme = "ferra"`.
-2. Delete the `color =` line under `[buffer.nickname]`, or set it back to `color = "unique"`.
-3. Delete `inglenook-day.toml` and `inglenook-night.toml` from the `themes` folder.
-4. Reload config.
+### Windows
+
+1. Open `config.toml`:
+
+   ```powershell
+   notepad "$env:APPDATA\halloy\config.toml"
+   ```
+
+2. Delete the `theme =` line, or set it back to Halloy's own theme:
+
+   ```toml
+   theme = "ferra"
+   ```
+
+3. Delete the `color =` line under `[buffer.nickname]`, or set it back to Halloy's own colors:
+
+   ```toml
+   color = "unique"
+   ```
+
+4. Save the file and choose **Reload config** in Halloy.
+
+5. Remove the theme files:
+
+   ```powershell
+   Remove-Item "$env:APPDATA\halloy\themes\inglenook-day.toml", "$env:APPDATA\halloy\themes\inglenook-night.toml" -ErrorAction SilentlyContinue
+   ```
+
+### macOS
+
+1. Open `config.toml`:
+
+   ```sh
+   nano "$HOME/Library/Application Support/halloy/config.toml"
+   ```
+
+2. Delete the `theme =` line, or set it back to Halloy's own theme:
+
+   ```toml
+   theme = "ferra"
+   ```
+
+3. Delete the `color =` line under `[buffer.nickname]`, or set it back to Halloy's own colors:
+
+   ```toml
+   color = "unique"
+   ```
+
+4. Save the file and choose **Reload config** in Halloy.
+
+5. Remove the theme files:
+
+   ```sh
+   rm -f "$HOME/Library/Application Support/halloy/themes/inglenook-day.toml" "$HOME/Library/Application Support/halloy/themes/inglenook-night.toml"
+   ```
+
+### Linux
+
+1. Open `config.toml`:
+
+   ```sh
+   nano "$HOME/.config/halloy/config.toml"
+   ```
+
+2. Delete the `theme =` line, or set it back to Halloy's own theme:
+
+   ```toml
+   theme = "ferra"
+   ```
+
+3. Delete the `color =` line under `[buffer.nickname]`, or set it back to Halloy's own colors:
+
+   ```toml
+   color = "unique"
+   ```
+
+4. Save the file and choose **Reload config** in Halloy.
+
+5. Remove the theme files:
+
+   ```sh
+   rm -f "$HOME/.config/halloy/themes/inglenook-day.toml" "$HOME/.config/halloy/themes/inglenook-night.toml"
+   ```
+
+### Linux (Flatpak)
+
+1. Open `config.toml`:
+
+   ```sh
+   nano "$HOME/.var/app/org.squidowl.halloy/config/halloy/config.toml"
+   ```
+
+2. Delete the `theme =` line, or set it back to Halloy's own theme:
+
+   ```toml
+   theme = "ferra"
+   ```
+
+3. Delete the `color =` line under `[buffer.nickname]`, or set it back to Halloy's own colors:
+
+   ```toml
+   color = "unique"
+   ```
+
+4. Save the file and choose **Reload config** in Halloy.
+
+5. Remove the theme files:
+
+   ```sh
+   rm -f "$HOME/.var/app/org.squidowl.halloy/config/halloy/themes/inglenook-day.toml" "$HOME/.var/app/org.squidowl.halloy/config/halloy/themes/inglenook-night.toml"
+   ```
 
 ## Troubleshooting
 

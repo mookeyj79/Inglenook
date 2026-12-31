@@ -31,14 +31,34 @@ Each variant is a Thunderbird theme add-on, a single `.xpi` file you install fro
 
 ## Install
 
-1. Download the file for the variant you want:
-   - Inglenook Day: `dist/day/inglenook-day.xpi`
-   - Inglenook Night: `dist/night/inglenook-night.xpi`
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
 2. In Thunderbird, open the menu (**≡**) and select **Add-ons and Themes**.
+
 3. Click the gear icon at the top of the page and select **Install Add-on From File...**.
-4. Pick the `.xpi` file you downloaded and click **Open**.
+
+4. In the `Inglenook` folder you cloned, pick the file for the variant you want and click **Open**. For Day:
+
+   ```text
+   Ports/thunderbird/dist/day/inglenook-day.xpi
+   ```
+
+   For Night:
+
+   ```text
+   Ports/thunderbird/dist/night/inglenook-night.xpi
+   ```
+
 5. Click **Add** when Thunderbird asks whether to add the theme.
-6. Click **Themes** on the left. The Inglenook theme is listed as enabled, and the window frame, toolbar, and folder and message lists take its colors.
+
+6. To have both variants ready to switch between, do steps 3 to 5 again with the other file. The one you add last is the one in use.
+
+7. Click **Themes** on the left. The Inglenook theme is listed as enabled, and the window frame, toolbar, and folder and message lists take its colors.
 
 Files to use:
 
@@ -80,7 +100,7 @@ Thunderbird keeps one theme at a time. Install both variants once, then switch h
 
 ## Troubleshooting
 
-- **"This add-on could not be installed because it appears to be corrupt"**: download the `.xpi` file again with your browser's save option, not by copying its contents. It must keep the `.xpi` ending.
+- **"This add-on could not be installed because it appears to be corrupt"**: pick the `.xpi` file from the cloned `Inglenook` folder. If you downloaded it from the website instead, download it again with your browser's save option, not by copying its contents. It must keep the `.xpi` ending.
 - **The message being read stays light or dark**: a theme colors Thunderbird's frame and lists, not the message itself. The message follows the light or dark mode of the theme.
 
 ## Known limits

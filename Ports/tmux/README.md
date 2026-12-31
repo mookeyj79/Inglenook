@@ -30,24 +30,62 @@
 
 ## Install
 
-1. Pick the theme file: `dist/day/inglenook-day.conf` for Inglenook Day, `dist/night/inglenook-night.conf` for Inglenook Night.
-2. Make the folder `~/.config/tmux/` if it does not exist.
-3. Save the theme file into that folder.
-4. Open the tmux config you already have, `~/.tmux.conf` or `~/.config/tmux/tmux.conf`. If you have neither, create `~/.config/tmux/tmux.conf`.
-5. Tell tmux your terminal shows 24-bit color. Add this line near the top, with your terminal's `TERM` value (run `echo $TERM` outside tmux; most terminals say `xterm-256color`):
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create the folder `~/.config/tmux/`, if it is not there yet:
+
+   ```sh
+   mkdir -p ~/.config/tmux
+   ```
+
+3. Copy both variants into it:
+
+   ```sh
+   cp Ports/tmux/dist/day/inglenook-day.conf Ports/tmux/dist/night/inglenook-night.conf ~/.config/tmux/
+   ```
+
+4. Open your tmux config. This opens `~/.tmux.conf` if you have one, and `~/.config/tmux/tmux.conf` if not, which it creates when you save:
+
+   ```sh
+   conf=~/.config/tmux/tmux.conf
+   [ ! -e ~/.tmux.conf ] || conf=~/.tmux.conf
+   nano "$conf"
+   ```
+
+5. Tell tmux your terminal shows 24-bit color. Paste this line near the top:
 
    ```
    set -as terminal-features ",xterm-256color:RGB"
    ```
 
-6. Add this line at the end, after any color settings of your own:
+   Most terminals call themselves `xterm-256color`. To check yours, run this outside tmux, and use what it prints in the line above:
+
+   ```sh
+   echo $TERM
+   ```
+
+6. Paste one of these lines at the end, after any color settings of your own, and save. For Day:
 
    ```
    source-file ~/.config/tmux/inglenook-day.conf
    ```
 
-   For Night, use `inglenook-night.conf`.
-7. Quit every tmux session (`tmux kill-server`), then start tmux again. A running tmux keeps its old colors until then.
+   For Night:
+
+   ```
+   source-file ~/.config/tmux/inglenook-night.conf
+   ```
+
+7. Quit every tmux session, then start tmux again. A running tmux keeps its old colors until then. This closes everything running inside tmux, so save your work first.
+
+   ```sh
+   tmux kill-server
+   ```
 
 Files to use:
 
@@ -66,9 +104,31 @@ tmux uses the terminal's font. Set FiraCode Nerd Font Mono in your terminal, as 
 
 ## Switch between Day and Night
 
-1. In your tmux config, change `inglenook-day.conf` to `inglenook-night.conf`, or the other way round.
+1. Change the theme line in your tmux config. This saves a copy of the config first, with `.inglenook.bak` at the end of its name. From Day to Night:
+
+   ```sh
+   conf=~/.config/tmux/tmux.conf
+   [ ! -e ~/.tmux.conf ] || conf=~/.tmux.conf
+   cp "$conf" "$conf.inglenook.bak" &&
+   sed 's/inglenook-day\.conf/inglenook-night.conf/' "$conf.inglenook.bak" > "$conf"
+   ```
+
+   From Night to Day:
+
+   ```sh
+   conf=~/.config/tmux/tmux.conf
+   [ ! -e ~/.tmux.conf ] || conf=~/.tmux.conf
+   cp "$conf" "$conf.inglenook.bak" &&
+   sed 's/inglenook-night\.conf/inglenook-day.conf/' "$conf.inglenook.bak" > "$conf"
+   ```
+
 2. Switch your terminal to the same variant.
-3. Quit every tmux session (`tmux kill-server`) and start tmux again.
+
+3. Quit every tmux session, then start tmux again. This closes everything running inside tmux.
+
+   ```sh
+   tmux kill-server
+   ```
 
 ## Switch automatically
 
@@ -78,9 +138,26 @@ tmux uses the terminal's font. Set FiraCode Nerd Font Mono in your terminal, as 
 
 ## Uninstall
 
-1. Delete the `source-file ~/.config/tmux/inglenook-...conf` line from your tmux config.
-2. Delete `~/.config/tmux/inglenook-day.conf` or `inglenook-night.conf`.
-3. Quit every tmux session (`tmux kill-server`) and start tmux again.
+1. Remove the theme line from your tmux config. This saves a copy of the config first, with `.inglenook.bak` at the end of its name.
+
+   ```sh
+   conf=~/.config/tmux/tmux.conf
+   [ ! -e ~/.tmux.conf ] || conf=~/.tmux.conf
+   cp "$conf" "$conf.inglenook.bak" &&
+   sed '/^source-file .*inglenook-.*\.conf/d' "$conf.inglenook.bak" > "$conf"
+   ```
+
+2. Delete the theme files:
+
+   ```sh
+   rm -f ~/.config/tmux/inglenook-day.conf ~/.config/tmux/inglenook-night.conf
+   ```
+
+3. Quit every tmux session, then start tmux again. This closes everything running inside tmux.
+
+   ```sh
+   tmux kill-server
+   ```
 
 ## Troubleshooting
 

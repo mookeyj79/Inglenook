@@ -29,20 +29,46 @@ For the terminal, use the [Windows Terminal](../windows-terminal/README.md) port
 
 ## Install
 
-1. Download or clone this repo.
-2. Open File Explorer, click the address bar, type `%LOCALAPPDATA%\Microsoft\Windows\Themes`, and press **Enter**.
-3. Create a folder named `Inglenook` and open it.
-4. Copy the two wallpapers into it:
-   - `wallpapers/cabin-seating.jpg`
-   - `wallpapers/mission-fireplace.jpg`
-5. Copy the two theme files into the same folder:
-   - `Ports/windows/dist/day/inglenook-day.theme`
-   - `Ports/windows/dist/night/inglenook-night.theme`
+Run these in PowerShell.
 
-   The folder now holds four files, and the first theme is at `%LOCALAPPDATA%\Microsoft\Windows\Themes\Inglenook\inglenook-day.theme`.
-6. Double-click `inglenook-night.theme` (or `inglenook-day.theme`). Windows applies it and opens **Settings** > **Personalization** > **Themes**.
+1. Get the theme files:
 
-The wallpaper must stay in this folder: the theme files point to it there.
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create a folder for the theme:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\Microsoft\Windows\Themes\Inglenook"
+   ```
+
+3. Copy the two wallpapers into it. They must stay there: the theme files point to them.
+
+   ```powershell
+   Copy-Item wallpapers/cabin-seating.jpg "$env:LOCALAPPDATA\Microsoft\Windows\Themes\Inglenook"
+   Copy-Item wallpapers/mission-fireplace.jpg "$env:LOCALAPPDATA\Microsoft\Windows\Themes\Inglenook"
+   ```
+
+4. Copy the Day and Night themes into the same folder:
+
+   ```powershell
+   Copy-Item Ports/windows/dist/day/inglenook-day.theme "$env:LOCALAPPDATA\Microsoft\Windows\Themes\Inglenook"
+   Copy-Item Ports/windows/dist/night/inglenook-night.theme "$env:LOCALAPPDATA\Microsoft\Windows\Themes\Inglenook"
+   ```
+
+5. Apply the variant you want. Windows changes at once and opens **Settings** > **Personalization** > **Themes**. For Day:
+
+   ```powershell
+   Invoke-Item "$env:LOCALAPPDATA\Microsoft\Windows\Themes\Inglenook\inglenook-day.theme"
+   ```
+
+   For Night:
+
+   ```powershell
+   Invoke-Item "$env:LOCALAPPDATA\Microsoft\Windows\Themes\Inglenook\inglenook-night.theme"
+   ```
 
 Files to use:
 
@@ -58,7 +84,17 @@ The wallpaper is a sunlit cabin (Day) or a fireplace (Night). In **Settings** > 
 1. Open **Settings** > **Personalization** > **Themes**.
 2. Click **Inglenook Day** or **Inglenook Night**.
 
-You can also double-click the other `.theme` file in `%LOCALAPPDATA%\Microsoft\Windows\Themes\Inglenook`.
+You can also switch from PowerShell. For Day:
+
+```powershell
+Invoke-Item "$env:LOCALAPPDATA\Microsoft\Windows\Themes\Inglenook\inglenook-day.theme"
+```
+
+For Night:
+
+```powershell
+Invoke-Item "$env:LOCALAPPDATA\Microsoft\Windows\Themes\Inglenook\inglenook-night.theme"
+```
 
 ## Switch automatically
 
@@ -75,11 +111,15 @@ The theme is solid. Windows has its own **Transparency effects** switch in **Set
 1. Open **Settings** > **Personalization** > **Themes**.
 2. Click **Windows (light)** or **Windows (dark)** to go back to a Windows theme.
 3. Right-click **Inglenook Day** and click **Delete**. Do the same for **Inglenook Night**.
-4. Delete the folder `%LOCALAPPDATA%\Microsoft\Windows\Themes\Inglenook`.
+4. In PowerShell, delete the theme's folder and the wallpapers in it:
+
+   ```powershell
+   Remove-Item -Recurse -Force "$env:LOCALAPPDATA\Microsoft\Windows\Themes\Inglenook" -ErrorAction Ignore
+   ```
 
 ## Troubleshooting
 
-- **The desktop is black or a plain color after applying**: the wallpaper is not where the theme looks for it. Check that both `.jpg` files are in `%LOCALAPPDATA%\Microsoft\Windows\Themes\Inglenook` (step 4), then apply the theme again.
+- **The desktop is black or a plain color after applying**: the wallpaper is not where the theme looks for it. Check that both `.jpg` files are in `%LOCALAPPDATA%\Microsoft\Windows\Themes\Inglenook` (step 3 of [Install](#install)), then apply the theme again.
 - **The mode stays light (or dark)**: set it by hand in **Settings** > **Personalization** > **Colors** > **Choose your mode**: **Light** for Day, **Dark** for Night.
 - **The accent color is not amber**: in **Settings** > **Personalization** > **Colors** > **Accent color**, choose **Manual**, then apply the theme again.
 - **Nothing changes**: on a work or school PC, an administrator may lock the personalization settings.

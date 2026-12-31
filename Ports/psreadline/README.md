@@ -31,19 +31,41 @@ PSReadLine is the command line editor in PowerShell. It colors what you type as 
 
 ## Install
 
-1. Make the folder: `New-Item -ItemType Directory -Force ~/.config/inglenook`
-2. Download [`dist/day/psreadline.ps1`](dist/day/psreadline.ps1) (or [`dist/night/psreadline.ps1`](dist/night/psreadline.ps1)) and save it as `~/.config/inglenook/psreadline.ps1`.
-3. On Windows, unblock the downloaded file: `Unblock-File ~/.config/inglenook/psreadline.ps1`
-4. Make sure your profile exists: `if (-not (Test-Path $PROFILE)) { New-Item -Force $PROFILE }`
-5. Run `notepad $PROFILE` (or open `$PROFILE` in any editor) and add this line near the end, after any other `Set-PSReadLineOption -Colors` line:
+Run these commands in PowerShell. They are the same on Windows, macOS and Linux.
+
+1. Get the theme files:
 
    ```powershell
-   . ~/.config/inglenook/psreadline.ps1
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
    ```
 
-6. Open a new PowerShell window.
+2. Copy the file for your variant into `~/.config/inglenook/`.
 
-Windows PowerShell 5.1 and PowerShell 7 each have their own `$PROFILE`. To theme both, add the line to both profiles.
+   For Day:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.config/inglenook
+   Copy-Item Ports/psreadline/dist/day/psreadline.ps1 ~/.config/inglenook/psreadline.ps1
+   ```
+
+   For Night:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.config/inglenook
+   Copy-Item Ports/psreadline/dist/night/psreadline.ps1 ~/.config/inglenook/psreadline.ps1
+   ```
+
+3. Load it from your PowerShell profile. This creates the profile if you have none, and adds the line once, at the end, after any other `Set-PSReadLineOption -Colors` line:
+
+   ```powershell
+   if (-not (Test-Path $PROFILE)) { New-Item -ItemType File -Force $PROFILE }
+   if (-not (Select-String -Path $PROFILE -SimpleMatch 'inglenook/psreadline.ps1' -Quiet)) { Add-Content $PROFILE "`n. ~/.config/inglenook/psreadline.ps1" }
+   ```
+
+4. Open a new PowerShell window.
+
+Windows PowerShell 5.1 and PowerShell 7 each have their own `$PROFILE`. To theme both, run step 3 in each of them.
 
 Files to use:
 
@@ -60,7 +82,20 @@ Type `Get-Content -Raw ./notes.txt # read it` without pressing Enter. The comman
 
 ## Switch between Day and Night
 
-1. Replace `~/.config/inglenook/psreadline.ps1` with the file from the other variant.
+1. Go to the `Inglenook` folder you cloned, and copy the other variant over the one you have.
+
+   To Day:
+
+   ```powershell
+   Copy-Item Ports/psreadline/dist/day/psreadline.ps1 ~/.config/inglenook/psreadline.ps1
+   ```
+
+   To Night:
+
+   ```powershell
+   Copy-Item Ports/psreadline/dist/night/psreadline.ps1 ~/.config/inglenook/psreadline.ps1
+   ```
+
 2. Open a new PowerShell window.
 
 ## Switch automatically
@@ -71,14 +106,27 @@ Type `Get-Content -Raw ./notes.txt # read it` without pressing Enter. The comman
 
 ## Uninstall
 
-1. Delete the `.` line from your profile (`notepad $PROFILE`).
-2. Delete `~/.config/inglenook/psreadline.ps1`.
+1. Remove the theme's line from your profile. The command saves a copy of your profile first, ending in `.inglenook-bak`. If you added it to both PowerShell versions, run this in each of them.
+
+   ```powershell
+   if (Test-Path $PROFILE) {
+       Copy-Item $PROFILE "$PROFILE.inglenook-bak"
+       Get-Content "$PROFILE.inglenook-bak" | Where-Object { $_ -ne '. ~/.config/inglenook/psreadline.ps1' } | Set-Content -Encoding UTF8 $PROFILE
+   }
+   ```
+
+2. Delete the theme file:
+
+   ```powershell
+   Remove-Item ~/.config/inglenook/psreadline.ps1 -ErrorAction Ignore
+   ```
+
 3. Open a new PowerShell window. PSReadLine is back to its own colors.
 
 ## Troubleshooting
 
 - **"running scripts is disabled on this system"**: Windows PowerShell does not run profiles until you allow it. Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then open a new window.
-- **"is not digitally signed"**: the file is still marked as downloaded. Run step 3 again.
+- **"is not digitally signed"**: the file is marked as downloaded, as files from a ZIP are. Run `Unblock-File ~/.config/inglenook/psreadline.ps1`, then open a new window.
 - **The colors look wrong or banded**: your terminal shows only 256 colors. Turn on 24-bit color in the terminal, or use one that has it.
 - **Your own colors stopped working**: the file sets every PSReadLine color it knows. Put your own `Set-PSReadLineOption -Colors` line after the line that loads the file.
 

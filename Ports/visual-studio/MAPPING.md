@@ -111,4 +111,4 @@ The other colors in the template keep the surface or text role Catppuccin gave t
 ## Screenshot recipe
 
 - Manual. [Sign in to Visual Studio](https://learn.microsoft.com/visualstudio/ide/signing-in-to-visual-studio): Community "might periodically" prompt to sign in "to continue using Visual Studio Community without interruptions", and Professional and Enterprise are "limited to the trial period of 30 days" without a Microsoft account.
-- The shots need the VSIX built and installed by hand, which is Install steps 1 to 10 of the README. Nothing is scripted, so nothing stands in for a step.
+- The shots need the VSIX built and installed by hand, which is Install steps 1 to 9 of the README. Nothing is scripted, so nothing stands in for a step.

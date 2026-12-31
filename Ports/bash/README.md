@@ -34,26 +34,51 @@ The theme colors two parts of Bash itself, through Readline, the line editor Bas
 
 ## Install
 
-The theme is two files: one for Readline, which `~/.inputrc` loads, and one for Bash, which `~/.bashrc` loads.
+The theme is two files: one for Readline, which `~/.inputrc` loads, and one for Bash, which `~/.bashrc` loads. Run these commands in Bash. On Windows, that is Git Bash, which comes with Git for Windows.
 
-1. Create the folder `~/.config/inglenook/`.
-2. Save the two files of your variant there: [`dist/day/bash.inputrc`](dist/day/bash.inputrc) and [`dist/day/bash.sh`](dist/day/bash.sh), or [`dist/night/bash.inputrc`](dist/night/bash.inputrc) and [`dist/night/bash.sh`](dist/night/bash.sh).
-3. If you have no `~/.inputrc` yet and your system has `/etc/inputrc` (most Linux systems and Git for Windows do), create `~/.inputrc` with this line first, so you keep your system's key settings:
-
-   ```
-   $include /etc/inputrc
-   ```
-
-4. Add this line to the end of `~/.inputrc`:
-
-   ```
-   $include ~/.config/inglenook/bash.inputrc
-   ```
-
-5. Add this line to the end of `~/.bashrc`, after anything that sets `LS_COLORS` (such as `dircolors`):
+1. Get the theme files:
 
    ```sh
-   source ~/.config/inglenook/bash.sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Copy your variant's two files into `~/.config/inglenook/`.
+
+   For Day:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/bash/dist/day/bash.inputrc ~/.config/inglenook/bash.inputrc
+   cp Ports/bash/dist/day/bash.sh ~/.config/inglenook/bash.sh
+   ```
+
+   For Night:
+
+   ```sh
+   mkdir -p ~/.config/inglenook
+   cp Ports/bash/dist/night/bash.inputrc ~/.config/inglenook/bash.inputrc
+   cp Ports/bash/dist/night/bash.sh ~/.config/inglenook/bash.sh
+   ```
+
+3. Keep your system's key settings. If you have no `~/.inputrc` yet and your system has `/etc/inputrc` (most Linux systems and Git for Windows do), this creates `~/.inputrc` with a line that loads it. Otherwise it does nothing:
+
+   ```sh
+   if [ ! -e ~/.inputrc ] && [ -e /etc/inputrc ]; then
+     echo '$include /etc/inputrc' > ~/.inputrc
+   fi
+   ```
+
+4. Load the Readline file from `~/.inputrc`. This adds the line once, at the end:
+
+   ```sh
+   grep -qsxF '$include ~/.config/inglenook/bash.inputrc' ~/.inputrc || printf '\n%s\n' '$include ~/.config/inglenook/bash.inputrc' >> ~/.inputrc
+   ```
+
+5. Load the Bash file from `~/.bashrc`. This adds the line once, at the end, so it comes after anything that sets `LS_COLORS` (such as `dircolors`):
+
+   ```sh
+   grep -qsxF 'source ~/.config/inglenook/bash.sh' ~/.bashrc || printf '\n%s\n' 'source ~/.config/inglenook/bash.sh' >> ~/.bashrc
    ```
 
 6. Open a new terminal.
@@ -77,7 +102,22 @@ Bash uses your terminal's font. Set it there, for example in GNOME Terminal unde
 
 ## Switch between Day and Night
 
-1. Save the other variant's two files over the ones in `~/.config/inglenook/`.
+1. Go to the `Inglenook` folder you cloned, and copy the other variant over the one you have.
+
+   To Day:
+
+   ```sh
+   cp Ports/bash/dist/day/bash.inputrc ~/.config/inglenook/bash.inputrc
+   cp Ports/bash/dist/day/bash.sh ~/.config/inglenook/bash.sh
+   ```
+
+   To Night:
+
+   ```sh
+   cp Ports/bash/dist/night/bash.inputrc ~/.config/inglenook/bash.inputrc
+   cp Ports/bash/dist/night/bash.sh ~/.config/inglenook/bash.sh
+   ```
+
 2. Open a new terminal. Readline reads its settings only when Bash starts.
 
 ## Switch automatically
@@ -88,9 +128,28 @@ Bash uses your terminal's font. Set it there, for example in GNOME Terminal unde
 
 ## Uninstall
 
-1. Remove the `$include ~/.config/inglenook/bash.inputrc` line from `~/.inputrc`. If you created `~/.inputrc` for the theme and only `$include /etc/inputrc` is left, delete the file.
-2. Remove the `source ~/.config/inglenook/bash.sh` line from `~/.bashrc`.
-3. Delete `~/.config/inglenook/bash.inputrc` and `~/.config/inglenook/bash.sh`.
+1. Remove the theme's line from `~/.inputrc`. The command saves a copy of the file first, ending in `.inglenook-bak`.
+
+   ```sh
+   cp ~/.inputrc ~/.inputrc.inglenook-bak &&
+     grep -vxF '$include ~/.config/inglenook/bash.inputrc' ~/.inputrc.inglenook-bak > ~/.inputrc
+   ```
+
+   If you created `~/.inputrc` for the theme and only `$include /etc/inputrc` is left, you can delete the file.
+
+2. Remove the theme's line from `~/.bashrc`. The command saves a copy of the file first, ending in `.inglenook-bak`.
+
+   ```sh
+   cp ~/.bashrc ~/.bashrc.inglenook-bak &&
+     grep -vxF 'source ~/.config/inglenook/bash.sh' ~/.bashrc.inglenook-bak > ~/.bashrc
+   ```
+
+3. Delete the theme files:
+
+   ```sh
+   rm -f ~/.config/inglenook/bash.inputrc ~/.config/inglenook/bash.sh
+   ```
+
 4. Open a new terminal. Pasted and found text is back to inverse video, and the completion list is back to plain text.
 
 ## Troubleshooting
