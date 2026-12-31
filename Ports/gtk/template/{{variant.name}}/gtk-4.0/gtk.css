@@ -1,5 +1,5 @@
 /* {{variant.name}} for GTK 4. {{meta.name}} {{meta.version}}, {{meta.repository}}
- * Generated from the palette. Every surface is solid: no transparency, no shadows.
+ * Generated from the palette. Every surface is solid, except the drag selection box. No shadows.
  * Widget structure follows the GTK 3 CSS nodes documented at
  * https://docs.gtk.org/gtk4/css-overview.html */
 
@@ -145,9 +145,10 @@ treeview.view:selected, flowbox flowboxchild:selected, entry selection, label se
 
 textview border { background-color: @deep; }
 
+/* See-through, so the files under the box stay visible while you drag (ADR 0002). */
 rubberband, .rubberband {
   border: 1px solid @accent;
-  background-color: @accent_wash;
+  background-color: alpha(@accent, 0.2);
 }
 
 separator { background-color: @line; min-width: 1px; min-height: 1px; }
