@@ -2,7 +2,7 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Not tested yet\
+**Tested with:** Server-MOTD at commit 8e0830f on Linux Mint 27, in GNOME Terminal 3.58.0\
 **Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |

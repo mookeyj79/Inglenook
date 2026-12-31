@@ -2,7 +2,7 @@
 
 **Tier:** 3 Minimal\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Not tested yet\
+**Tested with:** Flameshot 13.3.0 on Linux Mint 27\
 **Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |

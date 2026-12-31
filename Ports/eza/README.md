@@ -2,7 +2,7 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** eza 0.23.5 on Linux Mint 22.3\
+**Tested with:** eza 0.23.5 on Linux Mint 27\
 **Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |

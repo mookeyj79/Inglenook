@@ -75,4 +75,4 @@ Every value is quoted in the template: Git reads an unquoted `#` as the start of
 - Git needs no login or license.
 - Git has no window: the recipe installs GNOME Terminal and launches the CLI scene in it. `scenes/cli/git/stage.sh` sets only the terminal's font, size, cursor blink and menu bar, never a color; `session.sh` adds fixed history and runs real git commands.
 - The apply steps run `git config` from `~`: the repo is mounted at `/inglenook` and may be a worktree whose `.git` points outside the container, which makes any git command fail there. A reader runs it from any folder.
-- Git and GNOME Terminal come from the Ubuntu package date in `build/photograph/pins.json` (Git 2.43.0, GNOME Terminal 3.52.0), so the recipe has no `version`.
+- Git and GNOME Terminal come from the Ubuntu package date in `build/photograph/pins.json` (Git 2.53.0, GNOME Terminal 3.58.0), so the recipe has no `version`.

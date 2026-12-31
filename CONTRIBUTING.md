@@ -145,7 +145,7 @@ The quickest way is [Claude Code](https://claude.com/claude-code): open the repo
    {
      "kind": "terminal",
      "platform": "linux",
-     "version": "3.52.0",
+     "version": "3.58.0",
      "install": ["apt-get install -y gnome-terminal"],
      "apply": ["bash \"$INGLENOOK_PORT/dist/$INGLENOOK_VARIANT/install.sh\""],
      "stage": [],
@@ -176,7 +176,7 @@ The quickest way is [Claude Code](https://claude.com/claude-code): open the repo
 
    `check.ps1` fails on a port with a recipe and no `screenshots/day.png` or `night.png`.
 
-   **Tested with**: once you have looked at a good run's shots, replace "Not tested yet" in the README with the app version and OS the recipe shot, such as `GNOME Terminal 3.52.0 on Linux Mint 22.3`. You write this line, the pipeline never does. If a recipe step stands in for something the reader does by hand, note it in `MAPPING.md` as not tested by hand.
+   **Tested with**: once you have looked at a good run's shots, replace "Not tested yet" in the README with the app version and OS the recipe shot, such as `GNOME Terminal 3.58.0 on Linux Mint 27`. You write this line, the pipeline never does. If a recipe step stands in for something the reader does by hand, note it in `MAPPING.md` as not tested by hand.
 
    **How it stays current.** Each image carries a fingerprint of what it was made from: the port's `dist/` and recipe, its host's, its scene (the kind's shared files and its own folder), the Photographer (`build/photograph/`, `photograph.ps1` and its rules modules), and each variant's backdrop wallpaper. When one changes, the port is stale. `pwsh build/photograph.ps1` with no `-Port` retakes every stale Linux port. A take that differs from the committed shot is taken again to confirm it, and only images whose exact pixels changed are written. An image a take matches exactly keeps its pixels and gets the new fingerprint, so the port is fresh again. `check.ps1` never fails on a stale port.
 

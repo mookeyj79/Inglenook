@@ -2,7 +2,7 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Heroic Games Launcher 2.22.4 on Linux Mint 22.3\
+**Tested with:** Heroic Games Launcher 2.22.4 on Linux Mint 27\
 **Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |

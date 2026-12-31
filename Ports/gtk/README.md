@@ -2,7 +2,7 @@
 
 **Tier:** 2 Partial\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** GTK 3.24.41 and Marco 1.26.2 on Linux Mint 22.3\
+**Tested with:** GTK 3.24.52 and Marco 1.26.2 on Linux Mint 27\
 **Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |

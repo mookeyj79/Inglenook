@@ -149,7 +149,7 @@ Then follow the one path that fits:
 - **Windows or macOS recipe, or no Docker here**: commit the recipe. The `screenshots` workflow shoots it on the pull request and attaches the images to the run. Ask the user to review them there, go through the checklist on them, and commit them as `screenshots/day.png` and `night.png`. macOS has no runner pinned yet, so the run lists a macOS recipe as not shot: ask the user for the shots.
 - **Manual recipe** (the app requires a login or license): write only `kind`, `platform`, and `manual`, the reason in one sentence. Run `pwsh build/photograph.ps1 -Port <app_name>`: with no shots it names the scene and each variant's backdrop. Ask the user to take both shots by hand to that scene, then run the same command again to stamp them and add the table.
 
-**Tested with**: after a good run that the user has reviewed, replace "Not tested yet" with the app version and OS the recipe shot, such as `GNOME Terminal 3.52.0 on Linux Mint 22.3`, adding `in <host> <version>` for a guest. The pull request author writes this line; the pipeline never does. A manual port keeps "Not tested yet" until someone installs it by hand.
+**Tested with**: after a good run that the user has reviewed, replace "Not tested yet" with the app version and OS the recipe shot, such as `GNOME Terminal 3.58.0 on Linux Mint 27`, adding `in <host> <version>` for a guest. The pull request author writes this line; the pipeline never does. A manual port keeps "Not tested yet" until someone installs it by hand.
 
 ## 10. Finish
 
