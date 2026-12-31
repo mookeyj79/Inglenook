@@ -50,6 +50,9 @@
                      variant mark. Each pair has one day and one night image,
                      and pairs come before single images. A port's values.json
                      shows a wallpaper only in a variant it is marked for.
+                     Every license allows redistribution, and a restricted one
+                     (NonCommercial, or the artist's permission) says so and
+                     is on no page (ADR 0020).
    13. Prose         No em dashes in the repo's Markdown (outside dist/).
                      Add "inglenook-ignore" to a line to skip it.
    14. Paths         Every tracked path can be checked out on Windows: no

@@ -150,5 +150,9 @@ _Avoid_: Background image
 **Wallpaper pair**:
 Two wallpapers of the same kind of scene, one for Day and one for Night.
 
+**Restricted wallpaper**:
+A wallpaper with a NonCommercial license, or used with its artist's permission. Never in a screenshot or on the preview site.
+_Avoid_: Non-free wallpaper
+
 **Web copy**:
 A smaller copy of a wallpaper in `wallpapers/web/`, made by `build/wallpaper.ps1 -Web`, for the preview site.

@@ -319,7 +319,7 @@ A pin is the exact version of an app, font, base image, or runner that screensho
 
 ## Add a wallpaper
 
-Wallpapers come from [Wikimedia Commons](https://commons.wikimedia.org/), where every file has a recorded license and author, or, for a public domain painting that is not there, from a museum's own download. `build/wallpaper.ps1` finds, checks, and adds them:
+Wallpapers come from [Wikimedia Commons](https://commons.wikimedia.org/), where every file has a recorded license and author, or from the page of the museum or artist that states the license. `build/wallpaper.ps1` finds, checks, and adds them:
 
 ```sh
 pwsh build/wallpaper.ps1 -Search "cabin window plants"                    # grade Commons candidates from previews
@@ -328,13 +328,20 @@ pwsh build/wallpaper.ps1 -Scrub                                          # reduc
 pwsh build/wallpaper.ps1 -Check "File:One.jpg|File:Two.jpg"              # grade originals, print their credits
 pwsh build/wallpaper.ps1 -Add "File:Example.jpg" -Name example -Variant night  # save it, its thumbnail, and its credit
 pwsh build/wallpaper.ps1 -Add "<image url>" -Source "<museum page>" -Name example -Variant day  # a painting from a museum's own download
+pwsh build/wallpaper.ps1 -Add room.jpg -Source "<artist's page>" -License "CC BY-NC 4.0" -Name example -Variant night  # an image from its artist's page
 pwsh build/wallpaper.ps1 -Web example                                     # a smaller copy for the preview site
 ```
 
-Wallpapers are chosen by taste: calm and cozy, with warm color that sits well with the palette. Day: sunlit cabin interiors, window light on plants, a forest through a window. Night: firelit or lamplit libraries and reading rooms, fireplaces. Paintings: public domain landscape paintings of a cabin, chalet, cottage or mill in its landscape, and open country, with even color; museums upload many to Commons, and the rest come from the museum's own download ([ADR 0017](docs/adr/0017-wallpapers-include-paintings.md)). Two rules are hard:
+Wallpapers are chosen by taste: calm and cozy, with warm color that sits well with the palette. Day: sunlit cabin interiors, window light on plants, a forest through a window. Night: firelit or lamplit libraries and reading rooms, fireplaces. Paintings: public domain landscape paintings of a cabin, chalet, cottage or mill in its landscape, and open country, with even color; museums upload many to Commons, and the rest come from the museum's own download ([ADR 0017](docs/adr/0017-wallpapers-include-paintings.md)). Illustrated rooms, anime style included: a cozy, lived-in room by day or by lamplight, and no characters from someone else's series. Two rules are hard:
 
-- **License**: allows redistribution: CC0, public domain, CC BY, or CC BY-SA. No NonCommercial or NoDerivatives.
+- **License**: allows redistribution: CC0, public domain, CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA, or the artist's written permission. No NoDerivatives, and nothing that is only "free for personal use". Read the license on the artist's own page: a gallery or wallpaper site that reposts an image cannot license it.
 - **Format**: a landscape JPEG at least 1920 px wide.
+
+A NonCommercial image or one used with permission is **restricted** ([ADR 0020](docs/adr/0020-wallpapers-may-be-noncommercial-or-used-with-permission.md)). It is never in a screenshot or on the preview site, and its section has a **Reuse** row, which `-Add` writes and `check.ps1` looks for.
+
+**To use an image with permission**, ask the artist in writing. Say that Inglenook is a free, open-source theme, and ask whether anyone may download and share the image, unchanged or resized, as part of it and its copies, for free, with their name and a link. Then write `wallpapers/permissions/<name>.md`: the artist's name as they want it shown, the date, where they answered (a link if it is public), your request, and their answer in their own words. Leave out email addresses. Add the image with `-License "Used with permission"`.
+
+**To link an image instead**, when it cannot be in the repo, add it to a **More wallpapers** section at the end of `wallpapers/README.md`: its title and artist, linked to the artist's own page, and the variant it suits. No copy and no thumbnail.
 
 Lightness, saturation, and detail are grades. They rank search results and suggest a variant from lightness: `day` at L* 60 or above, `night` at 40 or below, `both` in between.
 
