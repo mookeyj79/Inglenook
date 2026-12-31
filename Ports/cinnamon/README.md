@@ -41,7 +41,16 @@ Cinnamon is the desktop of Linux Mint. Its **desktop theme** draws the panel, th
 8. Click **Desktop** and pick the same one.
 9. Close and reopen any app that still shows its old colors.
 
-Or from a terminal in the repo folder:
+Or from a terminal in the repo folder. For Day:
+
+```sh
+mkdir -p ~/.themes
+cp -r "Ports/cinnamon/dist/day/Inglenook Day" ~/.themes/
+gsettings set org.cinnamon.desktop.interface gtk-theme "Inglenook Day"
+gsettings set org.cinnamon.theme name "Inglenook Day"
+```
+
+For Night:
 
 ```sh
 mkdir -p ~/.themes

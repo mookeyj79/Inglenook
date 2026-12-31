@@ -14,7 +14,6 @@ Themes the GRUB boot menu: the background, the menu entries, the selected entry,
 - [Set the font](#set-the-font)
 - [Check that it worked](#check-that-it-worked)
 - [Switch between Day and Night](#switch-between-day-and-night)
-- [Switch automatically](#switch-automatically)
 - [Uninstall](#uninstall)
 - [Troubleshooting](#troubleshooting)
 - [Known limits](#known-limits)
@@ -100,12 +99,6 @@ When the computer starts, the boot menu has a plain background in the theme's co
 2. Change `GRUB_THEME` in `/etc/default/grub` to the other folder's `theme.txt`.
 3. Run `sudo update-grub` and restart.
 
-## Switch automatically
-
-### Linux
-
-**Cannot switch automatically.** GRUB runs before your desktop starts, and changing its theme needs administrator rights and a restart.
-
 ## Uninstall
 
 1. Remove the `GRUB_THEME` line from `/etc/default/grub`.
@@ -125,6 +118,7 @@ When the computer starts, the boot menu has a plain background in the theme's co
 - Entries have no icons.
 - The theme sets one font size for every screen, so the menu looks smaller on very high resolution screens.
 - Secure Boot setups that sign or lock down GRUB may ignore themes.
+- The theme cannot switch between Day and Night by itself. GRUB runs before your desktop starts, and changing its theme needs administrator rights and a restart.
 
 ## Sources
 

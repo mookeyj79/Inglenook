@@ -57,7 +57,8 @@
                      folder name that ends in a space or a dot. In a file
                      name, write {{variant.slug}}, not {{variant.name|slug}}.
    15. Guides        Every listed port's README.md has the standard sections in
-                     order, a Contents list that matches them (guides.ps1
+                     order (Set the font and Switch automatically only where
+                     they apply), a Contents list that matches them (guides.ps1
                      writes it), and, under Switch automatically, a part for
                      each of its systems that opens with the label its
                      port.json "switching" says. Its Contributed by line

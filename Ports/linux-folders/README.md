@@ -15,7 +15,6 @@ Recolored folder icons for Linux desktops: plain folders, the ones with a mark (
 
 - [Before you start](#before-you-start)
 - [Install](#install)
-- [Set the font](#set-the-font)
 - [Check that it worked](#check-that-it-worked)
 - [Switch between Day and Night](#switch-between-day-and-night)
 - [Switch automatically](#switch-automatically)
@@ -40,7 +39,15 @@ Recolored folder icons for Linux desktops: plain folders, the ones with a mark (
    - **MATE**: open **Control Center** > **Appearance** > **Theme** > **Customize...** > **Icons**, and pick it there.
    - **Xfce**: open **Settings** > **Appearance** > **Icons**, and pick it there.
 
-Or from a terminal in the repo folder, for Night on Cinnamon:
+Or from a terminal in the repo folder, on Cinnamon. For Day:
+
+```sh
+mkdir -p ~/.icons
+tar -xzf Ports/linux-folders/dist/day/inglenook-day-folders.tar.gz -C ~/.icons
+gsettings set org.cinnamon.desktop.interface icon-theme "Inglenook Day"
+```
+
+For Night:
 
 ```sh
 mkdir -p ~/.icons
@@ -49,10 +56,6 @@ gsettings set org.cinnamon.desktop.interface icon-theme "Inglenook Night"
 ```
 
 [Inglenook for Linux Cursors](../linux-cursors/README.md) uses the same folder names, so both can share one folder.
-
-## Set the font
-
-Icons have no font. To set one for your desktop, see [Inglenook for Cinnamon](../cinnamon/README.md#set-the-font) or [Font](../../README.md#font) in the main README.
 
 ## Check that it worked
 

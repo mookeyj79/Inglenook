@@ -11,10 +11,8 @@ Slack's custom themes are four colors pasted as one line. Each variant is a file
 
 - [Before you start](#before-you-start)
 - [Install](#install)
-- [Set the font](#set-the-font)
 - [Check that it worked](#check-that-it-worked)
 - [Switch between Day and Night](#switch-between-day-and-night)
-- [Switch automatically](#switch-automatically)
 - [Uninstall](#uninstall)
 - [Troubleshooting](#troubleshooting)
 - [Known limits](#known-limits)
@@ -48,10 +46,6 @@ Files to use:
 - Inglenook Day: `dist/day/slack-theme.txt`
 - Inglenook Night: `dist/night/slack-theme.txt`
 
-## Set the font
-
-Slack does not let you change its font.
-
 ## Check that it worked
 
 The sidebar and window frame take the theme's warm, quiet background, and the channel you are in is highlighted in the theme's accent instead of Slack's default.
@@ -61,12 +55,6 @@ The sidebar and window frame take the theme's warm, quiet background, and the ch
 1. Open **Preferences** > **Appearance**.
 2. Change **Color Mode** to **Light** or **Dark** to match the variant.
 3. Under **Custom theme**, click **Import theme** and paste the other variant's line, then click **Apply** and **Save changes**.
-
-## Switch automatically
-
-### Windows, macOS, Linux and Web
-
-**Cannot switch automatically.** You paste the theme into Slack by hand, and a custom theme does not change with Slack's **System** color mode.
 
 ## Uninstall
 
@@ -83,7 +71,8 @@ The sidebar and window frame take the theme's warm, quiet background, and the ch
 
 - Slack themes only the window frame, the selected item, the presence dot, and the mention badge. Messages, text, and buttons keep Slack's own light or dark colors.
 - Slack may shift the imported colors slightly.
-- The theme does not follow your OS light or dark setting on its own.
+- The theme does not follow your system's light or dark setting. You paste it in by hand, and Slack's **System** color mode does not change it.
+- The font stays Slack's own.
 
 ## Sources
 

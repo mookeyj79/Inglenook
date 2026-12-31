@@ -207,23 +207,23 @@ The quickest way is [Claude Code](https://claude.com/claude-code): open the repo
 
 ## Install guide layout
 
-Every port's `README.md` is its install guide, and every guide has these sections, in this order. A reader who has used one can find their way in all of them. The title, the **Tier**, **Variants**, **Tested with** and **Contributed by** lines, the two screenshots, and a sentence or two about the app come first.
+Every port's `README.md` is its install guide, and every guide has these sections, in this order. A reader who has used one can find their way in all of them. Leave out **Set the font** or **Switch automatically** when it does not apply: no section exists only to say that something cannot be done. If the reader would miss it, say so in a line under **Known limits**. The title, the **Tier**, **Variants**, **Tested with** and **Contributed by** lines, the two screenshots, and a sentence or two about the app come first.
 
 | Section | What goes in it |
 |---|---|
 | **Contents** | Links to the main sections. `pwsh build/guides.ps1` writes it; never edit it by hand |
 | **Before you start** | The app version needed, and anything to install or turn on first |
 | **Install** | Numbered steps, one action each. Another way to install is a `###` here, not a section of its own |
-| **Set the font** | Where the app sets its font, or a line saying it cannot |
+| **Set the font** | Where the app, or the terminal it runs in, sets its font. Leave it out if there is no font to set |
 | **Check that it worked** | What the reader should see |
 | **Switch between Day and Night** | How to switch by hand |
-| **Switch automatically** | How the app switches on each system it runs on (below) |
+| **Switch automatically** | How the app switches on each system it runs on (below). Leave it out if every system is `never` |
 | **Uninstall** | How to remove the theme and get the default back |
 | **Troubleshooting** | A symptom in bold, then the fix |
 | **Known limits** | What the reader will notice that the theme cannot change |
 | **Sources** | The app's official docs, and credit for any reused files |
 
-A section only this app needs, such as **Make it see-through (optional)**, goes right after **Switch automatically**.
+A section only this app needs, such as **Make it see-through (optional)**, goes right after **Switch automatically**, or after **Switch between Day and Night** when there is no such section.
 
 **Switch automatically** has a `###` part for each platform in `port.json`. Platforms that work the same share one, such as `### Windows, macOS and Linux`. Each part opens with the label for that platform's `switching` value:
 
@@ -233,7 +233,7 @@ A section only this app needs, such as **Make it see-through (optional)**, goes 
 | `terminal` | **Follows your terminal.** | The app takes its colors or its variant from the terminal |
 | `applet` | **Switches with the Cinnamon applet.** | The applet sets this theme itself, with no command |
 | `command` | **Switches with a command.** | A script can switch it. Ship `day.sh` and `night.sh`, have the reader copy them, and say what to reopen |
-| `never` | **Cannot switch automatically.** | It cannot be done safely. Say why |
+| `never` | **Cannot switch automatically.** | It cannot be done safely on this system, but can on another. Say why |
 | `soon` | **Coming soon...** | Nobody has looked into it or tested it yet. Write nothing more |
 
 [ADR 0019](docs/adr/0019-the-cinnamon-applet-is-the-main-automatic-switch.md) has the reasons, and what a command must do.

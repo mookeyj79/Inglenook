@@ -11,8 +11,9 @@ $ContentsTitle = 'Contents'
 $SwitchTitle = 'Switch automatically'
 $Sections = @($ContentsTitle, 'Before you start', 'Install', 'Set the font', 'Check that it worked', 'Switch between Day and Night',
     $SwitchTitle, 'Uninstall', 'Troubleshooting', 'Known limits', 'Sources')
-# An app's own extra sections go here, and nowhere else.
-$ExtrasAfter = $SwitchTitle
+# Left out of a guide when they do not apply: an app that cannot set its font,
+# or one that cannot switch automatically on any system.
+$OptionalSections = @('Set the font', $SwitchTitle)
 
 function Get-GuideDocProblem {
     <#
@@ -142,9 +143,13 @@ function Get-GuideProblem {
     $lines = $Text -split "`r?`n"
     $titles = @(Get-GuideHeading $lines | Where-Object Level -eq 2 | ForEach-Object Text)
 
+    # An app's own extra sections go here, and nowhere else.
+    $extrasAfter = if ($titles -ccontains $SwitchTitle) { $SwitchTitle } else { 'Switch between Day and Night' }
+
     $problems = @()
     foreach ($s in $Sections) {
         $n = @($titles | Where-Object { $_ -ceq $s }).Count
+        if ($n -eq 0 -and $OptionalSections -ccontains $s) { continue }
         if ($n -eq 0) { $problems += "has no '## $s' section" }
         elseif ($n -gt 1) { $problems += "has '## $s' $n times" }
     }
@@ -153,7 +158,7 @@ function Get-GuideProblem {
     foreach ($t in $titles) {
         $at = [array]::IndexOf($Sections, $t)
         if ($at -lt 0) {
-            if ($previous -ne $ExtrasAfter) { $problems += "has '## $t' in the wrong place: a section of the app's own goes right after '## $ExtrasAfter', and a way to install is a '###' under '## Install'" }
+            if ($previous -ne $extrasAfter) { $problems += "has '## $t' in the wrong place: a section of the app's own goes right after '## $extrasAfter', and a way to install is a '###' under '## Install'" }
             continue
         }
         if ($at -lt $last) { $problems += "has '## $t' out of order. The order is: $($Sections -join ', ')" }
@@ -170,6 +175,12 @@ function Get-GuideProblem {
     }
 
     if ($Switching -isnot [System.Collections.IDictionary]) { return $problems }
+    $canSwitch = @($Switching.Values | Where-Object { $_ -ne 'never' }).Count -gt 0
+    if ($titles -cnotcontains $SwitchTitle) {
+        if ($canSwitch) { $problems += "has no '## $SwitchTitle' section. Only a port that is 'never' on every system in port.json leaves it out" }
+        return $problems
+    }
+    if (-not $canSwitch) { return $problems + "has a '## $SwitchTitle' section, but port.json says 'never' for every system. Take it out, and say why under '## Known limits'" }
     $labels = Get-SwitchLabels
     $names = Get-PlatformNames
     $seen = @{}

@@ -61,7 +61,7 @@ The file a port ships for a tool that takes its colors from the shell, named aft
 _Avoid_: Theme file, snippet
 
 **Install guide**:
-A port's README: how to install, switch and remove it by hand. Every one has the same sections in the same order.
+A port's README: how to install, switch and remove it by hand. Every one has the same sections in the same order, without the ones that do not apply to it.
 _Avoid_: Port doc, manual
 
 **Switching label**:

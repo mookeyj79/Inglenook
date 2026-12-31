@@ -15,7 +15,6 @@ Dopamine is a music player for Windows, macOS, and Linux. It reads its themes fr
 
 - [Before you start](#before-you-start)
 - [Install](#install)
-- [Set the font](#set-the-font)
 - [Check that it worked](#check-that-it-worked)
 - [Switch between Day and Night](#switch-between-day-and-night)
 - [Switch automatically](#switch-automatically)
@@ -47,10 +46,6 @@ Files to use:
 
 - Inglenook Day: `dist/day/inglenook-day.theme`
 - Inglenook Night: `dist/night/inglenook-night.theme`
-
-## Set the font
-
-Dopamine cannot change its font. It always uses its own. Only the size can change, in **Settings** > **Appearance**.
 
 ## Check that it worked
 
@@ -91,6 +86,7 @@ Each variant is its own theme, so **Use light theme** alone does not switch betw
 - **Album covers you have no art for** show Dopamine's placeholder in amber.
 - **Rich lyrics**, if you turn them on, show the words still to come in a color that is hard to read.
 - **There are no colors for errors or warnings.** Dopamine has no setting for them.
+- **The font** stays Dopamine's own.
 
 ## Sources
 
