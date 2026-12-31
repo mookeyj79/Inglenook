@@ -2,8 +2,12 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Not tested yet\
+**Tested with:** Velocitty 1.1.3 on Linux Mint 27\
 **Contributed by:** [mookeyj79](https://github.com/mookeyj79)
+
+| Day | Night |
+|---|---|
+| ![Inglenook Day](screenshots/day.png) | ![Inglenook Night](screenshots/night.png) |
 
 Velocitty is the default terminal in Linux Mint 27. The theme is one palette named **Inglenook**, with Day for its light style and Night for its dark style.
 
@@ -27,7 +31,13 @@ Velocitty is the default terminal in Linux Mint 27. The theme is one palette nam
 
 ## Install
 
-1. Download or clone this repo, and open a terminal in its folder.
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
 2. Create the folder for your own palettes:
 
    ```sh

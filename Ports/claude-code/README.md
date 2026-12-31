@@ -34,25 +34,90 @@ Claude Code draws on your terminal's background. Pair this port with an Inglenoo
 
 ## Install
 
-Claude Code reads custom themes from the `themes` folder inside its config folder.
+### Windows
 
-| OS | Folder |
-|---|---|
-| Windows | `%USERPROFILE%\.claude\themes` |
-| macOS, Linux | `~/.claude/themes` |
+Run these in PowerShell.
 
-If you set the `CLAUDE_CONFIG_DIR` environment variable, use the `themes` folder inside that folder instead.
+1. Get the theme files:
 
-1. Download or clone this repo.
-2. Open your `.claude` folder. On Windows, open File Explorer, type `%USERPROFILE%\.claude` in the address bar, and press **Enter**.
-3. If there is no `themes` folder, create one. On Windows you can also run `mkdir -Force ~/.claude/themes` in PowerShell; on macOS and Linux, `mkdir -p ~/.claude/themes`.
-4. Copy `Ports/claude-code/dist/day/inglenook-day.json` into `themes`.
-5. Copy `Ports/claude-code/dist/night/inglenook-night.json` into `themes` too. With both installed, switching is one menu pick.
-6. If you created the `themes` folder in step 3, quit any running Claude Code session and start it again. Claude Code watches the folder only if it existed at startup. After that, changes apply without a restart.
-7. In Claude Code, run `/theme`.
-8. Pick **Inglenook Day** (or **Inglenook Night**) and press **Enter**. The spinner turns a warm terracotta and the prompt box border softens to match the terminal.
+   ```powershell
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
 
-Claude Code saves the choice as `"theme": "custom:inglenook-day"` (or `custom:inglenook-night`) in `~/.claude/settings.json`. You can also set that line by hand instead of steps 7 and 8.
+2. Create the themes folder:
+
+   ```powershell
+   New-Item -ItemType Directory -Force ~/.claude/themes
+   ```
+
+3. Copy the Day theme:
+
+   ```powershell
+   Copy-Item Ports/claude-code/dist/day/inglenook-day.json ~/.claude/themes/
+   ```
+
+4. Copy the Night theme:
+
+   ```powershell
+   Copy-Item Ports/claude-code/dist/night/inglenook-night.json ~/.claude/themes/
+   ```
+
+5. Start Claude Code. If it is already running, quit it first, so it sees the new folder:
+
+   ```powershell
+   claude
+   ```
+
+6. Open the theme list, pick **Inglenook Day** or **Inglenook Night**, and press **Enter**:
+
+   ```text
+   /theme
+   ```
+
+### macOS and Linux
+
+1. Get the theme files:
+
+   ```sh
+   git clone https://github.com/mookeyj79/Inglenook.git
+   cd Inglenook
+   ```
+
+2. Create the themes folder:
+
+   ```sh
+   mkdir -p ~/.claude/themes
+   ```
+
+3. Copy the Day theme:
+
+   ```sh
+   cp Ports/claude-code/dist/day/inglenook-day.json ~/.claude/themes/
+   ```
+
+4. Copy the Night theme:
+
+   ```sh
+   cp Ports/claude-code/dist/night/inglenook-night.json ~/.claude/themes/
+   ```
+
+5. Start Claude Code. If it is already running, quit it first, so it sees the new folder:
+
+   ```sh
+   claude
+   ```
+
+6. Open the theme list, pick **Inglenook Day** or **Inglenook Night**, and press **Enter**:
+
+   ```text
+   /theme
+   ```
+
+### Good to know
+
+- If you set `CLAUDE_CONFIG_DIR`, use that folder in place of `~/.claude`.
+- To set the theme without the list, put `"theme": "custom:inglenook-day"` or `"theme": "custom:inglenook-night"` in `~/.claude/settings.json`.
 
 Files to use:
 
@@ -88,7 +153,17 @@ Claude Code's **auto** option switches only between the built-in themes.
 
 1. In Claude Code, run `/theme`.
 2. Pick **Dark** (or any built-in theme) and press **Enter**.
-3. Delete `inglenook-day.json` and `inglenook-night.json` from the `themes` folder.
+3. Delete the two theme files. On Windows, in PowerShell:
+
+   ```powershell
+   Remove-Item ~/.claude/themes/inglenook-day.json, ~/.claude/themes/inglenook-night.json
+   ```
+
+   On macOS and Linux:
+
+   ```sh
+   rm ~/.claude/themes/inglenook-day.json ~/.claude/themes/inglenook-night.json
+   ```
 
 ## Troubleshooting
 
