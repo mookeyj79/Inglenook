@@ -32,6 +32,7 @@ For maintainers. The install guide is [README.md](README.md).
 
 ## Screenshot recipe
 
-- Velocitty needs no login or license. The recipe is manual only because the Photographer's base image is Mint 22.3. When the base moves to Mint 27, write an automatic one.
-- The palette was tried in a Mint 27 container with Velocitty 1.1.3, running the terminal scene in both styles: every color showed as mapped. Not tried: the tab colors, `Admin`, `Remote`, and switching with the desktop.
-- The committed shots come from the Photographer's own take script, run once from a throwaway copy of the repo with the base image set to `linuxmintd/mint27-amd64` and an automatic recipe: `velocitty` 1.1.3 installed, the palette set as in the README, `FiraCode Nerd Font Mono 12`, 110 by 30, cursor blink off, and the style set by `gsettings set org.x.velocitty color-scheme light` or `dark`. They were then stamped as hand-taken.
+- Velocitty needs no login or license. It is a Linux Mint package, in the `adrien` repo, so the recipe pins its version.
+- The recipe makes the README's choices with `gsettings` instead of in **Preferences** and the menu: the palette, bold text, the font and the style. Those clicks are not tested by hand.
+- The Photographer exports `GTK_THEME` (the stock frame). The launch step unsets it for Velocitty, or a stock gray header covers `Titlebar`.
+- Not tried: the tab colors, `Admin`, `Remote`, and switching with the desktop.

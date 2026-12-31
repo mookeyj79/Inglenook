@@ -2,7 +2,7 @@
 
 **Tier:** 1 Full\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** OBS Studio 32.2.0 on Linux Mint 22.3\
+**Tested with:** OBS Studio 33.0.2 on Linux Mint 27\
 **Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |

@@ -2,7 +2,7 @@
 
 **Tier:** 2 Partial\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Dopamine 3.0.12 on Linux Mint 22.3\
+**Tested with:** Dopamine 3.0.12 on Linux Mint 27\
 **Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |

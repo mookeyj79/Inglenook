@@ -21,4 +21,7 @@ unset GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL GIT_AUTHOR_DATE GIT_COMMITTER_NAME GIT_CO
 
 # An interactive shell, so ~/.bashrc sets the prompt up the way it does for a user.
 # session.sh prints the staged lines, then the shell draws its own last prompt.
+# VTE_VERSION is unset, so /etc/bash.bashrc does not load VTE's prompt hook, which puts
+# the container's random host name in the window title.
+unset VTE_VERSION
 exec bash --rcfile "$scene/session.sh" -i

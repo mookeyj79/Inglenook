@@ -2,7 +2,7 @@
 
 **Tier:** 2 Partial\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Wireshark 5.0.0 on Linux Mint 22.3\
+**Tested with:** Wireshark 5.0.0 on Linux Mint 27\
 **Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |

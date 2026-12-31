@@ -1,7 +1,7 @@
 # Inglenook preview site
 
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** Not tested yet
+**Tested with:** Chromium 159 on Linux Mint 27
 
 A web page that shows Inglenook before you install anything: a terminal session, a code sample, a diagram and a small app, in Day or Night, then every color with its value and contrast, the roles, and how code is colored. A second page lists every port with its category, tier and platforms, plus any planned ones, with search and category filters. Each port's install guide is published as a page of its own.
 

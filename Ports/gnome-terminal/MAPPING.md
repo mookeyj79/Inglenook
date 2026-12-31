@@ -43,7 +43,7 @@ Each variant has a fixed profile UUID, kept in `values.json`, so running the scr
 ## Screenshot recipe
 
 - GNOME Terminal needs no login or license (GPL-3.0, [license](https://gitlab.gnome.org/GNOME/gnome-terminal/-/blob/master/COPYING)).
-- `screenshot.json` shoots the terminal scene in Mint 22.3's own GNOME Terminal package, `3.52.0+mint2+xia`.
+- `screenshot.json` shoots the terminal scene in Mint 27's own GNOME Terminal package, `3.58.0+mint1+mint27`.
 - **apply** runs Install step 2 for the shot's variant, with `--default`.
 - **stage** turns off the cursor blink on the default profile, so two grabs can match. No color changes.
 - The install and uninstall scripts were also run in the base image on a fresh account: install, a second install (no duplicate entry), `--default`, and uninstall handing the default back to the stock profile.

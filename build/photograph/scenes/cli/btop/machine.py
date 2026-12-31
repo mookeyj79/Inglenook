@@ -66,10 +66,12 @@ PROCS = [
     (2390, 1184, 1000, 'code', '/usr/share/code/code .', 34, 405, 2),
     (2502, 1437, 1000, 'btop', 'btop', 1, 9, 1),
 ]
+# CPU time each idle process used long ago, in ticks. btop sorts by CPU time, and with a
+# tie it keeps the order /proc lists them in, which differs from machine to machine.
+PAST = {1: 8, 412: 6, 733: 4, 1437: 2}
 
 
-def pid_stat(pid, ppid, name, threads, rss_mib, utime):
-    state = 'R' if utime else 'S'
+def pid_stat(pid, ppid, name, threads, rss_mib, utime, state='R'):
     pages = rss_mib * 256
     return ('%d (%s) %s %d %d %d 34816 %d 4194304 0 0 0 0 %d %d 0 0 20 0 %d 0 %d %d %d '
             '18446744073709551615 1 1 0 0 0 0 0 0 0 0 0 0 17 0 0 0 0 0 0\n'
@@ -99,7 +101,7 @@ def build():
         if cpu:
             fifo(os.path.join(d, 'stat'))
         else:
-            put(os.path.join(d, 'stat'), pid_stat(pid, ppid, name, threads, rss, 0))
+            put(os.path.join(d, 'stat'), pid_stat(pid, ppid, name, threads, rss, PAST[pid], 'S'))
     cpu = os.path.join(sysfs, 'devices', 'system', 'cpu')
     put(os.path.join(cpu, 'online'), '0-%d\n' % (CORES - 1))
     for c in range(CORES):

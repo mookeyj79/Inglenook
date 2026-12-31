@@ -2,7 +2,7 @@
 
 **Tier:** 2 Partial\
 **Variants:** Inglenook Day, Inglenook Night\
-**Tested with:** less 590 on Linux Mint 22.3, in GNOME Terminal 3.52.0\
+**Tested with:** less 668 on Linux Mint 27, in GNOME Terminal 3.58.0\
 **Contributed by:** [mookeyj79](https://github.com/mookeyj79)
 
 | Day | Night |

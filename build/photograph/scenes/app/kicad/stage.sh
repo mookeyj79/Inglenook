@@ -5,7 +5,7 @@
 # first-run questions with files, and gives the PCB Editor a fixed window size.
 # No colors: the port under test decides every color it can.
 set -euo pipefail
-cfg=~/.config/kicad/7.0
+cfg=~/.config/kicad/9.0
 mkdir -p "$cfg"
 
 # The demo, writable, so KiCad can keep its lock and backup files next to it.

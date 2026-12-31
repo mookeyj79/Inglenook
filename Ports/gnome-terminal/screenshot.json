@@ -1,7 +1,7 @@
 {
   "kind": "terminal",
   "platform": "linux",
-  "version": "3.52.0+mint2+xia",
+  "version": "3.58.0+mint1+mint27",
   "install": [
     "apt-get install -y --no-install-recommends gnome-terminal=$INGLENOOK_VERSION gnome-terminal-data=$INGLENOOK_VERSION"
   ],
@@ -14,5 +14,5 @@
   "launch": [
     "gnome-terminal --geometry=110x30 -- bash \"$INGLENOOK_SCENE/run.sh\""
   ],
-  "window": { "class": "gnome-terminal-server" }
+  "window": { "class": "Gnome-terminal" }
 }

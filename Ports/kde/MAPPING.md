@@ -59,7 +59,7 @@ Every color set (`[Colors:<set>]`) has the same twelve keys. The sets differ in 
 ## Screenshot recipe
 
 - The shots are Kate, not Kdenlive: Kdenlive's video monitors need an audio output, which the Photographer's container doesn't have (its AppImage forces PulseAudio), and it shows an error dialog that closes the app. Kate reads the same scheme through the same `KColorSchemeManager`.
-- Kate needs no login or license (LGPL-2.0-or-later). The recipe installs Ubuntu noble's `kate` (`4:23.08.5-0ubuntu3`, checked with `apt-cache policy kate` in the base image), with the Breeze widget style and icons.
+- Kate needs no login or license (LGPL-2.0-or-later). The recipe installs Ubuntu 26.04's `kate` (`4:25.12.3-0ubuntu1`), with the Breeze widget style and icons, and `qt6-svg-plugins`, without which Kate shows no icons.
 - Kate is shot on its welcome view with no file open: a document would be drawn by Kate's own editor color theme, which the scheme doesn't set.
 - Apply writes `[UiSettings] ColorScheme=<name>` to `katerc` instead of picking the scheme in **Settings** > **Window Color Scheme**: not tested by hand.
 - Stage starts a new session with the welcome view on.

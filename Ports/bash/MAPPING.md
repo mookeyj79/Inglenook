@@ -51,5 +51,5 @@ When `LS_COLORS` is already set (dircolors on Debian, Ubuntu, Mint and Fedora, o
 ## Screenshot recipe
 
 - Bash needs no login or license key (GPL-3.0).
-- The recipe pins Bash 5.2.21 from the base image (Mint 22.3) and runs inside the Inglenook GNOME Terminal. The apply steps are the README's install steps, including creating `~/.inputrc` with `$include /etc/inputrc`.
-- The scene (`build/photograph/scenes/cli/bash/`) runs an interactive Bash under `drive.py`, a pseudo terminal that types the keys a reader presses: Ctrl+Space, Alt+B, Ctrl+B and Ctrl+X Ctrl+X for a selection, a bracketed paste, Ctrl+R, and Tab Tab twice. Each line but the last is left with Ctrl+C, with `stty -echoctl` so `^C` does not cover it. Not tested by hand.
+- The recipe pins Bash 5.3 from the base image (Mint 27) and runs inside the Inglenook GNOME Terminal. The apply steps are the README's install steps, including creating `~/.inputrc` with `$include /etc/inputrc`.
+- The scene (`build/photograph/scenes/cli/bash/`) runs an interactive Bash under `drive.py`, a pseudo terminal that types the keys a reader presses: Ctrl+Space, Alt+B, Ctrl+B and Ctrl+X Ctrl+X for a selection, a bracketed paste, Tab Tab twice, and Ctrl+R. Each line but the last is left with Ctrl+C, with `stty -echoctl` so `^C` does not cover it. The search is last because Bash 5.3 redraws the plain line when Ctrl+C leaves a search. Not tested by hand.

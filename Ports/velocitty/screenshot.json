@@ -1,5 +1,26 @@
 {
   "kind": "terminal",
   "platform": "linux",
-  "manual": "Velocitty is packaged from Linux Mint 27 on, and the Photographer's base image is Linux Mint 22.3."
+  "version": "1.1.3",
+  "install": [
+    "apt-get install -y --no-install-recommends velocitty=$INGLENOOK_VERSION"
+  ],
+  "apply": [
+    "mkdir -p ~/.local/share/velocitty/palettes",
+    "cat \"$INGLENOOK_PORT/dist/day/inglenook-day.palette\" \"$INGLENOOK_PORT/dist/night/inglenook-night.palette\" > ~/.local/share/velocitty/palettes/Inglenook.palette",
+    "gsettings set org.x.velocitty palette Inglenook",
+    "gsettings set org.x.velocitty bold-is-bright false",
+    "gsettings set org.x.velocitty color-scheme \"$([ \"$INGLENOOK_VARIANT\" = day ] && echo light || echo dark)\"",
+    "gsettings set org.x.velocitty use-system-font false",
+    "gsettings set org.x.velocitty font 'FiraCode Nerd Font Mono 12'"
+  ],
+  "stage": [
+    "gsettings set org.x.velocitty default-columns 110",
+    "gsettings set org.x.velocitty default-rows 30",
+    "gsettings set org.x.velocitty cursor-blink off"
+  ],
+  "launch": [
+    "env -u GTK_THEME velocitty -- bash \"$INGLENOOK_SCENE/run.sh\""
+  ],
+  "window": { "class": "org.x.velocitty" }
 }

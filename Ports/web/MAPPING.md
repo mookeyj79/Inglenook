@@ -44,7 +44,7 @@ The port has no app slots. It exposes the palette as CSS custom properties, name
 
 ## Screenshot recipe
 
-- The port needs no login or license, and has no app of its own: the recipe shoots the web scene in the Photographer's pinned Chromium (`chromium` in `build/photograph/pins.json`, Mint 22.3's package). The recipe has no `version`; the pins file pins the browser and the Ubuntu package date pins the font package.
+- The port needs no login or license, and has no app of its own: the recipe shoots the web scene in the Photographer's pinned Chromium (`chromium` in `build/photograph/pins.json`, Mint 27's package). The recipe has no `version`; the pins file pins the browser and the Ubuntu package date pins the font package.
 - **apply** follows Install: step 2 is the two `cp` lines, into `~/site/css`.
 - **Scripted stand-ins** (not tested by hand):
   - Step 1 (clone the repo) is the repo the Photographer mounts.

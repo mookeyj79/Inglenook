@@ -15,7 +15,7 @@
   "stage": [
     "d=\"$HOME/.config/ghidra/ghidra_${INGLENOOK_VERSION}_PUBLIC\"; printf 'USER_AGREEMENT=ACCEPT\\nSHOW_TIPS=false\\nGhidraShowWhatsNew=false\\n' >> \"$d/preferences\"",
     "cp \"$INGLENOOK_SCENE/ghidra/FrontEndTool.xml\" \"$HOME/.config/ghidra/ghidra_${INGLENOOK_VERSION}_PUBLIC/\"",
-    "mkdir -p \"$HOME/scene\" && /opt/ghidra/support/analyzeHeadless \"$HOME/scene\" Scene -import /bin/true > /tmp/analyze.log 2>&1"
+    "mkdir -p \"$HOME/scene\" && cp /bin/true \"$HOME/true\" && /opt/ghidra/support/analyzeHeadless \"$HOME/scene\" Scene -import \"$HOME/true\" > /tmp/analyze.log 2>&1"
   ],
   "launch": [
     "/opt/ghidra/ghidraRun \"$HOME/scene/Scene.gpr:/true\"",

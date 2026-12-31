@@ -2,7 +2,7 @@
   "kind": "cli",
   "platform": "linux",
   "host": "gnome-terminal",
-  "version": "5.9-6ubuntu2",
+  "version": "5.9-8ubuntu3",
   "install": [
     "apt-get install -y --no-install-recommends zsh=$INGLENOOK_VERSION zsh-common=$INGLENOOK_VERSION"
   ],

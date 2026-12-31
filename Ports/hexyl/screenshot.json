@@ -21,6 +21,6 @@
     "gnome-terminal -- bash -c 'source ~/.config/inglenook/hexyl.sh; exec bash \"$INGLENOOK_SCENE/run.sh\"'"
   ],
   "window": {
-    "class": "gnome-terminal-server"
+    "class": "Gnome-terminal"
   }
 }

@@ -1,5 +1,24 @@
 {
   "kind": "terminal",
   "platform": "linux",
-  "manual": "Ptyxis is packaged from Ubuntu 25.04 on and starts its shell through a systemd user session; the Photographer's base image is Linux Mint 22.3 and runs no systemd."
+  "version": "50.1-1ubuntu2",
+  "install": [
+    "apt-get install -y --no-install-recommends ptyxis=$INGLENOOK_VERSION",
+    "dpkg-divert --local --rename --add /usr/bin/systemd-run"
+  ],
+  "apply": [
+    "mkdir -p ~/.local/share/org.gnome.Ptyxis/palettes",
+    "cat \"$INGLENOOK_PORT/dist/day/inglenook-day.palette\" \"$INGLENOOK_PORT/dist/night/inglenook-night.palette\" > ~/.local/share/org.gnome.Ptyxis/palettes/Inglenook.palette",
+    "id=inglenook; gsettings set org.gnome.Ptyxis profile-uuids \"['$id']\"; gsettings set org.gnome.Ptyxis default-profile-uuid $id; gsettings set org.gnome.Ptyxis.Profile:/org/gnome/Ptyxis/Profiles/$id/ palette Inglenook",
+    "case \"$INGLENOOK_VARIANT\" in day) style=light ;; *) style=dark ;; esac; gsettings set org.gnome.Ptyxis interface-style $style",
+    "gsettings set org.gnome.Ptyxis use-system-font false; gsettings set org.gnome.Ptyxis font-name 'FiraCode Nerd Font Mono 12'"
+  ],
+  "stage": [
+    "gsettings set org.gnome.Ptyxis cursor-blink-mode off",
+    "gsettings set org.gnome.Ptyxis restore-window-size false; gsettings set org.gnome.Ptyxis default-columns 110; gsettings set org.gnome.Ptyxis default-rows 30"
+  ],
+  "launch": [
+    "env -u GTK_THEME GSK_RENDERER=cairo ptyxis -x \"bash $INGLENOOK_SCENE/run.sh\""
+  ],
+  "window": { "class": "ptyxis" }
 }
