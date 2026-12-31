@@ -21,7 +21,8 @@ Each stylesheet names every palette color once, in `@define-color` lines at the 
 | Borders, separators, scrollbar sliders, unfilled troughs | line | |
 | Insensitive text, placeholders, unfocused window title | faint | |
 | Backdrop (unfocused window) text, accelerators, column headers, dim labels | dim | |
-| `theme_selected_bg_color`, selected rows, text selection, rubberband | accent wash | Selections are a firelight wash with text on it |
+| `theme_selected_bg_color`, selected rows, text selection | accent wash | Selections are a firelight wash with text on it |
+| Drag selection box (`rubberband`) | accent at 20 % opacity, accent border | It is drawn over the files, so it has to let them show. The one see-through fill (ADR 0002). Mint-Y uses the same 20 % |
 | `theme_selected_fg_color` | text | Text on a wash meets the floor |
 | Focus ring, focused entry border, caret | accent | "You are here" |
 | Checked check boxes, radio buttons, switches, toggle buttons, pressed buttons | accent, mark in on_accent | Checked controls use the accent |
@@ -45,7 +46,7 @@ Each stylesheet names every palette color once, in `@define-color` lines at the 
 ## Gaps and trade-offs
 
 - **Tier 2.** GTK 3 is covered widget by widget (buttons, entries, spin buttons, combo boxes, checks, radios, switches, scales, progress and level bars, header bars, tool bars, menus, popovers, tooltips, notebooks, lists, tree views, sidebars, scrollbars, info bars, calendars, expanders, dialogs). GTK 4 gets the same rules with GTK 4 node names, but is not shot, so it is less proven. The theme is written from scratch, so rare widgets (print dialogs, the color editor, GtkSourceView chrome) fall back to plain rules and may look sparse.
-- **No transparency, no shadows.** Every `box-shadow` is `none` except the solid inset rings of a few controls, `text-shadow` and `-gtk-icon-shadow` are off, and the client-side decoration has a solid line border instead of a shadow. The libadwaita shade colors are solid line. The see-through areas of libadwaita's own stylesheet (button fills mixed with `alpha()`) cannot be changed from the user stylesheet.
+- **No transparency but the drag selection box, no shadows.** Every `box-shadow` is `none` except the solid inset rings of a few controls, `text-shadow` and `-gtk-icon-shadow` are off, and the client-side decoration has a solid line border instead of a shadow. The libadwaita shade colors are solid line. The see-through areas of libadwaita's own stylesheet (button fills mixed with `alpha()`) cannot be changed from the user stylesheet.
 - **No images.** Check marks and arrows are symbolic icons from the icon theme, colored by the stylesheet. The window border buttons are drawn with lines. GTK 2 is not included: it needs a `gtkrc` and an engine or image set, which is out of proportion.
 - **Search matches (ADR 0009)**: plain GTK has no search-match style (that belongs to GtkSourceView and to apps), so the port sets none.
 - **Named colors not used**: oxblood, ivy, clay, pine, dusk, heather and rosewood are not used. A widget theme has no syntax.

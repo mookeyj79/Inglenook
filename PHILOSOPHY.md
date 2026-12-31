@@ -20,7 +20,7 @@ The goal of this repo is simple: every tool I use should look like it belongs in
 1. **Eye comfort first.** Body text sits around 10:1 contrast, not more. There is no pure black and no pure white. Colors are muted and evenly matched, so none of them shouts. Alerts are calm and earthy: an error is ember, not alarm red.
 2. **Sameness beats perfection.** A port that matches the others at 90% is better than one that looks amazing on its own. When in doubt, do what the other ports do.
 3. **Roles, not values.** Ports never pick a color value. They pick a role or a named color, and the palette decides what that looks like.
-4. **Solid first.** Every surface is a solid color. Transparency is an app setting a user may turn on; it is never part of the theme, and the theme never depends on it.
+4. **Solid first.** Every surface is a solid color. Transparency is an app setting a user may turn on; it is never part of the theme, and the theme never depends on it. The one exception is the box you drag to select files, which has to show what is under it.
 5. **Calm surface, quiet signal.** Surfaces and text stay neutral. Color is for things that mean something: state, syntax, focus.
 6. **Two variants, one theme.** Anything that exists in one variant exists in the other.
 
@@ -236,7 +236,7 @@ Every palette change rebuilds every port. CI fails if any committed output does 
 ## Settled questions
 
 - **Source of truth.** OKLCH in `palette/palette.json`; hex is generated. See [ADR 0001](docs/adr/0001-oklch-is-the-source-of-truth.md).
-- **Solid surfaces.** Transparency is the user's choice in their app, never the theme's. See [ADR 0002](docs/adr/0002-solid-first-transparency-optional.md).
+- **Solid surfaces.** Transparency is the user's choice in their app, never the theme's, except in the drag selection box. See [ADR 0002](docs/adr/0002-solid-first-transparency-optional.md).
 - **Two layers.** Named colors, with roles on top. See [ADR 0003](docs/adr/0003-named-colors-with-roles-on-top.md).
 - **Accent.** Firelight, and only firelight. See [ADR 0004](docs/adr/0004-one-accent-firelight.md).
 - **Bright terminal colors.** Same hue, slightly stronger. See [ADR 0005](docs/adr/0005-bright-ansi-same-hue-slightly-stronger.md).
