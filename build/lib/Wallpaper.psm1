@@ -234,9 +234,11 @@ function Get-SectionMark([string]$Text) { $m = [regex]::Match($Text, '(?mi)^\| V
 
 function Read-WallpaperCredit {
     # Each image's credit from wallpapers/README.md, by file name:
-    # @{ Title; Group; Mark; Author; License; LicenseUrl; Source; Original; Edits; Note }, without
+    # @{ Title; Group; Mark; Author; AuthorText; License; LicenseUrl; Source; SourceNote; Original; Edits; Note }, without
     # the Markdown. Group is the ## heading it sits under, which is also its pack.
     # Original is the title it had at its source, Edits what adding it changed.
+    # Author and Source are the row's first link. AuthorText is the whole row, and
+    # SourceNote what follows the link, such as a museum and the license of its photo.
     param([Parameter(Mandatory)][string]$Path)
     $out = [ordered]@{}
     $group = ''
@@ -248,6 +250,7 @@ function Read-WallpaperCredit {
         $row = { param($k) [regex]::Match($s, "(?m)^\| $k \| (.*?) \|\s*$").Groups[1].Value }
         # A link's address can hold brackets, as in 'Candlelight_(11622436113).jpg'.
         $link = { param($t) [regex]::Match($t, '^\[(?<text>[^\]]*)\]\((?<url>(?:[^()\s]|\([^()\s]*\))*)\)(?<after>.*)$') }
+        $plain = { param($t) [regex]::Replace($t, '\[([^\]]*)\]\(((?:[^()\s]|\([^()\s]*\))*)\)', '$1 ($2)') }
         $license = & $link (& $row 'License')
         $source = & $link (& $row 'Source')
         $author = & $link (& $row 'Author')
@@ -259,6 +262,8 @@ function Read-WallpaperCredit {
             Edits = [regex]::Match((& $row 'File'), '\d [\u00D7x] \d+, (.+)$').Groups[1].Value
             Title = $heading.Groups[2].Value.Trim(); Group = $group; Mark = Get-SectionMark $s; Note = & $row 'AI'
             Author = $(if ($author.Success) { $author.Groups['text'].Value } else { & $row 'Author' })
+            AuthorText = $(if ($author.Success) { $author.Groups['text'].Value + $author.Groups['after'].Value } else { & $row 'Author' })
+            SourceNote = $(if (-not $titled) { (& $plain $source.Groups['after'].Value) -replace '^[,\s]+', '' })
             License = $(if ($license.Success) { $license.Groups['text'].Value } else { & $row 'License' })
             LicenseUrl = $license.Groups['url'].Value; Source = $sourceUrl
         }

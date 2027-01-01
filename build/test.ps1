@@ -2807,6 +2807,17 @@ Test 'Packs: credits name the license, what changed and any limit' {
     Assert-True $rooms.Contains('RESTRICTED:   Not for commercial use') "restricted:`n$rooms"
 }
 
+Test 'Packs: credits keep what follows the first author or source link' {
+    $t = New-TestPacks
+    $text = $t.Text.Replace('| Author | Ann |', '| Author | [Ann](https://example.org/ann) (Ann Lee) |').Replace('The_tea.jpg) |', 'The_tea.jpg), from [The Museum](https://example.org/museum), whose photo of it is [CC BY 4.0](https://example.org/by4) |')
+    $dir = Join-Path $Tmp ('wp-' + [guid]::NewGuid().ToString('N')); New-Item -ItemType Directory -Path $dir | Out-Null
+    [System.IO.File]::WriteAllText((Join-Path $dir 'README.md'), $text)
+    $credits = Read-WallpaperCredit -Path $dir
+    $day = New-PackCredits -Pack $t.Packs[0] -Credits $credits
+    foreach ($want in "Author:       Ann (Ann Lee)`n", 'from The Museum (https://example.org/museum), whose photo of it is CC BY 4.0 (https://example.org/by4)') { Assert-True $day.Contains($want) "no '$want' in:`n$day" }
+    Assert-Equal 'Ann' $credits['tea.jpg'].Author 'the name written into the image stays plain'
+}
+
 Test 'Packs: the theme has the required sections and leaves color and mode alone' {
     $t = New-TestPacks
     $theme = New-PackTheme -Pack $t.Packs[0] -Credits "One`nTwo`n"
@@ -2833,7 +2844,15 @@ Test 'Packs: uninstall removes only what install added' {
     try {
         $env:HOME = $root; $env:XDG_DATA_HOME = Join-Path $root 'data'; $env:XDG_CONFIG_HOME = Join-Path $root 'config'
         $folder = Join-Path $root 'data/backgrounds/Day Photos'
+        # An earlier version of the pack held one more picture.
+        $now = [System.IO.File]::ReadAllText((Join-Path $src 'uninstall.sh'))
+        Set-Content (Join-Path $src 'images/dropped.jpg') 'x'
+        $earlier = [pscustomobject]@{ Name = $p.Name; Slug = $p.Slug; Folder = $p.Folder; Files = @($p.Files) + 'dropped.jpg' }
+        foreach ($k in 'install', 'uninstall') { [System.IO.File]::WriteAllText((Join-Path $src "$k.sh"), (New-PackScript -Pack $earlier -Kind $k)) }
+        $null = & sh (Join-Path $src 'install.sh'); Assert-True (Test-Path (Join-Path $folder 'dropped.jpg')) 'the earlier version is in'
+        [System.IO.File]::WriteAllText((Join-Path $src 'install.sh'), (New-PackScript -Pack $p -Kind 'install')); [System.IO.File]::WriteAllText((Join-Path $src 'uninstall.sh'), $now)
         foreach ($i in 1, 2) { $null = & sh (Join-Path $src 'install.sh'); Assert-Equal 0 $LASTEXITCODE 'install' }
+        Assert-True (-not (Test-Path (Join-Path $folder 'dropped.jpg'))) 'a picture the new version dropped goes'
         Assert-Equal @('/home/me/Pictures', $folder) @(Get-Content $list) 'listed once'
         Set-Content (Join-Path $folder 'mine.jpg') 'x'
         $null = & sh (Join-Path $folder 'uninstall.sh'); Assert-Equal 0 $LASTEXITCODE 'uninstall'
@@ -2854,6 +2873,7 @@ Test 'Packs: the overview links every image, and rewriting it changes nothing' {
     foreach ($want in '[Photos](#photos)', '[Illustrated Rooms](#illustrated-rooms)', '| **Day** (2) |', '<a href="#tea--cake"><img src="thumbs/tea.jpg" alt="Tea &amp; Cake"', '<a href="#foxs-den">') { Assert-True $once.Contains($want) "no '$want' in:`n$once" }
     Assert-True ($once.IndexOf('/overview') -lt $once.IndexOf('## Photos')) 'before the first group'
     Assert-Equal $once (Update-WallpaperOverview -Text $once -Packs $t.Packs -Credits $t.Credits) 'a second run'
+    Assert-True (Update-WallpaperOverview -Text $once -Packs @() -Credits @{}).Contains('/overview') 'no images'
 }
 
 # --- Entry scripts --------------------------------------------------------------

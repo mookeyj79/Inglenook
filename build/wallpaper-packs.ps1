@@ -2,7 +2,7 @@
 <#
 .SYNOPSIS
     Builds the wallpaper packs: each group of wallpapers, in Day and in Night, as
-    a Windows theme pack and a Linux archive.
+    a Windows .deskthemepack and a Linux archive.
 
 .DESCRIPTION
     A pack's images are the ones under its group's heading in
@@ -73,11 +73,10 @@ function Write-Text([string]$Path, [string]$Text) { [System.IO.File]::WriteAllTe
 $work = Join-Path ([System.IO.Path]::GetTempPath()) ('inglenook-packs-' + [guid]::NewGuid().ToString('N'))
 $images = Join-Path $work 'images'
 New-Item -ItemType Directory -Path $images, $Out -Force | Out-Null
-# A pack that no longer exists should not linger beside the new ones.
-Get-ChildItem -Path $Out -File | Where-Object Name -match '(\.deskthemepack|-linux\.tar\.gz|-CREDITS\.txt)$' | Remove-Item
-$env:TZ = 'UTC'   # a CAB stores local time
+$oldZone = $env:TZ
 
 try {
+    $env:TZ = 'UTC'   # a CAB stores local time
     Import-ImageSharp
     $resized = @{}
     $reuse = @{}
@@ -100,6 +99,8 @@ try {
         $null = Set-WallpaperCredit @($copy) $credits[$n] (Read-EmbeddedCredit $source)
     }
 
+    # A pack that no longer exists should not linger beside the new ones.
+    Get-ChildItem -Path $Out -File | Where-Object Name -match '(\.deskthemepack|-linux\.tar\.gz|-CREDITS\.txt)$' | Remove-Item
     foreach ($p in $packs) {
         $text = New-PackCredits -Pack $p -Credits $credits -Resized $resized -Reuse $reuse
         Write-Text (Join-Path $Out "$($p.Slug)-CREDITS.txt") $text
@@ -132,4 +133,7 @@ try {
     }
     Write-Host "Wrote $($packs.Count) packs to _packs/."
 }
-finally { Remove-Item -Recurse -Force -LiteralPath $work }
+finally {
+    [Environment]::SetEnvironmentVariable('TZ', $oldZone)
+    Remove-Item -Recurse -Force -LiteralPath $work
+}

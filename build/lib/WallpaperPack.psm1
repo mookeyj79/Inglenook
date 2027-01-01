@@ -58,7 +58,9 @@ function New-PackCredits {
         $c = $Credits[$n]
         $lines += '', $n, "  Title:        $($c.Title)"
         if ($c.Original) { $lines += "  Source title: $($c.Original)" }
-        $lines += "  Author:       $($c.Author)", "  Source:       $($c.Source)", "  License:      $($c.License)"
+        $lines += "  Author:       $($c.AuthorText)", "  Source:       $($c.Source)"
+        if ($c.SourceNote) { $lines += "  Source note:  $($c.SourceNote)" }
+        $lines += "  License:      $($c.License)"
         $lines += "  License link: $(if ($c.LicenseUrl) { $c.LicenseUrl } else { 'none, see the source page' })"
         $edits = @(($c.Edits -replace '^original picture, ', ''), $(if ($Resized[$n]) { "resized $($Resized[$n]) and saved again as a JPEG" }) | Where-Object { $_ })
         $lines += "  Changes:      $($edits -join '; ')"
@@ -70,8 +72,8 @@ function New-PackCredits {
 
 function New-PackTheme {
     # The .theme file. It names no accent color and no light or dark mode, so it asks
-    # Windows to change neither. The credits go in as comments: a theme pack's
-    # documented file types do not include text files.
+    # Windows to change neither. The credits go in as comments: the
+    # documented file types of a .deskthemepack do not include text files.
     param([Parameter(Mandatory)]$Pack, [Parameter(Mandatory)][string]$Credits)
     $lines = @(
         "; $($Pack.Name): a desktop background slideshow for Windows 10 and 11.", '',
@@ -116,6 +118,10 @@ files='@FILES@'
 $Install = @'
 cd "$(dirname "$0")"
 mkdir -p "$pictures" "$(dirname "$xml")"
+# The pictures of an earlier version, by the list in the uninstall.sh it left here.
+if [ -e "$pictures/uninstall.sh" ]; then
+    for f in $(sed -n "s/^files='\(.*\)'\$/\1/p" "$pictures/uninstall.sh"); do rm -f "$pictures/${f##*/}"; done
+fi
 for f in $files; do cp "images/$f" "$pictures/$f"; done
 cp CREDITS.txt uninstall.sh "$pictures/"
 cp "$slug.xml" "$xml"
@@ -181,9 +187,11 @@ Install, for your user only:
      KDE:      Configure Desktop and Wallpaper > Wallpaper type: Slideshow, then add the folder below.
      Xfce:     Desktop settings > Background > Folder, then choose the folder below.
 
-The pictures go in ~/.local/share/backgrounds/$($Pack.Folder).
+The pictures go in ~/.local/share/backgrounds/$($Pack.Folder), or in the same place under
+XDG_DATA_HOME if you set it. install.sh prints the folder.
 
-Remove: pick another background first, close the settings, then run
+Remove: pick another background first, or the desktop can be black after the next
+login. Close the settings, then run
 
   sh ~/.local/share/backgrounds/"$($Pack.Folder)"/uninstall.sh
 
@@ -200,7 +208,7 @@ function Update-WallpaperOverview {
     #>
     param([Parameter(Mandatory)][string]$Text, [Parameter(Mandatory)][AllowEmptyCollection()][object[]]$Packs, [Parameter(Mandatory)][System.Collections.IDictionary]$Credits)
     $lines = @($OverviewStart, '')
-    foreach ($group in $Packs.Group | Select-Object -Unique) {
+    foreach ($group in $Packs | ForEach-Object { $_.Group } | Select-Object -Unique) {
         $lines += "| | [$group](#$($group.ToLowerInvariant() -replace ' ', '-')) |", '|---|---|'
         foreach ($p in $Packs | Where-Object Group -ceq $group) {
             $thumbs = foreach ($n in $p.Files) {

@@ -21,3 +21,7 @@ ADR 0012 already said the user applies the theme, but its reasons and consequenc
 A port's guide may show, as an optional section, how to have a switcher the desktop already offers change the port, such as a Cinnamon applet that runs a command at sunset. The port's own script may take an option for it, as GNOME Terminal's `--shared` does.
 
 The user installs and sets up the switcher. Inglenook still ships no schedule, no background watcher and no light and dark detection, and every port still works in full without the section.
+
+## Amended: a wallpaper pack may carry its own install script
+
+The Linux build of a wallpaper pack holds an `install.sh` and an `uninstall.sh`. Desktops find a folder of pictures only when it is in their own list, so unpacking the archive is not enough. The script copies the pack's pictures for the current user and adds that one folder to the desktop's list, and `uninstall.sh` takes both away again. The user runs it, it needs no root, and it never sets a wallpaper, a theme or a variant.
