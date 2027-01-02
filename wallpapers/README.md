@@ -4,7 +4,7 @@ Optional desktop wallpapers that go well with Inglenook, each marked with the va
 
 Port screenshots and the preview site show Cabin Seating in Day and Mission Fireplace in Night. The `web/` folder holds the smaller copies the site loads.
 
-Every image is a found photo, a public domain painting or an illustrated room, with a license that allows redistribution. Its author, source, and license are listed in its section below. Select a thumbnail to go there. An image that suits both variants is shown under Day and Night.
+Every image is a found photo, a public domain painting or an illustrated room, with a license that allows redistribution. Most illustrated rooms are AI-generated, some of them for Inglenook, and their sections say so. Its author, source, and license are listed in its section below. Select a thumbnail to go there. An image that suits both variants is shown under Day and Night.
 
 <!-- overview: written by build/wallpaper-packs.ps1 -Overview -->
 
@@ -20,8 +20,8 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 
 | | [Illustrated Rooms](#illustrated-rooms) |
 |---|---|
-| **Day** (3) | <a href="#cottage-kitchen-fields"><img src="thumbs/cottage-kitchen-fields.jpg" alt="Cottage Kitchen Fields" title="Cottage Kitchen Fields" width="150"></a> <a href="#cottage-study"><img src="thumbs/cottage-study.jpg" alt="Cottage Study" title="Cottage Study" width="150"></a> <a href="#sunny-study"><img src="thumbs/sunny-study.jpg" alt="Sunny Study" title="Sunny Study" width="150"></a> |
-| **Night** (8) | <a href="#winter-dreams"><img src="thumbs/winter-dreams.jpg" alt="Winter Dreams" title="Winter Dreams" width="150"></a> <a href="#sheep-hq-after-hours"><img src="thumbs/sheep-hq.jpg" alt="Sheep HQ After Hours" title="Sheep HQ After Hours" width="150"></a> <a href="#polar-library"><img src="thumbs/polar-library.jpg" alt="Polar Library" title="Polar Library" width="150"></a> <a href="#one-lamp"><img src="thumbs/one-lamp.jpg" alt="One Lamp" title="One Lamp" width="150"></a> <a href="#study-fireplace"><img src="thumbs/study-fireplace.jpg" alt="Study Fireplace" title="Study Fireplace" width="150"></a> <a href="#3-am-library"><img src="thumbs/late-library.jpg" alt="3 AM Library" title="3 AM Library" width="150"></a> <a href="#night-desk"><img src="thumbs/night-desk.jpg" alt="Night Desk" title="Night Desk" width="150"></a> <a href="#sleepy-eyes"><img src="thumbs/sleepy-eyes.jpg" alt="Sleepy Eyes" title="Sleepy Eyes" width="150"></a> |
+| **Day** (10) | <a href="#cottage-kitchen-fields"><img src="thumbs/cottage-kitchen-fields.jpg" alt="Cottage Kitchen Fields" title="Cottage Kitchen Fields" width="150"></a> <a href="#cottage-study"><img src="thumbs/cottage-study.jpg" alt="Cottage Study" title="Cottage Study" width="150"></a> <a href="#sunny-study"><img src="thumbs/sunny-study.jpg" alt="Sunny Study" title="Sunny Study" width="150"></a> <a href="#summer-garden-room"><img src="thumbs/summer-garden-room.jpg" alt="Summer Garden Room" title="Summer Garden Room" width="150"></a> <a href="#farmhouse-kitchen"><img src="thumbs/farmhouse-kitchen.jpg" alt="Farmhouse Kitchen" title="Farmhouse Kitchen" width="150"></a> <a href="#attic-over-the-sea"><img src="thumbs/attic-over-the-sea.jpg" alt="Attic over the Sea" title="Attic over the Sea" width="150"></a> <a href="#greenhouse-workshop"><img src="thumbs/greenhouse-workshop.jpg" alt="Greenhouse Workshop" title="Greenhouse Workshop" width="150"></a> <a href="#rainy-porch-room"><img src="thumbs/rainy-porch-room.jpg" alt="Rainy Porch Room" title="Rainy Porch Room" width="150"></a> <a href="#hillside-study"><img src="thumbs/hillside-study.jpg" alt="Hillside Study" title="Hillside Study" width="150"></a> <a href="#snowy-stove-morning"><img src="thumbs/snowy-stove-morning.jpg" alt="Snowy Stove Morning" title="Snowy Stove Morning" width="150"></a> |
+| **Night** (10) | <a href="#winter-dreams"><img src="thumbs/winter-dreams.jpg" alt="Winter Dreams" title="Winter Dreams" width="150"></a> <a href="#sheep-hq-after-hours"><img src="thumbs/sheep-hq.jpg" alt="Sheep HQ After Hours" title="Sheep HQ After Hours" width="150"></a> <a href="#polar-library"><img src="thumbs/polar-library.jpg" alt="Polar Library" title="Polar Library" width="150"></a> <a href="#one-lamp"><img src="thumbs/one-lamp.jpg" alt="One Lamp" title="One Lamp" width="150"></a> <a href="#study-fireplace"><img src="thumbs/study-fireplace.jpg" alt="Study Fireplace" title="Study Fireplace" width="150"></a> <a href="#3-am-library"><img src="thumbs/late-library.jpg" alt="3 AM Library" title="3 AM Library" width="150"></a> <a href="#night-desk"><img src="thumbs/night-desk.jpg" alt="Night Desk" title="Night Desk" width="150"></a> <a href="#sleepy-eyes"><img src="thumbs/sleepy-eyes.jpg" alt="Sleepy Eyes" title="Sleepy Eyes" width="150"></a> <a href="#firefly-study"><img src="thumbs/firefly-study.jpg" alt="Firefly Study" title="Firefly Study" width="150"></a> <a href="#hearth-kitchen"><img src="thumbs/hearth-kitchen.jpg" alt="Hearth Kitchen" title="Hearth Kitchen" width="150"></a> |
 
 <!-- /overview -->
 
@@ -899,3 +899,138 @@ sh ~/.local/share/backgrounds/"Day Photos"/uninstall.sh
 | Source | [deviantart.com](https://www.deviantart.com/purrplecatmusic/art/Sleepy-Eyes-1408339748) |
 | License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | AI | The artist's page has no AI label |
+
+### Summer Garden Room
+
+[![Summer Garden Room](thumbs/summer-garden-room.jpg)](summer-garden-room.jpg)
+
+| | |
+|---|---|
+| File | [`summer-garden-room.jpg`](summer-garden-room.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A bench under an open window over an overgrown summer garden |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Farmhouse Kitchen
+
+[![Farmhouse Kitchen](thumbs/farmhouse-kitchen.jpg)](farmhouse-kitchen.jpg)
+
+| | |
+|---|---|
+| File | [`farmhouse-kitchen.jpg`](farmhouse-kitchen.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A farmhouse kitchen with bread and tomatoes on the table, over a vegetable garden |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Attic over the Sea
+
+[![Attic over the Sea](thumbs/attic-over-the-sea.jpg)](attic-over-the-sea.jpg)
+
+| | |
+|---|---|
+| File | [`attic-over-the-sea.jpg`](attic-over-the-sea.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A whitewashed attic bedroom with a desk at a window over the sea |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Greenhouse Workshop
+
+[![Greenhouse Workshop](thumbs/greenhouse-workshop.jpg)](greenhouse-workshop.jpg)
+
+| | |
+|---|---|
+| File | [`greenhouse-workshop.jpg`](greenhouse-workshop.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A potting bench full of ferns and flowers in an old greenhouse |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Rainy Porch Room
+
+[![Rainy Porch Room](thumbs/rainy-porch-room.jpg)](rainy-porch-room.jpg)
+
+| | |
+|---|---|
+| File | [`rainy-porch-room.jpg`](rainy-porch-room.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A low table in a wooden house, open to a rainy garden with blue hydrangeas |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Hillside Study
+
+[![Hillside Study](thumbs/hillside-study.jpg)](hillside-study.jpg)
+
+| | |
+|---|---|
+| File | [`hillside-study.jpg`](hillside-study.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A desk in a bay window over windy green hills and a lake |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Snowy Stove Morning
+
+[![Snowy Stove Morning](thumbs/snowy-stove-morning.jpg)](snowy-stove-morning.jpg)
+
+| | |
+|---|---|
+| File | [`snowy-stove-morning.jpg`](snowy-stove-morning.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | An armchair and a wood stove by a window over a snowy valley |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Firefly Study
+
+[![Firefly Study](thumbs/firefly-study.jpg)](firefly-study.jpg)
+
+| | |
+|---|---|
+| File | [`firefly-study.jpg`](firefly-study.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A desk lit by an oil lamp at an open window, with fireflies in the garden |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Hearth Kitchen
+
+[![Hearth Kitchen](thumbs/hearth-kitchen.jpg)](hearth-kitchen.jpg)
+
+| | |
+|---|---|
+| File | [`hearth-kitchen.jpg`](hearth-kitchen.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A stone kitchen lit by a hearth fire and a candle, under a starry sky |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |

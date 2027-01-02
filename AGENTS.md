@@ -22,7 +22,7 @@ docs/adr/                   recorded decisions and why
 docs/research/              research notes behind the palette
 prototypes/                 throwaway prototype pages, gitignored
 palette/palette.json        every color as OKLCH, for both variants, and the roles (source of truth for values)
-wallpapers/                 optional found images, thumbnails, web copies for the preview site (web/),
+wallpapers/                 optional images (found, or generated rooms, ADR 0021), thumbnails, web copies for the preview site (web/),
                             credits (README.md), and artists' permissions (permissions/<name>.md, ADR 0020)
 Ports/ports.json            category names and icon credits, planned ports, and unlisted folders for the ports page
 Ports/categories/           one icon per category (<category>.svg), shown on cards with no icon of their own; not a port

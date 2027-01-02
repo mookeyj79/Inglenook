@@ -27,7 +27,7 @@ What to look for:
 - **Day**: sunlit cabin interiors, window light on plants, a forest seen through a window.
 - **Night**: firelit or lamplit libraries and reading rooms, fireplaces.
 - **Paintings** (ADR 0017): public domain landscape paintings, a cabin, chalet, cottage or mill in its landscape, and open country. Search for the museum's upload on Commons, such as `"<artist> <title>" Art Institute of Chicago`. Skip a strong yellow cast, a washed-out or hazy look, very dark and very light at once, mostly dark, and abstract work.
-- **Illustrated rooms** (ADR 0020), anime style included: a cozy, lived-in room by day or by lamplight. Commons has few; look on the artist's own page. Skip fan art of someone else's series.
+- **Illustrated rooms** (ADR 0020), anime style included: a cozy, lived-in room by day or by lamplight. Commons has few; look on the artist's own page. Skip fan art of someone else's series. Most are AI-generated: have a subagent look at each one zoomed in, in parts, and skip any with melted objects, impossible furniture or false lettering. To generate one instead, follow ADR 0021, with the owner's approval of the cost and of each picture.
 
 Make day and night pairs where possible: the same kind of room, once in daylight and once by the fire.
 
