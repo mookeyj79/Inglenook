@@ -1063,3 +1063,14 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [deviantart.com](https://www.deviantart.com/purrplecatmusic/art/Sleepy-Eyes-1408339748) |
 | License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | AI | The artist's page has no AI label |
+
+## More wallpapers
+
+These go well with the theme but are not in this repo or its packs. Download them from the artist's own page.
+
+| Title | Artist | Variant |
+|---|---|---|
+| [Cozy timber room with snowfall](https://www.deviantart.com/assetise-studio/art/Free-pack-wallpaper-Cozy-timber-room-with-snowfall-202608231257-1381380975) | [Assetise-studio](https://www.deviantart.com/assetise-studio) | Night |
+| [Attic room workspace at night](https://www.deviantart.com/assetise-studio/art/Free-pack-wallpaper-Attic-room-workspace-at-night-202608220914.VidKYTJD-1381381369) | [Assetise-studio](https://www.deviantart.com/assetise-studio) | Night |
+| [Cozy study room desk illustration](https://www.deviantart.com/assetise-studio/art/Free-pack-wallpaper-Cozy-study-room-desk-illustration-202608231257-1381381005) | [Assetise-studio](https://www.deviantart.com/assetise-studio) | Night |
+| [Cozy workstation at night](https://www.deviantart.com/assetise-studio/art/Free-pack-wallpaper-Cozy-workstation-at-night-202608220914-1381380869) | [Assetise-studio](https://www.deviantart.com/assetise-studio) | Night |
