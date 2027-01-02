@@ -17,8 +17,7 @@ jobs:
           pins=build/photograph/pins.json
           sudo bash build/photograph/linux/install-resvg.sh "$(jq -r .resvg.url $pins)" "$(jq -r .resvg.sha256 $pins)" "$(jq -r .resvg.version $pins)"
       - name: Test the build modules
-        shell: pwsh
-        run: ./build/test.ps1
+        run: sh build/test-shards.sh
       - name: Run checks
         shell: pwsh
         run: ./build/check.ps1

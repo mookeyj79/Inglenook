@@ -10,30 +10,42 @@ $CacheDir          = Join-Path ([System.IO.Path]::GetTempPath()) 'inglenook-wall
 $ImageSharpVersion = '3.2.0'
 $ImageSharpSha256  = '60d345f55451db74bbefb3231950c2524c12fe038173b08dabce4a844f22b179'
 
+function Publish-CacheFile([string]$Part, [string]$Path) {
+    # Gives a finished download its real name, unless another process (a test shard)
+    # got there first. Never Move-Item -Force: it deletes the old file before it
+    # moves the new one, and another process can look for it in between.
+    try { [System.IO.File]::Move($Part, $Path) }
+    catch [System.IO.IOException] {
+        if (-not (Test-Path -LiteralPath $Path)) { throw }
+        Remove-Item -LiteralPath $Part
+    }
+}
+
 function Import-ImageSharp {
     if ('SixLabors.ImageSharp.Image' -as [type]) { return }
     $dll = Join-Path $CacheDir "SixLabors.ImageSharp.$ImageSharpVersion.dll"
     if (-not (Test-Path $dll)) {
+        # Each process downloads to its own .part file, so two at once (test shards) do not clash.
         $id = 'sixlabors.imagesharp'
         $pkg = Join-Path $CacheDir "$id.$ImageSharpVersion.nupkg"
         New-Item -ItemType Directory -Path $CacheDir -Force | Out-Null
         if (-not (Test-Path $pkg)) {
-            Invoke-WebRequest -Uri "https://api.nuget.org/v3-flatcontainer/$id/$ImageSharpVersion/$id.$ImageSharpVersion.nupkg" -OutFile "$pkg.part"
-            Move-Item "$pkg.part" $pkg -Force
+            Invoke-WebRequest -Uri "https://api.nuget.org/v3-flatcontainer/$id/$ImageSharpVersion/$id.$ImageSharpVersion.nupkg" -OutFile "$pkg.$PID.part"
+            Publish-CacheFile "$pkg.$PID.part" $pkg
         }
         $zip = [System.IO.Compression.ZipFile]::OpenRead($pkg)
         try {
             $entry = $zip.GetEntry('lib/net6.0/SixLabors.ImageSharp.dll')
             if (-not $entry) { throw "The ImageSharp package has no lib/net6.0/SixLabors.ImageSharp.dll." }
-            [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, "$dll.part", $true)
+            [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, "$dll.$PID.part", $true)
         }
         finally { $zip.Dispose() }
-        $hash = (Get-FileHash "$dll.part" -Algorithm SHA256).Hash.ToLowerInvariant()
+        $hash = (Get-FileHash "$dll.$PID.part" -Algorithm SHA256).Hash.ToLowerInvariant()
         if ($hash -ne $ImageSharpSha256) {
-            Remove-Item "$dll.part"
+            Remove-Item "$dll.$PID.part"
             throw "SixLabors.ImageSharp.dll has hash $hash, expected $ImageSharpSha256. Not loading it."
         }
-        Move-Item "$dll.part" $dll -Force
+        Publish-CacheFile "$dll.$PID.part" $dll
     }
     Add-Type -Path $dll
 }

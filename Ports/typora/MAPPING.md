@@ -99,4 +99,4 @@ Each variant is its own theme file, `template/{{variant.slug}}.css`, built to `i
 ## Screenshot recipe
 
 - Manual recipe. Typora is paid. Its [License Agreement](https://support.typora.io/License-Agreement/) grants the trial "for the sole purpose of testing and evaluating the Software" and bars commercial use without a license, so the owner treats the themed screen as license-required. The shots are taken by hand in a licensed copy; the Photographer never runs the trial.
-- Scene kind `document`. Its staged content is not written yet; the shots match the other ports' framing until it is.
+- Scene kind `document`, with its own note in `build/photograph/scenes/document/typora/`. `bash build/hand-shots.sh typora` opens a fresh copy of it and takes both shots.

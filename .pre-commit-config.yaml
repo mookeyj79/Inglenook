@@ -7,7 +7,7 @@ repos:
     hooks:
       - id: test
         name: build/test.ps1
-        entry: pwsh -NoProfile -File build/test.ps1
+        entry: sh build/test-shards.sh
         language: system
         files: ^build/
         pass_filenames: false

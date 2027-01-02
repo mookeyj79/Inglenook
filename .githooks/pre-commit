@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs build/test.ps1 and build/check.ps1 before a commit that touches the
+# Runs build/test.ps1 (in shards) and build/check.ps1 before a commit that touches the
 # palette, ports, build scripts, wallpapers, or Markdown, the same checks CI
 # runs on every pull request.
 # Turn it on once per clone:  git config core.hooksPath .githooks
@@ -14,7 +14,7 @@ fi
 
 # Module tests first, only when the build itself changed.
 if git diff --cached --name-only | grep -q '^build/'; then
-    pwsh -NoProfile -File build/test.ps1 || {
+    sh build/test-shards.sh || {
         echo "pre-commit: build module tests failed." >&2
         exit 1
     }
