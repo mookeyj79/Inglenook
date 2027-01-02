@@ -3012,7 +3012,7 @@ function Copy-ImageSharp([string]$Cache) {
     # test or run has, as on a new CI machine.
     Import-Module (Join-Path $PSScriptRoot 'lib' 'Picture.psm1')
     Import-ImageSharp
-    Copy-Item (Join-Path ([System.IO.Path]::GetTempPath()) 'inglenook-wallpapers' '*ImageSharp*') $Cache
+    Copy-Item (Join-Path ([System.IO.Path]::GetTempPath()) 'inglenook-wallpapers' 'SixLabors.ImageSharp.*.dll') $Cache
 }
 
 Test 'Entry: wallpaper.ps1 -Check passes a wide image and fails a small one' {
