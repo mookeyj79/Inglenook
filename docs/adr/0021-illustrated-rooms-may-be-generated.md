@@ -6,6 +6,8 @@ An illustrated room may be a picture the owner had an image generator make for I
 
 Photos and paintings are still found, never generated.
 
+Generated rooms come in two looks, each its own group and pack, because they clash in one slideshow: **Illustrated Rooms** are painterly, with visible brushwork, and **Lo-fi Rooms** have clean lines and flat color.
+
 ## What a generated room has to pass
 
 - The owner sees it at full size and approves it.

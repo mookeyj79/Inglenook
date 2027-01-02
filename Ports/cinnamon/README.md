@@ -209,12 +209,12 @@ There are two ways. Use the same one for both modes:
 
 ##### A wallpaper pack in each mode
 
-The packs are Photos, Paintings and Illustrated Rooms, and each has a Day and a Night pack. [See the pictures](../../wallpapers/README.md).
+The packs are Photos, Paintings, Illustrated Rooms and Lo-fi Rooms, and each has a Day and a Night pack. [See the pictures](../../wallpapers/README.md).
 
 On Cinnamon 6.8 and later, the applet's own **Slideshow** switch does nothing. So each pack comes with a small script that starts its slideshow, and the applet runs that script.
 
 1. Close **System Settings** if it is open.
-2. Paste this into a terminal. It downloads and installs the Day and Night packs of Illustrated Rooms, and puts their scripts where the applet's command looks for them. For another pack, change the first line to `pack=photos` or `pack=paintings`.
+2. Paste this into a terminal. It downloads and installs the Day and Night packs of Illustrated Rooms, and puts their scripts where the applet's command looks for them. For another pack, change the first line to `pack=photos`, `pack=paintings` or `pack=lo-fi-rooms`.
 
    ```sh
    pack=illustrated-rooms
