@@ -29,12 +29,13 @@ $Format = @{ MinWidth = 1920 }
 # (LicenseShortName). Attribution licenses are fine: the credit is recorded
 # anyway. So are NonCommercial ones and the artist's written permission, with
 # limits (ADR 0020). NoDerivatives is not.
+# A Creative Commons license may have no version, when its source page gives none.
 $Permission = 'Used with permission'
 $LicensePatterns = @(
     '^CC0( 1\.0)?(, public domain dedication)?$'
     '^Public domain$'
     '^PDM( 1\.0)?$'
-    '^CC BY(-NC)?(-SA)? [1-4]\.0$'
+    '^CC BY(-NC)?(-SA)?( [1-4]\.0)?$'
     "^$Permission`$"
 )
 # What a restricted wallpaper's section tells its reader, by license.

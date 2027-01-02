@@ -10,8 +10,8 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 
 | | [Photos](#photos) |
 |---|---|
-| **Day** (9) | <a href="#cabin-seating"><img src="thumbs/cabin-seating.jpg" alt="Cabin Seating" title="Cabin Seating" width="150"></a> <a href="#orchid-parlour"><img src="thumbs/orchid-parlour.jpg" alt="Orchid Parlour" title="Orchid Parlour" width="150"></a> <a href="#syon-conservatory"><img src="thumbs/syon-conservatory.jpg" alt="Syon Conservatory" title="Syon Conservatory" width="150"></a> <a href="#porch-coffee"><img src="thumbs/porch-coffee.jpg" alt="Porch Coffee" title="Porch Coffee" width="150"></a> <a href="#cabin-porch-view"><img src="thumbs/cabin-porch-view.jpg" alt="Cabin Porch View" title="Cabin Porch View" width="150"></a> <a href="#heintzman-house-sunroom"><img src="thumbs/heintzman-sunroom.jpg" alt="Heintzman House Sunroom" title="Heintzman House Sunroom" width="150"></a> <a href="#blue-sofa-room"><img src="thumbs/blue-sofa-room.jpg" alt="Blue Sofa Room" title="Blue Sofa Room" width="150"></a> <a href="#at-home"><img src="thumbs/at-home.jpg" alt="At Home" title="At Home" width="150"></a> <a href="#cabin-window-at-sunrise"><img src="thumbs/cabin-sunrise-window.jpg" alt="Cabin Window at Sunrise" title="Cabin Window at Sunrise" width="150"></a> |
-| **Night** (11) | <a href="#mission-fireplace"><img src="thumbs/mission-fireplace.jpg" alt="Mission Fireplace" title="Mission Fireplace" width="150"></a> <a href="#de-haar-library"><img src="thumbs/de-haar-library.jpg" alt="De Haar Library" title="De Haar Library" width="150"></a> <a href="#long-room"><img src="thumbs/long-room.jpg" alt="Long Room" title="Long Room" width="150"></a> <a href="#coal-fire"><img src="thumbs/coal-fire.jpg" alt="Coal Fire" title="Coal Fire" width="150"></a> <a href="#abbotsford-study"><img src="thumbs/abbotsford-study.jpg" alt="Abbotsford Study" title="Abbotsford Study" width="150"></a> <a href="#candlelight"><img src="thumbs/candlelight.jpg" alt="Candlelight" title="Candlelight" width="150"></a> <a href="#victorian-parlour"><img src="thumbs/victorian-parlour.jpg" alt="Victorian Parlour" title="Victorian Parlour" width="150"></a> <a href="#cabin-fireside"><img src="thumbs/cabin-fireside.jpg" alt="Cabin Fireside" title="Cabin Fireside" width="150"></a> <a href="#vintage-books"><img src="thumbs/vintage-books.jpg" alt="Vintage Books" title="Vintage Books" width="150"></a> <a href="#cozy-den"><img src="thumbs/cozy-den.jpg" alt="Cozy Den" title="Cozy Den" width="150"></a> <a href="#dark-room-orchids"><img src="thumbs/dark-room-orchids.jpg" alt="Dark Room Orchids" title="Dark Room Orchids" width="150"></a> |
+| **Day** (11) | <a href="#cabin-seating"><img src="thumbs/cabin-seating.jpg" alt="Cabin Seating" title="Cabin Seating" width="150"></a> <a href="#orchid-parlour"><img src="thumbs/orchid-parlour.jpg" alt="Orchid Parlour" title="Orchid Parlour" width="150"></a> <a href="#syon-conservatory"><img src="thumbs/syon-conservatory.jpg" alt="Syon Conservatory" title="Syon Conservatory" width="150"></a> <a href="#porch-coffee"><img src="thumbs/porch-coffee.jpg" alt="Porch Coffee" title="Porch Coffee" width="150"></a> <a href="#cabin-porch-view"><img src="thumbs/cabin-porch-view.jpg" alt="Cabin Porch View" title="Cabin Porch View" width="150"></a> <a href="#heintzman-house-sunroom"><img src="thumbs/heintzman-sunroom.jpg" alt="Heintzman House Sunroom" title="Heintzman House Sunroom" width="150"></a> <a href="#blue-sofa-room"><img src="thumbs/blue-sofa-room.jpg" alt="Blue Sofa Room" title="Blue Sofa Room" width="150"></a> <a href="#at-home"><img src="thumbs/at-home.jpg" alt="At Home" title="At Home" width="150"></a> <a href="#cabin-window-at-sunrise"><img src="thumbs/cabin-sunrise-window.jpg" alt="Cabin Window at Sunrise" title="Cabin Window at Sunrise" width="150"></a> <a href="#books-by-the-window"><img src="thumbs/books-by-the-window.jpg" alt="Books by the Window" title="Books by the Window" width="150"></a> <a href="#candle-table"><img src="thumbs/candle-table.jpg" alt="Candle Table" title="Candle Table" width="150"></a> |
+| **Night** (12) | <a href="#mission-fireplace"><img src="thumbs/mission-fireplace.jpg" alt="Mission Fireplace" title="Mission Fireplace" width="150"></a> <a href="#de-haar-library"><img src="thumbs/de-haar-library.jpg" alt="De Haar Library" title="De Haar Library" width="150"></a> <a href="#long-room"><img src="thumbs/long-room.jpg" alt="Long Room" title="Long Room" width="150"></a> <a href="#coal-fire"><img src="thumbs/coal-fire.jpg" alt="Coal Fire" title="Coal Fire" width="150"></a> <a href="#abbotsford-study"><img src="thumbs/abbotsford-study.jpg" alt="Abbotsford Study" title="Abbotsford Study" width="150"></a> <a href="#candlelight"><img src="thumbs/candlelight.jpg" alt="Candlelight" title="Candlelight" width="150"></a> <a href="#victorian-parlour"><img src="thumbs/victorian-parlour.jpg" alt="Victorian Parlour" title="Victorian Parlour" width="150"></a> <a href="#cabin-fireside"><img src="thumbs/cabin-fireside.jpg" alt="Cabin Fireside" title="Cabin Fireside" width="150"></a> <a href="#vintage-books"><img src="thumbs/vintage-books.jpg" alt="Vintage Books" title="Vintage Books" width="150"></a> <a href="#cozy-den"><img src="thumbs/cozy-den.jpg" alt="Cozy Den" title="Cozy Den" width="150"></a> <a href="#dark-room-orchids"><img src="thumbs/dark-room-orchids.jpg" alt="Dark Room Orchids" title="Dark Room Orchids" width="150"></a> <a href="#fireplace-bedroom"><img src="thumbs/fireplace-bedroom.jpg" alt="Fireplace Bedroom" title="Fireplace Bedroom" width="150"></a> |
 
 | | [Paintings](#paintings) |
 |---|---|
@@ -21,7 +21,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | | [Illustrated Rooms](#illustrated-rooms) |
 |---|---|
 | **Day** (10) | <a href="#cottage-kitchen-fields"><img src="thumbs/cottage-kitchen-fields.jpg" alt="Cottage Kitchen Fields" title="Cottage Kitchen Fields" width="150"></a> <a href="#cottage-kitchen-window"><img src="thumbs/cottage-kitchen-window.jpg" alt="Cottage Kitchen Window" title="Cottage Kitchen Window" width="150"></a> <a href="#cottage-study"><img src="thumbs/cottage-study.jpg" alt="Cottage Study" title="Cottage Study" width="150"></a> <a href="#cottage-bedroom"><img src="thumbs/cottage-bedroom.jpg" alt="Cottage Bedroom" title="Cottage Bedroom" width="150"></a> <a href="#city-dorm-room"><img src="thumbs/city-dorm-room.jpg" alt="City Dorm Room" title="City Dorm Room" width="150"></a> <a href="#sunlit-classroom"><img src="thumbs/sunlit-classroom.jpg" alt="Sunlit Classroom" title="Sunlit Classroom" width="150"></a> <a href="#harbor-bedroom"><img src="thumbs/harbor-bedroom.jpg" alt="Harbor Bedroom" title="Harbor Bedroom" width="150"></a> <a href="#bay-bedroom"><img src="thumbs/bay-bedroom.jpg" alt="Bay Bedroom" title="Bay Bedroom" width="150"></a> <a href="#sunny-study"><img src="thumbs/sunny-study.jpg" alt="Sunny Study" title="Sunny Study" width="150"></a> <a href="#computer-corner"><img src="thumbs/computer-corner.jpg" alt="Computer Corner" title="Computer Corner" width="150"></a> |
-| **Night** (3) | <a href="#starlit-library"><img src="thumbs/starlit-library.jpg" alt="Starlit Library" title="Starlit Library" width="150"></a> <a href="#city-lights-bedroom"><img src="thumbs/city-lights-bedroom.jpg" alt="City Lights Bedroom" title="City Lights Bedroom" width="150"></a> <a href="#king-bedroom"><img src="thumbs/king-bedroom.jpg" alt="King Bedroom" title="King Bedroom" width="150"></a> |
+| **Night** (5) | <a href="#starlit-library"><img src="thumbs/starlit-library.jpg" alt="Starlit Library" title="Starlit Library" width="150"></a> <a href="#city-lights-bedroom"><img src="thumbs/city-lights-bedroom.jpg" alt="City Lights Bedroom" title="City Lights Bedroom" width="150"></a> <a href="#king-bedroom"><img src="thumbs/king-bedroom.jpg" alt="King Bedroom" title="King Bedroom" width="150"></a> <a href="#winter-dreams"><img src="thumbs/winter-dreams.jpg" alt="Winter Dreams" title="Winter Dreams" width="150"></a> <a href="#sheep-hq-after-hours"><img src="thumbs/sheep-hq.jpg" alt="Sheep HQ After Hours" title="Sheep HQ After Hours" width="150"></a> |
 
 <!-- /overview -->
 
@@ -305,6 +305,48 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Author | [Berlian Khatulistiwa](https://unsplash.com/@bearlion) |
 | Date | 2017-05-24 |
 | Source | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Potted_orchids_in_a_dark_room_(Unsplash).jpg) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+### Books by the Window
+
+[![Books by the Window](thumbs/books-by-the-window.jpg)](books-by-the-window.jpg)
+
+| | |
+|---|---|
+| File | [`books-by-the-window.jpg`](books-by-the-window.jpg), 4608 × 3072, original picture, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A potted plant and a stack of books and notebooks on a wooden desk by a bright window |
+| Author | Candace McDaniel |
+| Date | Posted 2022-12-28 |
+| Source | [negativespace.co](https://negativespace.co/books-interior-home/), titled "Books Interior Home" |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+### Candle Table
+
+[![Candle Table](thumbs/candle-table.jpg)](candle-table.jpg)
+
+| | |
+|---|---|
+| File | [`candle-table.jpg`](candle-table.jpg), 5000 × 3462, original picture, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A candle in an amber jar on a wooden table by a window over a garden |
+| Author | Matt Moloney |
+| Date | Posted 2022-09-21 |
+| Source | [negativespace.co](https://negativespace.co/candle-table-light/), titled "Candle Table Light" |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+### Fireplace Bedroom
+
+[![Fireplace Bedroom](thumbs/fireplace-bedroom.jpg)](fireplace-bedroom.jpg)
+
+| | |
+|---|---|
+| File | [`fireplace-bedroom.jpg`](fireplace-bedroom.jpg), 4032 × 3024, original picture, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A dim bedroom with a fire burning in the corner and trees beyond the windows |
+| Author | Bango Architecture & Design |
+| Date | Posted 2022-10-26 |
+| Source | [negativespace.co](https://negativespace.co/fireplace-room-interior/), titled "Fireplace Room Interior" |
 | License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 ## Paintings
@@ -841,3 +883,31 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [winechan.itch.io](https://winechan.itch.io/king-bedroom), which says: "This is public domain, which means you can do whatever you want with it without the need to give credit." |
 | License | Public domain |
 | AI | The artist's page is labeled "AI Assisted, Graphics" |
+
+### Winter Dreams
+
+[![Winter Dreams](thumbs/winter-dreams.jpg)](winter-dreams.jpg)
+
+| | |
+|---|---|
+| File | [`winter-dreams.jpg`](winter-dreams.jpg), 2560 × 1440, original picture, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A cat on a windowsill beside two candles, watching two dogs in the snow under a crescent moon |
+| Author | [dr-mccoy](https://store.kde.org/u/dr-mccoy) |
+| Date | 2025-12-26 |
+| Source | [store.kde.org](https://store.kde.org/p/2338346) |
+| License | CC BY-SA |
+
+### Sheep HQ After Hours
+
+[![Sheep HQ After Hours](thumbs/sheep-hq.jpg)](sheep-hq.jpg)
+
+| | |
+|---|---|
+| File | [`sheep-hq.jpg`](sheep-hq.jpg), 2560 × 1440, original picture, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | Sheep, a sleeping dog and a cat in a lamplit barn on a frosty night |
+| Author | [dr-mccoy](https://store.kde.org/u/dr-mccoy) |
+| Date | 2025-12-25 |
+| Source | [store.kde.org](https://store.kde.org/p/2338212) |
+| License | CC BY-SA |

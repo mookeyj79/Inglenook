@@ -2605,7 +2605,7 @@ Test 'Wallpaper: a museum download is credited to its museum page' {
 }
 
 Test 'Wallpaper: which licenses pass, and which are restricted' {
-    foreach ($ok in 'CC0', 'CC0 1.0, public domain dedication', 'Public domain', 'CC BY 2.0', 'CC BY-SA 4.0') {
+    foreach ($ok in 'CC0', 'CC0 1.0, public domain dedication', 'Public domain', 'CC BY 2.0', 'CC BY-SA 4.0', 'CC BY-SA') {
         Assert-True (Test-WallpaperLicense $ok) "$ok passes"
         Assert-True (-not (Get-WallpaperReuse $ok)) "$ok is open"
     }
@@ -2613,9 +2613,10 @@ Test 'Wallpaper: which licenses pass, and which are restricted' {
         Assert-True (Test-WallpaperLicense $limited) "$limited passes"
         Assert-True ([bool](Get-WallpaperReuse $limited)) "$limited is restricted"
     }
-    foreach ($no in '', 'CC BY-ND 4.0', 'CC BY-NC-ND 4.0', 'Free for personal use', 'Pixabay License') { Assert-True (-not (Test-WallpaperLicense $no)) "'$no' is refused" }
+    foreach ($no in '', 'CC BY-ND 4.0', 'CC BY-NC-ND 4.0', 'CC BY-ND', 'Free for personal use', 'Pixabay License') { Assert-True (-not (Test-WallpaperLicense $no)) "'$no' is refused" }
     Assert-Equal 'https://creativecommons.org/licenses/by-nc-sa/4.0' (Get-WallpaperLicenseUrl 'CC BY-NC-SA 4.0') 'the deed'
     Assert-Equal '' (Get-WallpaperLicenseUrl 'Used with permission') 'no deed'
+    Assert-Equal '' (Get-WallpaperLicenseUrl 'CC BY-SA') 'no deed is guessed when the source gives no version'
 }
 
 Test 'Wallpaper: a restricted wallpaper says so, records its permission, and stays off pages' {
