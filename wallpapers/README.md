@@ -20,8 +20,8 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 
 | | [Illustrated Rooms](#illustrated-rooms) |
 |---|---|
-| **Day** (9) | <a href="#cottage-kitchen-fields"><img src="thumbs/cottage-kitchen-fields.jpg" alt="Cottage Kitchen Fields" title="Cottage Kitchen Fields" width="150"></a> <a href="#cottage-kitchen-window"><img src="thumbs/cottage-kitchen-window.jpg" alt="Cottage Kitchen Window" title="Cottage Kitchen Window" width="150"></a> <a href="#cottage-study"><img src="thumbs/cottage-study.jpg" alt="Cottage Study" title="Cottage Study" width="150"></a> <a href="#cottage-bedroom"><img src="thumbs/cottage-bedroom.jpg" alt="Cottage Bedroom" title="Cottage Bedroom" width="150"></a> <a href="#city-dorm-room"><img src="thumbs/city-dorm-room.jpg" alt="City Dorm Room" title="City Dorm Room" width="150"></a> <a href="#sunlit-classroom"><img src="thumbs/sunlit-classroom.jpg" alt="Sunlit Classroom" title="Sunlit Classroom" width="150"></a> <a href="#bay-bedroom"><img src="thumbs/bay-bedroom.jpg" alt="Bay Bedroom" title="Bay Bedroom" width="150"></a> <a href="#sunny-study"><img src="thumbs/sunny-study.jpg" alt="Sunny Study" title="Sunny Study" width="150"></a> <a href="#computer-corner"><img src="thumbs/computer-corner.jpg" alt="Computer Corner" title="Computer Corner" width="150"></a> |
-| **Night** (15) | <a href="#starlit-library"><img src="thumbs/starlit-library.jpg" alt="Starlit Library" title="Starlit Library" width="150"></a> <a href="#city-lights-bedroom"><img src="thumbs/city-lights-bedroom.jpg" alt="City Lights Bedroom" title="City Lights Bedroom" width="150"></a> <a href="#king-bedroom"><img src="thumbs/king-bedroom.jpg" alt="King Bedroom" title="King Bedroom" width="150"></a> <a href="#winter-dreams"><img src="thumbs/winter-dreams.jpg" alt="Winter Dreams" title="Winter Dreams" width="150"></a> <a href="#sheep-hq-after-hours"><img src="thumbs/sheep-hq.jpg" alt="Sheep HQ After Hours" title="Sheep HQ After Hours" width="150"></a> <a href="#polar-library"><img src="thumbs/polar-library.jpg" alt="Polar Library" title="Polar Library" width="150"></a> <a href="#one-lamp"><img src="thumbs/one-lamp.jpg" alt="One Lamp" title="One Lamp" width="150"></a> <a href="#study-fireplace"><img src="thumbs/study-fireplace.jpg" alt="Study Fireplace" title="Study Fireplace" width="150"></a> <a href="#paper-walls"><img src="thumbs/paper-walls.jpg" alt="Paper Walls" title="Paper Walls" width="150"></a> <a href="#map-room"><img src="thumbs/map-room.jpg" alt="Map Room" title="Map Room" width="150"></a> <a href="#rain-loft"><img src="thumbs/rain-loft.jpg" alt="Rain Loft" title="Rain Loft" width="150"></a> <a href="#monastery-desk"><img src="thumbs/monastery-desk.jpg" alt="Monastery Desk" title="Monastery Desk" width="150"></a> <a href="#3-am-library"><img src="thumbs/late-library.jpg" alt="3 AM Library" title="3 AM Library" width="150"></a> <a href="#night-desk"><img src="thumbs/night-desk.jpg" alt="Night Desk" title="Night Desk" width="150"></a> <a href="#sleepy-eyes"><img src="thumbs/sleepy-eyes.jpg" alt="Sleepy Eyes" title="Sleepy Eyes" width="150"></a> |
+| **Day** (3) | <a href="#cottage-kitchen-fields"><img src="thumbs/cottage-kitchen-fields.jpg" alt="Cottage Kitchen Fields" title="Cottage Kitchen Fields" width="150"></a> <a href="#cottage-study"><img src="thumbs/cottage-study.jpg" alt="Cottage Study" title="Cottage Study" width="150"></a> <a href="#sunny-study"><img src="thumbs/sunny-study.jpg" alt="Sunny Study" title="Sunny Study" width="150"></a> |
+| **Night** (8) | <a href="#winter-dreams"><img src="thumbs/winter-dreams.jpg" alt="Winter Dreams" title="Winter Dreams" width="150"></a> <a href="#sheep-hq-after-hours"><img src="thumbs/sheep-hq.jpg" alt="Sheep HQ After Hours" title="Sheep HQ After Hours" width="150"></a> <a href="#polar-library"><img src="thumbs/polar-library.jpg" alt="Polar Library" title="Polar Library" width="150"></a> <a href="#one-lamp"><img src="thumbs/one-lamp.jpg" alt="One Lamp" title="One Lamp" width="150"></a> <a href="#study-fireplace"><img src="thumbs/study-fireplace.jpg" alt="Study Fireplace" title="Study Fireplace" width="150"></a> <a href="#3-am-library"><img src="thumbs/late-library.jpg" alt="3 AM Library" title="3 AM Library" width="150"></a> <a href="#night-desk"><img src="thumbs/night-desk.jpg" alt="Night Desk" title="Night Desk" width="150"></a> <a href="#sleepy-eyes"><img src="thumbs/sleepy-eyes.jpg" alt="Sleepy Eyes" title="Sleepy Eyes" width="150"></a> |
 
 <!-- /overview -->
 
@@ -750,21 +750,6 @@ sh ~/.local/share/backgrounds/"Day Photos"/uninstall.sh
 | License | Public domain |
 | AI | The artist's page is labeled "AI Assisted, Graphics" |
 
-### Cottage Kitchen Window
-
-[![Cottage Kitchen Window](thumbs/cottage-kitchen-window.jpg)](cottage-kitchen-window.jpg)
-
-| | |
-|---|---|
-| File | [`cottage-kitchen-window.jpg`](cottage-kitchen-window.jpg), 1920 × 1080, converted from the artist's PNG at the same size, hidden data reduced to its credit |
-| Variant | Day |
-| Subject | A cottage kitchen with a wide window over the sink, looking onto green hills |
-| Author | [WineChan](https://winechan.itch.io/) |
-| Date | Unknown |
-| Source | [winechan.itch.io](https://winechan.itch.io/cottage-kitchen), which says: "This is public domain, which means you can do whatever you want with it without the need to give credit." |
-| License | Public domain |
-| AI | The artist's page is labeled "AI Assisted, Graphics" |
-
 ### Cottage Study
 
 [![Cottage Study](thumbs/cottage-study.jpg)](cottage-study.jpg)
@@ -780,66 +765,6 @@ sh ~/.local/share/backgrounds/"Day Photos"/uninstall.sh
 | License | Public domain |
 | AI | The artist's page is labeled "AI Assisted, Graphics" |
 
-### Cottage Bedroom
-
-[![Cottage Bedroom](thumbs/cottage-bedroom.jpg)](cottage-bedroom.jpg)
-
-| | |
-|---|---|
-| File | [`cottage-bedroom.jpg`](cottage-bedroom.jpg), 1920 × 1080, converted from the artist's PNG at the same size, hidden data reduced to its credit |
-| Variant | Day |
-| Subject | A cottage bedroom with three windows onto a valley and mountains |
-| Author | [WineChan](https://winechan.itch.io/) |
-| Date | Unknown |
-| Source | [winechan.itch.io](https://winechan.itch.io/cottage-bedroom), which says: "This is public domain, which means you can do whatever you want with it without the need to give credit." |
-| License | Public domain |
-| AI | The artist's page is labeled "AI Assisted, Graphics" |
-
-### City Dorm Room
-
-[![City Dorm Room](thumbs/city-dorm-room.jpg)](city-dorm-room.jpg)
-
-| | |
-|---|---|
-| File | [`city-dorm-room.jpg`](city-dorm-room.jpg), 1920 × 1080, converted from the artist's PNG at the same size, hidden data reduced to its credit |
-| Variant | Day |
-| Subject | A student's room with a desk, bookshelves and a view of city towers |
-| Author | [WineChan](https://winechan.itch.io/) |
-| Date | Unknown |
-| Source | [winechan.itch.io](https://winechan.itch.io/college-boy-dorm-room), which says: "This is public domain, which means you can do whatever you want with it without the need to give credit." |
-| License | Public domain |
-| AI | The artist's page is labeled "AI Assisted, Graphics" |
-
-### Sunlit Classroom
-
-[![Sunlit Classroom](thumbs/sunlit-classroom.jpg)](sunlit-classroom.jpg)
-
-| | |
-|---|---|
-| File | [`sunlit-classroom.jpg`](sunlit-classroom.jpg), 1920 × 1080, converted from the artist's PNG at the same size, hidden data reduced to its credit |
-| Variant | Day |
-| Subject | An empty Japanese classroom with sun across the desks and green board |
-| Author | [WineChan](https://winechan.itch.io/) |
-| Date | Unknown |
-| Source | [winechan.itch.io](https://winechan.itch.io/japanese-classroom), which says: "This is public domain, which means you can do whatever you want with it without the need to give credit." |
-| License | Public domain |
-| AI | The artist's page is labeled "AI Assisted, Graphics" |
-
-### Bay Bedroom
-
-[![Bay Bedroom](thumbs/bay-bedroom.jpg)](bay-bedroom.jpg)
-
-| | |
-|---|---|
-| File | [`bay-bedroom.jpg`](bay-bedroom.jpg), 2912 × 1632, converted from the artist's PNG at the same size, hidden data reduced to its credit |
-| Variant | Day |
-| Subject | A shaded bedroom with full bookshelves, looking onto a blue bay and green hills |
-| Author | [0RBX0](https://www.deviantart.com/0rbx0) |
-| Date | June 2024 |
-| Source | [deviantart.com](https://www.deviantart.com/0rbx0/art/Cosy-Bedroom---daytime-waterview-2-1065777340), titled "Cosy Bedroom - daytime waterview 2" |
-| License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
-| AI | The artist's page says "Created using AI tools" |
-
 ### Sunny Study
 
 [![Sunny Study](thumbs/sunny-study.jpg)](sunny-study.jpg)
@@ -854,66 +779,6 @@ sh ~/.local/share/backgrounds/"Day Photos"/uninstall.sh
 | Source | [deviantart.com](https://www.deviantart.com/moakoa/art/%28Free-to-use%29-Background-Asset-1116156295), titled "(Free to use) Background Asset" |
 | License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | AI | The artist's page has no AI label, but the original file's metadata marks it as AI-generated |
-
-### Computer Corner
-
-[![Computer Corner](thumbs/computer-corner.jpg)](computer-corner.jpg)
-
-| | |
-|---|---|
-| File | [`computer-corner.jpg`](computer-corner.jpg), 2912 × 1632, converted from the artist's PNG at the same size, hidden data reduced to its credit |
-| Variant | Day |
-| Subject | A desk with two screens, speakers and trailing plants by tall city windows |
-| Author | [moakoa](https://www.deviantart.com/moakoa) |
-| Date | Unknown |
-| Source | [deviantart.com](https://www.deviantart.com/moakoa/art/%28Free-to-use%29-Background-Asset-1116156385), titled "(Free to use) Background Asset" |
-| License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
-| AI | The artist's page has no AI label, but the original file's metadata marks it as AI-generated |
-
-### Starlit Library
-
-[![Starlit Library](thumbs/starlit-library.jpg)](starlit-library.jpg)
-
-| | |
-|---|---|
-| File | [`starlit-library.jpg`](starlit-library.jpg), 2912 × 1632, converted from the artist's PNG at the same size, hidden data reduced to its credit |
-| Variant | Night |
-| Subject | A lamplit library with a desk under a glass roof and the Milky Way |
-| Author | [0RBX0](https://www.deviantart.com/0rbx0) |
-| Date | June 2024 |
-| Source | [deviantart.com](https://www.deviantart.com/0rbx0/art/Cosy-Bedroom---stars-2-1065779502), titled "Cosy Bedroom - stars 2" |
-| License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
-| AI | The artist's page says "Created using AI tools" |
-
-### City Lights Bedroom
-
-[![City Lights Bedroom](thumbs/city-lights-bedroom.jpg)](city-lights-bedroom.jpg)
-
-| | |
-|---|---|
-| File | [`city-lights-bedroom.jpg`](city-lights-bedroom.jpg), 3584 × 1344, converted from the artist's PNG at the same size, hidden data reduced to its credit |
-| Variant | Night |
-| Subject | A lamplit bedroom with bookshelves and city lights across the water |
-| Author | [0RBX0](https://www.deviantart.com/0rbx0) |
-| Date | June 2024 |
-| Source | [deviantart.com](https://www.deviantart.com/0rbx0/art/Cosy-Bedroom---water-view-1-1065774875), titled "Cosy Bedroom - water view 1" |
-| License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
-| AI | The artist's page says "Created using AI tools" |
-
-### King Bedroom
-
-[![King Bedroom](thumbs/king-bedroom.jpg)](king-bedroom.jpg)
-
-| | |
-|---|---|
-| File | [`king-bedroom.jpg`](king-bedroom.jpg), 1920 × 1080, converted from the artist's PNG at the same size, hidden data reduced to its credit |
-| Variant | Night |
-| Subject | A navy and gold bedroom with a large bed, lit lamps and tall windows |
-| Author | [WineChan](https://winechan.itch.io/) |
-| Date | Unknown |
-| Source | [winechan.itch.io](https://winechan.itch.io/king-bedroom), which says: "This is public domain, which means you can do whatever you want with it without the need to give credit." |
-| License | Public domain |
-| AI | The artist's page is labeled "AI Assisted, Graphics" |
 
 ### Winter Dreams
 
@@ -987,66 +852,6 @@ sh ~/.local/share/backgrounds/"Day Photos"/uninstall.sh
 | Author | [Brusk Kawa Abdalla](https://github.com/FirstIntegral) |
 | Date | 2026-09-19 |
 | Source | [github.com](https://github.com/FirstIntegral/omarchy-wallpapers/blob/main/backgrounds/51-lockin-study-fireplace.jpg) |
-| License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
-| AI | The author's page says: generated with xAI Grok 4.6 in the Omarchy desktop art language, then upscaled with Real-ESRGAN |
-
-### Paper Walls
-
-[![Paper Walls](thumbs/paper-walls.jpg)](paper-walls.jpg)
-
-| | |
-|---|---|
-| File | [`paper-walls.jpg`](paper-walls.jpg), 5120 × 2880, original picture, hidden data reduced to its credit |
-| Variant | Night |
-| Subject | A tatami room with a paper lantern, shoji screens and a branch in a vase |
-| Author | [Brusk Kawa Abdalla](https://github.com/FirstIntegral) |
-| Date | 2026-09-19 |
-| Source | [github.com](https://github.com/FirstIntegral/omarchy-wallpapers/blob/main/backgrounds/61-jade-paper-walls.jpg) |
-| License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
-| AI | The author's page says: generated with xAI Grok 4.6 in the Omarchy desktop art language, then upscaled with Real-ESRGAN |
-
-### Map Room
-
-[![Map Room](thumbs/map-room.jpg)](map-room.jpg)
-
-| | |
-|---|---|
-| File | [`map-room.jpg`](map-room.jpg), 5120 × 2880, original picture, hidden data reduced to its credit |
-| Variant | Night |
-| Subject | A map table under an oil lamp, with globes and bookshelves |
-| Author | [Brusk Kawa Abdalla](https://github.com/FirstIntegral) |
-| Date | 2026-09-19 |
-| Source | [github.com](https://github.com/FirstIntegral/omarchy-wallpapers/blob/main/backgrounds/148-map-room.jpg) |
-| License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
-| AI | The author's page says: generated with xAI Grok 4.6 in the Omarchy desktop art language, then upscaled with Real-ESRGAN |
-
-### Rain Loft
-
-[![Rain Loft](thumbs/rain-loft.jpg)](rain-loft.jpg)
-
-| | |
-|---|---|
-| File | [`rain-loft.jpg`](rain-loft.jpg), 5120 × 2880, original picture, hidden data reduced to its credit |
-| Variant | Night |
-| Subject | A brick loft with an amber desk lamp on a long table and rain on tall windows |
-| Author | [Brusk Kawa Abdalla](https://github.com/FirstIntegral) |
-| Date | 2026-09-19 |
-| Source | [github.com](https://github.com/FirstIntegral/omarchy-wallpapers/blob/main/backgrounds/47-lockin-rain-loft.jpg) |
-| License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
-| AI | The author's page says: generated with xAI Grok 4.6 in the Omarchy desktop art language, then upscaled with Real-ESRGAN |
-
-### Monastery Desk
-
-[![Monastery Desk](thumbs/monastery-desk.jpg)](monastery-desk.jpg)
-
-| | |
-|---|---|
-| File | [`monastery-desk.jpg`](monastery-desk.jpg), 5120 × 2880, original picture, hidden data reduced to its credit |
-| Variant | Night |
-| Subject | A stone cell with a candle, an open book and mountains at dusk in the window |
-| Author | [Brusk Kawa Abdalla](https://github.com/FirstIntegral) |
-| Date | 2026-09-19 |
-| Source | [github.com](https://github.com/FirstIntegral/omarchy-wallpapers/blob/main/backgrounds/48-lockin-monastery-desk.jpg) |
 | License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | AI | The author's page says: generated with xAI Grok 4.6 in the Omarchy desktop art language, then upscaled with Real-ESRGAN |
 
