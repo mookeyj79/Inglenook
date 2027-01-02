@@ -20,7 +20,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 
 | | [Illustrated Rooms](#illustrated-rooms) |
 |---|---|
-| **Day** (10) | <a href="#cottage-kitchen-fields"><img src="thumbs/cottage-kitchen-fields.jpg" alt="Cottage Kitchen Fields" title="Cottage Kitchen Fields" width="150"></a> <a href="#cottage-kitchen-window"><img src="thumbs/cottage-kitchen-window.jpg" alt="Cottage Kitchen Window" title="Cottage Kitchen Window" width="150"></a> <a href="#cottage-study"><img src="thumbs/cottage-study.jpg" alt="Cottage Study" title="Cottage Study" width="150"></a> <a href="#cottage-bedroom"><img src="thumbs/cottage-bedroom.jpg" alt="Cottage Bedroom" title="Cottage Bedroom" width="150"></a> <a href="#city-dorm-room"><img src="thumbs/city-dorm-room.jpg" alt="City Dorm Room" title="City Dorm Room" width="150"></a> <a href="#sunlit-classroom"><img src="thumbs/sunlit-classroom.jpg" alt="Sunlit Classroom" title="Sunlit Classroom" width="150"></a> <a href="#harbor-bedroom"><img src="thumbs/harbor-bedroom.jpg" alt="Harbor Bedroom" title="Harbor Bedroom" width="150"></a> <a href="#bay-bedroom"><img src="thumbs/bay-bedroom.jpg" alt="Bay Bedroom" title="Bay Bedroom" width="150"></a> <a href="#sunny-study"><img src="thumbs/sunny-study.jpg" alt="Sunny Study" title="Sunny Study" width="150"></a> <a href="#computer-corner"><img src="thumbs/computer-corner.jpg" alt="Computer Corner" title="Computer Corner" width="150"></a> |
+| **Day** (9) | <a href="#cottage-kitchen-fields"><img src="thumbs/cottage-kitchen-fields.jpg" alt="Cottage Kitchen Fields" title="Cottage Kitchen Fields" width="150"></a> <a href="#cottage-kitchen-window"><img src="thumbs/cottage-kitchen-window.jpg" alt="Cottage Kitchen Window" title="Cottage Kitchen Window" width="150"></a> <a href="#cottage-study"><img src="thumbs/cottage-study.jpg" alt="Cottage Study" title="Cottage Study" width="150"></a> <a href="#cottage-bedroom"><img src="thumbs/cottage-bedroom.jpg" alt="Cottage Bedroom" title="Cottage Bedroom" width="150"></a> <a href="#city-dorm-room"><img src="thumbs/city-dorm-room.jpg" alt="City Dorm Room" title="City Dorm Room" width="150"></a> <a href="#sunlit-classroom"><img src="thumbs/sunlit-classroom.jpg" alt="Sunlit Classroom" title="Sunlit Classroom" width="150"></a> <a href="#bay-bedroom"><img src="thumbs/bay-bedroom.jpg" alt="Bay Bedroom" title="Bay Bedroom" width="150"></a> <a href="#sunny-study"><img src="thumbs/sunny-study.jpg" alt="Sunny Study" title="Sunny Study" width="150"></a> <a href="#computer-corner"><img src="thumbs/computer-corner.jpg" alt="Computer Corner" title="Computer Corner" width="150"></a> |
 | **Night** (15) | <a href="#starlit-library"><img src="thumbs/starlit-library.jpg" alt="Starlit Library" title="Starlit Library" width="150"></a> <a href="#city-lights-bedroom"><img src="thumbs/city-lights-bedroom.jpg" alt="City Lights Bedroom" title="City Lights Bedroom" width="150"></a> <a href="#king-bedroom"><img src="thumbs/king-bedroom.jpg" alt="King Bedroom" title="King Bedroom" width="150"></a> <a href="#winter-dreams"><img src="thumbs/winter-dreams.jpg" alt="Winter Dreams" title="Winter Dreams" width="150"></a> <a href="#sheep-hq-after-hours"><img src="thumbs/sheep-hq.jpg" alt="Sheep HQ After Hours" title="Sheep HQ After Hours" width="150"></a> <a href="#polar-library"><img src="thumbs/polar-library.jpg" alt="Polar Library" title="Polar Library" width="150"></a> <a href="#one-lamp"><img src="thumbs/one-lamp.jpg" alt="One Lamp" title="One Lamp" width="150"></a> <a href="#study-fireplace"><img src="thumbs/study-fireplace.jpg" alt="Study Fireplace" title="Study Fireplace" width="150"></a> <a href="#paper-walls"><img src="thumbs/paper-walls.jpg" alt="Paper Walls" title="Paper Walls" width="150"></a> <a href="#map-room"><img src="thumbs/map-room.jpg" alt="Map Room" title="Map Room" width="150"></a> <a href="#rain-loft"><img src="thumbs/rain-loft.jpg" alt="Rain Loft" title="Rain Loft" width="150"></a> <a href="#monastery-desk"><img src="thumbs/monastery-desk.jpg" alt="Monastery Desk" title="Monastery Desk" width="150"></a> <a href="#3-am-library"><img src="thumbs/late-library.jpg" alt="3 AM Library" title="3 AM Library" width="150"></a> <a href="#night-desk"><img src="thumbs/night-desk.jpg" alt="Night Desk" title="Night Desk" width="150"></a> <a href="#sleepy-eyes"><img src="thumbs/sleepy-eyes.jpg" alt="Sleepy Eyes" title="Sleepy Eyes" width="150"></a> |
 
 <!-- /overview -->
@@ -63,7 +63,9 @@ To remove it, open **Settings > Personalization > Themes**, select another theme
    - **KDE Plasma**: **Configure Desktop and Wallpaper**, set the wallpaper type to **Slideshow**, then add the folder `install.sh` printed.
    - **Xfce**: **Desktop** settings, **Background** tab, then choose that folder under **Folder**.
 
-To remove it, pick another background first and close the settings, then run the pack's own uninstaller:
+On Cinnamon, the wallpaper can change by itself with Day and Night. The Cinnamon guide has the steps for [a pack in each mode](../Ports/cinnamon/README.md#a-wallpaper-pack-in-each-mode) and for [one picture in each mode](../Ports/cinnamon/README.md#one-picture-in-each-mode).
+
+To remove it, pick another background first and close the settings. If you set the pack up to switch with Day and Night, delete the folder `~/.local/share/inglenook/wallpaper` too. Then run the pack's own uninstaller:
 
 ```sh
 sh ~/.local/share/backgrounds/"Day Photos"/uninstall.sh
@@ -822,21 +824,6 @@ sh ~/.local/share/backgrounds/"Day Photos"/uninstall.sh
 | Source | [winechan.itch.io](https://winechan.itch.io/japanese-classroom), which says: "This is public domain, which means you can do whatever you want with it without the need to give credit." |
 | License | Public domain |
 | AI | The artist's page is labeled "AI Assisted, Graphics" |
-
-### Harbor Bedroom
-
-[![Harbor Bedroom](thumbs/harbor-bedroom.jpg)](harbor-bedroom.jpg)
-
-| | |
-|---|---|
-| File | [`harbor-bedroom.jpg`](harbor-bedroom.jpg), 2912 × 1632, converted from the artist's PNG at the same size, hidden data reduced to its credit |
-| Variant | Day |
-| Subject | A bedroom lined with books and plants, with a wide window over a sunny harbor |
-| Author | [0RBX0](https://www.deviantart.com/0rbx0) |
-| Date | June 2024 |
-| Source | [deviantart.com](https://www.deviantart.com/0rbx0/art/Cosy-Wallpaper-free-1068216003), titled "Cosy Wallpaper free" |
-| License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
-| AI | The artist's page says "Created using AI tools" |
 
 ### Bay Bedroom
 
