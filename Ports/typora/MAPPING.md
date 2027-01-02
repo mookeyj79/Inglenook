@@ -2,7 +2,7 @@
 
 For maintainers. The install guide is [README.md](README.md).
 
-Each variant is its own theme file, `template/{{variant.slug}}.css`, built to `inglenook-day.css` and `inglenook-night.css`. Typora turns the lowercase, hyphenated file name into the menu label, so the files show as Inglenook Day and Inglenook Night. No asset folder: the font is the user's installed FiraCode Nerd Font Mono.
+Each variant is its own theme file, `template/{{variant.slug}}.css`, built to `inglenook-day.css` and `inglenook-night.css`. Typora turns the lowercase, hyphenated file name into the menu label, so the files show as Inglenook Day and Inglenook Night. No asset folder: the fonts are the user's installed Ubuntu Sans and FiraCode Nerd Font Mono.
 
 ## Color mapping
 
@@ -21,7 +21,7 @@ Each variant is its own theme file, `template/{{variant.slug}}.css`, built to `i
 | `del` | dim | |
 | `kbd` | raised, line, text | |
 | List markers | dim | Punctuation |
-| Task checkbox (`accent-color`) | accent | The control's own accent |
+| Checkboxes and radio buttons, in tasks and Preferences (`accent-color` on `:root`) | accent | Inherited, so every native control gets it |
 | Table header | deep | |
 | Table rows | base | No zebra stripes: calm surface |
 | Table edit toolbar | raised, line | |
@@ -73,26 +73,27 @@ Each variant is its own theme file, `template/{{variant.slug}}.css`, built to `i
 | Inputs | raised, line; accent border on focus | |
 | Placeholders | faint | |
 | Notifications | raised, line | |
+| Callouts (`.md-alert-*`): note, tip, important, warning, caution | info, success, heather, warning, error | Bar and label. Important has no role of its own, so it takes a detail color |
 | Diagram and math errors | error | |
 | Scrollbar thumb, track | line (faint on hover), base | |
 
 ## Gaps and trade-offs
 
 - **Highlights** use a brass wash. Typora has no role for a highlighter; brass is the color of a highlighter pen, and the wash keeps text readable. The owner may prefer another wash (a detail color such as ivy or oxblood).
-- **Mermaid, flowchart, and sequence diagrams** keep Typora's colors. They are SVG with many theme-specific classes; Rosé Pine and Dracula restyle them with their own fills. Left for a later pass.
+- **Mermaid, flowchart, and sequence diagrams** keep Typora's colors, in Mermaid's `dark` theme in Night (`--mermaid-theme`, from `values.json`): the default one's arrows vanish on a dark page. They are SVG with many theme-specific classes; Rosé Pine and Dracula restyle them with their own fills. Left for a later pass.
 - **Math** (MathJax) is drawn in `currentColor`, so it follows the text color and has nothing else to theme.
 - **Source mode search classes** (`.cm-search-hit`, `.cm-searching`, `.cm-search-hit-selected`) are CodeMirror's standard names. Not confirmed in Typora's DevTools yet.
 - **Unibody title bar and megamenu selectors** come from studying other themes, not from Typora's docs, which say only that these parts are HTML. Confirm them in DevTools when the shots are taken.
 - **macOS title bar** follows `html`'s background in the seamless window style (per the docs); native menus stay the system's.
-- The screenshots have not been taken yet, so no row has been checked in a shot.
+- The screenshots show body text, links, inline code, tasks, a note callout, a table, a code block, and a Mermaid chart. Other rows, such as the sidebar, search, source mode and the other callouts, are not in a shot.
 
 ## Research
 
 - **Catppuccin** has no official Typora port (no `catppuccin/typora` repo, none in Catppuccin's port list). Unofficial ones exist, not studied.
 - **[Rosé Pine for Typora](https://github.com/rose-pine/typora)** (MIT, Copyright (c) Rosé Pine): the starting point. One CSS file in the theme folder, Typora's `:root` variables overridden first, then `#write` typography, tables, inline code, `.md-fences` with `.cm-s-inner` for fences and `.cm-s-typora-default` for source mode, `.md-search-hit` and `.md-search-select` for find, focus mode, sidebar file tree and outline, megamenu, dialogs, footer. Method only: none of its colors or names, and none of its transparency or shadows.
 - **[Dracula for Typora](https://github.com/dracula/typora)** (MIT): splits the theme into a main file plus `codeblock`, `sourcemode`, and `mermaid` files in an asset folder. Not needed here: one file per variant keeps install to two copies.
-- **Typora's docs**: [Write Custom Theme](https://theme.typora.io/doc/Write-Custom-Theme/) lists the CSS variables, the selectors for block and inline elements, `.cm-s-inner` for fences and `.cm-s-typora-default` for source mode, the file name rule (lowercase, hyphens), and `@media print`. [Code Block Styles](https://support.typora.io/Code-Block-Styles/) confirms `.cm-s-inner` and says to style `.md-fences` too, for fences before CodeMirror loads. [Install Theme](https://theme.typora.io/doc/Install-Theme/) gives the theme folder, the restart, and `<theme>.user.css`. [Dark Mode](https://support.typora.io/Dark-Mode/) says macOS and Windows can pick separate light and dark themes.
-- Typora has no font preference (only a size), so the theme sets `--monospace` to FiraCode Nerd Font Mono and leaves the body font as Typora's default. The README shows a `.user.css` override.
+- **Typora's docs**: [Write Custom Theme](https://theme.typora.io/doc/Write-Custom-Theme/) lists the CSS variables, the selectors for block and inline elements, `.cm-s-inner` for fences and `.cm-s-typora-default` for source mode, the file name rule (lowercase, hyphens), and `@media print`. [Code Block Styles](https://support.typora.io/Code-Block-Styles/) confirms `.cm-s-inner` and says to style `.md-fences` too, for fences before CodeMirror loads. [Install Theme](https://theme.typora.io/doc/Install-Theme/) gives the theme folder, the restart, and `<theme>.user.css`. It names the folder only for macOS; the Linux one in the guide, `~/.config/Typora/themes`, was confirmed on Linux Mint. [Dark Mode](https://support.typora.io/Dark-Mode/) says macOS and Windows can pick separate light and dark themes. Linux has the same setting, and the owner confirmed on Linux Mint that it follows the system.
+- Typora has no font preference (only a size), so the theme sets `--monospace` to FiraCode Nerd Font Mono and the body font (`#write`) to Ubuntu Sans, the owner's choice. Its fallback is Typora's own default list.
 - `--select-text-font-color`, `--search-select-text-color`, `--blur-text-color`, `--focus-ring-color`, `--control-text-color` are not in the docs' short list; they come from Typora's built-in themes as used by Rosé Pine and Dracula. Harmless if Typora ignores one.
 
 ## Screenshot recipe

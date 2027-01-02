@@ -193,6 +193,7 @@ These follow the desktop by themselves, once you have done the steps in their gu
 - [Insomnia](../insomnia/README.md#switch-automatically)
 - [Ptyxis](../ptyxis/README.md#switch-automatically)
 - [Telegram Desktop](../telegram/README.md#switch-automatically)
+- [Typora](../typora/README.md#switch-automatically)
 - [Velocitty](../velocitty/README.md#switch-automatically)
 
 <!-- /ports -->

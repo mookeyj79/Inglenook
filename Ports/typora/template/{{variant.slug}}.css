@@ -12,6 +12,7 @@
 
 :root {
   color-scheme: {{variant.mode}};
+  accent-color: {{accent}};
 
   /* Typora's own variables (theme.typora.io/doc/Write-Custom-Theme) */
   --bg-color: {{base}};
@@ -37,7 +38,8 @@
   --rawblock-edit-panel-bd: {{deep}};
   --blur-text-color: {{faint}};
   --focus-ring-color: {{accent}};
-  --monospace: "FiraCode Nerd Font Mono", "Fira Code", monospace;
+  --monospace: "FiraCode Nerd Font Mono", "FiraCode Nerd Font", "Fira Code", monospace;
+  --mermaid-theme: {{port.mermaid_theme}};
 }
 
 /* --- Window and writing area -------------------------------------------- */
@@ -50,6 +52,7 @@ body {
 
 #write {
   color: {{text}};
+  font-family: "Ubuntu Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 ::selection,
@@ -132,8 +135,46 @@ li::marker {
   color: {{dim}};
 }
 
-.md-task-list-item > input {
-  accent-color: {{accent}};
+/* --- Callouts ------------------------------------------------------------- */
+
+.md-alert.md-alert-note {
+  border-left-color: {{info}};
+}
+
+.md-alert-text-note {
+  color: {{info}};
+}
+
+.md-alert.md-alert-tip {
+  border-left-color: {{success}};
+}
+
+.md-alert-text-tip {
+  color: {{success}};
+}
+
+.md-alert.md-alert-important {
+  border-left-color: {{heather}};
+}
+
+.md-alert-text-important {
+  color: {{heather}};
+}
+
+.md-alert.md-alert-warning {
+  border-left-color: {{warning}};
+}
+
+.md-alert-text-warning {
+  color: {{warning}};
+}
+
+.md-alert.md-alert-caution {
+  border-left-color: {{error}};
+}
+
+.md-alert-text-caution {
+  color: {{error}};
 }
 
 /* --- Tables --------------------------------------------------------------- */
