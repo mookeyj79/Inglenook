@@ -71,6 +71,12 @@ Assets (`assets/`) are redrawn as plain shapes with the same placeholders: check
 - [grouped-window-list appGroup.js](https://github.com/linuxmint/cinnamon/blob/6.6.9/files/usr/share/cinnamon/applets/grouped-window-list%40cinnamon.org/appGroup.js): `:focus` is the app with the focused window, `:active` an app with open windows. That is why focus gets the accent and running gets faint.
 - [Nordic](https://github.com/EliverLara/Nordic) and [Dracula for GTK](https://github.com/dracula/gtk): both ship `cinnamon/cinnamon.css` inside the same theme folder as their GTK and window border themes, one folder per variant. Method only; no files reused.
 
+## Switching the wallpaper
+
+- Cinnamon 6.8 keeps the background in `picture-uri-list`, and ignores the slideshow keys that the Automatic dark/light themes applet 1.2.6 writes ([bug 9492](https://github.com/linuxmint/cinnamon-spices-applets/issues/9492)). It still takes one picture through `picture-uri`.
+- Tried in Mint containers with Cinnamon 6.8.7 and 6.6.9, reading the color of the drawn desktop: the guide's command with the packs' `slideshow.sh` switched both ways on both. The keys the applet writes for a slideshow changed nothing on 6.8.7 and worked on 6.6.9. The keys it writes for one picture worked on both. The keys were written by hand there. The slideshow scripts were then confirmed with the applet itself on a Mint desktop, in both modes.
+- When the applet can switch a slideshow on 6.8 again, the slideshow steps in the guide can go back to its own setting.
+
 ## Screenshot recipe
 
 - Cinnamon needs no login or license (GPL-2.0-or-later).

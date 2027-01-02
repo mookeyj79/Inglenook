@@ -12,6 +12,11 @@
 # and takes a relative file name from the XML's own folder.
 #   Cinnamon: files/usr/share/cinnamon/cinnamon-settings/modules/cs_backgrounds.py
 #   GNOME:    gnome-control-center, panels/background/cc-background-xml.c
+#
+# slideshow.sh starts the pack's slideshow in Cinnamon. Cinnamon 6.8 moved a slideshow's
+# folder into the picture-uri-list key and ignores the older keys, which is all the
+# Automatic dark/light themes applet writes (linuxmint/cinnamon-spices-applets#9492).
+#   Cinnamon 6.8: src/background/lib/cinnamon-bg-item.c, cinnamon-slideshow/cinnamon-slideshow.py
 
 Set-StrictMode -Version Latest
 
@@ -123,7 +128,7 @@ if [ -e "$pictures/uninstall.sh" ]; then
     for f in $(sed -n "s/^files='\(.*\)'\$/\1/p" "$pictures/uninstall.sh"); do rm -f "$pictures/${f##*/}"; done
 fi
 for f in $files; do cp "images/$f" "$pictures/$f"; done
-cp CREDITS.txt uninstall.sh "$pictures/"
+cp CREDITS.txt slideshow.sh uninstall.sh "$pictures/"
 cp "$slug.xml" "$xml"
 
 # Cinnamon lists the folders named in this file. When it is missing, Cinnamon would
@@ -149,7 +154,7 @@ echo "Open your desktop's background settings to pick one."
 '@
 
 $Uninstall = @'
-for f in $files CREDITS.txt uninstall.sh; do rm -f "${pictures:?}/${f:?}"; done
+for f in $files CREDITS.txt slideshow.sh uninstall.sh; do rm -f "${pictures:?}/${f:?}"; done
 rm -f "${xml:?}"
 if [ -d "$pictures" ] && ! rmdir "$pictures" 2>/dev/null; then
     echo "Kept $pictures: it holds files that are not from this pack."
@@ -161,13 +166,65 @@ fi
 echo "Removed $name."
 '@
 
+$Slideshow = @'
+#!/bin/sh
+# Shows @NAME@ as a slideshow on the Cinnamon desktop.
+# It works from any folder, and running it again changes nothing.
+set -eu
+pictures="${XDG_DATA_HOME:-${HOME:?}/.local/share}/backgrounds/@FOLDER@"
+fail() { echo "$1" >&2; exit 1; }
+[ -d "$pictures" ] || fail "@NAME@ is not installed: there is no $pictures"
+keys="$(gsettings list-keys org.cinnamon.desktop.background 2>/dev/null)" || fail "This needs the Cinnamon desktop."
+
+if printf '%s\n' "$keys" | grep -qx picture-uri-list; then
+    # Cinnamon 6.8 and later: one entry per monitor. Fit, colors and monitors stay.
+    # The system's Python first: one from pyenv, Homebrew or a venv has no gi module.
+    python=
+    for p in /usr/bin/python3 python3; do
+        if "$p" -I -c 'import gi' 2>/dev/null; then python="$p"; break; fi
+    done
+    [ -n "$python" ] || fail "This needs Python's gi module. On Linux Mint: sudo apt install python3-gi"
+    "$python" -I - "directory://$pictures" <<'PYTHON'
+import sys
+from gi.repository import Gio, GLib
+
+settings = Gio.Settings.new("org.cinnamon.desktop.background")
+old = settings.get_value("picture-uri-list")
+entries = []
+for i in range(old.n_children()):
+    entry = old.get_child_value(i)
+    pairs = [entry.get_child_value(j) for j in range(entry.n_children())]
+    entries.append({p.get_child_value(0).get_string(): p.get_child_value(1).get_variant() for p in pairs})
+if not entries:
+    entries.append({})
+for entry in entries:
+    entry["slideshow"] = GLib.Variant("b", True)
+    entry["slideshow-source"] = GLib.Variant("s", sys.argv[1])
+    # "none" is a plain color with no picture.
+    if "picture-options" in entry and entry["picture-options"].get_string() == "none":
+        entry["picture-options"] = GLib.Variant("s", "zoom")
+new = GLib.Variant("aa{sv}", entries)
+if not new.equal(old):
+    if not settings.set_value("picture-uri-list", new):
+        sys.exit("Cinnamon's background setting is locked.")
+    Gio.Settings.sync()
+PYTHON
+else
+    gsettings set org.cinnamon.desktop.background.slideshow image-source "directory://$pictures"
+    gsettings set org.cinnamon.desktop.background.slideshow slideshow-enabled true
+fi
+'@
+
 function New-PackScript {
-    # install.sh or uninstall.sh. Both name the pack's own files, so removing
-    # it leaves anything else in the folder alone.
-    param([Parameter(Mandatory)]$Pack, [Parameter(Mandatory)][ValidateSet('install', 'uninstall')][string]$Kind)
-    $body = if ($Kind -eq 'install') { $Install } else { $Uninstall }
-    $what = if ($Kind -eq 'install') { 'Installs' } else { 'Removes' }
-    $text = $Common.Replace('@WHAT@', $what).Replace('@NAME@', $Pack.Name).Replace('@SLUG@', $Pack.Slug).Replace('@FOLDER@', $Pack.Folder).Replace('@FILES@', ($Pack.Files -join ' ')) + "`n" + $body
+    # install.sh, uninstall.sh or slideshow.sh. The first two name the pack's own
+    # files, so removing it leaves anything else in the folder alone.
+    param([Parameter(Mandatory)]$Pack, [Parameter(Mandatory)][ValidateSet('install', 'uninstall', 'slideshow')][string]$Kind)
+    $text = switch ($Kind) {
+        'install'   { $Common.Replace('@WHAT@', 'Installs') + "`n" + $Install }
+        'uninstall' { $Common.Replace('@WHAT@', 'Removes') + "`n" + $Uninstall }
+        'slideshow' { $Slideshow }
+    }
+    $text = $text.Replace('@NAME@', $Pack.Name).Replace('@SLUG@', $Pack.Slug).Replace('@FOLDER@', $Pack.Folder).Replace('@FILES@', ($Pack.Files -join ' '))
     return $text.Replace("`r`n", "`n").TrimEnd() + "`n"
 }
 
@@ -189,6 +246,10 @@ Install, for your user only:
 
 The pictures go in ~/.local/share/backgrounds/$($Pack.Folder), or in the same place under
 XDG_DATA_HOME if you set it. install.sh prints the folder.
+
+On Cinnamon, this starts the pack as a slideshow:
+
+  sh ~/.local/share/backgrounds/"$($Pack.Folder)"/slideshow.sh
 
 Remove: pick another background first, or the desktop can be black after the next
 login. Close the settings, then run

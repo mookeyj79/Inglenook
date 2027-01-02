@@ -10,7 +10,8 @@
     (not committed) go, for each pack:
 
         <pack>.deskthemepack     Windows 10 and 11: a slideshow
-        <pack>-linux.tar.gz      Cinnamon and GNOME, with install.sh and uninstall.sh
+        <pack>-linux.tar.gz      Cinnamon and GNOME, with install.sh, uninstall.sh
+                                 and slideshow.sh
         <pack>-CREDITS.txt       the credits, to publish beside the .deskthemepack
 
     Images over 3840 px wide are resized to that and saved again as JPEGs. The
@@ -123,7 +124,7 @@ try {
         Write-Text (Join-Path $lin 'CREDITS.txt') $text
         Write-Text (Join-Path $lin 'README.txt') (New-PackReadme -Pack $p)
         Write-Text (Join-Path $lin "$($p.Slug).xml") (New-PackBackgroundXml -Pack $p -Credits $credits)
-        foreach ($kind in 'install', 'uninstall') { Write-Text (Join-Path $lin "$kind.sh") (New-PackScript -Pack $p -Kind $kind) }
+        foreach ($kind in 'install', 'uninstall', 'slideshow') { Write-Text (Join-Path $lin "$kind.sh") (New-PackScript -Pack $p -Kind $kind) }
         $tar = Join-Path $Out "$($p.Slug)-linux.tar.gz"
         Invoke-Tool 'tar' @('--create', '--file', $tar, '--use-compress-program', 'gzip -n', '--format', 'ustar', '--sort', 'name', '--mtime', "$Stamp UTC",
             '--owner', '0', '--group', '0', '--numeric-owner', '--mode', 'u=rwX,go=rX', '--directory', $work, $p.Slug)

@@ -2839,7 +2839,7 @@ Test 'Packs: uninstall removes only what install added' {
     $root = Join-Path $Tmp ([guid]::NewGuid().ToString('N')); $src = Join-Path $root 'pack'; $list = Join-Path $root 'config/cinnamon/backgrounds/user-folders.lst'
     New-Item -ItemType Directory -Path (Join-Path $src 'images'), (Split-Path $list) -Force | Out-Null
     foreach ($f in 'images/tea.jpg', 'images/dusk.jpg', 'CREDITS.txt', "$($p.Slug).xml") { Set-Content (Join-Path $src $f) 'x' }
-    foreach ($k in 'install', 'uninstall') { [System.IO.File]::WriteAllText((Join-Path $src "$k.sh"), (New-PackScript -Pack $p -Kind $k)) }
+    foreach ($k in 'install', 'uninstall', 'slideshow') { [System.IO.File]::WriteAllText((Join-Path $src "$k.sh"), (New-PackScript -Pack $p -Kind $k)) }
     [System.IO.File]::WriteAllText($list, '/home/me/Pictures')   # no line break at its end
     $old = @{ HOME = $env:HOME; XDG_DATA_HOME = $env:XDG_DATA_HOME; XDG_CONFIG_HOME = $env:XDG_CONFIG_HOME }
     try {
@@ -2855,6 +2855,7 @@ Test 'Packs: uninstall removes only what install added' {
         foreach ($i in 1, 2) { $null = & sh (Join-Path $src 'install.sh'); Assert-Equal 0 $LASTEXITCODE 'install' }
         Assert-True (-not (Test-Path (Join-Path $folder 'dropped.jpg'))) 'a picture the new version dropped goes'
         Assert-Equal @('/home/me/Pictures', $folder) @(Get-Content $list) 'listed once'
+        Assert-True (Test-Path (Join-Path $folder 'slideshow.sh')) 'the slideshow script is beside the pictures'
         Set-Content (Join-Path $folder 'mine.jpg') 'x'
         $null = & sh (Join-Path $folder 'uninstall.sh'); Assert-Equal 0 $LASTEXITCODE 'uninstall'
         Assert-Equal @('mine.jpg') @((Get-ChildItem $folder).Name) 'a file of the user stays'
@@ -2864,6 +2865,46 @@ Test 'Packs: uninstall removes only what install added' {
         Assert-True (-not (Test-Path $folder)) 'the empty folder goes'
         Assert-Equal @('/home/me/Pictures') @(Get-Content $list) 'the list is as it was'
         Assert-Equal 0 @(Get-ChildItem (Join-Path $root 'data') -Recurse -File).Count 'nothing left'
+    }
+    finally { foreach ($k in $old.Keys) { [Environment]::SetEnvironmentVariable($k, $old[$k]) } }
+}
+
+Test 'Packs: slideshow.sh sets the keys the Cinnamon version reads' {
+    if (-not (Get-Command sh -ErrorAction SilentlyContinue)) { return }
+    $p = (New-TestPacks).Packs[0]
+    $root = Join-Path $Tmp ([guid]::NewGuid().ToString('N')); $bin = Join-Path $root 'bin'; $log = Join-Path $root 'log'
+    New-Item -ItemType Directory -Path $bin -Force | Out-Null
+    $script = Join-Path $root 'day.sh'   # a copy, away from the pictures
+    $text = New-PackScript -Pack $p -Kind 'slideshow'
+    Assert-True $text.Contains('for p in /usr/bin/python3 python3;') 'the system Python is tried first'
+    [System.IO.File]::WriteAllText($script, $text.Replace('/usr/bin/python3', (Join-Path $bin 'system-python3')))
+    # Stand-ins: gsettings lists $KEYS and logs what is set. Each Python has the gi module
+    # only when $GI names it, and logs its name and arguments.
+    [System.IO.File]::WriteAllText((Join-Path $bin 'gsettings'), "#!/bin/sh`nif [ `"`$1`" = list-keys ]; then [ -n `"`$KEYS`" ] || exit 1; printf '%s\n' `$KEYS; else echo `"`$*`" >> `"`$LOG`"; fi`n")
+    foreach ($py in 'python3', 'system-python3') {
+        [System.IO.File]::WriteAllText((Join-Path $bin $py), "#!/bin/sh`nif [ `"`$2`" = -c ]; then case `" `$GI `" in *' $py '*) exit 0;; *) exit 1;; esac; fi`ncat > /dev/null`necho `"$py `$*`" >> `"`$LOG`"`n")
+    }
+    & chmod +x (Join-Path $bin 'gsettings') (Join-Path $bin 'python3') (Join-Path $bin 'system-python3')
+    $old = @{ PATH = $env:PATH; XDG_DATA_HOME = $env:XDG_DATA_HOME; KEYS = $env:KEYS; LOG = $env:LOG; GI = $env:GI }
+    try {
+        $env:PATH = "$bin$([System.IO.Path]::PathSeparator)$env:PATH"; $env:XDG_DATA_HOME = Join-Path $root 'data'; $env:LOG = $log
+        $folder = Join-Path $root 'data/backgrounds/Day Photos'
+        $env:KEYS = 'picture-uri picture-uri-list'; $env:GI = 'system-python3'
+        $null = & sh $script 2>&1; Assert-Equal 1 $LASTEXITCODE 'no pack installed'
+        New-Item -ItemType Directory -Path $folder -Force | Out-Null
+        $null = & sh $script; Assert-Equal 0 $LASTEXITCODE '6.8'
+        Assert-Equal @("system-python3 -I - directory://$folder") @(Get-Content $log) '6.8 and later: the per-monitor list only, with the Python that has gi'
+        Remove-Item $log; $env:GI = 'python3'
+        $null = & sh $script; Assert-Equal @("python3 -I - directory://$folder") @(Get-Content $log) 'the other Python when the system one has no gi'
+        Remove-Item $log; $env:GI = ''
+        $said = "$(& sh $script 2>&1)"; Assert-Equal 1 $LASTEXITCODE 'no Python has gi'
+        Assert-True ($said.Contains('python3-gi') -and -not (Test-Path $log)) "says what to install: $said"
+        $env:KEYS = 'picture-uri'
+        $null = & sh $script; Assert-Equal 0 $LASTEXITCODE 'before 6.8'
+        Assert-Equal @("set org.cinnamon.desktop.background.slideshow image-source directory://$folder", 'set org.cinnamon.desktop.background.slideshow slideshow-enabled true') @(Get-Content $log) 'before 6.8: the older keys'
+        Remove-Item $log; $env:KEYS = ''
+        $null = & sh $script 2>&1; Assert-Equal 1 $LASTEXITCODE 'not Cinnamon'
+        Assert-True (-not (Test-Path $log)) 'and nothing is set'
     }
     finally { foreach ($k in $old.Keys) { [Environment]::SetEnvironmentVariable($k, $old[$k]) } }
 }

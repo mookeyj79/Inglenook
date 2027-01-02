@@ -200,6 +200,82 @@ These follow the desktop by themselves, once you have done the steps in their gu
 
 The command runs when the applet switches modes, not when you change the theme in **System Settings**.
 
+#### Switch your wallpaper too
+
+There are two ways. Use the same one for both modes:
+
+- [A wallpaper pack](#a-wallpaper-pack-in-each-mode): a slideshow of Day pictures by day and Night pictures by night.
+- [One picture](#one-picture-in-each-mode): the same Day picture every day and the same Night picture every night.
+
+##### A wallpaper pack in each mode
+
+The packs are Photos, Paintings and Illustrated Rooms, and each has a Day and a Night pack. [See the pictures](../../wallpapers/README.md).
+
+On Cinnamon 6.8 and later, the applet's own **Slideshow** switch does nothing. So each pack comes with a small script that starts its slideshow, and the applet runs that script.
+
+1. Close **System Settings** if it is open.
+2. Paste this into a terminal. It downloads and installs the Day and Night packs of Illustrated Rooms, and puts their scripts where the applet's command looks for them. For another pack, change the first line to `pack=photos` or `pack=paintings`.
+
+   ```sh
+   pack=illustrated-rooms
+   cd "$(mktemp -d)"
+   mkdir -p ~/.local/share/inglenook/wallpaper
+   for v in day night; do
+     wget "https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-$pack-$v-linux.tar.gz"
+     tar -xzf "inglenook-$pack-$v-linux.tar.gz"
+     sh "inglenook-$pack-$v/install.sh"
+     cp "inglenook-$pack-$v/slideshow.sh" ~/.local/share/inglenook/wallpaper/$v.sh
+   done
+   ```
+
+3. Check that it works. This changes your background to a Night picture:
+
+   ```sh
+   sh ~/.local/share/inglenook/wallpaper/night.sh
+   ```
+
+4. Right-click the applet on the panel, choose **Configure**, and open the **Light mode** tab.
+5. Under **Others**, turn **Set desktop background** off and **Launch custom commands** on.
+6. If you already added the `Inglenook` command in [Switch your apps too](#switch-your-apps-too), go to step 9. It runs the wallpaper scripts too.
+7. Under **Custom commands**, click **+** and fill in the box, then click **OK**:
+   - **Name**: `Inglenook`
+   - **Active**: on
+   - **Expiry (s)**: `60`
+   - **Command**:
+
+     ```sh
+     e=0; for f in ~/.local/share/inglenook/*/day.sh; do [ -e "$f" ] || continue; timeout 10 bash "$f" >/dev/null || { echo "Failed: $f" >&2; e=1; }; done; exit $e
+     ```
+
+8. Open the **Dark mode** tab, turn on **Launch custom commands**, and add a command the same way, with this as the **Command**:
+
+   ```sh
+   e=0; for f in ~/.local/share/inglenook/*/night.sh; do [ -e "$f" ] || continue; timeout 10 bash "$f" >/dev/null || { echo "Failed: $f" >&2; e=1; }; done; exit $e
+   ```
+
+9. Click **Test commands launch** at the bottom of the **Light mode** tab. The background changes to a Day picture. Click it on the **Dark mode** tab, and it changes to a Night picture.
+
+From now on the wallpaper changes whenever the applet switches modes.
+
+- **To change how often the picture changes**: open **System Settings** > **Backgrounds** > **Settings**, and set **Delay**. **Play images in random order** is there too.
+- **To use another pack**: do step 2 again with its name.
+- **To stop**: delete the folder `~/.local/share/inglenook/wallpaper`, then pick a background in **System Settings** > **Backgrounds**. Do this before you uninstall a pack.
+
+##### One picture in each mode
+
+This uses only the applet's own settings, and works with any picture.
+
+1. Save a Day picture and a Night picture in a folder you will keep, such as **Pictures**. To use Inglenook's, open one in the [list of wallpapers](../../wallpapers/README.md), click its file name, then click **Download raw file**.
+2. If you set up a pack before, delete the folder `~/.local/share/inglenook/wallpaper`, or its slideshow replaces your picture.
+3. Right-click the applet on the panel, choose **Configure**, and open the **Light mode** tab.
+4. Under **Others**, turn on **Set desktop background**. A **Desktop background** section appears below.
+5. In that section, turn **Slideshow** off.
+6. Click the box beside **Image file** and choose your Day picture.
+7. Click **Test applying to the system** at the bottom of the **Desktop background** section, not the one under **Themes**. The background changes to your Day picture.
+8. Open the **Dark mode** tab and do steps 5 to 7 there with your Night picture.
+
+From now on the wallpaper changes whenever the applet switches modes.
+
 ## Uninstall
 
 If you set up automatic switching, remove the applet from the panel first, or it puts the theme back. Its command goes with it.
@@ -222,6 +298,7 @@ If you set up automatic switching, remove the applet from the panel first, or it
 - **The theme is not in the list**: the folder must sit directly in `~/.themes`, as `~/.themes/Inglenook Night/cinnamon/cinnamon.css`. Check that you copied the folder, not its contents.
 - **Apps and window borders did not change**: check that **Applications** is set too, not only **Desktop**. If **Applications** does not list Inglenook, your folder is from an older copy of this repo: copy it again.
 - **Some parts still look like Mint-Y after switching**: press **Ctrl+Alt+Escape** to restart Cinnamon, or log out and back in.
+- **The background does not change when the applet switches**: on Cinnamon 6.8 and later, the applet cannot switch a slideshow. Follow [Switch your wallpaper too](#switch-your-wallpaper-too).
 
 ## Known limits
 

@@ -32,6 +32,7 @@ GNOME Terminal and Xfce Terminal were the first. From the applet's source:
 
 - A port gets a command only when it is safe while the app is open, even if the change shows after a restart. A command never closes or restarts an app.
 - The Cinnamon guide lists the ports that have scripts. `guides.ps1` writes the list from every `port.json`.
+- A wallpaper slideshow switches the same way, not with the applet's own setting. Cinnamon 6.8 stopped reading the keys the applet writes ([bug 9492](https://github.com/linuxmint/cinnamon-spices-applets/issues/9492)), so each Linux wallpaper pack has a `slideshow.sh`, and the user copies one as `wallpaper/day.sh` and one as `wallpaper/night.sh`. Waiting for the applet was turned down: its fix has no date. A single picture still switches with the applet's own setting.
 - The applet is only for Cinnamon. Another desktop's switcher that can run a command can use the same ones, but none has been tested, and the guides say so.
 - On Windows, Auto Dark Mode is the likely counterpart: it switches `.theme` files and runs a command per mode. The Windows guide says "Coming soon..." and the steps wait in its `MAPPING.md` until they have been tried.
 - The applet is somebody else's. If it goes away, the commands still work from anything else that can run them.

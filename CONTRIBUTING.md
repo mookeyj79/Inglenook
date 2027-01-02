@@ -378,7 +378,7 @@ Lightness, saturation, and detail are grades. They rank search results and sugge
 
 The preview site shows a web copy, not the original: `-Web` writes a 2400 px copy to `wallpapers/web/`, and the preview's `values.json` names it. `check.ps1` confirms every web copy has its original and that a page shows it only in a variant its original is marked for.
 
-**Packs.** `pwsh build/wallpaper-packs.ps1` builds each group, in Day and in Night, as a Windows `.deskthemepack` and a Linux archive in `_packs/`, which is not committed. The group's heading and the variant mark decide which pack an image is in, and one marked Both is in two. It needs `gcab` (`sudo apt install gcab`). Publish each `-CREDITS.txt` beside its `.deskthemepack`: the credits are also inside, as comments in the `.theme` file.
+**Packs.** `pwsh build/wallpaper-packs.ps1` builds each group, in Day and in Night, as a Windows `.deskthemepack` and a Linux archive in `_packs/`, which is not committed. The group's heading and the variant mark decide which pack an image is in, and one marked Both is in two. It needs `gcab` (`sudo apt install gcab`). Publish each `-CREDITS.txt` beside its `.deskthemepack`: the credits are also inside, as comments in the `.theme` file. The Linux archive's `slideshow.sh` starts the pack's slideshow in Cinnamon, and the Cinnamon guide has the reader copy it to switch with Day and Night.
 
 ## Branches and pull requests
 
