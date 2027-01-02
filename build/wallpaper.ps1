@@ -32,8 +32,13 @@
 
     Commons limits how fast one machine may ask. Requests are spaced out, even
     across parallel runs. If Commons still says it is busy (429 or 503), the
-    script prints how long to wait and exits 3: wait that long, then run the
-    same command again. Retrying sooner extends the block.
+    script prints until when to wait and exits 3. Every run until then stops
+    the same way without asking Commons, and a repeat doubles the wait. Then
+    run the same command again. A museum's or artist's site has its own wait.
+
+    -Check downloads two originals from Commons, then prints the command that
+    checks the rest. Cached originals do not count, and are always checked.
+
     -Add -Source takes an image that is not on Commons: its URL or a local
     copy, and the page of the museum (ADR 0017) or artist (ADR 0020) that
     states its license. -License names that license as you read it there,
@@ -196,55 +201,117 @@ function Get-CachePath([string]$Name) {
     return Join-Path $CacheDir $Name
 }
 
-function Wait-RequestSlot {
-    # Waits until the last request from any running copy of the finder is at
-    # least the minimum gap old, then stamps now. The cache folder is shared,
-    # so a lock file there keeps parallel searches from bursting.
-    $gap = (Get-WallpaperRules).Polite.MinGapSeconds
+function Open-RequestLock {
+    # The cache folder is shared, so a lock file there lets one running copy
+    # of the finder at a time read or write the last request and the blocks.
     $lock = Get-CachePath 'request.lock'
-    $stream = $null
-    while (-not $stream) {
-        try { $stream = [System.IO.File]::Open($lock, 'OpenOrCreate', 'ReadWrite', 'None') }
+    while ($true) {
+        try { return [System.IO.File]::Open($lock, 'OpenOrCreate', 'ReadWrite', 'None') }
         catch [System.IO.IOException] { Start-Sleep -Milliseconds 200 }
     }
+}
+
+function Get-SiteName([string]$Url) {
+    # Who may block a request: Commons (its API and its file server), or the
+    # host of a museum or artist.
+    $site = ([uri]$Url).Host
+    if ($site -match '(^|\.)wikimedia\.org$') { return 'Commons' }
+    return $site
+}
+
+function Get-BlockPath([string]$Site) { return Get-CachePath "blocked-$Site.json" }
+
+function Read-Block([string]$Site) {
+    # The block saved for a site, or nothing. Call it while holding the lock.
+    $path = Get-BlockPath $Site
+    if (-not (Test-Path -LiteralPath $path)) { return }
     try {
-        $buf = [byte[]]::new(32)
-        $n = $stream.Read($buf, 0, $buf.Length)
-        $last = [long]0
-        if ($n -and [long]::TryParse([Text.Encoding]::ASCII.GetString($buf, 0, $n), [ref]$last)) {
-            $wait = $gap * 1000 - ([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() - $last)
-            if ($wait -gt 0) { Start-Sleep -Milliseconds ([math]::Min($wait, $gap * 1000)) }
+        $b = Get-Content -Raw -LiteralPath $path | ConvertFrom-Json
+        return @{ Until = [long]$b.Until; Seconds = [long]$b.Seconds }
+    }
+    catch { Write-Warning "Ignoring $path, which cannot be read: $($_.Exception.Message)" }
+}
+
+function Exit-Blocked([string]$Site, $Block) {
+    $wait = [math]::Max(1, [math]::Ceiling(($Block.Until - [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()) / 1000))
+    $words = if ($wait -ge 120) { "$([math]::Ceiling($wait / 60)) min" } else { "$wait s" }
+    $at = [DateTimeOffset]::FromUnixTimeMilliseconds($Block.Until + 999).ToLocalTime().ToString('yyyy-MM-dd HH:mm:ss')
+    Write-Host "$Site is rate limiting this machine. Wait $words, until $at, then run the same command again."
+    Write-Host 'What is already downloaded is cached and is not fetched again. Until then nothing is sent.'
+    exit $RateLimitExit
+}
+
+function Wait-RequestSlot([string]$Site) {
+    # Waits until the last request from any running copy of the finder is at
+    # least the minimum gap old, then stamps now. Exits at once while the site
+    # blocks this machine.
+    $gap = $Rules.Polite.MinGapSeconds
+    $stream = Open-RequestLock
+    try {
+        $block = Read-Block $Site
+        $blocked = $block -and $block.Until -gt [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+        if (-not $blocked) {
+            $buf = [byte[]]::new(32)
+            $n = $stream.Read($buf, 0, $buf.Length)
+            $last = [long]0
+            if ($n -and [long]::TryParse([Text.Encoding]::ASCII.GetString($buf, 0, $n), [ref]$last)) {
+                $wait = $gap * 1000 - ([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() - $last)
+                if ($wait -gt 0) { Start-Sleep -Milliseconds ([math]::Min($wait, $gap * 1000)) }
+            }
+            $stamp = [Text.Encoding]::ASCII.GetBytes([string][DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())
+            $stream.SetLength(0); $stream.Write($stamp, 0, $stamp.Length)
         }
-        $stamp = [Text.Encoding]::ASCII.GetBytes([string][DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())
-        $stream.SetLength(0); $stream.Write($stamp, 0, $stamp.Length)
+    }
+    finally { $stream.Dispose() }
+    if ($blocked) { Exit-Blocked $Site $block }
+}
+
+function Save-Block([string]$Site, [int]$Status, [string]$RetryAfter, [DateTimeOffset]$Sent) {
+    # Saves the site's block for every running copy, and returns it.
+    $stream = Open-RequestLock
+    try {
+        $block = Get-WallpaperBlock -Status $Status -RetryAfter $RetryAfter -Saved (Read-Block $Site) -Sent $Sent
+        if ($block) { Set-Content -LiteralPath (Get-BlockPath $Site) -Value (ConvertTo-Json -InputObject $block -Compress) }
+        return $block
     }
     finally { $stream.Dispose() }
 }
 
-function Invoke-Polite([scriptblock]$Request) {
+function Clear-Block([string]$Site, [DateTimeOffset]$Sent) {
+    # After a success. A request sent before the block ended says nothing about it.
+    if (-not (Test-Path -LiteralPath (Get-BlockPath $Site))) { return }
+    $stream = Open-RequestLock
+    try {
+        $block = Read-Block $Site
+        if (-not $block -or $Sent.ToUnixTimeMilliseconds() -ge $block.Until) { Remove-Item -LiteralPath (Get-BlockPath $Site) -ErrorAction Ignore }
+    }
+    finally { $stream.Dispose() }
+}
+
+function Invoke-Polite([string]$Url, [scriptblock]$Request) {
     # Runs a web request in its turn. When the server says it is busy (429 or
-    # 503), says how long it asks to wait and exits: no retry loop, which
-    # would only extend the block. Finished downloads stay cached.
-    Wait-RequestSlot
-    try { return & $Request }
+    # 503), saves until when, says so and exits: no retry loop, which would
+    # only extend the block. Finished downloads stay cached.
+    $site = Get-SiteName $Url
+    Wait-RequestSlot $site
+    $sent = [DateTimeOffset]::UtcNow
+    try { $answer = & $Request }
     catch {
         $resp = $_.Exception.PSObject.Properties['Response']?.Value
         if (-not $resp -or -not $resp.PSObject.Properties['StatusCode']) { throw }
-        $status = [int]$resp.StatusCode
         $after = if ($resp.Headers.RetryAfter) { $resp.Headers.RetryAfter.ToString() } else { $null }
-        $wait = Get-WallpaperRetryDelay -Status $status -Attempt 1 -RetryAfter $after
-        if ($wait -lt 0) { throw }
-        $words = if ($wait -ge 120) { "$([math]::Ceiling($wait / 60)) min" } else { "$wait s" }
-        Write-Host "Commons is rate limiting this machine ($status). Wait $words, then run the same command again."
-        Write-Host 'What is already downloaded is cached and is not fetched again. Retrying sooner extends the block.'
-        exit $RateLimitExit
+        $block = Save-Block $site ([int]$resp.StatusCode) $after $sent
+        if (-not $block) { throw }
+        Exit-Blocked $site $block
     }
+    Clear-Block $site $sent
+    return $answer
 }
 
 function Save-Url([string]$Url, [string]$Path) {
     if (Test-Path $Path) { return $Path }
     $part = "$Path.part"
-    try { Invoke-Polite { Invoke-WebRequest -Uri $Url -OutFile $part -UserAgent $UserAgent }; Move-Item $part $Path -Force }
+    try { Invoke-Polite $Url { Invoke-WebRequest -Uri $Url -OutFile $part -UserAgent $UserAgent }; Move-Item $part $Path -Force }
     catch { Remove-Item $part -ErrorAction SilentlyContinue; throw "Could not download $Url : $($_.Exception.Message)" }
     return $Path
 }
@@ -300,7 +367,7 @@ function Invoke-Commons([hashtable]$Query) {
     $Query['action'] = 'query'; $Query['format'] = 'json'; $Query['formatversion'] = '2'
     $pairs = foreach ($k in $Query.Keys) { "$k=$([uri]::EscapeDataString([string]$Query[$k]))" }
     $uri = "$CommonsApi`?$($pairs -join '&')"
-    $answer = Invoke-Polite { Invoke-RestMethod -Uri $uri -UserAgent $UserAgent }
+    $answer = Invoke-Polite $uri { Invoke-RestMethod -Uri $uri -UserAgent $UserAgent }
     # The API reports its own errors with status 200, and no results.
     if ($answer.PSObject.Properties['error']) {
         if ($answer.error.code -match 'too-busy|ratelimited|maxlag') {
@@ -407,7 +474,18 @@ function Get-Candidates([string[]]$Titles) {
 
 function Save-Original($Candidate) {
     # The original, byte for byte, downloaded once and cached for -Check and -Add.
-    return Save-Url $Candidate.Url (Get-CachePath ('full-' + (Get-SafeFileName $Candidate.Title)))
+    return Save-Url $Candidate.Url (Get-OriginalPath $Candidate)
+}
+
+function Get-OriginalPath($Candidate) { return Get-CachePath ('full-' + (Get-SafeFileName $Candidate.Title)) }
+
+function Format-CheckCommand([string[]]$Items) {
+    # The -Check command for these items, quoted for the shell it is pasted in.
+    $list = $Items -join '|'
+    $quoted = if ($list -notmatch '["$`\\]') { "`"$list`"" }
+    elseif ($IsWindows) { "'" + $list.Replace("'", "''") + "'" }
+    else { "'" + $list.Replace("'", "'\''") + "'" }
+    return "pwsh build/wallpaper.ps1 -Check $quoted"
 }
 
 function Get-SourceCandidates([string[]]$Items, [string[]]$Pages, [string[]]$Licenses) {
@@ -530,7 +608,13 @@ if ($PSCmdlet.ParameterSetName -eq 'Check') {
     $titles = @($items | Where-Object { -not (Test-Path -LiteralPath $_ -PathType Leaf) })
     $found = if ($titles) { Get-Candidates $titles } else { @{} }
     $failed = 0
+    $downloads = 0
+    $later = [System.Collections.Generic.List[string]]::new()
     foreach ($item in $items) {
+        if ($found[$item] -and $found[$item] -isnot [string] -and -not (Test-Path -LiteralPath (Get-OriginalPath $found[$item]))) {
+            if ($downloads -ge $Rules.Polite.OriginalsPerCheck) { $later.Add($item); continue }
+            $downloads++
+        }
         if ($items.Count -gt 1) { Write-Host ''; Write-Host "--- $item" }
         $candidate = $null
         if (Test-Path -LiteralPath $item -PathType Leaf) { $path = (Resolve-Path -LiteralPath $item).Path }
@@ -558,7 +642,12 @@ if ($PSCmdlet.ParameterSetName -eq 'Check') {
         if ($candidate) { Write-Host ''; Write-Credit $candidate }
         if ($problems.Count) { $failed++ }
     }
-    if ($items.Count -gt 1) { Write-Host ''; Write-Host "$($items.Count - $failed) of $($items.Count) pass." }
+    if ($items.Count -gt 1) { Write-Host ''; Write-Host "$($items.Count - $later.Count - $failed) of $($items.Count - $later.Count) checked pass." }
+    if ($later.Count) {
+        Write-Host ''
+        Write-Host "Stopped after $downloads downloads, because Commons blocks a machine that takes more. $($later.Count) not checked yet. To go on, run:"
+        Write-Host "  $(Format-CheckCommand $later)"
+    }
     if ($failed) { exit 1 }
     return
 }
