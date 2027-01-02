@@ -1,6 +1,6 @@
 # Wallpapers
 
-Optional desktop wallpapers that go well with Inglenook, each marked with the variant it suits. The theme looks complete without them.
+Optional desktop wallpapers that go well with Inglenook, each marked with the variant it suits. The theme looks complete without them. To install a whole group at once, see [Install a pack](#install-a-pack).
 
 Port screenshots and the preview site show Cabin Seating in Day and Mission Fireplace in Night. The `web/` folder holds the smaller copies the site loads.
 
@@ -24,6 +24,50 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | **Night** (15) | <a href="#starlit-library"><img src="thumbs/starlit-library.jpg" alt="Starlit Library" title="Starlit Library" width="150"></a> <a href="#city-lights-bedroom"><img src="thumbs/city-lights-bedroom.jpg" alt="City Lights Bedroom" title="City Lights Bedroom" width="150"></a> <a href="#king-bedroom"><img src="thumbs/king-bedroom.jpg" alt="King Bedroom" title="King Bedroom" width="150"></a> <a href="#winter-dreams"><img src="thumbs/winter-dreams.jpg" alt="Winter Dreams" title="Winter Dreams" width="150"></a> <a href="#sheep-hq-after-hours"><img src="thumbs/sheep-hq.jpg" alt="Sheep HQ After Hours" title="Sheep HQ After Hours" width="150"></a> <a href="#polar-library"><img src="thumbs/polar-library.jpg" alt="Polar Library" title="Polar Library" width="150"></a> <a href="#one-lamp"><img src="thumbs/one-lamp.jpg" alt="One Lamp" title="One Lamp" width="150"></a> <a href="#study-fireplace"><img src="thumbs/study-fireplace.jpg" alt="Study Fireplace" title="Study Fireplace" width="150"></a> <a href="#paper-walls"><img src="thumbs/paper-walls.jpg" alt="Paper Walls" title="Paper Walls" width="150"></a> <a href="#map-room"><img src="thumbs/map-room.jpg" alt="Map Room" title="Map Room" width="150"></a> <a href="#rain-loft"><img src="thumbs/rain-loft.jpg" alt="Rain Loft" title="Rain Loft" width="150"></a> <a href="#monastery-desk"><img src="thumbs/monastery-desk.jpg" alt="Monastery Desk" title="Monastery Desk" width="150"></a> <a href="#3-am-library"><img src="thumbs/late-library.jpg" alt="3 AM Library" title="3 AM Library" width="150"></a> <a href="#night-desk"><img src="thumbs/night-desk.jpg" alt="Night Desk" title="Night Desk" width="150"></a> <a href="#sleepy-eyes"><img src="thumbs/sleepy-eyes.jpg" alt="Sleepy Eyes" title="Sleepy Eyes" width="150"></a> |
 
 <!-- /overview -->
+
+## Install a pack
+
+Each group comes as a Day pack and a Night pack. Download the ones you want:
+
+| Pack | Windows 10 and 11 | Linux | Licenses |
+|---|---|---|---|
+| Photos Day | [Windows](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-photos-day.deskthemepack) | [Linux](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-photos-day-linux.tar.gz) | [Credits](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-photos-day-CREDITS.txt) |
+| Photos Night | [Windows](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-photos-night.deskthemepack) | [Linux](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-photos-night-linux.tar.gz) | [Credits](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-photos-night-CREDITS.txt) |
+| Paintings Day | [Windows](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-paintings-day.deskthemepack) | [Linux](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-paintings-day-linux.tar.gz) | [Credits](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-paintings-day-CREDITS.txt) |
+| Paintings Night | [Windows](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-paintings-night.deskthemepack) | [Linux](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-paintings-night-linux.tar.gz) | [Credits](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-paintings-night-CREDITS.txt) |
+| Illustrated Rooms Day | [Windows](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-illustrated-rooms-day.deskthemepack) | [Linux](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-illustrated-rooms-day-linux.tar.gz) | [Credits](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-illustrated-rooms-day-CREDITS.txt) |
+| Illustrated Rooms Night | [Windows](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-illustrated-rooms-night.deskthemepack) | [Linux](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-illustrated-rooms-night-linux.tar.gz) | [Credits](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-illustrated-rooms-night-CREDITS.txt) |
+
+### Windows
+
+1. Download the pack's **Windows** file.
+2. Double-click it. Windows adds the pack to your themes and starts it as a slideshow that changes every 30 minutes.
+3. To change the timing, or keep one picture, open **Settings > Personalization > Background**.
+
+To remove it, open **Settings > Personalization > Themes**, select another theme, then right-click the pack and select **Delete**.
+
+### Linux
+
+1. Download the pack's **Linux** file and close your background settings.
+2. Open a terminal in the download folder, then unpack and install it. For Photos Day:
+
+   ```sh
+   tar -xzf inglenook-photos-day-linux.tar.gz
+   sh inglenook-photos-day/install.sh
+   ```
+
+   It installs for your user only and needs no root.
+3. Pick a picture:
+   - **Cinnamon**: **System Settings > Backgrounds**, then the pack's name, such as **Day Photos**, in the list on the left.
+   - **GNOME**: **Settings > Appearance**. The pictures are among the backgrounds.
+   - **KDE Plasma**: **Configure Desktop and Wallpaper**, set the wallpaper type to **Slideshow**, then add the folder `install.sh` printed.
+   - **Xfce**: **Desktop** settings, **Background** tab, then choose that folder under **Folder**.
+
+To remove it, pick another background first and close the settings, then run the pack's own uninstaller:
+
+```sh
+sh ~/.local/share/backgrounds/"Day Photos"/uninstall.sh
+```
 
 ## Photos
 
@@ -1063,14 +1107,3 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [deviantart.com](https://www.deviantart.com/purrplecatmusic/art/Sleepy-Eyes-1408339748) |
 | License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | AI | The artist's page has no AI label |
-
-## More wallpapers
-
-These go well with the theme but are not in this repo or its packs. Download them from the artist's own page.
-
-| Title | Artist | Variant |
-|---|---|---|
-| [Cozy timber room with snowfall](https://www.deviantart.com/assetise-studio/art/Free-pack-wallpaper-Cozy-timber-room-with-snowfall-202608231257-1381380975) | [Assetise-studio](https://www.deviantart.com/assetise-studio) | Night |
-| [Attic room workspace at night](https://www.deviantart.com/assetise-studio/art/Free-pack-wallpaper-Attic-room-workspace-at-night-202608220914.VidKYTJD-1381381369) | [Assetise-studio](https://www.deviantart.com/assetise-studio) | Night |
-| [Cozy study room desk illustration](https://www.deviantart.com/assetise-studio/art/Free-pack-wallpaper-Cozy-study-room-desk-illustration-202608231257-1381381005) | [Assetise-studio](https://www.deviantart.com/assetise-studio) | Night |
-| [Cozy workstation at night](https://www.deviantart.com/assetise-studio/art/Free-pack-wallpaper-Cozy-workstation-at-night-202608220914-1381380869) | [Assetise-studio](https://www.deviantart.com/assetise-studio) | Night |

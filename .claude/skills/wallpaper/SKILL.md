@@ -86,7 +86,7 @@ pwsh build/wallpaper.ps1 -Add "<image url>|<image url>" -Source "<museum page>|<
 
 For the Art Institute of Chicago, the image URL is `https://www.artic.edu/iiif/2/<image_id>/full/3000,/0/default.jpg`, the same 3000 px copy the museum's own download button gives; `image_id` is in `https://api.artic.edu/api/v1/artworks/<id>`. Fill in the section's Author, Date and Subject from the museum's page, and name the museum in Source: `[Art Institute of Chicago](<page>)`.
 
-An image from its artist's page works the same way, with the license as that page states it: `-Source "<artist's page>" -License "CC BY-NC 4.0"`. For `-License "Used with permission"`, write `wallpapers/permissions/<short-name>.md` first. "Add a wallpaper" in CONTRIBUTING.md says what to ask the artist, what goes in the record, and how to link an image that cannot be in the repo.
+An image from its artist's page works the same way, with the license as that page states it: `-Source "<artist's page>" -License "CC BY-NC 4.0"`. For `-License "Used with permission"`, write `wallpapers/permissions/<short-name>.md` first. "Add a wallpaper" in CONTRIBUTING.md says what to ask the artist and what goes in the record.
 
 Paste it into `wallpapers/README.md`:
 
