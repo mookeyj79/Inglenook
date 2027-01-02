@@ -4,7 +4,7 @@ Optional desktop wallpapers that go well with Inglenook, each marked with the va
 
 Port screenshots and the preview site show Cabin Seating in Day and Mission Fireplace in Night. The `web/` folder holds the smaller copies the site loads.
 
-Every image is a found photo, a public domain painting or an illustrated room, with a license that allows redistribution. Most illustrated rooms are AI-generated, some of them for Inglenook, and their sections say so. Its author, source, and license are listed in its section below. Select a thumbnail to go there. An image that suits both variants is shown under Day and Night.
+Every image is a found photo, a public domain painting, an illustrated room or a lo-fi room, with a license that allows redistribution. Most illustrated rooms and all the lo-fi rooms are AI-generated, many of them for Inglenook, and their sections say so. Its author, source, and license are listed in its section below. Select a thumbnail to go there. An image that suits both variants is shown under Day and Night.
 
 <!-- overview: written by build/wallpaper-packs.ps1 -Overview -->
 
@@ -23,6 +23,11 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | **Day** (10) | <a href="#cottage-kitchen-fields"><img src="thumbs/cottage-kitchen-fields.jpg" alt="Cottage Kitchen Fields" title="Cottage Kitchen Fields" width="150"></a> <a href="#cottage-study"><img src="thumbs/cottage-study.jpg" alt="Cottage Study" title="Cottage Study" width="150"></a> <a href="#sunny-study"><img src="thumbs/sunny-study.jpg" alt="Sunny Study" title="Sunny Study" width="150"></a> <a href="#summer-garden-room"><img src="thumbs/summer-garden-room.jpg" alt="Summer Garden Room" title="Summer Garden Room" width="150"></a> <a href="#farmhouse-kitchen"><img src="thumbs/farmhouse-kitchen.jpg" alt="Farmhouse Kitchen" title="Farmhouse Kitchen" width="150"></a> <a href="#attic-over-the-sea"><img src="thumbs/attic-over-the-sea.jpg" alt="Attic over the Sea" title="Attic over the Sea" width="150"></a> <a href="#greenhouse-workshop"><img src="thumbs/greenhouse-workshop.jpg" alt="Greenhouse Workshop" title="Greenhouse Workshop" width="150"></a> <a href="#rainy-porch-room"><img src="thumbs/rainy-porch-room.jpg" alt="Rainy Porch Room" title="Rainy Porch Room" width="150"></a> <a href="#hillside-study"><img src="thumbs/hillside-study.jpg" alt="Hillside Study" title="Hillside Study" width="150"></a> <a href="#snowy-stove-morning"><img src="thumbs/snowy-stove-morning.jpg" alt="Snowy Stove Morning" title="Snowy Stove Morning" width="150"></a> |
 | **Night** (10) | <a href="#winter-dreams"><img src="thumbs/winter-dreams.jpg" alt="Winter Dreams" title="Winter Dreams" width="150"></a> <a href="#sheep-hq-after-hours"><img src="thumbs/sheep-hq.jpg" alt="Sheep HQ After Hours" title="Sheep HQ After Hours" width="150"></a> <a href="#polar-library"><img src="thumbs/polar-library.jpg" alt="Polar Library" title="Polar Library" width="150"></a> <a href="#one-lamp"><img src="thumbs/one-lamp.jpg" alt="One Lamp" title="One Lamp" width="150"></a> <a href="#study-fireplace"><img src="thumbs/study-fireplace.jpg" alt="Study Fireplace" title="Study Fireplace" width="150"></a> <a href="#3-am-library"><img src="thumbs/late-library.jpg" alt="3 AM Library" title="3 AM Library" width="150"></a> <a href="#night-desk"><img src="thumbs/night-desk.jpg" alt="Night Desk" title="Night Desk" width="150"></a> <a href="#sleepy-eyes"><img src="thumbs/sleepy-eyes.jpg" alt="Sleepy Eyes" title="Sleepy Eyes" width="150"></a> <a href="#firefly-study"><img src="thumbs/firefly-study.jpg" alt="Firefly Study" title="Firefly Study" width="150"></a> <a href="#hearth-kitchen"><img src="thumbs/hearth-kitchen.jpg" alt="Hearth Kitchen" title="Hearth Kitchen" width="150"></a> |
 
+| | [Lo-fi Rooms](#lo-fi-rooms) |
+|---|---|
+| **Day** (5) | <a href="#afternoon-desk"><img src="thumbs/afternoon-desk.jpg" alt="Afternoon Desk" title="Afternoon Desk" width="150"></a> <a href="#morning-bedroom-desk"><img src="thumbs/morning-bedroom-desk.jpg" alt="Morning Bedroom Desk" title="Morning Bedroom Desk" width="150"></a> <a href="#balcony-breeze"><img src="thumbs/balcony-breeze.jpg" alt="Balcony Breeze" title="Balcony Breeze" width="150"></a> <a href="#record-corner"><img src="thumbs/record-corner.jpg" alt="Record Corner" title="Record Corner" width="150"></a> <a href="#rainy-afternoon-cafe"><img src="thumbs/rainy-afternoon-cafe.jpg" alt="Rainy Afternoon Cafe" title="Rainy Afternoon Cafe" width="150"></a> |
+| **Night** (5) | <a href="#rainy-night-desk"><img src="thumbs/rainy-night-desk.jpg" alt="Rainy Night Desk" title="Rainy Night Desk" width="150"></a> <a href="#snowy-night-desk"><img src="thumbs/snowy-night-desk.jpg" alt="Snowy Night Desk" title="Snowy Night Desk" width="150"></a> <a href="#city-night-bed"><img src="thumbs/city-night-bed.jpg" alt="City Night Bed" title="City Night Bed" width="150"></a> <a href="#attic-studio-night"><img src="thumbs/attic-studio-night.jpg" alt="Attic Studio Night" title="Attic Studio Night" width="150"></a> <a href="#late-train-window"><img src="thumbs/late-train-window.jpg" alt="Late Train Window" title="Late Train Window" width="150"></a> |
+
 <!-- /overview -->
 
 ## Install a pack
@@ -37,6 +42,8 @@ Each group comes as a Day pack and a Night pack. Download the ones you want:
 | Paintings Night | [Windows](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-paintings-night.deskthemepack) | [Linux](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-paintings-night-linux.tar.gz) | [Credits](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-paintings-night-CREDITS.txt) |
 | Illustrated Rooms Day | [Windows](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-illustrated-rooms-day.deskthemepack) | [Linux](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-illustrated-rooms-day-linux.tar.gz) | [Credits](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-illustrated-rooms-day-CREDITS.txt) |
 | Illustrated Rooms Night | [Windows](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-illustrated-rooms-night.deskthemepack) | [Linux](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-illustrated-rooms-night-linux.tar.gz) | [Credits](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-illustrated-rooms-night-CREDITS.txt) |
+| Lo-fi Rooms Day | [Windows](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-lo-fi-rooms-day.deskthemepack) | [Linux](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-lo-fi-rooms-day-linux.tar.gz) | [Credits](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-lo-fi-rooms-day-CREDITS.txt) |
+| Lo-fi Rooms Night | [Windows](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-lo-fi-rooms-night.deskthemepack) | [Linux](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-lo-fi-rooms-night-linux.tar.gz) | [Credits](https://github.com/mookeyj79/Inglenook/releases/download/wallpaper-packs/inglenook-lo-fi-rooms-night-CREDITS.txt) |
 
 ### Windows
 
@@ -1029,6 +1036,158 @@ sh ~/.local/share/backgrounds/"Day Photos"/uninstall.sh
 | File | [`hearth-kitchen.jpg`](hearth-kitchen.jpg), 3840 × 2160, hidden data reduced to its credit |
 | Variant | Night |
 | Subject | A stone kitchen lit by a hearth fire and a candle, under a starry sky |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+## Lo-fi Rooms
+
+### Afternoon Desk
+
+[![Afternoon Desk](thumbs/afternoon-desk.jpg)](afternoon-desk.jpg)
+
+| | |
+|---|---|
+| File | [`afternoon-desk.jpg`](afternoon-desk.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A study desk in front of a window over a hillside town |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Morning Bedroom Desk
+
+[![Morning Bedroom Desk](thumbs/morning-bedroom-desk.jpg)](morning-bedroom-desk.jpg)
+
+| | |
+|---|---|
+| File | [`morning-bedroom-desk.jpg`](morning-bedroom-desk.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A bedroom with a small desk in morning light |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Balcony Breeze
+
+[![Balcony Breeze](thumbs/balcony-breeze.jpg)](balcony-breeze.jpg)
+
+| | |
+|---|---|
+| File | [`balcony-breeze.jpg`](balcony-breeze.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A low table by an open balcony door, over a city in blossom |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Record Corner
+
+[![Record Corner](thumbs/record-corner.jpg)](record-corner.jpg)
+
+| | |
+|---|---|
+| File | [`record-corner.jpg`](record-corner.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A record player and a mustard armchair in late afternoon light |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Rainy Afternoon Cafe
+
+[![Rainy Afternoon Cafe](thumbs/rainy-afternoon-cafe.jpg)](rainy-afternoon-cafe.jpg)
+
+| | |
+|---|---|
+| File | [`rainy-afternoon-cafe.jpg`](rainy-afternoon-cafe.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A window counter in an empty cafe on a rainy afternoon |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Rainy Night Desk
+
+[![Rainy Night Desk](thumbs/rainy-night-desk.jpg)](rainy-night-desk.jpg)
+
+| | |
+|---|---|
+| File | [`rainy-night-desk.jpg`](rainy-night-desk.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A lamplit study desk in front of a rainy city window |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Snowy Night Desk
+
+[![Snowy Night Desk](thumbs/snowy-night-desk.jpg)](snowy-night-desk.jpg)
+
+| | |
+|---|---|
+| File | [`snowy-night-desk.jpg`](snowy-night-desk.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A lamplit desk by a window over snowy rooftops |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### City Night Bed
+
+[![City Night Bed](thumbs/city-night-bed.jpg)](city-night-bed.jpg)
+
+| | |
+|---|---|
+| File | [`city-night-bed.jpg`](city-night-bed.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A bedroom high above a city skyline |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Attic Studio Night
+
+[![Attic Studio Night](thumbs/attic-studio-night.jpg)](attic-studio-night.jpg)
+
+| | |
+|---|---|
+| File | [`attic-studio-night.jpg`](attic-studio-night.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A lamplit attic desk under a skylight full of stars |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Late Train Window
+
+[![Late Train Window](thumbs/late-train-window.jpg)](late-train-window.jpg)
+
+| | |
+|---|---|
+| File | [`late-train-window.jpg`](late-train-window.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A kitchen table by a window, with a train passing in the distance |
 | Author | Inglenook |
 | Date | 2027-01-02 |
 | Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |

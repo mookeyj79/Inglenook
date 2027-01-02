@@ -184,6 +184,7 @@ Wallpapers are optional. The theme must look complete without them. When the rep
 - **Night**: firelit or lamplit libraries and reading rooms, fireplaces.
 - **Paintings**: public domain landscape paintings of a cabin, chalet, cottage or mill in its landscape, and the open country around it. Painterly, with even color. Marked by their light like a photo. See [ADR 0017](docs/adr/0017-wallpapers-include-paintings.md).
 - **Illustrated rooms**, anime style included: a cozy, lived-in room by day or by lamplight. See [ADR 0020](docs/adr/0020-wallpapers-may-be-noncommercial-or-used-with-permission.md). These may be generated for Inglenook, once checked up close and approved by the owner. See [ADR 0021](docs/adr/0021-illustrated-rooms-may-be-generated.md).
+- **Lo-fi rooms**: generated too, a study or listening corner in clean lines and flat color, with nobody in it.
 
 A NonCommercial license or the artist's written permission is enough for an optional wallpaper, but such an image is never in a screenshot or on the preview site. A credit alone is not permission.
 

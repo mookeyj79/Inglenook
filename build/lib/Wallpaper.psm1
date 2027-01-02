@@ -8,7 +8,7 @@ Set-StrictMode -Version Latest
 
 # The groups wallpapers/README.md is laid out in, one ## heading each. An image's
 # group is the heading its section sits under, and says which pack it is in.
-$Groups = @('Photos', 'Paintings', 'Illustrated Rooms')
+$Groups = @('Photos', 'Paintings', 'Illustrated Rooms', 'Lo-fi Rooms')
 
 # Measured on a small copy of the image. A plain, softly lit photo reads
 # saturation under 15 and detail under 0.5. Busy photos (trees, shelves of

@@ -657,7 +657,7 @@ for ($i = 0; $i -lt $adds.Count; $i++) {
 if ($sections.Count) {
     Write-Host ''
     Write-Host 'Add each section to wallpapers/README.md, at the end of its group: Photos,'
-    Write-Host 'Paintings or Illustrated Rooms. For a pair, make it a #### subsection of the pair section'
+    Write-Host 'Paintings, Illustrated Rooms or Lo-fi Rooms. For a pair, make it a #### subsection of the pair section'
     Write-Host 'instead. Then run: pwsh build/wallpaper-packs.ps1 -Overview. Rewrite the Subject in one plain'
     if ($sources) { Write-Host "line, fill in the title, author, and date from its page, then run -Scrub:" }
     else { Write-Host 'line, and check the author and license against the Commons page:' }
