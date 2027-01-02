@@ -2609,7 +2609,7 @@ Test 'Wallpaper: which licenses pass, and which are restricted' {
         Assert-True (Test-WallpaperLicense $ok) "$ok passes"
         Assert-True (-not (Get-WallpaperReuse $ok)) "$ok is open"
     }
-    foreach ($limited in 'CC BY-NC 4.0', 'CC BY-NC-SA 3.0', 'Used with permission') {
+    foreach ($limited in 'CC BY-NC 4.0', 'CC BY-NC', 'CC BY-NC-SA 3.0', 'Used with permission') {
         Assert-True (Test-WallpaperLicense $limited) "$limited passes"
         Assert-True ([bool](Get-WallpaperReuse $limited)) "$limited is restricted"
     }

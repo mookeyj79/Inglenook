@@ -897,6 +897,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Date | 2025-12-26 |
 | Source | [store.kde.org](https://store.kde.org/p/2338346) |
 | License | CC BY-SA |
+| AI | The artist's description does not say whether AI was used |
 
 ### Sheep HQ After Hours
 
@@ -911,3 +912,4 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Date | 2025-12-25 |
 | Source | [store.kde.org](https://store.kde.org/p/2338212) |
 | License | CC BY-SA |
+| AI | The artist's description does not say whether AI was used |
