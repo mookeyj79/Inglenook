@@ -370,7 +370,9 @@ Wallpapers are chosen by taste: calm and cozy, with warm color that sits well wi
 
 A NonCommercial image or one used with permission is **restricted** ([ADR 0020](docs/adr/0020-wallpapers-may-be-noncommercial-or-used-with-permission.md)). It is never in a screenshot or on the preview site, and its section has a **Reuse** row, which `-Add` writes and `check.ps1` looks for.
 
-**To use an image with permission**, ask the artist in writing. Say that Inglenook is a free, open-source theme, and ask whether anyone may download and share the image, unchanged or resized, as part of it and its copies, for free, with their name and a link. Then write `wallpapers/permissions/<name>.md`: the artist's name as they want it shown, the date, where they answered (a link if it is public), your request, and their answer in their own words. Leave out email addresses. Add the image with `-License "Used with permission"`.
+**Use only free downloads that may already be shared.** The license, or a written permission the artist has already published, has to allow redistribution before you consider the image. Leave out paid packs, and images you would have to ask about: nobody writes to an artist for Inglenook. For a permission already published, write `wallpapers/permissions/<name>.md`: the artist's name as they show it, the date, a link to where they published it, and their own words. Leave out email addresses. Then add the image with `-License "Used with permission"`.
+
+`-Check` downloads two originals from Commons at a time, then prints the command that checks the rest. When Commons blocks the machine, the script says until when and exits 3, and every run before then stops without asking Commons.
 
 Lightness, saturation, and detail are grades. They rank search results and suggest a variant from lightness: `day` at L* 60 or above, `night` at 40 or below, `both` in between.
 

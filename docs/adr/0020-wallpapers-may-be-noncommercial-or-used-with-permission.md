@@ -16,3 +16,7 @@ Credit and a link are a condition of a license, not a replacement for one. An im
 - Permission covers what the repo does with the image: anyone may download and share it, unchanged or resized, as part of Inglenook and its copies, for free. "You can use it" from an artist is not enough to go on: ask for that.
 - The permission is recorded in `wallpapers/permissions/<name>.md`: who gave it, when, where, the request, and the answer in their words. No email addresses.
 - An artist can license only what is theirs. Fan art of someone else's characters or series also needs the owner's permission, so it stays out.
+
+## Amended 2027-01-02
+
+The owner does not ask artists for permission. A written permission still counts when the artist has already published it and it covers what is listed above. An image that would need asking stays out. The record then links to where the permission was published, and has no request. No wallpaper used permission when this was written.
