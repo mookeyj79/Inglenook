@@ -2582,16 +2582,17 @@ Test 'Wallpaper: a block is saved as long as the server asks, and a repeat doubl
     $ms = $now.ToUnixTimeMilliseconds()
     $b = Get-WallpaperBlock -Status 429 -RetryAfter '600' -Saved $null -Sent $now -Now $now
     Assert-Equal @(600, ($ms + 600000)) @($b.Seconds, $b.Until) 'the first block'
-    Assert-Equal 5 (Get-WallpaperBlock -Status 503 -Saved $null -Sent $now -Now $now).Seconds 'no Retry-After'
+    Assert-Equal 60 (Get-WallpaperBlock -Status 503 -Saved $null -Sent $now -Now $now).Seconds 'no Retry-After'
+    Assert-Equal 60 (Get-WallpaperBlock -Status 429 -RetryAfter '1' -Saved $null -Sent $now -Now $now).Seconds 'never under a minute'
     $over = @{ Until = $ms - 1000; Seconds = 40 }
     $b = Get-WallpaperBlock -Status 429 -RetryAfter '1' -Saved $over -Sent $now -Now $now
     Assert-Equal @(80, ($ms + 80000)) @($b.Seconds, $b.Until) 'a repeat doubles, whatever the server says'
     Assert-Equal 600 (Get-WallpaperBlock -Status 429 -RetryAfter '600' -Saved $over -Sent $now -Now $now).Seconds 'a longer Retry-After wins'
-    $running = @{ Until = $ms + 30000; Seconds = 40 }
+    $running = @{ Until = $ms + 90000; Seconds = 100 }
     $b = Get-WallpaperBlock -Status 429 -RetryAfter '1' -Saved $running -Sent $now.AddSeconds(-2) -Now $now
-    Assert-Equal @(40, ($ms + 30000)) @($b.Seconds, $b.Until) 'a request already on its way does not double'
-    $b = Get-WallpaperBlock -Status 429 -RetryAfter '90' -Saved $running -Sent $now.AddSeconds(-2) -Now $now
-    Assert-Equal @(90, ($ms + 90000)) @($b.Seconds, $b.Until) 'but it can extend the block'
+    Assert-Equal @(100, ($ms + 90000)) @($b.Seconds, $b.Until) 'a request already on its way does not double'
+    $b = Get-WallpaperBlock -Status 429 -RetryAfter '120' -Saved $running -Sent $now.AddSeconds(-2) -Now $now
+    Assert-Equal @(120, ($ms + 120000)) @($b.Seconds, $b.Until) 'but it can extend the block'
     Assert-Equal $null (Get-WallpaperBlock -Status 404 -Saved $over -Sent $now -Now $now) 'a 404 is no block'
 }
 
@@ -2985,7 +2986,12 @@ Test 'Entry: wallpaper.ps1 -Add -Source refuses a museum download that is not a 
 }
 
 Test 'Entry: wallpaper.ps1 -Search keeps the variant asked for, and says when Commons is busy' {
-    # The web calls are replaced before the script runs, so nothing goes to Commons.
+    # The web calls are replaced before the script runs, so nothing goes to
+    # Commons, and the cache is the test's own, so a real block cannot stop it.
+    $own = Join-Path $Tmp 'search'
+    $cache = Join-Path $own 'inglenook-wallpapers'
+    New-Item -ItemType Directory -Path $cache | Out-Null
+    Copy-Item (Join-Path ([System.IO.Path]::GetTempPath()) 'inglenook-wallpapers' '*ImageSharp*') $cache
     $gray = Join-Path $Tmp 'preview.ppm'
     New-TestImage $gray 480 270
     $title = 'File:Test ' + [guid]::NewGuid().ToString('N') + '.jpg'   # previews are cached by title
@@ -2998,6 +3004,7 @@ Test 'Entry: wallpaper.ps1 -Search keeps the variant asked for, and says when Co
         $file = Join-Path $Tmp 'answer.json'; [System.IO.File]::WriteAllText($file, ($Answer | ConvertTo-Json -Depth 9))
         $run = Join-Path $Tmp 'search.ps1'
         [System.IO.File]::WriteAllText($run, @"
+`$env:TMPDIR = `$env:TMP = `$env:TEMP = '$own'
 function Invoke-RestMethod { Get-Content -Raw '$file' | ConvertFrom-Json }
 function Invoke-WebRequest { param(`$Uri, `$OutFile, `$UserAgent) Copy-Item '$gray' `$OutFile }
 & '$(Join-Path $PSScriptRoot 'wallpaper.ps1')' -Search 'cabin' -Variant $Variant
@@ -3013,6 +3020,13 @@ exit `$LASTEXITCODE
     $r = & $search $busy 'day'
     Assert-Equal 3 $r.Exit "exit code when busy, output:`n$($r.Text)"
     Assert-True ($r.Text -like '*busy*' -and $r.Text -notlike '*Nothing found*') "busy is not said:`n$($r.Text)"
+    # Busy with status 200 is a block like a 429: saved, and doubled when repeated.
+    $saved = Join-Path $cache 'blocked-Commons.json'
+    Assert-Equal 60 (Get-Content -Raw $saved | ConvertFrom-Json).Seconds 'the busy reply saves a block'
+    Assert-Equal 3 (& $search $found 'day').Exit 'a run during the block'
+    Set-Content $saved (@{ Until = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() - 1; Seconds = 60 } | ConvertTo-Json)
+    Assert-Equal 3 (& $search $busy 'day').Exit 'busy again'
+    Assert-Equal 120 (Get-Content -Raw $saved | ConvertFrom-Json).Seconds 'a busy reply does not reset the wait'
 }
 
 # Runs wallpaper.ps1 with the web calls replaced and a cache of its own, so

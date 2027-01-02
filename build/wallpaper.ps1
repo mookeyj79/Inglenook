@@ -32,7 +32,7 @@
 
     Commons limits how fast one machine may ask. Requests are spaced out, even
     across parallel runs. If Commons still says it is busy (429 or 503), the
-    script prints until when to wait and exits 3. Every run until then stops
+    script prints until when to wait, at least a minute, and exits 3. Every run until then stops
     the same way without asking Commons, and a repeat doubles the wait. Then
     run the same command again. A museum's or artist's site has its own wait.
 
@@ -236,7 +236,7 @@ function Exit-Blocked([string]$Site, $Block) {
     $wait = [math]::Max(1, [math]::Ceiling(($Block.Until - [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()) / 1000))
     $words = if ($wait -ge 120) { "$([math]::Ceiling($wait / 60)) min" } else { "$wait s" }
     $at = [DateTimeOffset]::FromUnixTimeMilliseconds($Block.Until + 999).ToLocalTime().ToString('yyyy-MM-dd HH:mm:ss')
-    Write-Host "$Site is rate limiting this machine. Wait $words, until $at, then run the same command again."
+    Write-Host "$Site is busy or rate limiting this machine. Wait $words, until $at, then run the same command again."
     Write-Host 'What is already downloaded is cached and is not fetched again. Until then nothing is sent.'
     exit $RateLimitExit
 }
@@ -304,6 +304,11 @@ function Invoke-Polite([string]$Url, [scriptblock]$Request) {
         if (-not $block) { throw }
         Exit-Blocked $site $block
     }
+    # The Commons API can also say it is busy with status 200. That is a block
+    # too, not a success.
+    if ($answer -and $answer.PSObject.Properties['error'] -and $answer.error.code -match 'too-busy|ratelimited|maxlag') {
+        Exit-Blocked $site (Save-Block $site 503 $null $sent)
+    }
     Clear-Block $site $sent
     return $answer
 }
@@ -369,11 +374,8 @@ function Invoke-Commons([hashtable]$Query) {
     $uri = "$CommonsApi`?$($pairs -join '&')"
     $answer = Invoke-Polite $uri { Invoke-RestMethod -Uri $uri -UserAgent $UserAgent }
     # The API reports its own errors with status 200, and no results.
+    # Invoke-Polite has dealt with the busy ones.
     if ($answer.PSObject.Properties['error']) {
-        if ($answer.error.code -match 'too-busy|ratelimited|maxlag') {
-            Write-Host "Commons is busy ($($answer.error.code)). Wait a few minutes, then run the same command again."
-            exit $RateLimitExit
-        }
         throw "Commons answered with an error: $($answer.error.code): $($answer.error.info)"
     }
     return $answer

@@ -47,11 +47,10 @@ $ReuseNotes = [ordered]@{
 # Polite downloads from Wikimedia Commons. Requests are spaced at least
 # MinGapSeconds apart, across every running copy of the finder. On a 429 or
 # 503 the finder does not retry: it says how long to wait, as long as the
-# server asks (Retry-After) or, when it does not say, BaseSeconds, and stops.
-# Every copy of the finder keeps to that wait, and a repeat doubles it.
+# server asks (Retry-After) but at least MinBlockSeconds, and stops. Every copy of the finder keeps to that wait, and a repeat doubles it.
 # OriginalsPerCheck is how many originals one -Check downloads.
 # Attempts and MaxSeconds bound the delay a caller that does retry would use.
-$Polite = @{ MinGapSeconds = 1; OriginalsPerCheck = 2; Attempts = 5; BaseSeconds = 5; MaxSeconds = 120; RetryStatus = @(429, 503) }
+$Polite = @{ MinGapSeconds = 1; MinBlockSeconds = 60; OriginalsPerCheck = 2; Attempts = 5; BaseSeconds = 5; MaxSeconds = 120; RetryStatus = @(429, 503) }
 
 # One sRGB channel (0 to 255, not rounded) to linear light, as a lookup.
 function Get-LinearLight([double]$Channel) {
@@ -100,6 +99,7 @@ function Get-WallpaperBlock {
     )
     [long]$seconds = Get-WallpaperRetryDelay -Status $Status -Attempt 1 -RetryAfter $RetryAfter -Now $Now
     if ($seconds -lt 0) { return }
+    $seconds = [math]::Max($seconds, $Polite.MinBlockSeconds)
     $repeat = $Saved -and $Sent.ToUnixTimeMilliseconds() -ge $Saved.Until
     if ($repeat) { $seconds = [math]::Max($seconds, 2 * $Saved.Seconds) }
     $until = $Now.ToUnixTimeMilliseconds() + 1000 * $seconds
