@@ -3007,6 +3007,14 @@ function New-TestImage([string]$Path, [int]$Width, [int]$Height) {
     try { $fs.Write($head, 0, $head.Length); $fs.Write($body, 0, $body.Length) } finally { $fs.Dispose() }
 }
 
+function Copy-ImageSharp([string]$Cache) {
+    # Puts ImageSharp in a test's own cache, and fetches it first when no earlier
+    # test or run has, as on a new CI machine.
+    Import-Module (Join-Path $PSScriptRoot 'lib' 'Picture.psm1')
+    Import-ImageSharp
+    Copy-Item (Join-Path ([System.IO.Path]::GetTempPath()) 'inglenook-wallpapers' '*ImageSharp*') $Cache
+}
+
 Test 'Entry: wallpaper.ps1 -Check passes a wide image and fails a small one' {
     # A local file, so nothing goes to Commons. ImageSharp is fetched once
     # from NuGet if it is not cached yet.
@@ -3043,7 +3051,7 @@ Test 'Entry: wallpaper.ps1 -Search keeps the variant asked for, and says when Co
     $own = Join-Path $Tmp 'search'
     $cache = Join-Path $own 'inglenook-wallpapers'
     New-Item -ItemType Directory -Path $cache | Out-Null
-    Copy-Item (Join-Path ([System.IO.Path]::GetTempPath()) 'inglenook-wallpapers' '*ImageSharp*') $cache
+    Copy-ImageSharp $cache
     $gray = Join-Path $Tmp 'preview.ppm'
     New-TestImage $gray 480 270
     $title = 'File:Test ' + [guid]::NewGuid().ToString('N') + '.jpg'   # previews are cached by title
@@ -3088,8 +3096,8 @@ function Invoke-OfflineWallpaper([string]$Folder, [string[]]$Arguments, [string]
     $cache = Join-Path $Folder 'inglenook-wallpapers'
     if (-not (Test-Path $cache)) {
         New-Item -ItemType Directory -Path $cache | Out-Null
-        # ImageSharp, if it is cached, so it is not fetched again.
-        Copy-Item (Join-Path ([System.IO.Path]::GetTempPath()) 'inglenook-wallpapers' '*ImageSharp*') $cache
+        # The run's web calls are fake, so it cannot fetch ImageSharp itself.
+        Copy-ImageSharp $cache
         New-TestImage (Join-Path $Folder 'answer.ppm') 1920 1080
         [System.IO.File]::WriteAllText((Join-Path $Folder 'run.ps1'), @'
 param($Script, $Folder, $RetryAfter, $List)
