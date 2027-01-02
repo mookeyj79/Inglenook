@@ -99,6 +99,7 @@ For every landing (`/land`, "merge this"). You work out the reshoots, never the 
 2. **After the run delivers, a subagent looks at every new shot** at full size, before the rolling PR merges.
    - Leave a bad shot out ("Leave out a bad shot" in CONTRIBUTING.md, step 7), so the port keeps its old picture, and fix it in its own PR. Merge the good ones without waiting.
    - Ask the user only when it is unclear whether a change is intended, or the theme's look needs a decision.
+   - The rolling PR's checks are held until someone approves them. After the look at the shots, approve them yourself with `gh api --method POST repos/mookeyj79/Inglenook/actions/runs/<id>/approve`, but only when the user has agreed to that in this session. Otherwise ask.
 3. **Show the user the merged shots, and report** which ports were reshot and why. Only list manual-recipe ports. Otherwise mention a port only if it keeps failing or needs shooting by hand.
 
 ## Agent skills
