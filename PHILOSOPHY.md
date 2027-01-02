@@ -178,12 +178,12 @@ FiraCode Nerd Font Mono in terminals, terminal apps and wherever an app shows co
 
 ## Wallpapers
 
-Wallpapers are optional. The theme must look complete without them. When the repo ships one, it is a found image with a license that allows redistribution and a recorded credit, chosen by taste and paired Day and Night where possible.
+Wallpapers are optional. The theme must look complete without them. When the repo ships one, it is a found image, or an illustrated room made for Inglenook, with a license that allows redistribution and a recorded credit, chosen by taste and paired Day and Night where possible.
 
 - **Day**: sunlit cabin interiors, window light on plants, a forest seen through a window.
 - **Night**: firelit or lamplit libraries and reading rooms, fireplaces.
 - **Paintings**: public domain landscape paintings of a cabin, chalet, cottage or mill in its landscape, and the open country around it. Painterly, with even color. Marked by their light like a photo. See [ADR 0017](docs/adr/0017-wallpapers-include-paintings.md).
-- **Illustrated rooms**, anime style included: a cozy, lived-in room by day or by lamplight. See [ADR 0020](docs/adr/0020-wallpapers-may-be-noncommercial-or-used-with-permission.md).
+- **Illustrated rooms**, anime style included: a cozy, lived-in room by day or by lamplight. See [ADR 0020](docs/adr/0020-wallpapers-may-be-noncommercial-or-used-with-permission.md). These may be generated for Inglenook, once checked up close and approved by the owner. See [ADR 0021](docs/adr/0021-illustrated-rooms-may-be-generated.md).
 
 A NonCommercial license or the artist's written permission is enough for an optional wallpaper, but such an image is never in a screenshot or on the preview site. A credit alone is not permission.
 
@@ -241,7 +241,7 @@ Every palette change rebuilds every port. CI fails if any committed output does 
 - **Accent.** Firelight, and only firelight. See [ADR 0004](docs/adr/0004-one-accent-firelight.md).
 - **Bright terminal colors.** Same hue, slightly stronger. See [ADR 0005](docs/adr/0005-bright-ansi-same-hue-slightly-stronger.md).
 - **Fonts.** FiraCode for terminals and code, Ubuntu Sans for the rest. See [ADR 0018](docs/adr/0018-firacode-and-ubuntu-sans.md).
-- **Wallpapers.** Found images, chosen by taste. See [ADR 0007](docs/adr/0007-wallpapers-are-found-images-chosen-by-taste.md). Paintings count, and palette-made art does not. See [ADR 0017](docs/adr/0017-wallpapers-include-paintings.md). So do illustrated rooms, NonCommercial licenses and the artist's permission. See [ADR 0020](docs/adr/0020-wallpapers-may-be-noncommercial-or-used-with-permission.md).
+- **Wallpapers.** Found images, chosen by taste. See [ADR 0007](docs/adr/0007-wallpapers-are-found-images-chosen-by-taste.md). Paintings count, and palette-made art does not. See [ADR 0017](docs/adr/0017-wallpapers-include-paintings.md). So do illustrated rooms, NonCommercial licenses and the artist's permission. See [ADR 0020](docs/adr/0020-wallpapers-may-be-noncommercial-or-used-with-permission.md). Illustrated rooms may also be generated for Inglenook. See [ADR 0021](docs/adr/0021-illustrated-rooms-may-be-generated.md).
 - **Port icons.** Single-color, colored by the page. See [ADR 0008](docs/adr/0008-port-icons-are-single-color.md).
 - **Search matches.** A steel wash for every match, firelight for the one at the cursor. See [ADR 0009](docs/adr/0009-matches-are-steel-the-current-match-is-firelight.md).
 - **Pending screenshots.** A port with hand-taken shots may ship before they are taken, marked on its card. See [ADR 0011](docs/adr/0011-hand-shot-ports-may-ship-before-their-shots.md).

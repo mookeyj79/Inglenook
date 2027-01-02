@@ -4,7 +4,7 @@ Optional desktop wallpapers that go well with Inglenook, each marked with the va
 
 Port screenshots and the preview site show Cabin Seating in Day and Mission Fireplace in Night. The `web/` folder holds the smaller copies the site loads.
 
-Every image is a found photo, a public domain painting or an illustrated room, with a license that allows redistribution. Its author, source, and license are listed in its section below. Select a thumbnail to go there. An image that suits both variants is shown under Day and Night.
+Every image is a found photo, a public domain painting or an illustrated room, with a license that allows redistribution. Most illustrated rooms are AI-generated, some of them for Inglenook, and their sections say so. Its author, source, and license are listed in its section below. Select a thumbnail to go there. An image that suits both variants is shown under Day and Night.
 
 <!-- overview: written by build/wallpaper-packs.ps1 -Overview -->
 
@@ -20,8 +20,8 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 
 | | [Illustrated Rooms](#illustrated-rooms) |
 |---|---|
-| **Day** (3) | <a href="#cottage-kitchen-fields"><img src="thumbs/cottage-kitchen-fields.jpg" alt="Cottage Kitchen Fields" title="Cottage Kitchen Fields" width="150"></a> <a href="#cottage-study"><img src="thumbs/cottage-study.jpg" alt="Cottage Study" title="Cottage Study" width="150"></a> <a href="#sunny-study"><img src="thumbs/sunny-study.jpg" alt="Sunny Study" title="Sunny Study" width="150"></a> |
-| **Night** (8) | <a href="#winter-dreams"><img src="thumbs/winter-dreams.jpg" alt="Winter Dreams" title="Winter Dreams" width="150"></a> <a href="#sheep-hq-after-hours"><img src="thumbs/sheep-hq.jpg" alt="Sheep HQ After Hours" title="Sheep HQ After Hours" width="150"></a> <a href="#polar-library"><img src="thumbs/polar-library.jpg" alt="Polar Library" title="Polar Library" width="150"></a> <a href="#one-lamp"><img src="thumbs/one-lamp.jpg" alt="One Lamp" title="One Lamp" width="150"></a> <a href="#study-fireplace"><img src="thumbs/study-fireplace.jpg" alt="Study Fireplace" title="Study Fireplace" width="150"></a> <a href="#3-am-library"><img src="thumbs/late-library.jpg" alt="3 AM Library" title="3 AM Library" width="150"></a> <a href="#night-desk"><img src="thumbs/night-desk.jpg" alt="Night Desk" title="Night Desk" width="150"></a> <a href="#sleepy-eyes"><img src="thumbs/sleepy-eyes.jpg" alt="Sleepy Eyes" title="Sleepy Eyes" width="150"></a> |
+| **Day** (10) | <a href="#cottage-kitchen-fields"><img src="thumbs/cottage-kitchen-fields.jpg" alt="Cottage Kitchen Fields" title="Cottage Kitchen Fields" width="150"></a> <a href="#cottage-study"><img src="thumbs/cottage-study.jpg" alt="Cottage Study" title="Cottage Study" width="150"></a> <a href="#sunny-study"><img src="thumbs/sunny-study.jpg" alt="Sunny Study" title="Sunny Study" width="150"></a> <a href="#window-seat"><img src="thumbs/window-seat.jpg" alt="Window Seat" title="Window Seat" width="150"></a> <a href="#breakfast-table"><img src="thumbs/breakfast-table.jpg" alt="Breakfast Table" title="Breakfast Table" width="150"></a> <a href="#garden-studio"><img src="thumbs/garden-studio.jpg" alt="Garden Studio" title="Garden Studio" width="150"></a> <a href="#whitewashed-bedroom"><img src="thumbs/whitewashed-bedroom.jpg" alt="Whitewashed Bedroom" title="Whitewashed Bedroom" width="150"></a> <a href="#stone-reading-room"><img src="thumbs/stone-reading-room.jpg" alt="Stone Reading Room" title="Stone Reading Room" width="150"></a> <a href="#rainy-garden-room"><img src="thumbs/rainy-garden-room.jpg" alt="Rainy Garden Room" title="Rainy Garden Room" width="150"></a> <a href="#snowy-morning"><img src="thumbs/snowy-morning.jpg" alt="Snowy Morning" title="Snowy Morning" width="150"></a> |
+| **Night** (10) | <a href="#winter-dreams"><img src="thumbs/winter-dreams.jpg" alt="Winter Dreams" title="Winter Dreams" width="150"></a> <a href="#sheep-hq-after-hours"><img src="thumbs/sheep-hq.jpg" alt="Sheep HQ After Hours" title="Sheep HQ After Hours" width="150"></a> <a href="#polar-library"><img src="thumbs/polar-library.jpg" alt="Polar Library" title="Polar Library" width="150"></a> <a href="#one-lamp"><img src="thumbs/one-lamp.jpg" alt="One Lamp" title="One Lamp" width="150"></a> <a href="#study-fireplace"><img src="thumbs/study-fireplace.jpg" alt="Study Fireplace" title="Study Fireplace" width="150"></a> <a href="#3-am-library"><img src="thumbs/late-library.jpg" alt="3 AM Library" title="3 AM Library" width="150"></a> <a href="#night-desk"><img src="thumbs/night-desk.jpg" alt="Night Desk" title="Night Desk" width="150"></a> <a href="#sleepy-eyes"><img src="thumbs/sleepy-eyes.jpg" alt="Sleepy Eyes" title="Sleepy Eyes" width="150"></a> <a href="#fireside-library"><img src="thumbs/fireside-library.jpg" alt="Fireside Library" title="Fireside Library" width="150"></a> <a href="#attic-at-night"><img src="thumbs/attic-at-night.jpg" alt="Attic at Night" title="Attic at Night" width="150"></a> |
 
 <!-- /overview -->
 
@@ -899,3 +899,138 @@ sh ~/.local/share/backgrounds/"Day Photos"/uninstall.sh
 | Source | [deviantart.com](https://www.deviantart.com/purrplecatmusic/art/Sleepy-Eyes-1408339748) |
 | License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | AI | The artist's page has no AI label |
+
+### Window Seat
+
+[![Window Seat](thumbs/window-seat.jpg)](window-seat.jpg)
+
+| | |
+|---|---|
+| File | [`window-seat.jpg`](window-seat.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A cushioned window seat in a timber cabin, looking over a lake and pines |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Breakfast Table
+
+[![Breakfast Table](thumbs/breakfast-table.jpg)](breakfast-table.jpg)
+
+| | |
+|---|---|
+| File | [`breakfast-table.jpg`](breakfast-table.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A round table set for two in a cottage kitchen, by an open window |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Garden Studio
+
+[![Garden Studio](thumbs/garden-studio.jpg)](garden-studio.jpg)
+
+| | |
+|---|---|
+| File | [`garden-studio.jpg`](garden-studio.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | Potted plants on a long workbench under a wide window, with leaf shadows on the floor |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Whitewashed Bedroom
+
+[![Whitewashed Bedroom](thumbs/whitewashed-bedroom.jpg)](whitewashed-bedroom.jpg)
+
+| | |
+|---|---|
+| File | [`whitewashed-bedroom.jpg`](whitewashed-bedroom.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A plain cottage bedroom with a jug of lavender and a window over a meadow |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Stone Reading Room
+
+[![Stone Reading Room](thumbs/stone-reading-room.jpg)](stone-reading-room.jpg)
+
+| | |
+|---|---|
+| File | [`stone-reading-room.jpg`](stone-reading-room.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A green armchair at an arched window in a stone house, over a river valley |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Rainy Garden Room
+
+[![Rainy Garden Room](thumbs/rainy-garden-room.jpg)](rainy-garden-room.jpg)
+
+| | |
+|---|---|
+| File | [`rainy-garden-room.jpg`](rainy-garden-room.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A cream sofa in a glass garden room on a rainy day |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Snowy Morning
+
+[![Snowy Morning](thumbs/snowy-morning.jpg)](snowy-morning.jpg)
+
+| | |
+|---|---|
+| File | [`snowy-morning.jpg`](snowy-morning.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Day |
+| Subject | A pine cabin with a wood stove and a wide window over snowy mountains |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Fireside Library
+
+[![Fireside Library](thumbs/fireside-library.jpg)](fireside-library.jpg)
+
+| | |
+|---|---|
+| File | [`fireside-library.jpg`](fireside-library.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A red leather armchair in front of a fire, between walls of books |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |
+
+### Attic at Night
+
+[![Attic at Night](thumbs/attic-at-night.jpg)](attic-at-night.jpg)
+
+| | |
+|---|---|
+| File | [`attic-at-night.jpg`](attic-at-night.jpg), 3840 × 2160, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A lamplit attic bedroom under a skylight |
+| Author | Inglenook |
+| Date | 2027-01-02 |
+| Source | [Made for Inglenook](https://github.com/mookeyj79/Inglenook/blob/main/docs/adr/0021-illustrated-rooms-may-be-generated.md) |
+| License | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| AI | Generated for Inglenook with OpenAI's gpt-image-2.6-sunburst, then checked and corrected |

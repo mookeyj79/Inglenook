@@ -148,7 +148,7 @@ _Avoid_: Lock, freeze
 ## Wallpapers
 
 **Wallpaper**:
-An optional found image that goes with the theme, marked with the variant it suits: day, night, or both.
+An optional image that goes with the theme, marked with the variant it suits: day, night, or both. Found, except for generated rooms.
 _Avoid_: Background image
 
 **Wallpaper pair**:
@@ -157,6 +157,10 @@ Two wallpapers of the same kind of scene, one for Day and one for Night.
 **Wallpaper pack**:
 One group of wallpapers (Photos, Paintings or Illustrated Rooms) in one variant, built for Windows and for Linux by `build/wallpaper-packs.ps1`.
 _Avoid_: Theme pack, collection
+
+**Generated room**:
+An illustrated room an image generator made for Inglenook, checked up close and approved by the owner.
+_Avoid_: AI wallpaper (many found ones are AI-generated too)
 
 **Restricted wallpaper**:
 A wallpaper with a NonCommercial license, or used with its artist's permission. Never in a screenshot or on the preview site.
