@@ -2577,6 +2577,25 @@ Test 'Wallpaper: retry delays for a rate-limited download' {
     Assert-Equal -1 (Get-WallpaperRetryDelay -Status 429 -Attempt 5) 'attempts spent'
 }
 
+Test 'Wallpaper: a block is saved as long as the server asks, and a repeat doubles it' {
+    $now = [datetimeoffset]::new(2026, 11, 16, 12, 0, 0, [timespan]::Zero)
+    $ms = $now.ToUnixTimeMilliseconds()
+    $b = Get-WallpaperBlock -Status 429 -RetryAfter '600' -Saved $null -Sent $now -Now $now
+    Assert-Equal @(600, ($ms + 600000)) @($b.Seconds, $b.Until) 'the first block'
+    Assert-Equal 60 (Get-WallpaperBlock -Status 503 -Saved $null -Sent $now -Now $now).Seconds 'no Retry-After'
+    Assert-Equal 60 (Get-WallpaperBlock -Status 429 -RetryAfter '1' -Saved $null -Sent $now -Now $now).Seconds 'never under a minute'
+    $over = @{ Until = $ms - 1000; Seconds = 40 }
+    $b = Get-WallpaperBlock -Status 429 -RetryAfter '1' -Saved $over -Sent $now -Now $now
+    Assert-Equal @(80, ($ms + 80000)) @($b.Seconds, $b.Until) 'a repeat doubles, whatever the server says'
+    Assert-Equal 600 (Get-WallpaperBlock -Status 429 -RetryAfter '600' -Saved $over -Sent $now -Now $now).Seconds 'a longer Retry-After wins'
+    $running = @{ Until = $ms + 90000; Seconds = 100 }
+    $b = Get-WallpaperBlock -Status 429 -RetryAfter '1' -Saved $running -Sent $now.AddSeconds(-2) -Now $now
+    Assert-Equal @(100, ($ms + 90000)) @($b.Seconds, $b.Until) 'a request already on its way does not double'
+    $b = Get-WallpaperBlock -Status 429 -RetryAfter '120' -Saved $running -Sent $now.AddSeconds(-2) -Now $now
+    Assert-Equal @(120, ($ms + 120000)) @($b.Seconds, $b.Until) 'but it can extend the block'
+    Assert-Equal $null (Get-WallpaperBlock -Status 404 -Saved $over -Sent $now -Now $now) 'a 404 is no block'
+}
+
 Test 'Wallpaper: credit and README section of a Commons file' {
     $c = [pscustomobject]@{ Title = 'File:Room.jpg'; Width = 4000; Height = 3000; Page = 'https://commons.wikimedia.org/wiki/File:Room.jpg'
         License = 'CC BY-SA 4.0'; LicenseUrl = 'https://creativecommons.org/licenses/by-sa/4.0'; Author = 'Ann'; AuthorUrl = 'https://example.org/ann'
@@ -2967,7 +2986,12 @@ Test 'Entry: wallpaper.ps1 -Add -Source refuses a museum download that is not a 
 }
 
 Test 'Entry: wallpaper.ps1 -Search keeps the variant asked for, and says when Commons is busy' {
-    # The web calls are replaced before the script runs, so nothing goes to Commons.
+    # The web calls are replaced before the script runs, so nothing goes to
+    # Commons, and the cache is the test's own, so a real block cannot stop it.
+    $own = Join-Path $Tmp 'search'
+    $cache = Join-Path $own 'inglenook-wallpapers'
+    New-Item -ItemType Directory -Path $cache | Out-Null
+    Copy-Item (Join-Path ([System.IO.Path]::GetTempPath()) 'inglenook-wallpapers' '*ImageSharp*') $cache
     $gray = Join-Path $Tmp 'preview.ppm'
     New-TestImage $gray 480 270
     $title = 'File:Test ' + [guid]::NewGuid().ToString('N') + '.jpg'   # previews are cached by title
@@ -2980,6 +3004,7 @@ Test 'Entry: wallpaper.ps1 -Search keeps the variant asked for, and says when Co
         $file = Join-Path $Tmp 'answer.json'; [System.IO.File]::WriteAllText($file, ($Answer | ConvertTo-Json -Depth 9))
         $run = Join-Path $Tmp 'search.ps1'
         [System.IO.File]::WriteAllText($run, @"
+`$env:TMPDIR = `$env:TMP = `$env:TEMP = '$own'
 function Invoke-RestMethod { Get-Content -Raw '$file' | ConvertFrom-Json }
 function Invoke-WebRequest { param(`$Uri, `$OutFile, `$UserAgent) Copy-Item '$gray' `$OutFile }
 & '$(Join-Path $PSScriptRoot 'wallpaper.ps1')' -Search 'cabin' -Variant $Variant
@@ -2995,6 +3020,106 @@ exit `$LASTEXITCODE
     $r = & $search $busy 'day'
     Assert-Equal 3 $r.Exit "exit code when busy, output:`n$($r.Text)"
     Assert-True ($r.Text -like '*busy*' -and $r.Text -notlike '*Nothing found*') "busy is not said:`n$($r.Text)"
+    # Busy with status 200 is a block like a 429: saved, and doubled when repeated.
+    $saved = Join-Path $cache 'blocked-Commons.json'
+    Assert-Equal 60 (Get-Content -Raw $saved | ConvertFrom-Json).Seconds 'the busy reply saves a block'
+    Assert-Equal 3 (& $search $found 'day').Exit 'a run during the block'
+    Set-Content $saved (@{ Until = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() - 1; Seconds = 60 } | ConvertTo-Json)
+    Assert-Equal 3 (& $search $busy 'day').Exit 'busy again'
+    Assert-Equal 120 (Get-Content -Raw $saved | ConvertFrom-Json).Seconds 'a busy reply does not reset the wait'
+}
+
+# Runs wallpaper.ps1 with the web calls replaced and a cache of its own, so
+# nothing goes to Commons and no block reaches the real cache. Returns
+# @{ Exit; Text; Sent }, Sent being the URLs asked for.
+function Invoke-OfflineWallpaper([string]$Folder, [string[]]$Arguments, [string]$RetryAfter) {
+    $cache = Join-Path $Folder 'inglenook-wallpapers'
+    if (-not (Test-Path $cache)) {
+        New-Item -ItemType Directory -Path $cache | Out-Null
+        # ImageSharp, if it is cached, so it is not fetched again.
+        Copy-Item (Join-Path ([System.IO.Path]::GetTempPath()) 'inglenook-wallpapers' '*ImageSharp*') $cache
+        New-TestImage (Join-Path $Folder 'answer.ppm') 1920 1080
+        [System.IO.File]::WriteAllText((Join-Path $Folder 'run.ps1'), @'
+param($Script, $Folder, $RetryAfter, $List)
+function Send-Fake($Uri) {
+    Add-Content (Join-Path $Folder 'sent.txt') $Uri
+    if (-not $RetryAfter) { return }
+    $resp = [System.Net.Http.HttpResponseMessage]::new([System.Net.HttpStatusCode]429)
+    $resp.Headers.Add('Retry-After', $RetryAfter)
+    throw [Microsoft.PowerShell.Commands.HttpResponseException]::new('Too many requests', $resp)
+}
+function Invoke-RestMethod { param($Uri, $UserAgent)
+    Send-Fake $Uri
+    $titles = [uri]::UnescapeDataString([regex]::Match($Uri, 'titles=([^&]*)').Groups[1].Value) -split '\|'
+    $pages = foreach ($t in $titles) { @{ title = $t; imageinfo = @(@{
+        width = 1920; height = 1080; mime = 'image/jpeg'; url = "https://upload.wikimedia.org/$($t -replace '\W', '_')"; thumburl = 'https://upload.wikimedia.org/t'; descriptionurl = 'https://commons.wikimedia.org/a'
+        extmetadata = @{ LicenseShortName = @{ value = 'CC0' }; Artist = @{ value = 'Ann' } } }) } }
+    @{ query = @{ pages = @($pages) } } | ConvertTo-Json -Depth 9 | ConvertFrom-Json
+}
+function Invoke-WebRequest { param($Uri, $OutFile, $UserAgent) Send-Fake $Uri; Copy-Item (Join-Path $Folder 'answer.ppm') $OutFile }
+$a = $List | ConvertFrom-Json -AsHashtable
+& $Script @a
+exit $LASTEXITCODE
+'@)
+    }
+    $sent = Join-Path $Folder 'sent.txt'
+    Remove-Item $sent -ErrorAction Ignore
+    $list = @{ $Arguments[0].TrimStart('-') = $Arguments[1] } | ConvertTo-Json -Compress
+    $old = @{}
+    foreach ($k in 'TMPDIR', 'TMP', 'TEMP') { $old[$k] = [Environment]::GetEnvironmentVariable($k); [Environment]::SetEnvironmentVariable($k, $Folder) }
+    try { $out = & (Get-Process -Id $PID).Path -NoProfile -File (Join-Path $Folder 'run.ps1') (Join-Path $PSScriptRoot 'wallpaper.ps1') $Folder $RetryAfter $list 2>&1; $exit = $LASTEXITCODE }
+    finally { foreach ($k in $old.Keys) { [Environment]::SetEnvironmentVariable($k, $old[$k]) } }
+    return @{ Exit = $exit; Text = ($out | ForEach-Object { "$_" }) -join "`n"; Sent = @(if (Test-Path $sent) { Get-Content $sent }) }
+}
+
+Test 'Entry: wallpaper.ps1 remembers a block by Commons, doubles a repeat, and forgets it after a success' {
+    $folder = Join-Path $Tmp 'blocked'
+    $saved = Join-Path $folder 'inglenook-wallpapers' 'blocked-Commons.json'
+    $ends = { param($Seconds) $b = Get-Content -Raw $saved | ConvertFrom-Json; $b.Until = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() - 1; if ($Seconds) { $b.Seconds = $Seconds }; Set-Content $saved ($b | ConvertTo-Json) }
+    $one = @('-Check', 'File:One.jpg')
+    $r = Invoke-OfflineWallpaper $folder $one '600'
+    Assert-Equal 3 $r.Exit "the first 429:`n$($r.Text)"
+    Assert-True ($r.Text -match 'Wait 10 min, until \d{4}-\d\d-\d\d \d\d:\d\d:\d\d') "when to retry:`n$($r.Text)"
+    Assert-Equal 1 $r.Sent.Count 'asked once'
+    $r = Invoke-OfflineWallpaper $folder $one ''
+    Assert-Equal 3 $r.Exit "a second run during the block:`n$($r.Text)"
+    Assert-Equal 0 $r.Sent.Count 'nothing is sent during the block'
+    Assert-True ($r.Text -match 'until \d{4}-') "when to retry:`n$($r.Text)"
+    & $ends
+    $r = Invoke-OfflineWallpaper $folder $one '1'
+    Assert-Equal 3 $r.Exit "refused again:`n$($r.Text)"
+    Assert-Equal 1200 (Get-Content -Raw $saved | ConvertFrom-Json).Seconds 'the wait doubles'
+    & $ends
+    $r = Invoke-OfflineWallpaper $folder $one ''
+    Assert-Equal 0 $r.Exit "after the block:`n$($r.Text)"
+    Assert-True (-not (Test-Path $saved)) 'a success forgets the block'
+    # The details come from Commons, then the original is refused: same block.
+    $null = Invoke-OfflineWallpaper $folder @('-Check', 'File:One.jpg|File:Two.jpg') ''
+    Remove-Item (Join-Path $folder 'inglenook-wallpapers' 'full-File_Two.jpg')
+    $r = Invoke-OfflineWallpaper $folder @('-Check', 'File:Two.jpg') '30'
+    Assert-Equal 3 $r.Exit "a refused download:`n$($r.Text)"
+    Assert-True ($r.Sent.Count -eq 1 -and $r.Sent[0] -like 'https://upload.*') "the download was asked for: $($r.Sent)"
+    Assert-True (Test-Path $saved) 'a refused download saves the block'
+}
+
+Test 'Entry: wallpaper.ps1 -Check downloads two originals, then prints the command for the rest' {
+    $folder = Join-Path $Tmp 'batches'
+    $originals = { param($Run) @($Run.Sent | Where-Object { $_ -like 'https://upload.*' }).Count }
+    $r = Invoke-OfflineWallpaper $folder @('-Check', "File:A.jpg|File:B.jpg|File:C's.jpg|File:D.jpg|File:E.jpg") ''
+    Assert-Equal 0 $r.Exit "the first run:`n$($r.Text)"
+    Assert-Equal 2 (& $originals $r) 'two downloads'
+    Assert-True $r.Text.Contains('2 of 2 checked pass.') "only the checked ones count:`n$($r.Text)"
+    Assert-True $r.Text.Contains("pwsh build/wallpaper.ps1 -Check `"File:C's.jpg|File:D.jpg|File:E.jpg`"") "the command for the rest:`n$($r.Text)"
+    $r = Invoke-OfflineWallpaper $folder @('-Check', "File:A.jpg|File:C's.jpg|File:D.jpg|File:E.jpg|File:B.jpg") ''
+    Assert-Equal 2 (& $originals $r) 'cached originals do not count'
+    Assert-True ($r.Text.Contains('4 of 4 checked pass.') -and $r.Text.Contains('-Check "File:E.jpg"')) "cached ones are checked, one is left:`n$($r.Text)"
+    $r = Invoke-OfflineWallpaper $folder @('-Check', 'File:E.jpg') ''
+    Assert-Equal 1 (& $originals $r) 'the last one'
+    Assert-True (-not $r.Text.Contains('To go on')) "nothing is left:`n$($r.Text)"
+    if (-not $IsWindows) {
+        $r = Invoke-OfflineWallpaper $folder @('-Check', 'File:F.jpg|File:G.jpg|File:$H''s.jpg') ''
+        Assert-True $r.Text.Contains("-Check 'File:`$H'\''s.jpg'") "a dollar sign is quoted:`n$($r.Text)"
+    }
 }
 
 Test 'Entry: contrast.ps1 lists every measurement of the palette and passes' {

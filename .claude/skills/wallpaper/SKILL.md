@@ -12,8 +12,15 @@ Wallpapers are optional found images that go with the theme (ADR 0007). The them
 
 Gates (the script refuses an image that fails one):
 
-- **License** allows redistribution: CC0, public domain, CC BY, or CC BY-SA. Also CC BY-NC, CC BY-NC-SA, and the artist's written permission, which make a wallpaper restricted (ADR 0020): never in a screenshot or on the preview site. A credit alone is not permission.
+- **License** allows redistribution: CC0, public domain, CC BY, or CC BY-SA. Also CC BY-NC, CC BY-NC-SA, and a written permission the artist has already published, which make a wallpaper restricted (ADR 0020): never in a screenshot or on the preview site. A credit alone is not permission.
 - **Format**: a landscape JPEG at least 1920 px wide.
+
+Search limits (the owner's):
+
+- **Free downloads only.** Skip anything with a price, paid packs included.
+- **Already licensed.** Use an image only when its license already allows redistribution. Drop one that would need asking: never contact an artist, draft a message to one, or list it as a lead.
+- **Meet the count.** When the user asks for a number, find that many for each variant, day and night, before showing a picker. If it can't be met, say so plainly with the number found, and keep the target.
+- **Best of each scene.** Group near-duplicates (the same room or scene) and show only the best of each. A group counts as one.
 
 Grades (they rank results and never refuse):
 
@@ -42,17 +49,17 @@ Grades up to 50 Commons results from previews (about a minute), calmest first. `
 
 To find the other half of a pair, search for the same kind of subject with the other variant, for example `-Search "library fireplace" -Variant night` for a sunlit reading room.
 
-## 2. Check the originals, all in one run
+## 2. Check the originals, two downloads at a time
 
 ```
 pwsh build/wallpaper.ps1 -Check "File:<one>.jpg|File:<two>.jpg|File:<three>.jpg"
 ```
 
-Put every candidate in one `-Check`, separated by `|`; never one run per file. Previews can be off by a little. `-Check` grades each original, and those grades count. It prints each file's credit (author, date, source, license, with links), so do not query the Commons API or download the files yourself: the script has it all. It exits 1 if any file fails a gate.
+List the candidates in one `-Check`, separated by `|`. It downloads two originals, then prints the exact command for the rest: run that next, one run at a time, until none are left. Cached originals don't count toward the two. Previews can be off by a little. `-Check` grades each original, and those grades count. It prints each file's credit (author, date, source, license, with links), so do not query the Commons API or download the files yourself: the script has it all. It exits 1 if any file fails a gate.
 
 Each original and its Commons details are cached outside the repo, so a later `-Add` of the same file downloads nothing.
 
-The script paces its requests to Commons, even across parallel runs. If Commons says it is busy, the script prints how long to wait and exits 3. Wait that long, then run the same command once; retrying sooner extends the block. Do not loop it.
+The script paces its requests to Commons, even across parallel runs. If Commons says it is busy, the script prints when to retry and exits 3. Wait until then, and run the same command once. Any run before then exits 3 without asking Commons, and being refused again doubles the wait.
 
 ## 3. Read the Commons page yourself
 
@@ -65,7 +72,7 @@ If anything is unclear, stop and ask the user. Do not add it.
 
 ## 4. Show the user before adding
 
-List the candidates with their Commons links, grades, and suggested variant, and let the user pick the image and its mark. Taste is theirs, not the script's.
+Check the count for each variant and drop near-duplicates first (the search limits above). List the candidates with their Commons links, grades, and suggested variant, and let the user pick the image and its mark. Taste is theirs, not the script's.
 
 ## 5. Add
 
@@ -86,7 +93,7 @@ pwsh build/wallpaper.ps1 -Add "<image url>|<image url>" -Source "<museum page>|<
 
 For the Art Institute of Chicago, the image URL is `https://www.artic.edu/iiif/2/<image_id>/full/3000,/0/default.jpg`, the same 3000 px copy the museum's own download button gives; `image_id` is in `https://api.artic.edu/api/v1/artworks/<id>`. Fill in the section's Author, Date and Subject from the museum's page, and name the museum in Source: `[Art Institute of Chicago](<page>)`.
 
-An image from its artist's page works the same way, with the license as that page states it: `-Source "<artist's page>" -License "CC BY-NC 4.0"`. For `-License "Used with permission"`, write `wallpapers/permissions/<short-name>.md` first. "Add a wallpaper" in CONTRIBUTING.md says what to ask the artist and what goes in the record.
+An image from its artist's page works the same way, with the license as that page states it: `-Source "<artist's page>" -License "CC BY-NC 4.0"`. For a permission the artist has already published, write `wallpapers/permissions/<short-name>.md` first and use `-License "Used with permission"`. "Add a wallpaper" in CONTRIBUTING.md says what goes in the record.
 
 Paste it into `wallpapers/README.md`:
 

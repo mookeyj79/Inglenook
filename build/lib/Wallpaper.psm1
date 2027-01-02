@@ -47,9 +47,10 @@ $ReuseNotes = [ordered]@{
 # Polite downloads from Wikimedia Commons. Requests are spaced at least
 # MinGapSeconds apart, across every running copy of the finder. On a 429 or
 # 503 the finder does not retry: it says how long to wait, as long as the
-# server asks (Retry-After) or, when it does not say, BaseSeconds, and stops.
+# server asks (Retry-After) but at least MinBlockSeconds, and stops. Every copy of the finder keeps to that wait, and a repeat doubles it.
+# OriginalsPerCheck is how many originals one -Check downloads.
 # Attempts and MaxSeconds bound the delay a caller that does retry would use.
-$Polite = @{ MinGapSeconds = 1; Attempts = 5; BaseSeconds = 5; MaxSeconds = 120; RetryStatus = @(429, 503) }
+$Polite = @{ MinGapSeconds = 1; MinBlockSeconds = 60; OriginalsPerCheck = 2; Attempts = 5; BaseSeconds = 5; MaxSeconds = 120; RetryStatus = @(429, 503) }
 
 # One sRGB channel (0 to 255, not rounded) to linear light, as a lookup.
 function Get-LinearLight([double]$Channel) {
@@ -80,6 +81,30 @@ function Get-WallpaperRetryDelay {
         $wait = [math]::Ceiling(($date - $Now).TotalSeconds)
     }
     return [int][math]::Max($wait, $Polite.MinGapSeconds)
+}
+
+function Get-WallpaperBlock {
+    # The block to save after a 429 or 503: @{ Until; Seconds }, Until in Unix
+    # milliseconds. Returns nothing for a status that is not a block.
+    # Saved is the block saved before, if any. A request sent after it ended
+    # and refused again doubles its wait, because Retry-After can be far too
+    # short. One sent before it ended was already on its way: it can extend
+    # the block, but doubles nothing.
+    param(
+        [Parameter(Mandatory)][int]$Status,
+        [AllowEmptyString()][AllowNull()][string]$RetryAfter,
+        [AllowNull()]$Saved,
+        [Parameter(Mandatory)][datetimeoffset]$Sent,
+        [datetimeoffset]$Now = [datetimeoffset]::UtcNow
+    )
+    [long]$seconds = Get-WallpaperRetryDelay -Status $Status -Attempt 1 -RetryAfter $RetryAfter -Now $Now
+    if ($seconds -lt 0) { return }
+    $seconds = [math]::Max($seconds, $Polite.MinBlockSeconds)
+    $repeat = $Saved -and $Sent.ToUnixTimeMilliseconds() -ge $Saved.Until
+    if ($repeat) { $seconds = [math]::Max($seconds, 2 * $Saved.Seconds) }
+    $until = $Now.ToUnixTimeMilliseconds() + 1000 * $seconds
+    if ($Saved -and -not $repeat -and $Saved.Until -ge $until) { return @{ Until = [long]$Saved.Until; Seconds = [long]$Saved.Seconds } }
+    return @{ Until = $until; Seconds = $seconds }
 }
 
 function Get-WallpaperCredit {
@@ -379,4 +404,4 @@ function Test-WallpaperFolder {
 
 function Get-WallpaperGroup { return $Groups }
 
-Export-ModuleMember -Function Get-WallpaperGroup, Read-WallpaperCredit, Get-WallpaperCredit, New-WallpaperSection, Get-WallpaperRetryDelay, Test-WallpaperFolder, Test-WallpaperUse, Get-WallpaperRules, Get-WallpaperVariant, Select-WallpaperCandidate, Test-WallpaperLicense, Get-WallpaperReuse, Get-WallpaperLicenseUrl, Test-WallpaperFormat, Measure-WallpaperFit
+Export-ModuleMember -Function Get-WallpaperGroup, Read-WallpaperCredit, Get-WallpaperCredit, New-WallpaperSection, Get-WallpaperRetryDelay, Get-WallpaperBlock, Test-WallpaperFolder, Test-WallpaperUse, Get-WallpaperRules, Get-WallpaperVariant, Select-WallpaperCandidate, Test-WallpaperLicense, Get-WallpaperReuse, Get-WallpaperLicenseUrl, Test-WallpaperFormat, Measure-WallpaperFit
