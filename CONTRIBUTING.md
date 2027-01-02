@@ -303,7 +303,7 @@ Every port needs `screenshots/day.png` and `screenshots/night.png`, committed in
 - **The recommended font**, solid surfaces, and no transparency.
 - **PNG at full size**, not scaled or saved as a JPEG first.
 
-The Photographer does all of this for you: `pwsh build/photograph.ps1 -Port <app_name>`. Use it wherever it can shoot the app. Step 7 of [Add a port](#add-a-port) has the details, and what to do without Docker or on Windows. When a shot can only be taken by hand:
+The Photographer does all of this for you: `pwsh build/photograph.ps1 -Port <app_name>`. Use it wherever it can shoot the app. Step 7 of [Add a port](#add-a-port) has the details, and what to do without Docker or on Windows. When a shot can only be taken by hand, and the app runs on Linux, `bash build/hand-shots.sh <port> [monitor]` does steps 2 to 4 on a Linux Mint Cinnamon desktop (it needs `flameshot`; monitors count from 0). It opens or lists a fresh copy of the port's scene files, puts each variant's wallpaper up, tells you when to switch the app, shoots that one monitor, and puts your own wallpaper back. By hand:
 
 1. Use a new user account or a virtual machine, so nothing of yours is on screen.
 2. Set up the scene and wallpaper the command above names.

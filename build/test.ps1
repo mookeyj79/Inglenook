@@ -3254,6 +3254,69 @@ Test 'Entry: photograph.ps1 -Port on a manual recipe stamps the hand-taken shots
     Assert-Equal $readme (Get-Content -Raw (Join-Path $root 'Ports/paid/README.md')) 'table added once'
 }
 
+# hand-shots.sh runs on a person's Cinnamon desktop, so here gsettings, flameshot and the
+# app are stand-ins that keep their state in a folder.
+$HasHandShots = -not $IsWindows -and -not @('bash', 'python3' | Where-Object { -not (Get-Command $_ -ErrorAction Ignore) })
+if (-not $HasHandShots) { Write-Host 'Skipped: the hand-shots.sh test needs Linux or macOS with bash and python3.' }
+else {
+    Test 'Entry: hand-shots.sh shoots both variants over their wallpapers and always puts the wallpaper back' {
+        $root = New-ShotRepo
+        Add-ManualPort $root
+        Copy-Item (Join-Path $PSScriptRoot 'hand-shots.sh') (Join-Path $root 'build/hand-shots.sh')
+        Copy-Item (Join-Path $PSScriptRoot 'lib' 'Photographer.psm1') (Join-Path $root 'build/lib/Photographer.psm1') -Force
+        $scene = Join-Path $root 'build/photograph/scenes/document/paid'
+        New-Item -ItemType Directory -Force -Path $scene | Out-Null
+        Set-Content (Join-Path $scene 'A note.md') 'fresh'
+        $state = "$root-desktop"
+        $bin = Join-Path $state 'bin'
+        New-Item -ItemType Directory -Path $bin | Out-Null
+        $tools = @{
+            gsettings = 'f="$STATE/$2.$3"; if [ "$1" = get ]; then cat "$f"; else echo "$4" > "$f"; echo "$3=$4" >> "$STATE/calls"; fi'
+            # The file shot is the wallpaper's name, then the end of a PNG.
+            flameshot = 'echo "$*" >> "$STATE/shots"; if [ -e "$STATE/stop" ]; then kill -TERM $PPID; exit 0; fi; while [ "$1" != -p ]; do shift; done; { cat "$STATE/org.cinnamon.desktop.background.picture-uri"; printf "IEND...."; } > "$2"'
+            paid = 'cat "$1" > "$STATE/opened"; echo edited > "$1"'
+            mogrify = 'exit 0'
+        }
+        foreach ($t in $tools.Keys) { Set-Content (Join-Path $bin $t) "#!/bin/sh`n$($tools[$t])"; & chmod +x (Join-Path $bin $t) }
+        $before = @{ 'picture-uri' = "'file:///mine.jpg'"; 'picture-options' = "'spanned'"; 'slideshow.slideshow-enabled' = 'true' }
+        foreach ($k in $before.Keys) { Set-Content (Join-Path $state "org.cinnamon.desktop.background.$k") $before[$k] }
+        $run = { param([string]$Feed, [string]$Arguments)
+            $line = "export STATE='$state' PATH='$bin':`"`$PATH`"; $Feed bash '$root/build/hand-shots.sh' $Arguments"
+            $out = & bash -o pipefail -c $line 2>&1
+            @{ Exit = $LASTEXITCODE; Text = ($out | ForEach-Object { "$_" }) -join "`n" } }
+        $restored = { param([string]$When)
+            foreach ($k in $before.Keys) { Assert-Equal $before[$k] (Get-Content (Join-Path $state "org.cinnamon.desktop.background.$k")) "$When`: $k" } }
+        $shots = Join-Path $root 'Ports/paid/screenshots'
+
+        # Stopped during the first shot, with the day wallpaper up. TERM and not Ctrl-C's INT,
+        # which a shell ignores in a background job, such as a test shard.
+        Set-Content (Join-Path $state 'stop') ''
+        $r = & $run "printf '\n\n\n' |" 'paid 1'
+        Assert-True ($r.Exit -eq 143 -and $r.Text -like '*Your wallpaper is back.*') "stopped: $($r.Exit)`n$($r.Text)"
+        Assert-True ((Get-Content -Raw (Join-Path $state 'calls')) -like "*$((Get-SceneBackdrop -RepoRoot $root -Variant 'day').Value)*") 'stopped: the wallpaper had changed'
+        & $restored 'stopped'
+        Assert-True (-not (Test-Path $shots)) 'stopped: nothing is saved'
+
+        Remove-Item (Join-Path $state 'shots'), (Join-Path $state 'stop')
+        $r = & $run "printf '\n\n\n' |" 'paid 1'
+        Assert-Equal 0 $r.Exit "exit code, output:`n$($r.Text)"
+        & $restored 'done'
+        Assert-Equal 'fresh' (Get-Content (Join-Path $state 'opened')) 'the app opens a fresh copy, though the last run edited its own'
+        foreach ($v in 'day', 'night') {
+            $want = (Get-SceneBackdrop -RepoRoot $root -Variant $v).Value
+            Assert-True ((Get-Content -Raw (Join-Path $shots "$v.png")) -like "file://$root/$want*IEND*") "$v is shot over $want"
+        }
+        $calls = @(Get-Content (Join-Path $state 'shots'))
+        Assert-Equal 2 @($calls | Where-Object { $_ -like 'screen -n 1 *' }).Count "one monitor: $($calls -join '; ')"
+        Assert-True ($r.Text -like '*light mode*dark mode*-Port paid*') "says what to do:`n$($r.Text)"
+
+        $r = & $run '' 'term </dev/null'
+        Assert-True ($r.Exit -eq 1 -and $r.Text -like '*Photographer shoots term*') "not a manual port: $($r.Exit)`n$($r.Text)"
+        $r = & $run '' 'nope </dev/null'
+        Assert-True ($r.Exit -eq 1 -and $r.Text -like "*No port named 'nope'*") "unknown port: $($r.Exit)`n$($r.Text)"
+    }
+}
+
 # --- The screenshots workflow's shell, run as it is written in the YAML ---------------
 
 function Get-WorkflowScript([string]$StepName) {
