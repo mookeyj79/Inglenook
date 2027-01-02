@@ -50,7 +50,8 @@ Requires [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install
 pwsh build/build.ps1                     # rebuild every port
 pwsh build/build.ps1 -Port <app_name>    # rebuild one port
 pwsh build/check.ps1                     # every check CI runs
-pwsh build/test.ps1                      # test the build modules and entry scripts
+pwsh build/test.ps1                      # test the build modules and entry scripts (-Name 'Build:*' for some)
+sh build/test-shards.sh                  # the same tests in parallel shards, as CI runs them
 pwsh build/contrast.ps1                  # every contrast measurement, passing or not
 pwsh build/roles.ps1                     # which palette names each port's templates use
 pwsh build/guides.ps1                    # write the Contents list of every install guide

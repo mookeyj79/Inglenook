@@ -11,31 +11,74 @@
     wallpaper.ps1, which fetches its image library from NuGet once and caches
     it. Plain PowerShell: no Pester needed.
 
+    With no parameters every test runs, one after the other. Each test stands
+    alone, so any part of the list can run by itself.
+
+.PARAMETER Name
+    Runs only the tests whose name matches this wildcard, such as 'Build:*'.
+
+.PARAMETER Shard
+    Runs one part of the tests: 2/3 is the second of three. Start every shard
+    at once, each in its own pwsh, to run them all in less time.
+
+.PARAMETER List
+    Prints the names of the tests instead of running them.
+
 .EXAMPLE
     pwsh build/test.ps1
+
+.EXAMPLE
+    pwsh build/test.ps1 -Name 'Workflow:*'
+
+.EXAMPLE
+    pwsh build/test.ps1 -Shard 1/3
 #>
 [CmdletBinding()]
-param()
+param(
+    [string]$Name = '*',
+    [string]$Shard = '1/1',
+    [switch]$List
+)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+if ($Shard -notmatch '^([1-9]\d{0,2})/([1-9]\d{0,2})$' -or [int]$Matches[1] -gt [int]$Matches[2]) {
+    Write-Host "-Shard is <part>/<parts>, such as 2/3, not '$Shard'." -ForegroundColor Red
+    exit 1
+}
+$ShardPart = [int]$Matches[1]
+$ShardCount = [int]$Matches[2]
+$NameFilter = $Name
 
 # The pre-commit hook runs this with GIT_DIR and more set, which would send the
 # git commands of the workflow tests to this repo and not their own.
 foreach ($k in 'GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_COMMON_DIR', 'GIT_OBJECT_DIRECTORY', 'GIT_PREFIX', 'GIT_CONFIG', 'GIT_CONFIG_PARAMETERS', 'GIT_CONFIG_COUNT') {
     Remove-Item -LiteralPath "Env:$k" -ErrorAction Ignore
 }
+# The workflow tests rewrite files within a second of a checkout, and keep their size.
+# With core.checkStat=minimal in the user's own git settings, git can miss that.
+$env:GIT_CONFIG_COUNT = '1'
+$env:GIT_CONFIG_KEY_0 = 'core.checkStat'
+$env:GIT_CONFIG_VALUE_0 = 'default'
 
 foreach ($m in 'Palette', 'Placeholders', 'Shell', 'Build', 'Catalog', 'Guide', 'Privacy', 'Wallpaper', 'WallpaperPack', 'Png', 'Photographer', 'ScreenshotRun') {
     Import-Module (Join-Path $PSScriptRoot 'lib' "$m.psm1") -Force
 }
 
 $script:Passed = 0
+$script:Matched = 0
 $script:Failed = [System.Collections.Generic.List[string]]::new()
 $Tmp = Join-Path ([System.IO.Path]::GetTempPath()) ('inglenook-test-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $Tmp | Out-Null
 
 function Test([string]$Name, [scriptblock]$Body) {
+    if ($Name -notlike $NameFilter) { return }
+    # Every n-th test, so the slow ones, which sit together, spread over the shards.
+    $mine = $script:Matched % $ShardCount -eq $ShardPart - 1
+    $script:Matched++
+    if (-not $mine) { return }
+    if ($List) { Write-Host $Name; return }
     try { & $Body; $script:Passed++ }
     catch { $script:Failed.Add("$Name`n    $($_.Exception.Message)") }
 }
@@ -556,6 +599,14 @@ Test 'Build: a .from template is built from another port''s template file' {
     }
 }
 
+# PNG pixels, read with the type Png.psm1 loads on first use.
+function Read-TestPixels([string]$Path) {
+    & (Get-Module Png) { Import-PngPixels }
+    $w = 0; $h = 0
+    $px = [InglenookPngPixels]::Decode([System.IO.File]::ReadAllBytes($Path), [ref]$w, [ref]$h)
+    return @{ Pixels = $px; Size = "${w}x${h}" }
+}
+
 Test 'Build: a .png.svg template becomes a PNG of the SVG at its own size, in its palette colors' {
     $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="2" viewBox="0 0 4 2" color="{{accent}}"><rect width="2" height="2" fill="currentColor"/></svg>'
     $port = New-TestPort 'svgport' @{ 'mark.png.svg' = $svg }
@@ -565,9 +616,9 @@ Test 'Build: a .png.svg template becomes a PNG of the SVG at its own size, in it
     $path = Join-Path $port 'dist' 'night' 'mark.png'
     Assert-True (-not (Test-Path (Join-Path $port 'dist' 'night' 'mark.png.svg'))) 'the .svg itself is not shipped'
     Assert-True (Compare-ShotPixels -Path $path -Other $path).Same 'decodes as a PNG'
-    $w = 0; $h = 0
-    $px = [InglenookPngPixels]::Decode([System.IO.File]::ReadAllBytes($path), [ref]$w, [ref]$h)
-    Assert-Equal '4x2' "${w}x${h}" 'size'
+    $image = Read-TestPixels $path
+    $px = $image.Pixels
+    Assert-Equal '4x2' $image.Size 'size'
     $hex = '#' + (@(0..2 | ForEach-Object { '{0:x2}' -f ($px[$_] -shr 8) }) -join '')
     Assert-Equal (Expand-Template -Text '{{accent}}' -Palette $p -Variant $p.Variants['night'] -Source 'test') $hex 'the left half is the color'
     Assert-Equal 65535 ([int]$px[3]) 'the color is opaque'
@@ -589,9 +640,9 @@ Test 'Build: a .png.svg template draws an ornament from assets/ornaments with {{
     $p = Get-TestPalette (New-PaletteData)
     $r = Update-Port -Palette $p -PortDir $port
     Assert-Equal 2 $r.Written 'files written'
-    $w = 0; $h = 0
-    $px = [InglenookPngPixels]::Decode([System.IO.File]::ReadAllBytes((Join-Path $port 'dist' 'night' 'mark.png')), [ref]$w, [ref]$h)
-    Assert-Equal '4x2' "${w}x${h}" 'size: the template''s, not the ornament''s'
+    $image = Read-TestPixels (Join-Path $port 'dist' 'night' 'mark.png')
+    $px = $image.Pixels
+    Assert-Equal '4x2' $image.Size 'size: the template''s, not the ornament''s'
     $hex = '#' + (@(0..2 | ForEach-Object { '{0:x2}' -f ($px[$_] -shr 8) }) -join '')
     Assert-Equal (Expand-Template -Text '{{accent}}' -Palette $p -Variant $p.Variants['night'] -Source 'test') $hex 'the ornament, in the template''s color'
     Assert-Equal 0 ([int]$px[(3 * 4) + 3]) 'clear where the ornament draws nothing'
@@ -2925,7 +2976,8 @@ Test 'Packs: slideshow.sh sets the keys the Cinnamon version reads' {
         $null = & sh $script 2>&1; Assert-Equal 1 $LASTEXITCODE 'not Cinnamon'
         Assert-True (-not (Test-Path $log)) 'and nothing is set'
     }
-    finally { foreach ($k in $old.Keys) { [Environment]::SetEnvironmentVariable($k, $old[$k]) } }
+    # Not $old.Keys: that is the value of KEYS, so nothing would be put back.
+    finally { foreach ($k in @($old.GetEnumerator())) { [Environment]::SetEnvironmentVariable($k.Key, $k.Value) } }
 }
 
 Test 'Packs: the overview links every image, and rewriting it changes nothing' {
@@ -3380,7 +3432,7 @@ else {
         # The second run shot an older main: what moved on is left out, the rest is added.
         Add-Content (Join-Path $w.Root 'Ports/prompt/dist/day/prompt.toml') 'changed'; Save-WorkflowMain $w | Out-Null
         Invoke-Delivery $w $second @('editor', 'prompt')
-        Assert-Equal @('editor', 'icons', 'term') @(Get-RollingPorts $w | Where-Object { $_ }) 'an older run adds, and does not take main back'
+        Assert-Equal @('editor', 'icons', 'term') @(Get-RollingPorts $w | Where-Object { $_ }) "an older run adds, and does not take main back:`n$($second.Text)"
         Assert-Equal @('1 OPEN') (Get-PrStates $w) 'one pull request'
     }
 
@@ -3447,6 +3499,8 @@ else {
 
 Remove-Item -Path $Tmp -Recurse -Force -ErrorAction SilentlyContinue
 foreach ($f in $script:Failed) { Write-Host "FAIL: $f" -ForegroundColor Red }
+if ($List) { exit 0 }
+if (-not $script:Matched) { Write-Host "No test is named like '$NameFilter'." -ForegroundColor Red; exit 1 }
 Write-Host "$($script:Passed) passed, $($script:Failed.Count) failed."
 if ($script:Failed.Count -gt 0) { exit 1 }
 exit 0
