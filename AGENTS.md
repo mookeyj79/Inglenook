@@ -53,7 +53,9 @@ build/lib/                  the rules, as modules the scripts share:
                             screenshot.json, shots.json
   Guide.psm1                the install guides: section order, Contents list, contributors, switching labels (ADR 0019)
   Privacy.psm1              personal information in text and image metadata; the wallpaper scrub that keeps the credit
-  Wallpaper.psm1            wallpaper rules: grades, variant marks and pairs, license
+  Wallpaper.psm1            wallpaper rules: grades, groups, variant marks and pairs, license
+  WallpaperPack.psm1        wallpaper packs: what each holds, its theme, XML, install scripts and credits; the README overview
+  Picture.psm1              reads, resizes and credits pictures, with ImageSharp
   Photographer.psm1         screenshot rules: step order, step scripts, backdrop, crop, README table,
                             pins, fingerprint, take verdict, why line
   Png.psm1                  PNG files: the stamp in a shot's text chunk, pixel compare, crop
@@ -69,6 +71,7 @@ build/guides.ps1            writes the Contents list and Contributed by line of 
 build/site.ps1              assembles the GitHub Pages site, the port list, and the install guides into _site/
 build/icon.ps1              finds and fetches a port's card icon
 build/wallpaper.ps1         finds, checks, and adds wallpapers from Wikimedia Commons or a museum's download
+build/wallpaper-packs.ps1   builds the Windows and Linux wallpaper packs into _packs/ (not committed)
 build/photograph.ps1        takes a port's Day and Night screenshots (the Photographer): Linux in
                             Docker, Windows only on a hosted runner in the screenshots workflow
 build/photograph/           pins.json, the Linux base image and take script, the Windows desktop
@@ -127,6 +130,7 @@ pwsh build/guides.ps1                    # rewrite the guides' Contents lists, a
 pwsh build/site.ps1                      # assemble the Pages site into _site/
 pwsh build/icon.ps1 -Search <words>      # find a card icon (see the port-icon skill)
 pwsh build/wallpaper.ps1 -Search <words> # find a wallpaper (see the wallpaper skill)
+pwsh build/wallpaper-packs.ps1           # build the wallpaper packs (-Overview: only the README's overview)
 pwsh build/photograph.ps1 -Port <app>    # take a Linux port's screenshots in Docker
 pwsh build/photograph.ps1                # retake every stale Linux port (-All: every Linux port)
 pwsh build/screenshots.ps1 stale         # list the stale ports, and why each is stale

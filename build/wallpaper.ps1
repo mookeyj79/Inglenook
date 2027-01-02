@@ -166,15 +166,13 @@ $ErrorActionPreference = 'Stop'
 
 Import-Module (Join-Path $PSScriptRoot 'lib' 'Wallpaper.psm1') -Force
 Import-Module (Join-Path $PSScriptRoot 'lib' 'Privacy.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot 'lib' 'Picture.psm1') -Force
 
 $RepoRoot      = Split-Path -Parent $PSScriptRoot
 $WallpaperDir  = Join-Path $RepoRoot 'wallpapers'
 $CacheDir      = Join-Path ([System.IO.Path]::GetTempPath()) 'inglenook-wallpapers'
 $CommonsApi    = 'https://commons.wikimedia.org/w/api.php'
 $UserAgent     = 'wallpaper-finder/1.0 (PowerShell)'
-
-$ImageSharpVersion = '3.2.0'
-$ImageSharpSha256  = '60d345f55451db74bbefb3231950c2524c12fe038173b08dabce4a844f22b179'
 
 $Rules     = Get-WallpaperRules
 $MinWidth  = $Rules.Format.MinWidth
@@ -191,7 +189,7 @@ function Split-List([string[]]$Values, [string]$Separator) {
 $Variants = @(Split-List $Variant ',')
 foreach ($v in $Variants) { if ($v -notin 'day', 'night', 'both') { throw "-Variant '$v' is not day, night, or both." } }
 
-# --- Downloads and ImageSharp -------------------------------------------------
+# --- Downloads ----------------------------------------------------------------
 
 function Get-CachePath([string]$Name) {
     if (-not (Test-Path $CacheDir)) { New-Item -ItemType Directory -Path $CacheDir | Out-Null }
@@ -251,43 +249,6 @@ function Save-Url([string]$Url, [string]$Path) {
     return $Path
 }
 
-function Import-ImageSharp {
-    if ('SixLabors.ImageSharp.Image' -as [type]) { return }
-    $dll = Get-CachePath "SixLabors.ImageSharp.$ImageSharpVersion.dll"
-    if (-not (Test-Path $dll)) {
-        $id = 'sixlabors.imagesharp'
-        $pkg = Save-Url "https://api.nuget.org/v3-flatcontainer/$id/$ImageSharpVersion/$id.$ImageSharpVersion.nupkg" (Get-CachePath "$id.$ImageSharpVersion.nupkg")
-        $zip = [System.IO.Compression.ZipFile]::OpenRead($pkg)
-        try {
-            $entry = $zip.GetEntry('lib/net6.0/SixLabors.ImageSharp.dll')
-            if (-not $entry) { throw "The ImageSharp package has no lib/net6.0/SixLabors.ImageSharp.dll." }
-            [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, "$dll.part", $true)
-        }
-        finally { $zip.Dispose() }
-        $hash = (Get-FileHash "$dll.part" -Algorithm SHA256).Hash.ToLowerInvariant()
-        if ($hash -ne $ImageSharpSha256) {
-            Remove-Item "$dll.part"
-            throw "SixLabors.ImageSharp.dll has hash $hash, expected $ImageSharpSha256. Not loading it."
-        }
-        Move-Item "$dll.part" $dll -Force
-    }
-    Add-Type -Path $dll
-}
-
-function Read-Image([string]$Path) {
-    Import-ImageSharp
-    return [SixLabors.ImageSharp.Image]::Load[SixLabors.ImageSharp.PixelFormats.Rgb24]($Path)
-}
-
-function Copy-Image($Image, [int]$Width) {
-    # A resized copy. Height keeps the aspect ratio.
-    $ops = [Action[SixLabors.ImageSharp.Processing.IImageProcessingContext]] {
-        param($c)
-        [void][SixLabors.ImageSharp.Processing.ResizeExtensions]::Resize($c, $Width, 0)
-    }.GetNewClosure()
-    return [SixLabors.ImageSharp.Processing.ProcessingExtensions]::Clone($Image, $ops)
-}
-
 function Get-Pixels($Image) {
     # RGB bytes, row by row, via ImageSharp's binary PPM writer.
     $enc = [SixLabors.ImageSharp.Formats.Pbm.PbmEncoder]::new()
@@ -339,7 +300,16 @@ function Invoke-Commons([hashtable]$Query) {
     $Query['action'] = 'query'; $Query['format'] = 'json'; $Query['formatversion'] = '2'
     $pairs = foreach ($k in $Query.Keys) { "$k=$([uri]::EscapeDataString([string]$Query[$k]))" }
     $uri = "$CommonsApi`?$($pairs -join '&')"
-    return Invoke-Polite { Invoke-RestMethod -Uri $uri -UserAgent $UserAgent }
+    $answer = Invoke-Polite { Invoke-RestMethod -Uri $uri -UserAgent $UserAgent }
+    # The API reports its own errors with status 200, and no results.
+    if ($answer.PSObject.Properties['error']) {
+        if ($answer.error.code -match 'too-busy|ratelimited|maxlag') {
+            Write-Host "Commons is busy ($($answer.error.code)). Wait a few minutes, then run the same command again."
+            exit $RateLimitExit
+        }
+        throw "Commons answered with an error: $($answer.error.code): $($answer.error.info)"
+    }
+    return $answer
 }
 
 $InfoProps = @{
@@ -477,42 +447,6 @@ function Write-Credit($Candidate) {
 
 # --- Scrub --------------------------------------------------------------------
 
-function Read-EmbeddedCredit([string]$Path) {
-    # The authors and copyright notices an image came with, and its orientation.
-    # They are attribution, so they stay (a license can require it).
-    Import-ImageSharp
-    $meta = [SixLabors.ImageSharp.Image]::Identify($Path).Metadata
-    $credit = @{ Author = @(); Notice = @(); Orientation = 1 }
-    if ($meta.ExifProfile) {
-        foreach ($v in $meta.ExifProfile.Values) {
-            switch ([string]$v.Tag) {
-                'Artist' { $credit.Author += [string]$v.GetValue() }
-                'Copyright' { $credit.Notice += [string]$v.GetValue() }
-                'Orientation' { $credit.Orientation = [int]$v.GetValue() }
-            }
-        }
-    }
-    if ($meta.IptcProfile) {
-        foreach ($v in $meta.IptcProfile.Values) {
-            switch ([string]$v.Tag) { 'Byline' { $credit.Author += $v.Value } 'Credit' { $credit.Author += $v.Value } 'CopyrightNotice' { $credit.Notice += $v.Value } }
-        }
-    }
-    if ($meta.XmpProfile) {
-        $x = Get-XmpCredit ([System.Text.Encoding]::UTF8.GetString($meta.XmpProfile.ToByteArray()))
-        $credit.Author += $x.Author; $credit.Notice += $x.Notice
-    }
-    return $credit
-}
-
-function Set-WallpaperCredit([string[]]$Paths, $Credit, $Embedded) {
-    # Scrubs a wallpaper and its copies. The recorded credit comes first, then
-    # what the file came with. A copy is upright already only if its original is.
-    foreach ($p in $Paths) {
-        Set-ImageCredit -Path $p -Author (@($Credit.Author) + $Embedded.Author) -Notice $Embedded.Notice -License $Credit.License `
-            -LicenseUrl $Credit.LicenseUrl -Source $Credit.Source -Orientation $Embedded.Orientation
-    }
-}
-
 if ($PSCmdlet.ParameterSetName -eq 'Scrub') {
     $changed = 0
     $credits = Read-WallpaperCredit -Path $WallpaperDir
@@ -531,7 +465,8 @@ if ($PSCmdlet.ParameterSetName -eq 'Scrub') {
 
 if ($PSCmdlet.ParameterSetName -eq 'Search') {
     if ($Variants.Count -gt 1) { throw '-Search takes one -Variant.' }
-    $Variant = if ($Variants.Count) { $Variants[0] } else { $null }
+    # Not $Variant: that is declared as a list, so one name put in it stays a list.
+    $only = if ($Variants.Count) { $Variants[0] } else { $null }
     $q = @{
         generator = 'search'; gsrnamespace = '6'; gsrlimit = '50'
         gsrsearch = "$Search filetype:bitmap filemime:image/jpeg filew:>$($MinWidth - 1)"
@@ -556,7 +491,7 @@ if ($PSCmdlet.ParameterSetName -eq 'Search') {
         [pscustomobject]@{ Candidate = $c; Fit = $fit; Problems = $problems }
     }
     $measured = @($graded | Where-Object { $_.Problems.Count -eq 0 })
-    $want = if ($Variant) { @{ Variant = $Variant } } else { @{} }
+    $want = if ($only) { @{ Variant = $only } } else { @{} }
     $pass = @(Select-WallpaperCandidate -Candidate $measured @want)
     $other = $measured.Count - $pass.Count
     $fail = @($graded | Where-Object { $_.Problems.Count -gt 0 })
@@ -572,7 +507,7 @@ if ($PSCmdlet.ParameterSetName -eq 'Search') {
     }
 
     Write-Host ''
-    $for = if ($Variant) { " for $Variant" } else { '' }
+    $for = if ($only) { " for $only" } else { '' }
     Write-Host "Pass the gates$for ($($pass.Count)), calmest first:"
     if ($pass) { foreach ($g in $pass | Select-Object -First $Limit) { & $show $g } }
     else { Write-Host '  none. Try other words, or -All to see why each failed.' }
@@ -721,8 +656,9 @@ for ($i = 0; $i -lt $adds.Count; $i++) {
 
 if ($sections.Count) {
     Write-Host ''
-    Write-Host 'Add each section to wallpapers/README.md, after the last section. For a pair, make'
-    Write-Host 'it a ### subsection of the pair section instead. Rewrite the Subject in one plain'
+    Write-Host 'Add each section to wallpapers/README.md, at the end of its group: Photos,'
+    Write-Host 'Paintings or Illustrated Rooms. For a pair, make it a #### subsection of the pair section'
+    Write-Host 'instead. Then run: pwsh build/wallpaper-packs.ps1 -Overview. Rewrite the Subject in one plain'
     if ($sources) { Write-Host "line, fill in the title, author, and date from its page, then run -Scrub:" }
     else { Write-Host 'line, and check the author and license against the Commons page:' }
     foreach ($s in $sections) { Write-Host ''; Write-Host $s }
