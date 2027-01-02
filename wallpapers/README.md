@@ -21,7 +21,7 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | | [Illustrated Rooms](#illustrated-rooms) |
 |---|---|
 | **Day** (10) | <a href="#cottage-kitchen-fields"><img src="thumbs/cottage-kitchen-fields.jpg" alt="Cottage Kitchen Fields" title="Cottage Kitchen Fields" width="150"></a> <a href="#cottage-kitchen-window"><img src="thumbs/cottage-kitchen-window.jpg" alt="Cottage Kitchen Window" title="Cottage Kitchen Window" width="150"></a> <a href="#cottage-study"><img src="thumbs/cottage-study.jpg" alt="Cottage Study" title="Cottage Study" width="150"></a> <a href="#cottage-bedroom"><img src="thumbs/cottage-bedroom.jpg" alt="Cottage Bedroom" title="Cottage Bedroom" width="150"></a> <a href="#city-dorm-room"><img src="thumbs/city-dorm-room.jpg" alt="City Dorm Room" title="City Dorm Room" width="150"></a> <a href="#sunlit-classroom"><img src="thumbs/sunlit-classroom.jpg" alt="Sunlit Classroom" title="Sunlit Classroom" width="150"></a> <a href="#harbor-bedroom"><img src="thumbs/harbor-bedroom.jpg" alt="Harbor Bedroom" title="Harbor Bedroom" width="150"></a> <a href="#bay-bedroom"><img src="thumbs/bay-bedroom.jpg" alt="Bay Bedroom" title="Bay Bedroom" width="150"></a> <a href="#sunny-study"><img src="thumbs/sunny-study.jpg" alt="Sunny Study" title="Sunny Study" width="150"></a> <a href="#computer-corner"><img src="thumbs/computer-corner.jpg" alt="Computer Corner" title="Computer Corner" width="150"></a> |
-| **Night** (5) | <a href="#starlit-library"><img src="thumbs/starlit-library.jpg" alt="Starlit Library" title="Starlit Library" width="150"></a> <a href="#city-lights-bedroom"><img src="thumbs/city-lights-bedroom.jpg" alt="City Lights Bedroom" title="City Lights Bedroom" width="150"></a> <a href="#king-bedroom"><img src="thumbs/king-bedroom.jpg" alt="King Bedroom" title="King Bedroom" width="150"></a> <a href="#winter-dreams"><img src="thumbs/winter-dreams.jpg" alt="Winter Dreams" title="Winter Dreams" width="150"></a> <a href="#sheep-hq-after-hours"><img src="thumbs/sheep-hq.jpg" alt="Sheep HQ After Hours" title="Sheep HQ After Hours" width="150"></a> |
+| **Night** (15) | <a href="#starlit-library"><img src="thumbs/starlit-library.jpg" alt="Starlit Library" title="Starlit Library" width="150"></a> <a href="#city-lights-bedroom"><img src="thumbs/city-lights-bedroom.jpg" alt="City Lights Bedroom" title="City Lights Bedroom" width="150"></a> <a href="#king-bedroom"><img src="thumbs/king-bedroom.jpg" alt="King Bedroom" title="King Bedroom" width="150"></a> <a href="#winter-dreams"><img src="thumbs/winter-dreams.jpg" alt="Winter Dreams" title="Winter Dreams" width="150"></a> <a href="#sheep-hq-after-hours"><img src="thumbs/sheep-hq.jpg" alt="Sheep HQ After Hours" title="Sheep HQ After Hours" width="150"></a> <a href="#polar-library"><img src="thumbs/polar-library.jpg" alt="Polar Library" title="Polar Library" width="150"></a> <a href="#one-lamp"><img src="thumbs/one-lamp.jpg" alt="One Lamp" title="One Lamp" width="150"></a> <a href="#study-fireplace"><img src="thumbs/study-fireplace.jpg" alt="Study Fireplace" title="Study Fireplace" width="150"></a> <a href="#paper-walls"><img src="thumbs/paper-walls.jpg" alt="Paper Walls" title="Paper Walls" width="150"></a> <a href="#map-room"><img src="thumbs/map-room.jpg" alt="Map Room" title="Map Room" width="150"></a> <a href="#rain-loft"><img src="thumbs/rain-loft.jpg" alt="Rain Loft" title="Rain Loft" width="150"></a> <a href="#monastery-desk"><img src="thumbs/monastery-desk.jpg" alt="Monastery Desk" title="Monastery Desk" width="150"></a> <a href="#3-am-library"><img src="thumbs/late-library.jpg" alt="3 AM Library" title="3 AM Library" width="150"></a> <a href="#night-desk"><img src="thumbs/night-desk.jpg" alt="Night Desk" title="Night Desk" width="150"></a> <a href="#sleepy-eyes"><img src="thumbs/sleepy-eyes.jpg" alt="Sleepy Eyes" title="Sleepy Eyes" width="150"></a> |
 
 <!-- /overview -->
 
@@ -913,3 +913,153 @@ Every image is a found photo, a public domain painting or an illustrated room, w
 | Source | [store.kde.org](https://store.kde.org/p/2338212) |
 | License | CC BY-SA |
 | AI | The artist's description does not say whether AI was used |
+
+### Polar Library
+
+[![Polar Library](thumbs/polar-library.jpg)](polar-library.jpg)
+
+| | |
+|---|---|
+| File | [`polar-library.jpg`](polar-library.jpg), 5120 × 2880, original picture, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A timber library with a lamp over the table and an aurora above snowy roofs |
+| Author | [Brusk Kawa Abdalla](https://github.com/FirstIntegral) |
+| Date | 2026-09-19 |
+| Source | [github.com](https://github.com/FirstIntegral/omarchy-wallpapers/blob/main/backgrounds/229-polar-library-glow.jpg) |
+| License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| AI | The author's page says: generated with xAI Grok 4.6 in the Omarchy desktop art language, then upscaled with Real-ESRGAN |
+
+### One Lamp
+
+[![One Lamp](thumbs/one-lamp.jpg)](one-lamp.jpg)
+
+| | |
+|---|---|
+| File | [`one-lamp.jpg`](one-lamp.jpg), 5120 × 2880, original picture, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A desk with a brass lamp and a laptop at a rainy city window |
+| Author | [Brusk Kawa Abdalla](https://github.com/FirstIntegral) |
+| Date | 2026-09-19 |
+| Source | [github.com](https://github.com/FirstIntegral/omarchy-wallpapers/blob/main/backgrounds/12-lockin-one-lamp.jpg) |
+| License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| AI | The author's page says: generated with xAI Grok 4.6 in the Omarchy desktop art language, then upscaled with Real-ESRGAN |
+
+### Study Fireplace
+
+[![Study Fireplace](thumbs/study-fireplace.jpg)](study-fireplace.jpg)
+
+| | |
+|---|---|
+| File | [`study-fireplace.jpg`](study-fireplace.jpg), 5120 × 2880, original picture, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A wood-panelled study with a coal fire, a green desk lamp and rain on leaded windows |
+| Author | [Brusk Kawa Abdalla](https://github.com/FirstIntegral) |
+| Date | 2026-09-19 |
+| Source | [github.com](https://github.com/FirstIntegral/omarchy-wallpapers/blob/main/backgrounds/51-lockin-study-fireplace.jpg) |
+| License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| AI | The author's page says: generated with xAI Grok 4.6 in the Omarchy desktop art language, then upscaled with Real-ESRGAN |
+
+### Paper Walls
+
+[![Paper Walls](thumbs/paper-walls.jpg)](paper-walls.jpg)
+
+| | |
+|---|---|
+| File | [`paper-walls.jpg`](paper-walls.jpg), 5120 × 2880, original picture, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A tatami room with a paper lantern, shoji screens and a branch in a vase |
+| Author | [Brusk Kawa Abdalla](https://github.com/FirstIntegral) |
+| Date | 2026-09-19 |
+| Source | [github.com](https://github.com/FirstIntegral/omarchy-wallpapers/blob/main/backgrounds/61-jade-paper-walls.jpg) |
+| License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| AI | The author's page says: generated with xAI Grok 4.6 in the Omarchy desktop art language, then upscaled with Real-ESRGAN |
+
+### Map Room
+
+[![Map Room](thumbs/map-room.jpg)](map-room.jpg)
+
+| | |
+|---|---|
+| File | [`map-room.jpg`](map-room.jpg), 5120 × 2880, original picture, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A map table under an oil lamp, with globes and bookshelves |
+| Author | [Brusk Kawa Abdalla](https://github.com/FirstIntegral) |
+| Date | 2026-09-19 |
+| Source | [github.com](https://github.com/FirstIntegral/omarchy-wallpapers/blob/main/backgrounds/148-map-room.jpg) |
+| License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| AI | The author's page says: generated with xAI Grok 4.6 in the Omarchy desktop art language, then upscaled with Real-ESRGAN |
+
+### Rain Loft
+
+[![Rain Loft](thumbs/rain-loft.jpg)](rain-loft.jpg)
+
+| | |
+|---|---|
+| File | [`rain-loft.jpg`](rain-loft.jpg), 5120 × 2880, original picture, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A brick loft with an amber desk lamp on a long table and rain on tall windows |
+| Author | [Brusk Kawa Abdalla](https://github.com/FirstIntegral) |
+| Date | 2026-09-19 |
+| Source | [github.com](https://github.com/FirstIntegral/omarchy-wallpapers/blob/main/backgrounds/47-lockin-rain-loft.jpg) |
+| License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| AI | The author's page says: generated with xAI Grok 4.6 in the Omarchy desktop art language, then upscaled with Real-ESRGAN |
+
+### Monastery Desk
+
+[![Monastery Desk](thumbs/monastery-desk.jpg)](monastery-desk.jpg)
+
+| | |
+|---|---|
+| File | [`monastery-desk.jpg`](monastery-desk.jpg), 5120 × 2880, original picture, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A stone cell with a candle, an open book and mountains at dusk in the window |
+| Author | [Brusk Kawa Abdalla](https://github.com/FirstIntegral) |
+| Date | 2026-09-19 |
+| Source | [github.com](https://github.com/FirstIntegral/omarchy-wallpapers/blob/main/backgrounds/48-lockin-monastery-desk.jpg) |
+| License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| AI | The author's page says: generated with xAI Grok 4.6 in the Omarchy desktop art language, then upscaled with Real-ESRGAN |
+
+### 3 AM Library
+
+[![3 AM Library](thumbs/late-library.jpg)](late-library.jpg)
+
+| | |
+|---|---|
+| File | [`late-library.jpg`](late-library.jpg), 5120 × 2880, original picture, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A long dark library with one green lamp on a table and rain on gothic windows |
+| Author | [Brusk Kawa Abdalla](https://github.com/FirstIntegral) |
+| Date | 2026-09-19 |
+| Source | [github.com](https://github.com/FirstIntegral/omarchy-wallpapers/blob/main/backgrounds/23-lockin-3am-library.jpg) |
+| License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| AI | The author's page says: generated with xAI Grok 4.6 in the Omarchy desktop art language, then upscaled with Real-ESRGAN |
+
+### Night Desk
+
+[![Night Desk](thumbs/night-desk.jpg)](night-desk.jpg)
+
+| | |
+|---|---|
+| File | [`night-desk.jpg`](night-desk.jpg), 3840 × 2160, converted from the artist's WebP at the same size, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | An evening desk with a lamp, plants and papers beside a city window |
+| Author | [MMPWorks](https://github.com/mmpworks) |
+| Date | 2026-06-12 |
+| Source | [github.com](https://github.com/mmpworks/MMP.AI-assets/blob/main/app/esme/main/bg/night/night-04.webp), from MMP.AI-assets |
+| License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| AI | The author's page says the images are AI-generated |
+
+### Sleepy Eyes
+
+[![Sleepy Eyes](thumbs/sleepy-eyes.jpg)](sleepy-eyes.jpg)
+
+| | |
+|---|---|
+| File | [`sleepy-eyes.jpg`](sleepy-eyes.jpg), 3840 × 2160, original picture, hidden data reduced to its credit |
+| Variant | Night |
+| Subject | A cat asleep on a bed in window light on a rainy night |
+| Author | [Purrple Cat](https://www.deviantart.com/purrplecatmusic) |
+| Date | 2026-11-09 |
+| Source | [deviantart.com](https://www.deviantart.com/purrplecatmusic/art/Sleepy-Eyes-1408339748) |
+| License | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| AI | The artist's page has no AI label |
